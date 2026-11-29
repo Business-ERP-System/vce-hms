@@ -43,7 +43,8 @@ const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, setIsOpen }) =>
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'k' && (e.metaKey || e.ctrlKey)) {
+      // Ctrl + Shift + K or trigger via Search Patient button; Ctrl + K is dedicated to Global Quick Access
+      if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey) && e.shiftKey) {
         e.preventDefault();
         setIsOpen((prev) => !prev);
       }

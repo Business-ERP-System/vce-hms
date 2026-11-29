@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useData } from '../contexts/DataContext';
 import { Bed, Patient, WardMaster, FloorMaster, Admission, BedCategory, BillingItem } from '../types';
 import {
@@ -10,7 +10,7 @@ import {
     Settings as CogIcon, LayoutGrid, Layers, MapPin, Building, Activity,
     MoreVertical, ChevronDown, ChevronUp, Database, Mail
 } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { MOCK_EMPLOYEES } from '../constants';
 import { downloadPDF, shareToWhatsApp, shareToEmail } from '../services/exportService';
 import { CustomDatePicker } from '../components/CustomDatePicker';
@@ -27,8 +27,17 @@ const IPD = () => {
         addBillingItem, updateBillingItem, deleteBillingItem
     } = useData();
     const navigate = useNavigate();
+    const location = useLocation();
 
-    const [view, setView] = useState<'dashboard' | 'admission' | 'infrastructure' | 'config' | 'reports'>('dashboard');
+    const [view, setView] = useState<'dashboard' | 'admission' | 'infrastructure' | 'config' | 'reports'>(() => {
+        return location.state?.openAdmission ? 'admission' : 'dashboard';
+    });
+
+    useEffect(() => {
+        if (location.state?.openAdmission) {
+            setView('admission');
+        }
+    }, [location.state?.openAdmission]);
     const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
     const [groupBy, setGroupBy] = useState<'none' | 'category' | 'floor' | 'ward'>('none');
     const [infraTab, setInfraTab] = useState<'beds' | 'wards' | 'floors' | 'categories' | 'charges'>('beds');

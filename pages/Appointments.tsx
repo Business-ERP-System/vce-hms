@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useData } from '../contexts/DataContext';
 import { Calendar, Clock, User, CheckCircle, XCircle, MoreVertical, ChevronLeft, ChevronRight, Plus, Grid, List, X, Save, Download } from 'lucide-react';
 import { Appointment } from '../types';
@@ -7,11 +8,20 @@ import { CustomDatePicker } from '../components/CustomDatePicker';
 
 const Appointments = () => {
   const { appointments, patients, addAppointment, updateAppointment } = useData();
+  const location = useLocation();
   const [viewMode, setViewMode] = useState<'calendar' | 'list' | 'tiles'>('calendar');
   const [calendarView, setCalendarView] = useState<'day' | 'week' | 'month'>('week');
   
   // New Appointment Modal State
-  const [showModal, setShowModal] = useState(false);
+  const [showModal, setShowModal] = useState<boolean>(() => {
+    return Boolean(location.state?.openNewModal);
+  });
+
+  useEffect(() => {
+    if (location.state?.openNewModal) {
+      setShowModal(true);
+    }
+  }, [location.state?.openNewModal]);
   const [newAppt, setNewAppt] = useState<{patientId: string, doctorName: string, date: string, time: string, type: string}>({
       patientId: '', doctorName: '', date: new Date().toISOString().split('T')[0], time: '09:00', type: 'Consultation'
   });

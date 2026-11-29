@@ -6,6 +6,8 @@ import { useData } from '../contexts/DataContext';
 import { UserRole } from '../types';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
+import GlobalQuickAccess from './GlobalQuickAccess';
+import GlobalSearch from './GlobalSearch';
 
 interface TopBarProps {
   sidebarOpen: boolean;
@@ -54,7 +56,7 @@ const TopBar: React.FC<TopBarProps> = ({
         : (autoHide ? 'left-0' : 'left-0 md:left-[80px]')
         }`}
     >
-      <div className="flex items-center gap-2 sm:gap-4 md:gap-6 flex-1 min-w-0 mr-4">
+      <div className="flex items-center gap-2 sm:gap-4 flex-1 min-w-0 mr-2 sm:mr-4">
         {/* Mobile Hamburger Menu Button */}
         <button
           type="button"
@@ -65,26 +67,26 @@ const TopBar: React.FC<TopBarProps> = ({
           <Menu size={20} />
         </button>
 
-        {/* Global Search / Command Trigger */}
-        <button
-          onClick={onOpenCommandPalette}
-          className="flex items-center gap-2 sm:gap-3 w-full max-w-sm sm:max-w-md md:max-w-lg lg:max-w-xl px-3 sm:px-4 py-1.5 bg-slate-100/50 border border-slate-200/80 rounded-[1rem] text-slate-400 hover:bg-white hover:border-teal-400 hover:shadow-[0_12px_24px_-8px_rgba(20,184,166,0.15)] hover:text-teal-700 transition-all group flex-shrink-0"
-        >
-          <Search className="w-4 h-4 flex-shrink-0" />
-          <span className="text-xs sm:text-sm font-bold tracking-tight truncate">Search anything...</span>
-          <div className="ml-auto flex items-center gap-1.5 flex-shrink-0">
-            <kbd className="hidden sm:inline-flex items-center h-5 px-1.5 sm:px-2 text-[10px] sm:text-xs font-black bg-white border border-slate-200 rounded-lg text-slate-400 shadow-sm">⌘ K</kbd>
-          </div>
-        </button>
+        {/* Global branding / system status */}
+        <div className="hidden sm:flex items-center gap-2">
+          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span className="text-xs font-black tracking-tight text-slate-700 uppercase">VCE-HMS Enterprise</span>
+        </div>
       </div>
 
-      <div className="flex items-center gap-3">
-        <div className="flex items-center gap-1.5">
+      <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+        {/* Global Search Engine – Application-Wide Search */}
+        <GlobalSearch />
+
+        {/* Global Quick Access '+' Button & Dropdown */}
+        <GlobalQuickAccess />
+
+        <div className="hidden lg:flex items-center gap-1.5">
           {/* Keyboard Shortcuts Help */}
           <button
             type="button"
             onClick={() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'F1', bubbles: true }))}
-            className="hidden sm:flex items-center gap-1 px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200/80 border border-slate-200/80 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition-all cursor-pointer"
+            className="flex items-center gap-1 px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200/80 border border-slate-200/80 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition-all cursor-pointer"
             title="Keyboard Shortcuts Guide (F1 or ?)"
           >
             <Command size={13} className="text-teal-600" />
@@ -107,7 +109,7 @@ const TopBar: React.FC<TopBarProps> = ({
           </button>
         </div>
 
-        <div className="h-6 w-px bg-slate-200 mx-1"></div>
+        <div className="h-6 w-px bg-slate-200 mx-0.5 sm:mx-1"></div>
 
         {/* Profile & Role Switcher */}
         <div className="relative" ref={dropdownRef}>

@@ -1,5 +1,6 @@
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useData } from '../contexts/DataContext';
 import { Surgery, Patient } from '../types';
 import { CustomDatePicker } from '../components/CustomDatePicker';
@@ -7,15 +8,23 @@ import {
     Scissors, Clock, User, Calendar, CheckCircle, Activity, Plus, 
     X, Save, Search, Monitor, MoreVertical, Trash2, Edit, AlertCircle,
     ChevronRight, MapPin, Stethoscope, Briefcase, LayoutGrid, List,
-    // Fixed: DoneAll is not exported from lucide-react, replaced with CheckCheck
     Settings, PlayCircle, CheckCheck, RotateCcw
 } from 'lucide-react';
 
 const OT = () => {
   const { surgeries, addSurgery, updateSurgery, deleteSurgery, patients, employees, hasPermission } = useData();
+  const location = useLocation();
   
   // View/Filter States
-  const [showModal, setShowModal] = useState(false);
+  const [showModal, setShowModal] = useState<boolean>(() => {
+    return Boolean(location.state?.openBookingModal);
+  });
+
+  useEffect(() => {
+    if (location.state?.openBookingModal) {
+      setShowModal(true);
+    }
+  }, [location.state?.openBookingModal]);
   const [searchTerm, setSearchTerm] = useState('');
   const [filterStatus, setFilterStatus] = useState('All');
   const [viewMode, setViewMode] = useState<'list' | 'grid'>('list');

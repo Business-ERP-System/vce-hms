@@ -243,7 +243,15 @@ const Registration = () => {
 
     const canAdd = hasPermission('Patient Registration', 'add');
 
-    const [serviceType, setServiceType] = useState<'OPD' | 'Camp' | 'Lab' | 'Diagnosis'>('OPD');
+    const [serviceType, setServiceType] = useState<'OPD' | 'Camp' | 'Lab' | 'Diagnosis'>(() => {
+        return (location.state?.serviceType as any) || 'OPD';
+    });
+
+    useEffect(() => {
+        if (location.state?.serviceType) {
+            setServiceType(location.state.serviceType);
+        }
+    }, [location.state?.serviceType]);
     const doctors = MOCK_EMPLOYEES.filter(e => e.role.includes('Doctor'));
 
     const [isForeignPatient, setIsForeignPatient] = useState(false);
@@ -2567,11 +2575,10 @@ const Registration = () => {
                                 type="button"
                                 tabIndex={-1}
                                 onClick={() => setShowFlowAdminModal(true)}
-                                className="px-2 h-8 bg-teal-500/20 hover:bg-teal-500/30 text-teal-200 rounded-md text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-1 border border-teal-400/30 shrink-0 cursor-pointer"
-                                title="Configure Eye Hospital Patient Flow & Room Allocation Rules"
+                                className="w-8 h-8 bg-teal-500/20 hover:bg-teal-500/30 text-teal-200 rounded-md transition-all flex items-center justify-center border border-teal-400/30 shrink-0 cursor-pointer"
+                                title="Flow Config"
                             >
-                                <SlidersHorizontal size={12} />
-                                <span className="hidden sm:inline">Flow Config</span>
+                                <SlidersHorizontal size={14} />
                             </button>
                         </div>
                     </div>
