@@ -330,11 +330,10 @@ export const GlobalQuickAccess: React.FC = () => {
         onClick={() => setIsOpen(prev => !prev)}
         title="Quick Access (Alt + Q)"
         aria-label="Quick Access"
-        className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center transition-all cursor-pointer shadow-xs focus:outline-none focus:ring-2 focus:ring-teal-600/30 ${
-          isOpen
-            ? 'bg-teal-800 text-white ring-2 ring-teal-500/40 shadow-md'
-            : 'bg-teal-700 hover:bg-teal-800 text-white active:scale-95'
-        }`}
+        className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center transition-all cursor-pointer shadow-xs focus:outline-none focus:ring-2 focus:ring-teal-600/30 ${isOpen
+          ? 'bg-teal-800 text-white ring-2 ring-teal-500/40 shadow-md'
+          : 'bg-teal-700 hover:bg-teal-800 text-white active:scale-95'
+          }`}
       >
         <Plus size={20} strokeWidth={2.5} className={`transition-transform duration-200 ${isOpen ? 'rotate-45' : ''}`} />
       </button>
@@ -402,24 +401,21 @@ export const GlobalQuickAccess: React.FC = () => {
                     type="button"
                     onClick={() => handleExecute(item)}
                     onMouseEnter={() => setSelectedIndex(index)}
-                    className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-left transition-all cursor-pointer group ${
-                      isSelected
-                        ? 'bg-teal-50/90 border border-teal-200/90 text-teal-950 shadow-2xs'
-                        : 'hover:bg-slate-50 border border-transparent text-slate-700'
-                    }`}
+                    className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-left transition-all cursor-pointer group ${isSelected
+                      ? 'bg-teal-50/90 border border-teal-200/90 text-teal-950 shadow-2xs'
+                      : 'hover:bg-slate-50 border border-transparent text-slate-700'
+                      }`}
                   >
                     <div className="flex items-center gap-3 min-w-0 pr-2">
                       <div
-                        className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 transition-transform ${
-                          isSelected ? 'scale-105 shadow-2xs' : ''
-                        } ${item.iconBg}`}
+                        className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 transition-transform ${isSelected ? 'scale-105 shadow-2xs' : ''
+                          } ${item.iconBg}`}
                       >
                         <Icon size={16} className={item.iconColor} />
                       </div>
                       <span
-                        className={`text-xs sm:text-sm font-bold truncate ${
-                          isSelected ? 'text-teal-950' : 'text-slate-800'
-                        }`}
+                        className={`text-xs sm:text-sm font-bold truncate ${isSelected ? 'text-teal-950' : 'text-slate-800'
+                          }`}
                       >
                         {item.name}
                       </span>
