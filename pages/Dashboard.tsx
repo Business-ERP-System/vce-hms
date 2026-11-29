@@ -357,8 +357,8 @@ const Dashboard: React.FC = () => {
                   else setShowCustomPicker(false);
                 }}
                 className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${timeframe === tf.id
-                    ? 'bg-white text-teal-800 shadow-xs font-black'
-                    : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-white text-teal-800 shadow-xs font-black'
+                  : 'text-slate-600 hover:text-slate-900'
                   }`}
               >
                 {tf.label}
@@ -449,8 +449,8 @@ const Dashboard: React.FC = () => {
               key={hub.id}
               onClick={() => setActiveHub(hub.id as any)}
               className={`flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${isActive
-                  ? 'bg-gradient-to-r from-teal-700 to-teal-800 text-white shadow-xs font-black ring-1 ring-teal-700'
-                  : 'bg-white text-slate-700 border border-slate-200/80 hover:bg-teal-50/60 hover:text-teal-800 hover:border-teal-300'
+                ? 'bg-gradient-to-r from-teal-700 to-teal-800 text-white shadow-xs font-black ring-1 ring-teal-700'
+                : 'bg-white text-slate-700 border border-slate-200/80 hover:bg-teal-50/60 hover:text-teal-800 hover:border-teal-300'
                 }`}
             >
               <Icon size={14} className={isActive ? 'text-teal-200' : 'text-slate-500'} />
@@ -808,10 +808,10 @@ const Dashboard: React.FC = () => {
                             </td>
                             <td className="py-2.5">
                               <span className={`px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${camp.status === 'Active'
-                                  ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                                  : camp.status === 'Completed'
-                                    ? 'bg-blue-50 text-blue-700 border border-blue-200'
-                                    : 'bg-amber-50 text-amber-700 border border-amber-200'
+                                ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                                : camp.status === 'Completed'
+                                  ? 'bg-blue-50 text-blue-700 border border-blue-200'
+                                  : 'bg-amber-50 text-amber-700 border border-amber-200'
                                 }`}>
                                 {camp.status}
                               </span>
@@ -1131,10 +1131,10 @@ const Dashboard: React.FC = () => {
                               </td>
                               <td className="py-2">
                                 <span className={`px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${p.status === 'OPD'
-                                    ? 'bg-blue-50 text-blue-700 border border-blue-200'
-                                    : p.status === 'IPD'
-                                      ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                                      : 'bg-slate-100 text-slate-600'
+                                  ? 'bg-blue-50 text-blue-700 border border-blue-200'
+                                  : p.status === 'IPD'
+                                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                                    : 'bg-slate-100 text-slate-600'
                                   }`}>
                                   {p.status}
                                 </span>
@@ -1298,8 +1298,8 @@ const Dashboard: React.FC = () => {
                       <p className="text-[10px] text-slate-500 font-medium mt-0.5 truncate">{r.doctor}</p>
                     </div>
                     <span className={`px-2 py-0.5 rounded text-[10px] font-black uppercase ${r.status === 'In Consultation' ? 'bg-amber-50 text-amber-700 border border-amber-200' :
-                        r.status === 'Available' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' :
-                          'bg-slate-100 text-slate-700 border border-slate-200'
+                      r.status === 'Available' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' :
+                        'bg-slate-100 text-slate-700 border border-slate-200'
                       }`}>
                       {r.status}
                     </span>
@@ -1381,8 +1381,8 @@ const Dashboard: React.FC = () => {
                       <div className="flex justify-between items-center text-xs">
                         <span className="font-bold text-slate-700 truncate text-[11px]">{item.name}</span>
                         <span className={`px-2 py-0.2 rounded text-[10px] font-black uppercase ${item.status === 'Critical' ? 'bg-rose-50 text-rose-700 border border-rose-200' :
-                            item.status === 'Warning' ? 'bg-amber-50 text-amber-700 border border-amber-200' :
-                              'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                          item.status === 'Warning' ? 'bg-amber-50 text-amber-700 border border-amber-200' :
+                            'bg-emerald-50 text-emerald-700 border border-emerald-200'
                           }`}>
                           {item.current} {item.unit} ({item.status})
                         </span>
@@ -1390,8 +1390,8 @@ const Dashboard: React.FC = () => {
                       <div className="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
                         <div
                           className={`h-full rounded-full ${item.status === 'Critical' ? 'bg-rose-500' :
-                              item.status === 'Warning' ? 'bg-amber-500' :
-                                'bg-teal-600'
+                            item.status === 'Warning' ? 'bg-amber-500' :
+                              'bg-teal-600'
                             }`}
                           style={{ width: `${Math.min(100, (item.current / (item.threshold * 2)) * 100)}%` }}
                         ></div>
@@ -1706,10 +1706,10 @@ const Dashboard: React.FC = () => {
                       <td className="py-2.5 text-teal-800 font-black">{c.screenedPatients || 0}</td>
                       <td className="py-2.5">
                         <span className={`px-2 py-0.5 rounded-full text-[10px] font-black uppercase ${c.status === 'Active'
-                            ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                            : c.status === 'Completed'
-                              ? 'bg-blue-50 text-blue-700 border border-blue-200'
-                              : 'bg-amber-50 text-amber-700 border border-amber-200'
+                          ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                          : c.status === 'Completed'
+                            ? 'bg-blue-50 text-blue-700 border border-blue-200'
+                            : 'bg-amber-50 text-amber-700 border border-amber-200'
                           }`}>
                           {c.status}
                         </span>
@@ -1849,8 +1849,8 @@ const Dashboard: React.FC = () => {
                         savePreferences(updated);
                       }}
                       className={`px-3 py-1.5 rounded-lg text-xs font-bold capitalize transition-all cursor-pointer ${prefs.defaultTimeframe === tf
-                          ? 'bg-teal-700 text-white font-black'
-                          : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                        ? 'bg-teal-700 text-white font-black'
+                        : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                         }`}
                     >
                       {tf === 'week' ? 'Last 7 Days' : tf}
