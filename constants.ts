@@ -3,7 +3,8 @@ import { ChartDataPoint, InventoryItem, Patient, Appointment, UserRole, Bed, Lab
 import {
   LayoutDashboard, Users, Bed as BedIcon, Calendar, Stethoscope,
   TestTube, Pill, ShoppingCart, UserCog, FileText,
-  Ambulance as AmbulanceIcon, Eye, TrendingUp, Activity, Scissors, Briefcase, DollarSign, ShieldCheck, UserPlus, List, Receipt, FilePlus, Glasses, Package, Landmark, ClipboardList, Info, Sparkles, Download, Database, BookOpen, Coins, RefreshCw
+  Ambulance as AmbulanceIcon, Eye, TrendingUp, Activity, Scissors, Briefcase, ShieldCheck, UserPlus, List, FilePlus, Glasses, Package, Landmark, ClipboardList, Info, Sparkles, Download, Database, BookOpen, Coins, RefreshCw,
+  ReceiptText, BookText
 } from 'lucide-react';
 
 export const APP_NAME = "Visionary Care HMS";
@@ -689,7 +690,11 @@ export const MOCK_LAB_TESTS: LabTest[] = [
   { id: 'LT021', branchId: 'BR001', patientId: 'P021', patientName: 'Patient 21', testName: 'CRP', date: '2023-11-05', status: 'Completed', result: '1.2 mg/L', price: 300, technicianName: 'Natasha Romanoff', referenceRange: '< 3.0 mg/L' },
 ];
 export const MOCK_CAMPAIGNS: Campaign[] = [
-  { id: 'C001', branchId: 'BR001', name: 'Rural Vision Drive 2023', location: 'North District', date: '2023-11-15', status: 'Planned', targetPatients: 500, screenedPatients: 0 },
+  { id: 'CAMP-001', branchId: 'BR001', name: 'Free Cataract Screening Camp', location: 'Manikganj Community Center', date: '2026-11-28', status: 'Active', targetPatients: 350, screenedPatients: 240 },
+  { id: 'CAMP-002', branchId: 'BR001', name: 'Rural Vision Outreach 2026', location: 'Munshiganj Sadar Clinic', date: '2026-11-25', status: 'Completed', targetPatients: 500, screenedPatients: 485 },
+  { id: 'CAMP-003', branchId: 'BR001', name: 'School Eye Health & Refraction Camp', location: 'Gazipur Model High School', date: '2026-12-05', status: 'Planned', targetPatients: 300, screenedPatients: 0 },
+  { id: 'CAMP-004', branchId: 'BR001', name: 'Diabetic Retinopathy Detection Camp', location: 'Narayanganj Red Crescent', date: '2026-12-12', status: 'Planned', targetPatients: 250, screenedPatients: 0 },
+  { id: 'CAMP-005', branchId: 'BR001', name: 'Elderly Glaucoma & Vision Drive', location: 'Narsingdi Upazila Health Complex', date: '2026-11-20', status: 'Completed', targetPatients: 400, screenedPatients: 392 },
 ];
 export const MOCK_SURGERIES: Surgery[] = [
   { id: 'SUR001', branchId: 'BR001', patientId: 'P001', patientName: 'John Doe', procedure: 'Phacoemulsification (Left)', surgeon: 'Dr. B. Reynolds', theater: 'OT-1', date: '2023-10-28', time: '09:00 AM', status: 'Scheduled' },
@@ -870,9 +875,9 @@ export const MENU_GROUPS = [
   {
     group: "Commercial & Retail",
     items: [
-      { name: 'Billing & POS', icon: Receipt, path: '/billing' },
+      { name: 'Billing & POS', icon: ReceiptText, path: '/billing' },
       { name: 'Pharmacy & Optical', icon: Pill, path: '/pharmacy' },
-      { name: 'Financial Ledger', icon: DollarSign, path: '/finance' },
+      { name: 'Financial Ledger', icon: BookText, path: '/finance' },
     ]
   },
   {
@@ -901,7 +906,7 @@ export const MENU_GROUPS = [
 // Feature-level permissions that aren't menu items
 export const FEATURE_PERMISSIONS = [
   { name: 'AI Clinical Insights', icon: Sparkles },
-  { name: 'Revenue Statistics', icon: DollarSign },
+  { name: 'Revenue Statistics', icon: TrendingUp },
   { name: 'Medical Drawing Tool', icon: Eye },
   { name: 'Bulk Data Export', icon: Download }
 ];

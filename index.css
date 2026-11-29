@@ -110,7 +110,9 @@ body {
   #printable-slip,
   #printable-slip *,
   #invoice-sheet,
-  #invoice-sheet * {
+  #invoice-sheet *,
+  #printable-brief,
+  #printable-brief * {
     visibility: visible !important;
   }
 
@@ -152,18 +154,40 @@ body {
     font-family: var(--font-sans) !important;
   }
 
+  #printable-brief {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    display: block !important;
+    border: none !important;
+    box-shadow: none !important;
+    z-index: 1000000 !important;
+    font-family: var(--font-sans) !important;
+  }
+
   #printable-rx .font-display,
-  #printable-slip .font-display {
+  #printable-slip .font-display,
+  #printable-brief .font-display {
     font-family: var(--font-display) !important;
   }
 
   #printable-rx .flex,
-  #printable-slip .flex {
+  #printable-slip .flex,
+  #printable-brief .flex {
     display: flex !important;
   }
 
   #printable-rx .grid,
-  #printable-slip .grid {
+  #printable-slip .grid,
+  #printable-brief .grid {
     display: grid !important;
   }
 

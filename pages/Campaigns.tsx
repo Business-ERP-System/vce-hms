@@ -1,5 +1,6 @@
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useData } from '../contexts/DataContext';
 import {
     Users, MapPin, Calendar, TrendingUp, Plus, ArrowUpRight,
@@ -12,10 +13,19 @@ import { CustomDatePicker } from '../components/CustomDatePicker';
 
 const Campaigns = () => {
     const { campaigns, addCampaign, updateCampaign, deleteCampaign, employees, surgeries, patients } = useData();
+    const location = useLocation();
     const [selectedCampForView, setSelectedCampForView] = useState<Campaign | null>(null);
     const [showDetailsModal, setShowDetailsModal] = useState(false);
     const [activeTab, setActiveTab] = useState<'overview' | 'champion' | 'camp_ot'>('overview');
-    const [showAddModal, setShowAddModal] = useState(false);
+    const [showAddModal, setShowAddModal] = useState<boolean>(() => {
+        return Boolean(location.state?.openNewCamp);
+    });
+
+    useEffect(() => {
+        if (location.state?.openNewCamp) {
+            setShowAddModal(true);
+        }
+    }, [location.state?.openNewCamp]);
     const [isEditing, setIsEditing] = useState(false);
     const [selectedCamp, setSelectedCamp] = useState<Campaign | null>(null);
     const [searchTerm, setSearchTerm] = useState('');

@@ -1,8 +1,8 @@
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useData } from '../contexts/DataContext';
 import { Search, ShoppingCart, Archive, TrendingDown, Printer, Truck, Package, Phone, Mail, RotateCcw, Eye, Pill, CheckCircle, AlertTriangle, DollarSign, BarChart3, Plus, FileText, Glasses, Receipt, X, Save, Trash2, PenTool, User } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { InventoryItem, Supplier } from '../types';
 import { CustomDatePicker } from '../components/CustomDatePicker';
 
@@ -17,9 +17,18 @@ const Pharmacy = () => {
         addShop, updateShop, deleteShop
     } = useData();
     const navigate = useNavigate();
+    const location = useLocation();
 
     const [selectedShopId, setSelectedShopId] = useState(shops[0]?.id || '');
-    const [activeTab, setActiveTab] = useState<'pharmacy_pos' | 'vision_pos' | 'inventory' | 'suppliers' | 'purchase' | 'master' | 'expiry'>('pharmacy_pos');
+    const [activeTab, setActiveTab] = useState<'pharmacy_pos' | 'vision_pos' | 'inventory' | 'suppliers' | 'purchase' | 'master' | 'expiry'>(() => {
+        return (location.state?.tab as any) || 'pharmacy_pos';
+    });
+
+    useEffect(() => {
+        if (location.state?.tab) {
+            setActiveTab(location.state.tab);
+        }
+    }, [location.state]);
     const [cart, setCart] = useState<{
         id: string,
         name: string,

@@ -1,18 +1,27 @@
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useData } from '../contexts/DataContext';
 import { useAuth } from '../contexts/AuthContext';
 import { LabTest, LabEquipment, LabTestDefinition } from '../types';
 import { Search, TestTube, FileText, CheckCircle, Clock, Upload, Download, Wrench, Plus, Printer, Settings, Save, X, FlaskConical, Trash2, Mail, Sparkles, Database, AlertCircle } from 'lucide-react';
 import { downloadPDF, shareToWhatsApp } from '../services/exportService';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 
 const Lab = () => {
     const { labTests, labTestDefinitions, patients, addLabTest, addLabTestDefinition, updateLabTest } = useData();
     const { currentUser } = useAuth();
+    const location = useLocation();
     const [activeTab, setActiveTab] = useState<'tests' | 'equipment' | 'master'>('tests');
     const [searchTerm, setSearchTerm] = useState('');
-    const [showRequestModal, setShowRequestModal] = useState(false);
+    const [showRequestModal, setShowRequestModal] = useState<boolean>(() => {
+        return Boolean(location.state?.openNewOrder);
+    });
+
+    useEffect(() => {
+        if (location.state?.openNewOrder) {
+            setShowRequestModal(true);
+        }
+    }, [location.state?.openNewOrder]);
     const [showTestDefModal, setShowTestDefModal] = useState(false);
     const [showResultModal, setShowResultModal] = useState(false);
     const [selectedTest, setSelectedTest] = useState<LabTest | null>(null);
