@@ -1,8 +1,8 @@
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useData } from '../contexts/DataContext';
 import { Patient, Vitals, PatientFlowStage } from '../types';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import {
     Search, Clock, FileText, Printer, Save, Plus, Trash2, Eye,
     Thermometer, Activity, User, ChevronRight, HeartPulse,
@@ -21,6 +21,7 @@ const OPD = () => {
         getBillingCounter, getNextRefractionRoom, flowConfig, rooms
     } = useData();
     const navigate = useNavigate();
+    const location = useLocation();
 
     // View State
     const [viewMode, setViewMode] = useState<'list' | 'tiles'>('list');
@@ -28,7 +29,15 @@ const OPD = () => {
 
     // Patient Flow & Admin Controls
     const [showFlowAdminModal, setShowFlowAdminModal] = useState(false);
-    const [selectedFlowStage, setSelectedFlowStage] = useState<string>('All');
+    const [selectedFlowStage, setSelectedFlowStage] = useState<string>(() => {
+        return (location.state?.stage as string) || 'All';
+    });
+
+    useEffect(() => {
+        if (location.state?.stage) {
+            setSelectedFlowStage(location.state.stage);
+        }
+    }, [location.state?.stage]);
     const [showReassignModal, setShowReassignModal] = useState(false);
     const [reassignPatient, setReassignPatient] = useState<Patient | null>(null);
     const [reassignStage, setReassignStage] = useState<PatientFlowStage>('General Consultation');
@@ -201,8 +210,8 @@ const OPD = () => {
                     <p className="text-sm text-slate-500">Manage daily outpatient visits and consultations.</p>
                 </div>
                 <div className="flex items-center gap-2">
-                    <button onClick={() => setShowFlowAdminModal(true)} className="bg-slate-900 text-white px-4 py-2 rounded-lg text-xs font-bold hover:bg-slate-800 flex items-center gap-2 shadow-sm transition-all">
-                        <Settings size={15} className="text-teal-400" /> Room Master & Flow Rules
+                    <button onClick={() => setShowFlowAdminModal(true)} className="bg-teal-700 text-white px-4 py-2 rounded-lg text-xs font-bold hover:bg-teal-800 flex items-center gap-2 shadow-sm transition-all">
+                        <Settings size={15} className="text-teal-200" /> Room Master & Flow Rules
                     </button>
                     <div className="bg-white border border-slate-200 p-1 rounded-lg flex gap-1">
                         <button onClick={() => setViewMode('list')} className={`p-2 rounded-md ${viewMode === 'list' ? 'bg-teal-50 text-teal-700' : 'text-slate-400 hover:text-slate-600'}`}><List size={18} /></button>
@@ -277,6 +286,9 @@ const OPD = () => {
                                 {filteredPatients.map((patient, idx) => {
                                     const currentStage = patient.flowStage || (patient.vatRoom ? 'VAT' : 'General Consultation');
                                     const activeRoom = patient.currentRoom || patient.vatRoom || patient.assignedRoom || '40';
+                                    const cleanRoomText = (activeRoom || '').trim().toLowerCase().startsWith('room')
+                                        ? activeRoom
+                                        : `Room ${activeRoom}`;
                                     const isVatStage = currentStage === 'VAT';
 
                                     return (
@@ -293,8 +305,8 @@ const OPD = () => {
                                             </td>
                                             <td className="px-6 py-4">
                                                 <div className="flex flex-col gap-1 items-start">
-                                                    <span className="font-mono font-bold text-xs bg-slate-900 text-white px-2.5 py-0.5 rounded-md shadow-sm">
-                                                        Room {activeRoom}
+                                                    <span className="font-mono font-bold text-xs bg-teal-700 text-white px-2.5 py-0.5 rounded-md shadow-xs">
+                                                        {cleanRoomText}
                                                     </span>
                                                     <span className="text-[11px] font-black uppercase tracking-wider text-teal-700 bg-teal-50 border border-teal-200 px-2 py-0.5 rounded-full">
                                                         {patient.referredClinic || currentStage}
@@ -448,7 +460,7 @@ const OPD = () => {
             {showTriageModal && selectedPatient && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4 animate-in fade-in">
                     <div className="bg-white rounded-xl shadow-2xl w-full max-w-2xl overflow-hidden">
-                        <div className="p-6 border-b border-slate-100 bg-slate-900 text-white flex justify-between items-center">
+                        <div className="p-6 border-b border-teal-900/20 bg-teal-800 text-white flex justify-between items-center">
                             <div className="flex items-center gap-3">
                                 <div className="p-2 bg-blue-500 rounded-lg text-white shadow-lg"><HeartPulse size={20} /></div>
                                 <div>
