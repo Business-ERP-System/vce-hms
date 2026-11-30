@@ -472,8 +472,8 @@ const EMR = () => {
                                                 </td>
                                                 <td className="px-5 py-3.5 whitespace-nowrap">
                                                     <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider whitespace-nowrap border ${idx % 3 === 0
-                                                            ? 'bg-amber-50 text-amber-700 border-amber-200/70'
-                                                            : 'bg-sky-50 text-sky-700 border-sky-200/70'
+                                                        ? 'bg-amber-50 text-amber-700 border-amber-200/70'
+                                                        : 'bg-sky-50 text-sky-700 border-sky-200/70'
                                                         }`}>
                                                         <span className={`w-1.5 h-1.5 rounded-full ${idx % 3 === 0 ? 'bg-amber-500' : 'bg-sky-500'}`}></span>
                                                         {idx % 3 === 0 ? 'Triage Pending' : 'Wait for Doctor'}
@@ -1137,8 +1137,8 @@ const EMR = () => {
                                             type="button"
                                             onClick={() => setSelectedClinic(clinic.name)}
                                             className={`w-full p-4 rounded-2xl border text-left flex items-center justify-between transition-all ${isSelected
-                                                    ? 'border-purple-600 bg-purple-50 ring-2 ring-purple-500/20 shadow-sm'
-                                                    : 'border-slate-200 hover:border-purple-300 hover:bg-slate-50'
+                                                ? 'border-purple-600 bg-purple-50 ring-2 ring-purple-500/20 shadow-sm'
+                                                : 'border-slate-200 hover:border-purple-300 hover:bg-slate-50'
                                                 }`}
                                         >
                                             <div>
@@ -1221,8 +1221,8 @@ const EMR = () => {
                                         <label
                                             key={svc.name}
                                             className={`p-3 rounded-xl border flex items-start gap-3 cursor-pointer transition-all ${isChecked
-                                                    ? 'border-amber-500 bg-amber-50/50 ring-1 ring-amber-400'
-                                                    : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50'
+                                                ? 'border-amber-500 bg-amber-50/50 ring-1 ring-amber-400'
+                                                : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50'
                                                 }`}
                                         >
                                             <input
