@@ -1,5 +1,4 @@
-
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useData } from '../contexts/DataContext';
 import { Patient, Vitals, PatientFlowStage } from '../types';
 import { useNavigate, useLocation } from 'react-router-dom';
@@ -9,12 +8,12 @@ import {
     AlertCircle, CheckCircle, Phone, MapPin, AlertTriangle,
     Grid, List, Stethoscope, Edit, MoreHorizontal, ArrowLeft, Download,
     RefreshCw, ArrowRightLeft, BedDouble, Scissors, Users, X, Heart, Info,
-    Settings, Compass, Check
+    Settings, Compass, Check, Filter, Layers, Building2, SlidersHorizontal
 } from 'lucide-react';
 import { MOCK_EMPLOYEES } from '../constants';
 import { PatientFlowAdminModal } from '../components/PatientFlowAdminModal';
 
-const OPD = () => {
+const OPD: React.FC = () => {
     const {
         patients, updatePatient, deletePatient, beds, updateBed,
         progressPatientFlow, getGeneralConsultationRoom, getSpecializedClinicRoom,
@@ -26,6 +25,7 @@ const OPD = () => {
     // View State
     const [viewMode, setViewMode] = useState<'list' | 'tiles'>('list');
     const [selectedPatient, setSelectedPatient] = useState<Patient | null>(null);
+    const [searchQuery, setSearchQuery] = useState('');
 
     // Patient Flow & Admin Controls
     const [showFlowAdminModal, setShowFlowAdminModal] = useState(false);
@@ -38,6 +38,7 @@ const OPD = () => {
             setSelectedFlowStage(location.state.stage);
         }
     }, [location.state?.stage]);
+
     const [showReassignModal, setShowReassignModal] = useState(false);
     const [reassignPatient, setReassignPatient] = useState<Patient | null>(null);
     const [reassignStage, setReassignStage] = useState<PatientFlowStage>('General Consultation');
@@ -57,27 +58,58 @@ const OPD = () => {
     });
 
     // Data Filters
-    const opdPatients = patients.filter(p => p.status === 'OPD');
-    const doctors = MOCK_EMPLOYEES.filter(e => e.role === 'Doctor' || e.role === 'Chief Ophthalmologist');
-    const availableBeds = beds.filter(b => b.status === 'Available');
+    const opdPatients = useMemo(() => {
+        return patients.filter(p => p.status === 'OPD');
+    }, [patients]);
+
+    const doctors = useMemo(() => {
+        return MOCK_EMPLOYEES.filter(e => e.role === 'Doctor' || e.role === 'Chief Ophthalmologist');
+    }, []);
+
+    const availableBeds = useMemo(() => {
+        return beds.filter(b => b.status === 'Available');
+    }, [beds]);
 
     // Flow stages tabs
-    const FLOW_STAGES = [
-        { id: 'All', label: 'All Queues', count: opdPatients.length },
-        { id: 'VAT', label: 'VAT (40 / 41)', count: opdPatients.filter(p => p.flowStage === 'VAT' || (p.vatRoom && !p.flowStage)).length },
-        { id: 'General Consultation', label: 'General Doctors', count: opdPatients.filter(p => p.flowStage === 'General Consultation').length },
-        { id: 'Specialized Clinic', label: 'Specialized Clinics', count: opdPatients.filter(p => p.flowStage === 'Specialized Clinic').length },
-        { id: 'Post-Op Follow-up', label: 'Post-Op Follow-up', count: opdPatients.filter(p => p.flowStage === 'Post-Op Follow-up').length },
-        { id: 'Billing', label: 'Billing Counters', count: opdPatients.filter(p => p.flowStage === 'Billing').length },
-        { id: 'Refraction', label: 'Refraction (36, 37...)', count: opdPatients.filter(p => p.flowStage === 'Refraction').length },
-        { id: 'Investigation', label: 'Diagnostics', count: opdPatients.filter(p => p.flowStage === 'Investigation').length },
-    ];
+    const FLOW_STAGES = useMemo(() => [
+        { id: 'All', label: 'All Queues', count: opdPatients.length, icon: Layers },
+        { id: 'VAT', label: 'VAT (40 / 41)', count: opdPatients.filter(p => p.flowStage === 'VAT' || (p.vatRoom && !p.flowStage)).length, icon: Eye },
+        { id: 'General Consultation', label: 'General Doctors', count: opdPatients.filter(p => p.flowStage === 'General Consultation').length, icon: Stethoscope },
+        { id: 'Specialized Clinic', label: 'Specialized Clinics', count: opdPatients.filter(p => p.flowStage === 'Specialized Clinic').length, icon: Building2 },
+        { id: 'Post-Op Follow-up', label: 'Post-Op Follow-up', count: opdPatients.filter(p => p.flowStage === 'Post-Op Follow-up').length, icon: Clock },
+        { id: 'Billing', label: 'Billing Counters', count: opdPatients.filter(p => p.flowStage === 'Billing').length, icon: FileText },
+        { id: 'Refraction', label: 'Refraction (36, 37...)', count: opdPatients.filter(p => p.flowStage === 'Refraction').length, icon: Eye },
+        { id: 'Investigation', label: 'Diagnostics', count: opdPatients.filter(p => p.flowStage === 'Investigation').length, icon: Activity },
+    ], [opdPatients]);
 
-    const filteredPatients = opdPatients.filter(p => {
-        if (selectedFlowStage === 'All') return true;
-        if (selectedFlowStage === 'VAT') return p.flowStage === 'VAT' || (p.vatRoom && (!p.flowStage || p.flowStage === 'VAT'));
-        return p.flowStage === selectedFlowStage;
-    });
+    const filteredPatients = useMemo(() => {
+        return opdPatients.filter(p => {
+            // Flow stage filter
+            let stageMatches = true;
+            if (selectedFlowStage === 'All') {
+                stageMatches = true;
+            } else if (selectedFlowStage === 'VAT') {
+                stageMatches = p.flowStage === 'VAT' || (p.vatRoom && (!p.flowStage || p.flowStage === 'VAT'));
+            } else {
+                stageMatches = p.flowStage === selectedFlowStage;
+            }
+
+            if (!stageMatches) return false;
+
+            // Search filter
+            if (!searchQuery.trim()) return true;
+            const q = searchQuery.toLowerCase().trim();
+            const activeRoom = (p.currentRoom || p.vatRoom || p.assignedRoom || '').toLowerCase();
+            return (
+                p.name.toLowerCase().includes(q) ||
+                p.id.toLowerCase().includes(q) ||
+                (p.contact && p.contact.includes(q)) ||
+                activeRoom.includes(q) ||
+                (p.assignedDoctor && p.assignedDoctor.toLowerCase().includes(q)) ||
+                (p.diagnosis && p.diagnosis.toLowerCase().includes(q))
+            );
+        });
+    }, [opdPatients, selectedFlowStage, searchQuery]);
 
     const handleQuickVatComplete = (p: Patient) => {
         const nextRoom = getGeneralConsultationRoom();
@@ -102,15 +134,16 @@ const OPD = () => {
     };
 
     // Stats
-    const stats = {
-        total: patients.filter(p => p.lastVisit === new Date().toISOString().split('T')[0]).length,
-        pending: opdPatients.length,
-        completed: patients.filter(p => p.status === 'Discharged' && p.lastVisit === new Date().toISOString().split('T')[0]).length,
-        newReg: patients.filter(p => p.id.includes('P10') || p.id.includes('P00')).length // Mock metric
-    };
+    const stats = useMemo(() => {
+        return {
+            total: patients.filter(p => p.lastVisit === new Date().toISOString().split('T')[0]).length || opdPatients.length,
+            pending: opdPatients.length,
+            completed: patients.filter(p => p.status === 'Discharged' && p.lastVisit === new Date().toISOString().split('T')[0]).length,
+            newReg: patients.filter(p => p.id.includes('P10') || p.id.includes('P00')).length || 0
+        };
+    }, [patients, opdPatients]);
 
     // --- Handlers ---
-
     const handleStartConsultation = (patient: Patient) => {
         navigate('/emr', { state: { patient } });
     };
@@ -118,7 +151,7 @@ const OPD = () => {
     const handleDelete = (e: React.MouseEvent, id: string) => {
         e.stopPropagation();
         if (confirm("Remove patient from queue?")) deletePatient(id);
-    }
+    };
 
     const openTransferModal = (e: React.MouseEvent, patient: Patient, type: 'Doctor' | 'IPD' | 'OT') => {
         e.stopPropagation();
@@ -180,7 +213,6 @@ const OPD = () => {
         if (selectedPatient) {
             updatePatient(selectedPatient.id, {
                 currentVitals: triageForm,
-                // Update vision history OD/OS if VA is provided in triage
                 previousVisionHistory: selectedPatient.previousVisionHistory ? {
                     ...selectedPatient.previousVisionHistory,
                     re: { ...selectedPatient.previousVisionHistory.re, va: triageForm.vaRight || selectedPatient.previousVisionHistory.re.va },
@@ -203,86 +235,201 @@ const OPD = () => {
     };
 
     return (
-        <div className="space-y-6 animate-in fade-in duration-300">
-            <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-                <div>
-                    <h1 className="text-2xl font-bold text-slate-900">OPD Queue & Triage</h1>
-                    <p className="text-sm text-slate-500">Manage daily outpatient visits and consultations.</p>
-                </div>
-                <div className="flex items-center gap-2">
-                    <button onClick={() => setShowFlowAdminModal(true)} className="bg-teal-700 text-white px-4 py-2 rounded-lg text-xs font-bold hover:bg-teal-800 flex items-center gap-2 shadow-sm transition-all">
-                        <Settings size={15} className="text-teal-200" /> Room Master & Flow Rules
-                    </button>
-                    <div className="bg-white border border-slate-200 p-1 rounded-lg flex gap-1">
-                        <button onClick={() => setViewMode('list')} className={`p-2 rounded-md ${viewMode === 'list' ? 'bg-teal-50 text-teal-700' : 'text-slate-400 hover:text-slate-600'}`}><List size={18} /></button>
-                        <button onClick={() => setViewMode('tiles')} className={`p-2 rounded-md ${viewMode === 'tiles' ? 'bg-teal-50 text-teal-700' : 'text-slate-400 hover:text-slate-600'}`}><Grid size={18} /></button>
+        <div className="space-y-4 sm:space-y-5 animate-in fade-in duration-200">
+            {/* 1. Header Toolbar */}
+            <div className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-teal-50 border border-teal-200/80 flex items-center justify-center text-teal-700 shadow-2xs">
+                        <Stethoscope size={22} />
                     </div>
-                    <button onClick={() => navigate('/patients/register')} className="bg-teal-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-teal-700 flex items-center gap-2 shadow-sm">
-                        <Plus size={16} /> Register Patient
+                    <div>
+                        <div className="flex items-center gap-2">
+                            <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">OPD Queue & Triage</h1>
+                            <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200/80">
+                                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Live Stream
+                            </span>
+                        </div>
+                        <p className="text-xs text-slate-500 font-medium mt-0.5">
+                            Manage daily outpatient visits, triage visual acuity, and clinical room allocation.
+                        </p>
+                    </div>
+                </div>
+
+                <div className="flex items-center gap-2 w-full md:w-auto justify-end flex-wrap">
+                    {/* Room Master & Flow Rules Button */}
+                    <button
+                        type="button"
+                        onClick={() => setShowFlowAdminModal(true)}
+                        className="px-3 sm:px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold transition-all shadow-xs flex items-center gap-2 cursor-pointer active:scale-95"
+                        title="Configure patient flow sequence and active room masters"
+                    >
+                        <Settings size={14} className="text-teal-300" />
+                        <span className="whitespace-nowrap">Room Master & Flow Rules</span>
+                    </button>
+
+                    {/* View Mode Toggle */}
+                    <div className="bg-slate-100 p-1 rounded-xl flex items-center border border-slate-200/70">
+                        <button
+                            type="button"
+                            onClick={() => setViewMode('list')}
+                            className={`p-1.5 rounded-lg transition-all cursor-pointer ${
+                                viewMode === 'list' ? 'bg-white text-teal-800 shadow-2xs font-bold' : 'text-slate-500 hover:text-slate-800'
+                            }`}
+                            title="List View"
+                        >
+                            <List size={16} />
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => setViewMode('tiles')}
+                            className={`p-1.5 rounded-lg transition-all cursor-pointer ${
+                                viewMode === 'tiles' ? 'bg-white text-teal-800 shadow-2xs font-bold' : 'text-slate-500 hover:text-slate-800'
+                            }`}
+                            title="Grid Tiles View"
+                        >
+                            <Grid size={16} />
+                        </button>
+                    </div>
+
+                    {/* Register Patient Button */}
+                    <button
+                        type="button"
+                        onClick={() => navigate('/patients/register')}
+                        className="px-3.5 sm:px-4 py-2 bg-teal-700 hover:bg-teal-800 text-white rounded-xl text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer active:scale-95"
+                    >
+                        <Plus size={15} strokeWidth={2.5} />
+                        <span>Register Patient</span>
                     </button>
                 </div>
             </div>
 
-            {/* Eye Hospital Flow Stage Tabs */}
-            <div className="flex items-center gap-2 overflow-x-auto pb-1 custom-scrollbar">
-                {FLOW_STAGES.map((stage) => {
-                    const isActive = selectedFlowStage === stage.id;
-                    return (
-                        <button
-                            key={stage.id}
-                            onClick={() => setSelectedFlowStage(stage.id)}
-                            className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all flex items-center gap-2 ${
-                                isActive
-                                    ? 'bg-teal-700 text-white shadow-md shadow-teal-700/20'
-                                    : 'bg-white text-slate-600 hover:bg-slate-50 border border-slate-200'
-                            }`}
-                        >
-                            <span>{stage.label}</span>
-                            <span className={`px-1.5 py-0.5 rounded-full text-[10px] font-black ${
-                                isActive ? 'bg-teal-800 text-teal-100' : 'bg-slate-100 text-slate-600'
-                            }`}>
-                                {stage.count}
-                            </span>
-                        </button>
-                    );
-                })}
+            {/* 2. KPI Summary Cards (Compact 4-Card Grid) */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                {/* Total Visits */}
+                <div className="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
+                    <div>
+                        <p className="text-[10px] sm:text-[11px] font-black uppercase tracking-wider text-slate-400">Total Visits Today</p>
+                        <h3 className="text-xl sm:text-2xl font-black text-slate-800 tracking-tight mt-0.5">{stats.total}</h3>
+                        <span className="text-[10px] font-semibold text-slate-400">Registered inflow</span>
+                    </div>
+                    <div className="w-10 h-10 rounded-xl bg-slate-100 border border-slate-200/60 flex items-center justify-center text-slate-600">
+                        <Users size={18} />
+                    </div>
+                </div>
+
+                {/* Waiting / Pending */}
+                <div className="bg-white p-3.5 sm:p-4 rounded-2xl border border-amber-200/80 shadow-xs flex items-center justify-between relative overflow-hidden">
+                    <div className="absolute top-0 right-0 w-16 h-16 bg-amber-50 rounded-full -mr-6 -mt-6 pointer-events-none opacity-60"></div>
+                    <div>
+                        <p className="text-[10px] sm:text-[11px] font-black uppercase tracking-wider text-amber-700">Waiting / Pending</p>
+                        <h3 className="text-xl sm:text-2xl font-black text-amber-600 tracking-tight mt-0.5">{stats.pending}</h3>
+                        <span className="text-[10px] font-bold text-amber-600">Active in queue</span>
+                    </div>
+                    <div className="w-10 h-10 rounded-xl bg-amber-100/70 border border-amber-200 flex items-center justify-center text-amber-700 z-10">
+                        <Clock size={18} />
+                    </div>
+                </div>
+
+                {/* Completed */}
+                <div className="bg-white p-3.5 sm:p-4 rounded-2xl border border-emerald-200/80 shadow-xs flex items-center justify-between">
+                    <div>
+                        <p className="text-[10px] sm:text-[11px] font-black uppercase tracking-wider text-emerald-700">Completed</p>
+                        <h3 className="text-xl sm:text-2xl font-black text-emerald-700 tracking-tight mt-0.5">{stats.completed}</h3>
+                        <span className="text-[10px] font-semibold text-emerald-600">Consulted & cleared</span>
+                    </div>
+                    <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200/80 flex items-center justify-center text-emerald-700">
+                        <CheckCircle size={18} />
+                    </div>
+                </div>
+
+                {/* New Reg */}
+                <div className="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
+                    <div>
+                        <p className="text-[10px] sm:text-[11px] font-black uppercase tracking-wider text-teal-800">New Reg.</p>
+                        <h3 className="text-xl sm:text-2xl font-black text-teal-700 tracking-tight mt-0.5">{stats.newReg}</h3>
+                        <span className="text-[10px] font-semibold text-teal-600">First-time visitors</span>
+                    </div>
+                    <div className="w-10 h-10 rounded-xl bg-teal-50 border border-teal-200/80 flex items-center justify-center text-teal-700">
+                        <Plus size={18} />
+                    </div>
+                </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-100 flex items-center justify-between">
-                    <div><p className="text-xs text-slate-500 font-bold uppercase">Total Visits Today</p><h3 className="text-2xl font-bold text-slate-800">{stats.total}</h3></div>
-                    <Users className="text-slate-200" size={32} />
-                </div>
-                <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-100 flex items-center justify-between">
-                    <div><p className="text-xs text-slate-500 font-bold uppercase">Waiting / Pending</p><h3 className="text-2xl font-bold text-amber-600">{stats.pending}</h3></div>
-                    <Clock className="text-amber-100" size={32} />
-                </div>
-                <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-100 flex items-center justify-between">
-                    <div><p className="text-xs text-slate-500 font-bold uppercase">Completed</p><h3 className="text-2xl font-bold text-green-600">{stats.completed}</h3></div>
-                    <CheckCircle className="text-green-100" size={32} />
-                </div>
-                <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-100 flex items-center justify-between">
-                    <div><p className="text-xs text-slate-500 font-bold uppercase">New Reg.</p><h3 className="text-2xl font-bold text-blue-600">{stats.newReg}</h3></div>
-                    <Plus className="text-blue-100" size={32} />
+            {/* 3. Flow Stage Tabs & Real-Time Filter Toolbar */}
+            <div className="bg-white border border-slate-200/90 rounded-2xl p-2.5 sm:p-3 shadow-xs space-y-2.5">
+                <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-2.5">
+                    {/* Stage Tabs */}
+                    <div className="flex items-center gap-1.5 overflow-x-auto pb-1 custom-scrollbar no-scrollbar select-none">
+                        {FLOW_STAGES.map((stage) => {
+                            const isActive = selectedFlowStage === stage.id;
+                            const StageIcon = stage.icon;
+                            return (
+                                <button
+                                    key={stage.id}
+                                    type="button"
+                                    onClick={() => setSelectedFlowStage(stage.id)}
+                                    className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer ${
+                                        isActive
+                                            ? 'bg-teal-700 text-white shadow-2xs'
+                                            : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/90 border border-transparent'
+                                    }`}
+                                >
+                                    <StageIcon size={13} className={isActive ? 'text-teal-200' : 'text-slate-400'} />
+                                    <span>{stage.label}</span>
+                                    <span
+                                        className={`px-1.5 py-0.2 rounded-full text-[10px] font-black ${
+                                            isActive
+                                                ? 'bg-teal-800 text-teal-100'
+                                                : stage.count > 0 ? 'bg-amber-100 text-amber-800' : 'bg-slate-200/60 text-slate-500'
+                                        }`}
+                                    >
+                                        {stage.count}
+                                    </span>
+                                </button>
+                            );
+                        })}
+                    </div>
+
+                    {/* Quick Queue Filter */}
+                    <div className="relative w-full lg:w-72 flex-shrink-0">
+                        <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                        <input
+                            type="text"
+                            placeholder="Filter queue by name, ID, room..."
+                            value={searchQuery}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                            className="w-full pl-8 pr-7 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl text-slate-800 placeholder-slate-400 focus:outline-none focus:border-teal-500 focus:bg-white transition-all font-medium"
+                        />
+                        {searchQuery && (
+                            <button
+                                type="button"
+                                onClick={() => setSearchQuery('')}
+                                className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5"
+                            >
+                                <X size={12} />
+                            </button>
+                        )}
+                    </div>
                 </div>
             </div>
 
+            {/* 4. Patient Queue List View */}
             {viewMode === 'list' && (
-                <div className="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
+                <div className="bg-white rounded-2xl shadow-xs border border-slate-200/90 overflow-hidden">
                     <div className="overflow-x-auto">
-                        <table className="w-full text-sm text-left">
-                            <thead className="bg-slate-50 text-slate-500 font-medium border-b border-slate-100">
+                        <table className="w-full text-xs text-left">
+                            <thead className="bg-slate-50/90 text-slate-500 font-bold border-b border-slate-200/80 uppercase text-[10px] tracking-wider select-none">
                                 <tr>
-                                    <th className="px-6 py-4">Queue No</th>
-                                    <th className="px-6 py-4">Patient</th>
-                                    <th className="px-6 py-4">Allocated Room & Stage</th>
-                                    <th className="px-6 py-4">Triage / VA</th>
-                                    <th className="px-6 py-4">Assigned Doctor</th>
-                                    <th className="px-6 py-4">Status</th>
-                                    <th className="px-6 py-4 text-right">Actions</th>
+                                    <th className="px-4 sm:px-5 py-3 w-16 text-center">Queue No</th>
+                                    <th className="px-4 sm:px-5 py-3 min-w-[200px]">Patient Details</th>
+                                    <th className="px-4 sm:px-5 py-3 min-w-[170px]">Allocated Room & Stage</th>
+                                    <th className="px-4 sm:px-5 py-3 min-w-[170px]">Triage / VA Status</th>
+                                    <th className="px-4 sm:px-5 py-3 min-w-[140px]">Assigned Doctor</th>
+                                    <th className="px-4 sm:px-5 py-3 w-28 text-center">Status</th>
+                                    <th className="px-4 sm:px-5 py-3 min-w-[260px] text-right">Actions</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-slate-50">
+                            <tbody className="divide-y divide-slate-100">
                                 {filteredPatients.map((patient, idx) => {
                                     const currentStage = patient.flowStage || (patient.vatRoom ? 'VAT' : 'General Consultation');
                                     const activeRoom = patient.currentRoom || patient.vatRoom || patient.assignedRoom || '40';
@@ -292,250 +439,430 @@ const OPD = () => {
                                     const isVatStage = currentStage === 'VAT';
 
                                     return (
-                                        <tr key={patient.id} className="hover:bg-slate-50 transition-colors group">
-                                            <td className="px-6 py-4 font-mono font-medium text-slate-600">#{idx + 1}</td>
-                                            <td className="px-6 py-4">
-                                                <div className="flex items-center gap-3">
-                                                    <div className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center font-bold text-xs text-slate-500">{patient.name.charAt(0)}</div>
-                                                    <div>
-                                                        <div className="font-medium text-slate-900">{patient.name}</div>
-                                                        <div className="text-xs text-slate-400">{patient.id} • {patient.age}Y/{patient.gender}</div>
+                                        <tr key={patient.id} className="hover:bg-teal-50/20 transition-colors group">
+                                            {/* Queue No */}
+                                            <td className="px-4 sm:px-5 py-3 text-center">
+                                                <div className="w-8 h-8 rounded-lg bg-slate-100/90 border border-slate-200/80 font-mono font-black text-xs text-slate-700 flex items-center justify-center mx-auto shadow-2xs group-hover:border-teal-300 group-hover:bg-teal-50 transition-colors">
+                                                    #{String(idx + 1).padStart(2, '0')}
+                                                </div>
+                                            </td>
+
+                                            {/* Patient Details */}
+                                            <td className="px-4 sm:px-5 py-3">
+                                                <div className="flex items-center gap-2.5">
+                                                    <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-teal-600 to-teal-800 text-white flex items-center justify-center font-black text-xs shadow-2xs flex-shrink-0">
+                                                        {patient.name.charAt(0)}
+                                                    </div>
+                                                    <div className="min-w-0">
+                                                        <div className="font-bold text-slate-900 group-hover:text-teal-900 text-xs sm:text-sm truncate">
+                                                            {patient.name}
+                                                        </div>
+                                                        <div className="text-[11px] text-slate-500 font-medium truncate flex items-center gap-1.5 mt-0.5">
+                                                            <span className="font-mono text-slate-600 font-semibold">{patient.id}</span>
+                                                            <span className="text-slate-300">•</span>
+                                                            <span>{patient.age}Y / {patient.gender}</span>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </td>
-                                            <td className="px-6 py-4">
+
+                                            {/* Allocated Room & Stage */}
+                                            <td className="px-4 sm:px-5 py-3">
                                                 <div className="flex flex-col gap-1 items-start">
-                                                    <span className="font-mono font-bold text-xs bg-teal-700 text-white px-2.5 py-0.5 rounded-md shadow-xs">
+                                                    <span className="font-mono font-bold text-xs bg-teal-700 text-white px-2 py-0.5 rounded-md shadow-2xs tracking-tight">
                                                         {cleanRoomText}
                                                     </span>
-                                                    <span className="text-[11px] font-black uppercase tracking-wider text-teal-700 bg-teal-50 border border-teal-200 px-2 py-0.5 rounded-full">
+                                                    <span className="text-[10px] font-black uppercase tracking-wider text-teal-800 bg-teal-50 border border-teal-200/80 px-2 py-0.5 rounded-full">
                                                         {patient.referredClinic || currentStage}
                                                     </span>
                                                 </div>
                                             </td>
-                                            <td className="px-6 py-4">
+
+                                            {/* Triage / VA Status */}
+                                            <td className="px-4 sm:px-5 py-3">
                                                 {patient.currentVitals ? (
-                                                    <div className="flex flex-col gap-1">
-                                                        <span className="text-xs font-bold text-emerald-600 flex items-center gap-1 uppercase"><CheckCircle size={10} /> Vitals Recorded</span>
-                                                        <span className="text-xs text-slate-400 font-mono">BP: {patient.currentVitals.bp} | VA: {patient.currentVitals.vaRight}/{patient.currentVitals.vaLeft}</span>
+                                                    <div className="flex flex-col gap-0.5">
+                                                        <span className="text-[11px] font-bold text-emerald-700 flex items-center gap-1">
+                                                            <CheckCircle size={12} className="text-emerald-600" />
+                                                            <span>Vitals Recorded</span>
+                                                        </span>
+                                                        <span className="text-[10px] text-slate-500 font-mono font-semibold">
+                                                            BP: {patient.currentVitals.bp || '120/80'} | VA: {patient.currentVitals.vaRight || '6/6'}/{patient.currentVitals.vaLeft || '6/6'}
+                                                        </span>
                                                     </div>
                                                 ) : (
-                                                    <span className="text-xs font-bold text-amber-500 uppercase flex items-center gap-1"><AlertCircle size={10} /> Vitals Pending</span>
+                                                    <button
+                                                        type="button"
+                                                        onClick={(e) => openTriageModal(e, patient)}
+                                                        className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-bold bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200/80 transition-all cursor-pointer"
+                                                        title="Click to capture patient vitals and visual acuity"
+                                                    >
+                                                        <AlertCircle size={11} className="text-amber-600" />
+                                                        <span>Vitals Pending</span>
+                                                    </button>
                                                 )}
                                             </td>
-                                            <td className="px-6 py-4 text-slate-600">{patient.assignedDoctor || 'General Pool'}</td>
-                                            <td className="px-6 py-4">
-                                                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-100">
+
+                                            {/* Assigned Doctor */}
+                                            <td className="px-4 sm:px-5 py-3">
+                                                <div className="flex items-center gap-1.5">
+                                                    <div className="w-2 h-2 rounded-full bg-teal-600 flex-shrink-0"></div>
+                                                    <span className="font-semibold text-slate-800 truncate">
+                                                        {patient.assignedDoctor || 'General Pool'}
+                                                    </span>
+                                                </div>
+                                            </td>
+
+                                            {/* Status */}
+                                            <td className="px-4 sm:px-5 py-3 text-center">
+                                                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200/80">
                                                     In Queue
                                                 </span>
                                             </td>
-                                            <td className="px-6 py-4 text-right">
-                                                <div className="flex items-center justify-end gap-1">
+
+                                            {/* Actions */}
+                                            <td className="px-4 sm:px-5 py-3 text-right">
+                                                <div className="flex items-center justify-end gap-1 flex-wrap">
+                                                    {/* VAT Done -> Doctor CTA */}
                                                     {isVatStage && (
                                                         <button
+                                                            type="button"
                                                             onClick={() => handleQuickVatComplete(patient)}
-                                                            className="px-2.5 py-1.5 bg-teal-600 hover:bg-teal-700 text-white rounded-lg text-xs font-bold transition-all flex items-center gap-1 shadow-sm mr-1"
+                                                            className="px-2.5 py-1 bg-teal-700 hover:bg-teal-800 active:scale-95 text-white rounded-lg text-xs font-bold transition-all flex items-center gap-1 shadow-2xs cursor-pointer mr-1"
                                                             title="Complete VAT & Route to Doctor Room"
                                                         >
-                                                            <Stethoscope size={13} /> VAT Done &rarr; Doctor
+                                                            <Stethoscope size={13} />
+                                                            <span>VAT Done &rarr; Doctor</span>
                                                         </button>
                                                     )}
 
+                                                    {/* Reassign Room / Stage */}
                                                     <button
+                                                        type="button"
                                                         onClick={(e) => handleOpenReassignModal(e, patient)}
-                                                        className="p-2 text-slate-500 hover:text-teal-700 hover:bg-teal-50 rounded-lg transition-colors"
+                                                        className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-slate-100 hover:bg-teal-50 text-slate-600 hover:text-teal-700 border border-slate-200/70 flex items-center justify-center transition-all cursor-pointer"
                                                         title="Reassign Room or Flow Stage"
                                                     >
-                                                        <Compass size={16} />
+                                                        <Compass size={15} />
                                                     </button>
 
+                                                    {/* Triage / Vitals */}
                                                     <button
+                                                        type="button"
                                                         onClick={(e) => openTriageModal(e, patient)}
-                                                        className="p-2 bg-blue-50 text-blue-600 hover:bg-blue-100 rounded-lg transition-colors"
-                                                        title="Triage / Vitals"
+                                                        className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-600 border border-blue-200/70 flex items-center justify-center transition-all cursor-pointer"
+                                                        title="Triage & Visual Acuity"
                                                     >
-                                                        <HeartPulse size={16} />
+                                                        <HeartPulse size={15} />
                                                     </button>
 
+                                                    {/* Start Consultation (EMR) */}
                                                     <button
+                                                        type="button"
                                                         onClick={() => handleStartConsultation(patient)}
-                                                        className="p-2 bg-teal-50 text-teal-600 hover:bg-teal-100 rounded-lg transition-colors"
+                                                        className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-200/80 flex items-center justify-center transition-all cursor-pointer"
                                                         title="Start Consultation (EMR)"
                                                     >
-                                                        <Stethoscope size={16} />
+                                                        <Stethoscope size={15} />
                                                     </button>
 
-                                                    <button onClick={(e) => openStatusModal(e, patient)} className="p-2 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors" title="Update Status">
-                                                        <RefreshCw size={16} />
+                                                    {/* Update Status */}
+                                                    <button
+                                                        type="button"
+                                                        onClick={(e) => openStatusModal(e, patient)}
+                                                        className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-500 hover:text-slate-800 border border-slate-200/70 flex items-center justify-center transition-all cursor-pointer"
+                                                        title="Update Status"
+                                                    >
+                                                        <RefreshCw size={14} />
                                                     </button>
 
-                                                    <button onClick={(e) => openTransferModal(e, patient, 'Doctor')} className="p-2 text-slate-400 hover:text-purple-600 hover:bg-purple-50 rounded-lg transition-colors" title="Refer/Transfer">
-                                                        <ArrowRightLeft size={16} />
+                                                    {/* Transfer / Refer */}
+                                                    <button
+                                                        type="button"
+                                                        onClick={(e) => openTransferModal(e, patient, 'Doctor')}
+                                                        className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-600 border border-purple-200/70 flex items-center justify-center transition-all cursor-pointer"
+                                                        title="Refer / Transfer Patient"
+                                                    >
+                                                        <ArrowRightLeft size={14} />
                                                     </button>
 
-                                                    <button onClick={(e) => handleViewRx(e, patient)} className="p-2 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors" title="View Prescription">
-                                                        <FileText size={16} />
+                                                    {/* View Prescription */}
+                                                    <button
+                                                        type="button"
+                                                        onClick={(e) => handleViewRx(e, patient)}
+                                                        className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-600 border border-indigo-200/70 flex items-center justify-center transition-all cursor-pointer"
+                                                        title="View Prescription"
+                                                    >
+                                                        <FileText size={14} />
                                                     </button>
 
-                                                    <button onClick={(e) => { e.stopPropagation(); navigate('/patients/register', { state: { patient } }) }} className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition-colors" title="Edit Info">
-                                                        <Edit size={16} />
+                                                    {/* Edit Info */}
+                                                    <button
+                                                        type="button"
+                                                        onClick={(e) => { e.stopPropagation(); navigate('/patients/register', { state: { patient } }); }}
+                                                        className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-500 hover:text-slate-800 border border-slate-200/70 flex items-center justify-center transition-all cursor-pointer"
+                                                        title="Edit Patient Information"
+                                                    >
+                                                        <Edit size={14} />
                                                     </button>
 
-                                                    <button onClick={(e) => handleDelete(e, patient.id)} className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors" title="Remove">
-                                                        <Trash2 size={16} />
+                                                    {/* Delete / Remove */}
+                                                    <button
+                                                        type="button"
+                                                        onClick={(e) => handleDelete(e, patient.id)}
+                                                        className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200/70 flex items-center justify-center transition-all cursor-pointer"
+                                                        title="Remove from Queue"
+                                                    >
+                                                        <Trash2 size={14} />
                                                     </button>
                                                 </div>
                                             </td>
                                         </tr>
                                     );
                                 })}
-                                {filteredPatients.length === 0 && <tr><td colSpan={7} className="px-6 py-8 text-center text-slate-400 italic">No patients in this queue stage.</td></tr>}
+
+                                {filteredPatients.length === 0 && (
+                                    <tr>
+                                        <td colSpan={7} className="px-6 py-12 text-center">
+                                            <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center mx-auto text-slate-400 mb-3">
+                                                <Users size={22} />
+                                            </div>
+                                            <p className="text-sm font-bold text-slate-800">No patients in this queue stage</p>
+                                            <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
+                                                {searchQuery ? `No results match "${searchQuery}".` : 'Patients routed to this clinical stage will appear here automatically.'}
+                                            </p>
+                                            {searchQuery ? (
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setSearchQuery('')}
+                                                    className="mt-3 text-xs font-bold text-teal-700 hover:underline"
+                                                >
+                                                    Clear search query
+                                                </button>
+                                            ) : (
+                                                <button
+                                                    type="button"
+                                                    onClick={() => navigate('/patients/register')}
+                                                    className="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 bg-teal-700 text-white rounded-lg text-xs font-bold hover:bg-teal-800"
+                                                >
+                                                    <Plus size={14} /> Register New Patient
+                                                </button>
+                                            )}
+                                        </td>
+                                    </tr>
+                                )}
                             </tbody>
                         </table>
                     </div>
                 </div>
             )}
 
+            {/* 5. Patient Queue Grid Tiles View */}
             {viewMode === 'tiles' && (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {filteredPatients.map((patient, idx) => (
-                        <div key={patient.id} className="bg-white p-5 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow group relative">
-                            <div className="absolute top-4 right-4 text-slate-300 font-mono text-xs">#{idx + 1}</div>
-                            <div className="flex items-center gap-3 mb-4">
-                                <div className="w-12 h-12 rounded-full bg-teal-50 text-teal-600 flex items-center justify-center font-bold text-lg">
-                                    {patient.name.charAt(0)}
-                                </div>
+                    {filteredPatients.map((patient, idx) => {
+                        const currentStage = patient.flowStage || (patient.vatRoom ? 'VAT' : 'General Consultation');
+                        const activeRoom = patient.currentRoom || patient.vatRoom || patient.assignedRoom || '40';
+                        const cleanRoomText = (activeRoom || '').trim().toLowerCase().startsWith('room')
+                            ? activeRoom
+                            : `Room ${activeRoom}`;
+                        const isVatStage = currentStage === 'VAT';
+
+                        return (
+                            <div
+                                key={patient.id}
+                                className="bg-white p-4 sm:p-5 rounded-2xl shadow-xs border border-slate-200/90 hover:shadow-md hover:border-teal-300 transition-all group flex flex-col justify-between"
+                            >
                                 <div>
-                                    <h3 className="font-bold text-slate-900">{patient.name}</h3>
-                                    <p className="text-xs text-slate-500">{patient.age} Yrs / {patient.gender}</p>
+                                    {/* Card Header */}
+                                    <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
+                                        <div className="flex items-center gap-2">
+                                            <span className="w-7 h-7 rounded-lg bg-teal-50 border border-teal-200/80 font-mono font-black text-xs text-teal-800 flex items-center justify-center">
+                                                #{String(idx + 1).padStart(2, '0')}
+                                            </span>
+                                            <span className="font-mono text-xs font-semibold text-slate-500">{patient.id}</span>
+                                        </div>
+                                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200/70">
+                                            In Queue
+                                        </span>
+                                    </div>
+
+                                    {/* Patient Info */}
+                                    <div className="flex items-center gap-3 mb-3.5">
+                                        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-600 to-teal-800 text-white flex items-center justify-center font-black text-sm shadow-2xs flex-shrink-0">
+                                            {patient.name.charAt(0)}
+                                        </div>
+                                        <div className="min-w-0">
+                                            <h3 className="font-bold text-slate-900 text-sm truncate">{patient.name}</h3>
+                                            <p className="text-xs text-slate-500 font-medium">{patient.age} Yrs • {patient.gender}</p>
+                                        </div>
+                                    </div>
+
+                                    {/* Details Grid */}
+                                    <div className="space-y-2 bg-slate-50/70 p-3 rounded-xl border border-slate-100 mb-4 text-xs">
+                                        <div className="flex justify-between items-center">
+                                            <span className="text-slate-500 font-medium">Allocated Room</span>
+                                            <span className="font-mono font-bold text-teal-800 bg-white border border-slate-200 px-2 py-0.5 rounded-md shadow-2xs">
+                                                {cleanRoomText}
+                                            </span>
+                                        </div>
+                                        <div className="flex justify-between items-center">
+                                            <span className="text-slate-500 font-medium">Stage</span>
+                                            <span className="text-[10px] font-bold uppercase tracking-wider text-teal-800 bg-teal-50 px-2 py-0.5 rounded-full border border-teal-200/70">
+                                                {patient.referredClinic || currentStage}
+                                            </span>
+                                        </div>
+                                        <div className="flex justify-between items-center">
+                                            <span className="text-slate-500 font-medium">Doctor</span>
+                                            <span className="font-semibold text-slate-800 truncate max-w-[150px]">
+                                                {patient.assignedDoctor || 'General Pool'}
+                                            </span>
+                                        </div>
+                                        <div className="flex justify-between items-center">
+                                            <span className="text-slate-500 font-medium">Triage Vitals</span>
+                                            <span className={`font-bold text-[11px] ${patient.currentVitals ? 'text-emerald-700' : 'text-amber-600'}`}>
+                                                {patient.currentVitals ? 'Recorded' : 'Pending'}
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {/* Card Actions */}
+                                <div className="space-y-2 pt-2 border-t border-slate-100">
+                                    {isVatStage && (
+                                        <button
+                                            type="button"
+                                            onClick={() => handleQuickVatComplete(patient)}
+                                            className="w-full py-1.5 bg-teal-700 hover:bg-teal-800 text-white rounded-xl text-xs font-bold transition-all shadow-xs flex items-center justify-center gap-1.5"
+                                        >
+                                            <Stethoscope size={14} /> VAT Done &rarr; Doctor
+                                        </button>
+                                    )}
+                                    <div className="flex gap-2">
+                                        <button
+                                            type="button"
+                                            onClick={(e) => handleOpenReassignModal(e, patient)}
+                                            className="p-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition-colors"
+                                            title="Reassign Room"
+                                        >
+                                            <Compass size={16} />
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={(e) => openTriageModal(e, patient)}
+                                            className="flex-1 py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-xl text-xs font-bold border border-blue-200/70 flex items-center justify-center gap-1.5 transition-colors"
+                                        >
+                                            <HeartPulse size={15} /> Triage
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={() => handleStartConsultation(patient)}
+                                            className="flex-1 py-2 bg-teal-700 hover:bg-teal-800 text-white rounded-xl text-xs font-bold shadow-xs flex items-center justify-center gap-1.5 transition-colors"
+                                        >
+                                            <Stethoscope size={15} /> Consult
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
-                            <div className="space-y-2 mb-4">
-                                <div className="flex justify-between text-sm">
-                                    <span className="text-slate-500">Allocated Room</span>
-                                    <span className="font-mono font-bold text-slate-900 bg-slate-100 px-2 py-0.5 rounded">
-                                        Room {patient.currentRoom || patient.vatRoom || patient.assignedRoom || '40'}
-                                    </span>
-                                </div>
-                                <div className="flex justify-between text-sm">
-                                    <span className="text-slate-500">Stage</span>
-                                    <span className="text-xs font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded-full border border-teal-100">
-                                        {patient.referredClinic || patient.flowStage || 'VAT'}
-                                    </span>
-                                </div>
-                                <div className="flex justify-between text-sm">
-                                    <span className="text-slate-500">Triage</span>
-                                    <span className={`font-medium ${patient.currentVitals ? 'text-emerald-600' : 'text-amber-500'}`}>
-                                        {patient.currentVitals ? 'Completed' : 'Pending'}
-                                    </span>
-                                </div>
-                            </div>
-                            <div className="flex gap-2">
-                                <button
-                                    onClick={(e) => handleOpenReassignModal(e, patient)}
-                                    className="p-2 bg-slate-100 text-slate-700 rounded-lg text-sm font-medium hover:bg-slate-200 transition-colors"
-                                    title="Reassign Room"
-                                >
-                                    <Compass size={16} />
-                                </button>
-                                <button
-                                    onClick={(e) => openTriageModal(e, patient)}
-                                    className="flex-1 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 flex items-center justify-center gap-2 shadow-sm transition-colors"
-                                >
-                                    <HeartPulse size={16} /> Triage
-                                </button>
-                                <button
-                                    onClick={() => handleStartConsultation(patient)}
-                                    className="flex-1 py-2 bg-teal-600 text-white rounded-lg text-sm font-medium hover:bg-teal-700 flex items-center justify-center gap-2 shadow-sm transition-colors"
-                                >
-                                    <Stethoscope size={16} /> Consult
-                                </button>
-                            </div>
-                        </div>
-                    ))}
+                        );
+                    })}
                 </div>
             )}
 
-            {/* Triage / Vitals Modal */}
+            {/* 6. Triage / Vitals Modal */}
             {showTriageModal && selectedPatient && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4 animate-in fade-in">
-                    <div className="bg-white rounded-xl shadow-2xl w-full max-w-2xl overflow-hidden">
-                        <div className="p-6 border-b border-teal-900/20 bg-teal-800 text-white flex justify-between items-center">
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 animate-in fade-in">
+                    <div className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden border border-slate-100">
+                        <div className="p-5 sm:p-6 bg-teal-800 text-white flex justify-between items-center">
                             <div className="flex items-center gap-3">
-                                <div className="p-2 bg-blue-500 rounded-lg text-white shadow-lg"><HeartPulse size={20} /></div>
+                                <div className="p-2.5 bg-white/10 rounded-xl text-teal-200 border border-white/20">
+                                    <HeartPulse size={22} />
+                                </div>
                                 <div>
-                                    <h3 className="font-bold text-lg leading-tight">Patient TriageStation</h3>
-                                    <p className="text-xs text-blue-300 font-medium">{selectedPatient.name} • {selectedPatient.id}</p>
+                                    <h3 className="font-bold text-lg leading-tight">Patient Triage Station</h3>
+                                    <p className="text-xs text-teal-200/80 font-medium mt-0.5">{selectedPatient.name} • {selectedPatient.id}</p>
                                 </div>
                             </div>
-                            <button onClick={() => setShowTriageModal(false)} className="p-2 hover:bg-white/10 rounded-lg transition-colors text-slate-400 hover:text-white"><X size={20} /></button>
+                            <button
+                                type="button"
+                                onClick={() => setShowTriageModal(false)}
+                                className="p-2 hover:bg-white/10 rounded-xl transition-colors text-white/80 hover:text-white"
+                            >
+                                <X size={20} />
+                            </button>
                         </div>
 
-                        <form onSubmit={handleTriageSubmit} className="p-6 space-y-6">
+                        <form onSubmit={handleTriageSubmit} className="p-5 sm:p-6 space-y-6">
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                {/* General Vitals */}
+                                {/* Physical Vitals */}
                                 <div className="space-y-4">
-                                    <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest border-b border-slate-100 pb-2">Physical Vitals</h4>
-                                    <div className="grid grid-cols-2 gap-4">
+                                    <h4 className="text-xs font-black text-slate-400 uppercase tracking-wider border-b border-slate-100 pb-2">
+                                        Physical Vitals
+                                    </h4>
+                                    <div className="grid grid-cols-2 gap-3.5">
                                         <div className="space-y-1">
-                                            <label className="text-xs font-bold text-slate-500 uppercase">BP (mmHg)</label>
-                                            <input className="w-full p-2.5 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500" value={triageForm.bp} onChange={e => setTriageForm({ ...triageForm, bp: e.target.value })} placeholder="120/80" />
+                                            <label className="text-[11px] font-bold text-slate-500 uppercase">BP (mmHg)</label>
+                                            <input className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-800 outline-none focus:border-teal-500 focus:bg-white transition-all" value={triageForm.bp} onChange={e => setTriageForm({ ...triageForm, bp: e.target.value })} placeholder="120/80" />
                                         </div>
                                         <div className="space-y-1">
-                                            <label className="text-xs font-bold text-slate-500 uppercase">Pulse (bpm)</label>
-                                            <input className="w-full p-2.5 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500" value={triageForm.pulse} onChange={e => setTriageForm({ ...triageForm, pulse: e.target.value })} placeholder="72" />
+                                            <label className="text-[11px] font-bold text-slate-500 uppercase">Pulse (bpm)</label>
+                                            <input className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-800 outline-none focus:border-teal-500 focus:bg-white transition-all" value={triageForm.pulse} onChange={e => setTriageForm({ ...triageForm, pulse: e.target.value })} placeholder="72" />
                                         </div>
                                         <div className="space-y-1">
-                                            <label className="text-xs font-bold text-slate-500 uppercase">Temp (°F)</label>
-                                            <input className="w-full p-2.5 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500" value={triageForm.temp} onChange={e => setTriageForm({ ...triageForm, temp: e.target.value })} placeholder="98.6" />
+                                            <label className="text-[11px] font-bold text-slate-500 uppercase">Temp (°F)</label>
+                                            <input className="w-full p-2.5 border border-slate-200 rounded-xl text-xs font-bold text-slate-800 outline-none focus:border-teal-500 focus:bg-white transition-all" value={triageForm.temp} onChange={e => setTriageForm({ ...triageForm, temp: e.target.value })} placeholder="98.6" />
                                         </div>
                                         <div className="space-y-1">
-                                            <label className="text-xs font-bold text-slate-500 uppercase">Weight (kg)</label>
-                                            <input className="w-full p-2.5 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500" value={triageForm.weight} onChange={e => setTriageForm({ ...triageForm, weight: e.target.value })} placeholder="70" />
+                                            <label className="text-[11px] font-bold text-slate-500 uppercase">Weight (kg)</label>
+                                            <input className="w-full p-2.5 border border-slate-200 rounded-xl text-xs font-bold text-slate-800 outline-none focus:border-teal-500 focus:bg-white transition-all" value={triageForm.weight} onChange={e => setTriageForm({ ...triageForm, weight: e.target.value })} placeholder="70" />
                                         </div>
                                         <div className="space-y-1">
-                                            <label className="text-xs font-bold text-slate-500 uppercase">SPO2 (%)</label>
-                                            <input className="w-full p-2.5 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500" value={triageForm.spo2} onChange={e => setTriageForm({ ...triageForm, spo2: e.target.value })} placeholder="99" />
+                                            <label className="text-[11px] font-bold text-slate-500 uppercase">SPO2 (%)</label>
+                                            <input className="w-full p-2.5 border border-slate-200 rounded-xl text-xs font-bold text-slate-800 outline-none focus:border-teal-500 focus:bg-white transition-all" value={triageForm.spo2} onChange={e => setTriageForm({ ...triageForm, spo2: e.target.value })} placeholder="99" />
                                         </div>
                                         <div className="space-y-1">
-                                            <label className="text-xs font-bold text-slate-500 uppercase">RBS (mg/dL)</label>
-                                            <input className="w-full p-2.5 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500" value={triageForm.rbs} onChange={e => setTriageForm({ ...triageForm, rbs: e.target.value })} placeholder="110" />
+                                            <label className="text-[11px] font-bold text-slate-500 uppercase">RBS (mg/dL)</label>
+                                            <input className="w-full p-2.5 border border-slate-200 rounded-xl text-xs font-bold text-slate-800 outline-none focus:border-teal-500 focus:bg-white transition-all" value={triageForm.rbs} onChange={e => setTriageForm({ ...triageForm, rbs: e.target.value })} placeholder="110" />
                                         </div>
                                     </div>
                                 </div>
 
                                 {/* Vision Triage */}
                                 <div className="space-y-4">
-                                    <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest border-b border-slate-100 pb-2">Vision Screen</h4>
-                                    <div className="bg-slate-50 p-4 rounded-xl space-y-4">
+                                    <h4 className="text-xs font-black text-slate-400 uppercase tracking-wider border-b border-slate-100 pb-2">
+                                        Vision Screen
+                                    </h4>
+                                    <div className="bg-slate-50/80 p-4 rounded-xl border border-slate-100 space-y-3.5">
                                         <div className="space-y-1">
-                                            <label className="text-xs font-bold text-slate-500 uppercase">VA Right (OD)</label>
+                                            <label className="text-[11px] font-bold text-slate-500 uppercase">VA Right Eye (OD)</label>
                                             <div className="relative">
-                                                <Eye className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-300" size={14} />
-                                                <input className="w-full pl-10 pr-4 py-2.5 border border-slate-200 rounded-lg text-sm font-bold outline-none focus:ring-2 focus:ring-teal-500" value={triageForm.vaRight} onChange={e => setTriageForm({ ...triageForm, vaRight: e.target.value })} placeholder="e.g. 6/6" />
+                                                <Eye className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={14} />
+                                                <input className="w-full pl-9 pr-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold outline-none focus:border-teal-500" value={triageForm.vaRight} onChange={e => setTriageForm({ ...triageForm, vaRight: e.target.value })} placeholder="e.g. 6/6" />
                                             </div>
                                         </div>
                                         <div className="space-y-1">
-                                            <label className="text-xs font-bold text-slate-500 uppercase">VA Left (OS)</label>
+                                            <label className="text-[11px] font-bold text-slate-500 uppercase">VA Left Eye (OS)</label>
                                             <div className="relative">
-                                                <Eye className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-300" size={14} />
-                                                <input className="w-full pl-10 pr-4 py-2.5 border border-slate-200 rounded-lg text-sm font-bold outline-none focus:ring-2 focus:ring-teal-500" value={triageForm.vaLeft} onChange={e => setTriageForm({ ...triageForm, vaLeft: e.target.value })} placeholder="e.g. 6/9" />
+                                                <Eye className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={14} />
+                                                <input className="w-full pl-9 pr-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold outline-none focus:border-teal-500" value={triageForm.vaLeft} onChange={e => setTriageForm({ ...triageForm, vaLeft: e.target.value })} placeholder="e.g. 6/9" />
                                             </div>
                                         </div>
-                                        <div className="p-3 bg-amber-50 rounded-lg border border-amber-100 flex items-start gap-2">
-                                            <Info size={14} className="text-amber-500 shrink-0 mt-0.5" />
-                                            <p className="text-xs text-amber-700 font-medium leading-relaxed">
-                                                Screening VA is mandatory for all eye patients before consultation.
+                                        <div className="p-3 bg-teal-50/80 rounded-xl border border-teal-100/80 flex items-start gap-2">
+                                            <Info size={14} className="text-teal-700 shrink-0 mt-0.5" />
+                                            <p className="text-[11px] text-teal-800 font-medium leading-relaxed">
+                                                Screening Visual Acuity is required for all eye clinic patients prior to doctor consultation.
                                             </p>
                                         </div>
                                     </div>
                                 </div>
                             </div>
 
-                            <div className="pt-4 flex gap-3">
-                                <button type="button" onClick={() => setShowTriageModal(false)} className="flex-1 py-3 border border-slate-200 rounded-xl text-slate-600 font-bold hover:bg-slate-50 transition-colors">Discard</button>
-                                <button type="submit" className="flex-1 py-3 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 shadow-lg shadow-blue-200 transition-all flex items-center justify-center gap-2">
-                                    <Save size={18} /> Update Patient File
+                            <div className="pt-3 border-t border-slate-100 flex gap-3">
+                                <button type="button" onClick={() => setShowTriageModal(false)} className="flex-1 py-2.5 border border-slate-200 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-50 transition-colors">
+                                    Discard
+                                </button>
+                                <button type="submit" className="flex-1 py-2.5 bg-teal-700 hover:bg-teal-800 text-white rounded-xl text-xs font-bold shadow-xs transition-all flex items-center justify-center gap-1.5">
+                                    <Save size={15} /> Save Triage Vitals
                                 </button>
                             </div>
                         </form>
@@ -543,22 +870,30 @@ const OPD = () => {
                 </div>
             )}
 
-            {/* Transfer / Referral Modal */}
+            {/* 7. Transfer / Referral Modal */}
             {showTransferModal && selectedPatient && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4 animate-in fade-in">
-                    <div className="bg-white rounded-xl shadow-xl w-full max-w-md p-6">
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 animate-in fade-in">
+                    <div className="bg-white rounded-2xl shadow-xl w-full max-w-md p-6 border border-slate-100">
                         <div className="flex justify-between items-center mb-4">
-                            <h3 className="font-bold text-lg text-slate-900">Transfer / Refer Patient</h3>
-                            <button onClick={() => setShowTransferModal(false)}><X size={20} className="text-slate-400" /></button>
+                            <div className="flex items-center gap-2">
+                                <ArrowRightLeft size={18} className="text-teal-700" />
+                                <h3 className="font-bold text-base text-slate-900">Transfer / Refer Patient</h3>
+                            </div>
+                            <button type="button" onClick={() => setShowTransferModal(false)} className="text-slate-400 hover:text-slate-600">
+                                <X size={18} />
+                            </button>
                         </div>
 
                         {/* Tabs */}
-                        <div className="flex bg-slate-100 p-1 rounded-lg mb-4">
+                        <div className="flex bg-slate-100 p-1 rounded-xl mb-4 border border-slate-200/60">
                             {['Doctor', 'IPD', 'OT'].map(t => (
                                 <button
                                     key={t}
+                                    type="button"
                                     onClick={() => { setTransferType(t as any); setTransferTarget(''); }}
-                                    className={`flex-1 py-1.5 text-xs font-bold rounded-md transition-all ${transferType === t ? 'bg-white shadow-sm text-slate-800' : 'text-slate-500'}`}
+                                    className={`flex-1 py-1.5 text-xs font-bold rounded-lg transition-all ${
+                                        transferType === t ? 'bg-white shadow-xs text-teal-800' : 'text-slate-500 hover:text-slate-800'
+                                    }`}
                                 >
                                     {t}
                                 </button>
@@ -566,71 +901,87 @@ const OPD = () => {
                         </div>
 
                         <div className="space-y-4">
-                            <p className="text-sm text-slate-600">
-                                Transferring <span className="font-bold text-slate-900">{selectedPatient.name}</span> to:
+                            <p className="text-xs text-slate-600">
+                                Transferring <span className="font-bold text-slate-900">{selectedPatient.name}</span> ({selectedPatient.id}) to:
                             </p>
 
                             {transferType === 'Doctor' && (
-                                <select className="w-full p-2 border rounded-lg text-sm" value={transferTarget} onChange={(e) => setTransferTarget(e.target.value)}>
-                                    <option value="">Select Doctor</option>
-                                    {doctors.map(d => <option key={d.id} value={d.name}>{d.name}</option>)}
+                                <select className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold" value={transferTarget} onChange={(e) => setTransferTarget(e.target.value)}>
+                                    <option value="">Select Target Doctor</option>
+                                    {doctors.map(d => <option key={d.id} value={d.name}>{d.name} ({d.role})</option>)}
                                 </select>
                             )}
 
                             {transferType === 'IPD' && (
-                                <select className="w-full p-2 border rounded-lg text-sm" value={transferTarget} onChange={(e) => setTransferTarget(e.target.value)}>
+                                <select className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold" value={transferTarget} onChange={(e) => setTransferTarget(e.target.value)}>
                                     <option value="">Select Available Bed</option>
-                                    {availableBeds.map(b => <option key={b.id} value={b.id}>{b.ward} - Bed {b.number}</option>)}
+                                    {availableBeds.map(b => <option key={b.id} value={b.id}>{b.ward} - Bed #{b.number} ({b.category || 'General'})</option>)}
                                 </select>
                             )}
 
                             {transferType === 'OT' && (
-                                <select className="w-full p-2 border rounded-lg text-sm" value={transferTarget} onChange={(e) => setTransferTarget(e.target.value)}>
+                                <select className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold" value={transferTarget} onChange={(e) => setTransferTarget(e.target.value)}>
                                     <option value="">Select Procedure</option>
-                                    <option value="Cataract Phaco">Cataract Phaco</option>
-                                    <option value="Lasik">Lasik</option>
-                                    <option value="Retina">Retina Surgery</option>
+                                    <option value="Cataract Phaco">Cataract Phacoemulsification</option>
+                                    <option value="Lasik">Refractive Surgery (LASIK)</option>
+                                    <option value="Retina">Retina & Vitreous Surgery</option>
+                                    <option value="Corneal Grafting">Corneal Grafting</option>
                                 </select>
                             )}
                         </div>
 
                         <div className="flex gap-3 mt-6">
-                            <button onClick={() => setShowTransferModal(false)} className="flex-1 py-2 border border-slate-200 rounded-lg text-slate-600">Cancel</button>
-                            <button onClick={handleTransfer} disabled={!transferTarget} className="flex-1 py-2 bg-teal-600 text-white rounded-lg disabled:opacity-50">Confirm</button>
+                            <button type="button" onClick={() => setShowTransferModal(false)} className="flex-1 py-2.5 border border-slate-200 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-50">
+                                Cancel
+                            </button>
+                            <button type="button" onClick={handleTransfer} disabled={!transferTarget} className="flex-1 py-2.5 bg-teal-700 hover:bg-teal-800 text-white rounded-xl text-xs font-bold disabled:opacity-50">
+                                Confirm Referral
+                            </button>
                         </div>
                     </div>
                 </div>
             )}
 
-            {/* Status Modal */}
+            {/* 8. Status Modal */}
             {showStatusModal && selectedPatient && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4 animate-in fade-in">
-                    <div className="bg-white rounded-xl shadow-xl w-full max-w-sm p-6">
-                        <h3 className="font-bold text-lg mb-4">Update Status</h3>
-                        <select className="w-full p-2 border rounded-lg mb-4" value={statusTarget} onChange={(e) => setStatusTarget(e.target.value)}>
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 animate-in fade-in">
+                    <div className="bg-white rounded-2xl shadow-xl w-full max-w-sm p-6 border border-slate-100">
+                        <div className="flex justify-between items-center mb-4">
+                            <h3 className="font-bold text-base text-slate-900">Update Queue Status</h3>
+                            <button type="button" onClick={() => setShowStatusModal(false)} className="text-slate-400 hover:text-slate-600">
+                                <X size={18} />
+                            </button>
+                        </div>
+                        <select className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold mb-5" value={statusTarget} onChange={(e) => setStatusTarget(e.target.value)}>
                             <option value="OPD">OPD (Waiting)</option>
                             <option value="In-Consult">In Consultation</option>
                             <option value="IPD">Admit (IPD)</option>
                             <option value="Discharged">Discharged</option>
                         </select>
                         <div className="flex gap-2">
-                            <button onClick={() => setShowStatusModal(false)} className="flex-1 py-2 border rounded-lg">Cancel</button>
-                            <button onClick={handleStatusUpdate} className="flex-1 py-2 bg-blue-600 text-white rounded-lg">Update</button>
+                            <button type="button" onClick={() => setShowStatusModal(false)} className="flex-1 py-2.5 border border-slate-200 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-50">
+                                Cancel
+                            </button>
+                            <button type="button" onClick={handleStatusUpdate} className="flex-1 py-2.5 bg-teal-700 hover:bg-teal-800 text-white rounded-xl text-xs font-bold">
+                                Update
+                            </button>
                         </div>
                     </div>
                 </div>
             )}
 
-            {/* Manual Room Reassignment Modal (Requirement 8) */}
+            {/* 9. Manual Room Reassignment Modal */}
             {showReassignModal && reassignPatient && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 animate-in fade-in">
                     <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6 border border-slate-100">
                         <div className="flex justify-between items-center mb-4">
                             <div className="flex items-center gap-2">
-                                <Compass className="text-teal-600" size={20} />
-                                <h3 className="font-black text-lg text-slate-900">Manual Room Reassignment</h3>
+                                <Compass className="text-teal-700" size={18} />
+                                <h3 className="font-black text-base text-slate-900">Manual Room Reassignment</h3>
                             </div>
-                            <button onClick={() => setShowReassignModal(false)}><X size={20} className="text-slate-400" /></button>
+                            <button type="button" onClick={() => setShowReassignModal(false)} className="text-slate-400 hover:text-slate-600">
+                                <X size={18} />
+                            </button>
                         </div>
 
                         <p className="text-xs text-slate-500 mb-4">
@@ -639,14 +990,13 @@ const OPD = () => {
 
                         <div className="space-y-4">
                             <div>
-                                <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-1">Target Flow Stage</label>
+                                <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block mb-1">Target Flow Stage</label>
                                 <select
-                                    className="w-full p-2.5 border border-slate-200 rounded-xl text-sm font-bold bg-slate-50"
+                                    className="w-full p-2.5 border border-slate-200 rounded-xl text-xs font-bold bg-slate-50"
                                     value={reassignStage}
                                     onChange={(e) => {
                                         const newStg = e.target.value as PatientFlowStage;
                                         setReassignStage(newStg);
-                                        // Pick appropriate default room for selected stage
                                         if (newStg === 'VAT') setReassignRoom(reassignPatient.gender === 'Female' ? '41' : '40');
                                         else if (newStg === 'General Consultation') setReassignRoom('9-A');
                                         else if (newStg === 'Specialized Clinic') setReassignRoom('22');
@@ -667,9 +1017,9 @@ const OPD = () => {
                             </div>
 
                             <div>
-                                <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-1">Select Room Number</label>
+                                <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block mb-1">Select Room Number</label>
                                 <select
-                                    className="w-full p-2.5 border border-slate-200 rounded-xl text-sm font-bold bg-slate-50 font-mono"
+                                    className="w-full p-2.5 border border-slate-200 rounded-xl text-xs font-bold bg-slate-50 font-mono"
                                     value={reassignRoom}
                                     onChange={(e) => setReassignRoom(e.target.value)}
                                 >
@@ -684,14 +1034,16 @@ const OPD = () => {
 
                         <div className="flex gap-3 mt-6">
                             <button
+                                type="button"
                                 onClick={() => setShowReassignModal(false)}
                                 className="flex-1 py-2.5 border border-slate-200 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-50 transition-colors"
                             >
                                 Cancel
                             </button>
                             <button
+                                type="button"
                                 onClick={handleConfirmReassign}
-                                className="flex-1 py-2.5 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-black uppercase tracking-wider shadow-md transition-all flex items-center justify-center gap-1.5"
+                                className="flex-1 py-2.5 bg-teal-700 hover:bg-teal-800 text-white rounded-xl text-xs font-black uppercase tracking-wider shadow-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                             >
                                 <Check size={14} /> Confirm Reassignment
                             </button>
@@ -700,7 +1052,7 @@ const OPD = () => {
                 </div>
             )}
 
-            {/* Admin Patient Flow & Room Configuration Modal (Requirement 8) */}
+            {/* 10. Admin Patient Flow & Room Configuration Modal */}
             <PatientFlowAdminModal
                 isOpen={showFlowAdminModal}
                 onClose={() => setShowFlowAdminModal(false)}
