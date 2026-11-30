@@ -369,72 +369,121 @@ const EMR = () => {
     };
 
     if (!patient) {
-        const clinicalQueue = patients.filter(p => p.status === 'OPD' && p.name.toLowerCase().includes(searchTerm.toLowerCase()));
+        const clinicalQueue = patients.filter(p => 
+            p.status === 'OPD' && (
+                p.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                p.id.toLowerCase().includes(searchTerm.toLowerCase())
+            )
+        );
 
         return (
-            <div className="space-y-6 animate-in fade-in duration-300">
-                <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+            <div className="space-y-5 animate-in fade-in duration-300">
+                {/* Header Section */}
+                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
                     <div>
-                        <h1 className="text-2xl font-bold text-slate-900">Medical Records & Clinical Hub</h1>
-                        <p className="text-sm text-slate-500">Manage patient clinical files and active triage queues.</p>
+                        <div className="flex items-center gap-2.5">
+                            <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Medical Records & Clinical Hub</h1>
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-50 text-teal-700 border border-teal-200/60">
+                                <span className="w-1.5 h-1.5 rounded-full bg-teal-500 animate-pulse"></span>
+                                OPD Queue: {clinicalQueue.length}
+                            </span>
+                        </div>
+                        <p className="text-xs sm:text-sm text-slate-500 mt-0.5">Manage patient clinical files and active triage queues.</p>
                     </div>
-                    <div className="flex items-center gap-3">
-                        <div className="relative">
-                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" />
+                    <div className="flex items-center gap-3 w-full sm:w-auto">
+                        <div className="relative w-full sm:w-64">
+                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4 pointer-events-none" />
                             <input
                                 type="text"
                                 placeholder="Search clinical files..."
-                                className="pl-10 pr-4 py-2 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-teal-500 w-64 outline-none"
+                                className="w-full pl-9 pr-8 py-2 bg-white border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-600 transition-all shadow-2xs"
                                 value={searchTerm}
                                 onChange={(e) => setSearchTerm(e.target.value)}
                             />
+                            {searchTerm && (
+                                <button
+                                    onClick={() => setSearchTerm('')}
+                                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5 rounded-full"
+                                    title="Clear search"
+                                >
+                                    <X size={14} />
+                                </button>
+                            )}
                         </div>
                     </div>
                 </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                {/* Main Content Grid */}
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                    {/* Active Queue Table */}
                     <div className="lg:col-span-2 space-y-4">
-                        <div className="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
-                            <div className="p-4 border-b border-slate-100 bg-slate-50 flex items-center justify-between">
-                                <h3 className="font-bold text-slate-800 flex items-center gap-2">
-                                    <Activity className="text-teal-600" size={18} />
-                                    {role === 'Nurse' ? 'Nursing Station Queue' : 'Doctor\'s Active Consultation Queue'}
-                                </h3>
-                                <span className="bg-teal-100 text-teal-700 text-xs font-bold px-2 py-0.5 rounded-full uppercase">Real-time</span>
+                        <div className="bg-white rounded-2xl shadow-2xs border border-slate-200/80 overflow-hidden">
+                            <div className="px-5 py-3.5 border-b border-slate-100 bg-slate-50/70 flex items-center justify-between">
+                                <div className="flex items-center gap-2.5">
+                                    <div className="w-7 h-7 rounded-lg bg-teal-50 border border-teal-100 text-teal-600 flex items-center justify-center">
+                                        <Activity size={16} />
+                                    </div>
+                                    <div>
+                                        <h3 className="font-bold text-slate-800 text-sm">
+                                            {role === 'Nurse' ? 'Nursing Station Queue' : "Doctor's Active Consultation Queue"}
+                                        </h3>
+                                    </div>
+                                </div>
+                                <span className="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-700 border border-emerald-200/70 text-[11px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                                    Real-time
+                                </span>
                             </div>
                             <div className="overflow-x-auto">
-                                <table className="w-full text-sm text-left">
-                                    <thead className="bg-slate-50 text-slate-500 font-medium">
-                                        <tr>
-                                            <th className="px-6 py-4">UHID</th>
-                                            <th className="px-6 py-4">Patient Name</th>
-                                            <th className="px-6 py-4">Wait Time</th>
-                                            <th className="px-6 py-4">Stage</th>
-                                            <th className="px-6 py-4 text-right">Action</th>
+                                <table className="w-full text-sm text-left border-collapse">
+                                    <thead>
+                                        <tr className="bg-slate-50/50 border-b border-slate-100 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                                            <th className="px-5 py-3 whitespace-nowrap">UHID</th>
+                                            <th className="px-5 py-3">Patient Details</th>
+                                            <th className="px-5 py-3 whitespace-nowrap">Wait Time</th>
+                                            <th className="px-5 py-3 whitespace-nowrap">Stage</th>
+                                            <th className="px-5 py-3 text-right whitespace-nowrap">Action</th>
                                         </tr>
                                     </thead>
-                                    <tbody className="divide-y divide-slate-50">
+                                    <tbody className="divide-y divide-slate-100">
                                         {clinicalQueue.slice(0, 10).map((p, idx) => (
-                                            <tr key={p.id} className="hover:bg-slate-50 transition-colors group">
-                                                <td className="px-6 py-4 font-mono font-medium text-slate-600">{p.id}</td>
-                                                <td className="px-6 py-4">
-                                                    <div className="font-bold text-slate-900">{p.name}</div>
-                                                    <div className="text-xs text-slate-500">{p.age}Y / {p.gender}</div>
+                                            <tr key={p.id} className="hover:bg-teal-50/20 transition-colors group">
+                                                <td className="px-5 py-3.5 whitespace-nowrap">
+                                                    <span className="font-mono font-bold text-xs text-slate-700 bg-slate-100/90 px-2.5 py-1 rounded-md border border-slate-200/70 tracking-tight whitespace-nowrap inline-block">
+                                                        {p.id}
+                                                    </span>
                                                 </td>
-                                                <td className="px-6 py-4">
-                                                    <div className="flex items-center gap-1 text-slate-500">
-                                                        <Clock size={14} /> {10 + (idx * 5)}m
+                                                <td className="px-5 py-3.5">
+                                                    <div className="flex items-center gap-2.5">
+                                                        <div className="w-8 h-8 rounded-full bg-teal-50 border border-teal-100 text-teal-700 font-bold text-xs flex items-center justify-center shrink-0">
+                                                            {p.name.charAt(0)}
+                                                        </div>
+                                                        <div className="min-w-0">
+                                                            <div className="font-bold text-slate-900 truncate leading-snug">{p.name}</div>
+                                                            <div className="text-xs text-slate-500">{p.age}Y / {p.gender}</div>
+                                                        </div>
                                                     </div>
                                                 </td>
-                                                <td className="px-6 py-4">
-                                                    <span className={`px-2 py-0.5 rounded-full text-xs font-bold uppercase ${idx % 3 === 0 ? 'bg-amber-100 text-amber-700' : 'bg-blue-100 text-blue-700'}`}>
+                                                <td className="px-5 py-3.5 whitespace-nowrap">
+                                                    <div className="inline-flex items-center gap-1.5 text-xs text-slate-600 bg-slate-50 px-2.5 py-1 rounded-md border border-slate-150">
+                                                        <Clock size={13} className="text-slate-400" />
+                                                        <span className="font-medium">{10 + (idx * 5)}m</span>
+                                                    </div>
+                                                </td>
+                                                <td className="px-5 py-3.5 whitespace-nowrap">
+                                                    <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider whitespace-nowrap border ${
+                                                        idx % 3 === 0 
+                                                            ? 'bg-amber-50 text-amber-700 border-amber-200/70' 
+                                                            : 'bg-sky-50 text-sky-700 border-sky-200/70'
+                                                    }`}>
+                                                        <span className={`w-1.5 h-1.5 rounded-full ${idx % 3 === 0 ? 'bg-amber-500' : 'bg-sky-500'}`}></span>
                                                         {idx % 3 === 0 ? 'Triage Pending' : 'Wait for Doctor'}
                                                     </span>
                                                 </td>
-                                                <td className="px-6 py-4 text-right">
+                                                <td className="px-5 py-3.5 text-right whitespace-nowrap">
                                                     <button
                                                         onClick={() => initPatientWorkup(p)}
-                                                        className="px-4 py-1.5 bg-slate-900 text-white rounded-lg text-xs font-bold hover:bg-slate-800 transition-colors shadow-sm flex items-center gap-2 ml-auto"
+                                                        className="px-3.5 py-1.5 bg-teal-700 text-white rounded-lg text-xs font-semibold hover:bg-teal-800 active:bg-teal-900 transition-all duration-150 shadow-2xs hover:shadow-xs inline-flex items-center gap-1.5 ml-auto cursor-pointer"
                                                     >
                                                         {role === 'Nurse' ? <Plus size={14} /> : <Stethoscope size={14} />}
                                                         {role === 'Nurse' ? 'Process Vitals' : 'Consult'}
@@ -443,7 +492,15 @@ const EMR = () => {
                                             </tr>
                                         ))}
                                         {clinicalQueue.length === 0 && (
-                                            <tr><td colSpan={5} className="px-6 py-12 text-center text-slate-400 italic">No patients in the clinical workup queue.</td></tr>
+                                            <tr>
+                                                <td colSpan={5} className="px-6 py-12 text-center">
+                                                    <div className="flex flex-col items-center justify-center text-slate-400">
+                                                        <Activity size={32} className="stroke-1 mb-2 text-slate-300" />
+                                                        <p className="text-sm font-medium text-slate-500">No patients in the clinical workup queue</p>
+                                                        <p className="text-xs text-slate-400 mt-0.5">Patients registered for OPD will appear here automatically.</p>
+                                                    </div>
+                                                </td>
+                                            </tr>
                                         )}
                                     </tbody>
                                 </table>
@@ -451,25 +508,61 @@ const EMR = () => {
                         </div>
                     </div>
 
-                    <div className="lg:col-span-1 space-y-6">
-                        <div className="bg-gradient-to-br from-teal-600 to-teal-700 rounded-2xl p-6 text-white shadow-lg">
-                            <h3 className="font-bold text-lg mb-2">Nursing Workup Guide</h3>
-                            <p className="text-teal-50 text-xs mb-6 leading-relaxed">
+                    {/* Right-Side Guides & Protocol Panel */}
+                    <div className="lg:col-span-1 space-y-4">
+                        {/* Nursing Workup Guide */}
+                        <div className="bg-gradient-to-br from-teal-800 via-teal-700 to-teal-900 rounded-2xl p-5 text-white shadow-2xs border border-teal-600/30 relative overflow-hidden">
+                            <div className="absolute top-0 right-0 -mr-6 -mt-6 w-28 h-28 bg-white/5 rounded-full blur-xl pointer-events-none"></div>
+                            <div className="flex items-center gap-2.5 mb-2">
+                                <div className="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center text-teal-200">
+                                    <ClipboardList size={16} />
+                                </div>
+                                <h3 className="font-bold text-base text-white">Nursing Workup Guide</h3>
+                            </div>
+                            <p className="text-teal-100/90 text-xs mb-4 leading-relaxed">
                                 Ensure all patients have their BP, Pulse, and Visual Acuity recorded before moving them to the specialist's room.
                             </p>
-                            <div className="space-y-4">
-                                <div className="flex items-center gap-3">
-                                    <div className="w-8 h-8 rounded-lg bg-white/20 flex items-center justify-center font-bold">1</div>
-                                    <span className="text-sm font-medium">Capture Body Temperature</span>
+                            <div className="space-y-2.5">
+                                <div className="flex items-start gap-3 p-2.5 rounded-xl bg-white/10 backdrop-blur-xs border border-white/10">
+                                    <div className="w-7 h-7 rounded-lg bg-teal-500/40 text-teal-100 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">1</div>
+                                    <div>
+                                        <div className="text-xs font-semibold text-white">Capture Body Temperature</div>
+                                        <div className="text-[11px] text-teal-100/80">Record core vitals (BP, Temp, Pulse, SpO2)</div>
+                                    </div>
                                 </div>
-                                <div className="flex items-center gap-3">
-                                    <div className="w-8 h-8 rounded-lg bg-white/20 flex items-center justify-center font-bold">2</div>
-                                    <span className="text-sm font-medium">Record Visual Acuity (OD/OS)</span>
+                                <div className="flex items-start gap-3 p-2.5 rounded-xl bg-white/10 backdrop-blur-xs border border-white/10">
+                                    <div className="w-7 h-7 rounded-lg bg-teal-500/40 text-teal-100 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">2</div>
+                                    <div>
+                                        <div className="text-xs font-semibold text-white">Record Visual Acuity (OD/OS)</div>
+                                        <div className="text-[11px] text-teal-100/80">Bilateral Snellen screening & pinhole testing</div>
+                                    </div>
                                 </div>
-                                <div className="flex items-center gap-3">
-                                    <div className="w-8 h-8 rounded-lg bg-white/20 flex items-center justify-center font-bold">3</div>
-                                    <span className="text-sm font-medium">Update Doctor's Room Queue</span>
+                                <div className="flex items-start gap-3 p-2.5 rounded-xl bg-white/10 backdrop-blur-xs border border-white/10">
+                                    <div className="w-7 h-7 rounded-lg bg-teal-500/40 text-teal-100 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">3</div>
+                                    <div>
+                                        <div className="text-xs font-semibold text-white">Update Doctor's Room Queue</div>
+                                        <div className="text-[11px] text-teal-100/80">Advance patient to assigned specialist room</div>
+                                    </div>
                                 </div>
+                            </div>
+                        </div>
+
+                        {/* Clinical Triage Protocol Card */}
+                        <div className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-2xs space-y-3">
+                            <div className="flex items-center gap-2.5">
+                                <div className="w-7 h-7 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center border border-amber-200/60">
+                                    <HeartPulse size={15} />
+                                </div>
+                                <h4 className="font-bold text-xs uppercase tracking-wider text-slate-800">Clinical Triage Protocol</h4>
+                            </div>
+                            <p className="text-xs text-slate-500 leading-relaxed">
+                                Prioritize emergency cases: sudden vision loss, severe ocular trauma, chemical injury, or acute spike IOP directly to emergency consultation.
+                            </p>
+                            <div className="pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                                <span className="flex items-center gap-1.5 font-medium text-teal-700">
+                                    <CheckCircle size={13} className="text-teal-600" /> DGHS & ISO Compliant
+                                </span>
+                                <span className="font-mono text-[11px] text-slate-400">v2.4</span>
                             </div>
                         </div>
                     </div>
