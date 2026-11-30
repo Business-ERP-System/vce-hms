@@ -437,12 +437,12 @@ const EMR = () => {
                             <div className="overflow-x-auto">
                                 <table className="w-full text-sm text-left border-collapse">
                                     <thead>
-                                        <tr className="bg-slate-50/50 border-b border-slate-100 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-                                            <th className="px-5 py-3 whitespace-nowrap font-bold" style={{ fontWeight: 700 }}>UHID</th>
-                                            <th className="px-5 py-3 font-bold" style={{ fontWeight: 700 }}>Patient Details</th>
-                                            <th className="px-5 py-3 whitespace-nowrap font-bold" style={{ fontWeight: 700 }}>Wait Time</th>
-                                            <th className="px-5 py-3 whitespace-nowrap font-bold" style={{ fontWeight: 700 }}>Stage</th>
-                                            <th className="px-5 py-3 text-right whitespace-nowrap font-bold" style={{ fontWeight: 700 }}>Action</th>
+                                        <tr className="bg-slate-50/50 border-b border-slate-100 text-[11px] font-bold text-black uppercase tracking-wider">
+                                            <th className="px-5 py-3 whitespace-nowrap font-bold text-black" style={{ fontWeight: 700, color: '#000000' }}>UHID</th>
+                                            <th className="px-5 py-3 font-bold text-black" style={{ fontWeight: 700, color: '#000000' }}>Patient Details</th>
+                                            <th className="px-5 py-3 whitespace-nowrap font-bold text-black" style={{ fontWeight: 700, color: '#000000' }}>Wait Time</th>
+                                            <th className="px-5 py-3 whitespace-nowrap font-bold text-black" style={{ fontWeight: 700, color: '#000000' }}>Stage</th>
+                                            <th className="px-5 py-3 text-right whitespace-nowrap font-bold text-black" style={{ fontWeight: 700, color: '#000000' }}>Action</th>
                                         </tr>
                                     </thead>
                                     <tbody className="divide-y divide-slate-100">
