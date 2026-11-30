@@ -369,7 +369,7 @@ const EMR = () => {
     };
 
     if (!patient) {
-        const clinicalQueue = patients.filter(p => 
+        const clinicalQueue = patients.filter(p =>
             p.status === 'OPD' && (
                 p.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
                 p.id.toLowerCase().includes(searchTerm.toLowerCase())
@@ -438,11 +438,11 @@ const EMR = () => {
                                 <table className="w-full text-sm text-left border-collapse">
                                     <thead>
                                         <tr className="bg-slate-50/50 border-b border-slate-100 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-                                            <th className="px-5 py-3 whitespace-nowrap">UHID</th>
-                                            <th className="px-5 py-3">Patient Details</th>
-                                            <th className="px-5 py-3 whitespace-nowrap">Wait Time</th>
-                                            <th className="px-5 py-3 whitespace-nowrap">Stage</th>
-                                            <th className="px-5 py-3 text-right whitespace-nowrap">Action</th>
+                                            <th className="px-5 py-3 whitespace-nowrap font-bold" style={{ fontWeight: 700 }}>UHID</th>
+                                            <th className="px-5 py-3 font-bold" style={{ fontWeight: 700 }}>Patient Details</th>
+                                            <th className="px-5 py-3 whitespace-nowrap font-bold" style={{ fontWeight: 700 }}>Wait Time</th>
+                                            <th className="px-5 py-3 whitespace-nowrap font-bold" style={{ fontWeight: 700 }}>Stage</th>
+                                            <th className="px-5 py-3 text-right whitespace-nowrap font-bold" style={{ fontWeight: 700 }}>Action</th>
                                         </tr>
                                     </thead>
                                     <tbody className="divide-y divide-slate-100">
@@ -471,11 +471,10 @@ const EMR = () => {
                                                     </div>
                                                 </td>
                                                 <td className="px-5 py-3.5 whitespace-nowrap">
-                                                    <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider whitespace-nowrap border ${
-                                                        idx % 3 === 0 
-                                                            ? 'bg-amber-50 text-amber-700 border-amber-200/70' 
+                                                    <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider whitespace-nowrap border ${idx % 3 === 0
+                                                            ? 'bg-amber-50 text-amber-700 border-amber-200/70'
                                                             : 'bg-sky-50 text-sky-700 border-sky-200/70'
-                                                    }`}>
+                                                        }`}>
                                                         <span className={`w-1.5 h-1.5 rounded-full ${idx % 3 === 0 ? 'bg-amber-500' : 'bg-sky-500'}`}></span>
                                                         {idx % 3 === 0 ? 'Triage Pending' : 'Wait for Doctor'}
                                                     </span>
@@ -1137,11 +1136,10 @@ const EMR = () => {
                                             key={clinic.name}
                                             type="button"
                                             onClick={() => setSelectedClinic(clinic.name)}
-                                            className={`w-full p-4 rounded-2xl border text-left flex items-center justify-between transition-all ${
-                                                isSelected
+                                            className={`w-full p-4 rounded-2xl border text-left flex items-center justify-between transition-all ${isSelected
                                                     ? 'border-purple-600 bg-purple-50 ring-2 ring-purple-500/20 shadow-sm'
                                                     : 'border-slate-200 hover:border-purple-300 hover:bg-slate-50'
-                                            }`}
+                                                }`}
                                         >
                                             <div>
                                                 <div className="font-bold text-slate-900 text-sm flex items-center gap-2">
@@ -1222,11 +1220,10 @@ const EMR = () => {
                                     return (
                                         <label
                                             key={svc.name}
-                                            className={`p-3 rounded-xl border flex items-start gap-3 cursor-pointer transition-all ${
-                                                isChecked
+                                            className={`p-3 rounded-xl border flex items-start gap-3 cursor-pointer transition-all ${isChecked
                                                     ? 'border-amber-500 bg-amber-50/50 ring-1 ring-amber-400'
                                                     : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50'
-                                            }`}
+                                                }`}
                                         >
                                             <input
                                                 type="checkbox"
