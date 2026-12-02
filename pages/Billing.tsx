@@ -209,6 +209,7 @@ const Billing = () => {
 
         const invoiceData: Invoice = {
             id: invoiceId,
+            branchId: selectedPatient.branchId || 'BR001',
             patientId: selectedPatient.id, patientName: selectedPatient.name, patientContact: selectedPatient.contact,
             date: new Date().toISOString().split('T')[0], department: selectedDept as any, items: billItems,
             subtotal, tax, discount, totalAmount: total, currency,

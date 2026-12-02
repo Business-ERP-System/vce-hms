@@ -315,24 +315,24 @@ const Dashboard: React.FC = () => {
           </div>
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-lg sm:text-xl font-black text-slate-900 tracking-tight flex items-center gap-2">
+              <h1 className="text-xl sm:text-[22px] font-black text-slate-900 tracking-tight flex items-center gap-2">
                 Dashboard
               </h1>
-              <span className="text-[11px] font-black uppercase tracking-wider text-teal-800 bg-teal-50 px-2 py-0.5 rounded-md border border-teal-200/80">
+              <span className="text-[13px] font-black uppercase tracking-wider text-teal-800 bg-teal-50 px-2 py-0.5 rounded-md border border-teal-200/80">
                 VCE-HMS Enterprise
               </span>
-              <div className="flex items-center gap-1.5 px-2 py-0.5 bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-full text-[10px] font-bold">
+              <div className="flex items-center gap-1.5 px-2 py-0.5 bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-full text-[12px] font-bold">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
                 <span>● Live System</span>
               </div>
             </div>
-            <div className="text-[11px] font-medium text-slate-500 mt-0.5 flex flex-wrap items-center gap-1.5">
+            <div className="text-[13px] font-medium text-slate-500 mt-0.5 flex flex-wrap items-center gap-1.5">
               <span className="font-semibold text-slate-800">{currentUser?.name || 'Dr. Shafiqul Alam'}</span>
               <span className="text-slate-400">({role || 'SuperAdmin'})</span>
               <span className="text-slate-300">•</span>
               <span>{new Date().toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })}</span>
               <span className="text-slate-300">•</span>
-              <span className="font-mono text-teal-800 font-bold bg-teal-50/70 border border-teal-100 px-1.5 py-0.2 rounded text-[10px]">{currentTime} BST</span>
+              <span className="font-mono text-teal-800 font-bold bg-teal-50/70 border border-teal-100 px-1.5 py-0.2 rounded text-[12px]">{currentTime} BST</span>
             </div>
           </div>
         </div>
@@ -341,7 +341,7 @@ const Dashboard: React.FC = () => {
         <div className="flex flex-wrap items-center gap-2 self-stretch xl:self-auto justify-start xl:justify-end">
 
           {/* Timeframe Chips */}
-          <div className="bg-slate-100 p-1 rounded-xl flex items-center border border-slate-200/90 text-xs">
+          <div className="bg-slate-100 p-1 rounded-xl flex items-center border border-slate-200/90 text-sm">
             {[
               { id: 'today', label: 'Today' },
               { id: 'week', label: 'Last 7 Days' },
@@ -356,7 +356,7 @@ const Dashboard: React.FC = () => {
                   if (tf.id === 'custom') setShowCustomPicker(true);
                   else setShowCustomPicker(false);
                 }}
-                className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${timeframe === tf.id
+                className={`px-2.5 py-1 rounded-lg text-sm font-bold transition-all cursor-pointer ${timeframe === tf.id
                   ? 'bg-white text-teal-800 shadow-xs font-black'
                   : 'text-slate-600 hover:text-slate-900'
                   }`}
@@ -368,19 +368,19 @@ const Dashboard: React.FC = () => {
 
           {/* Custom Date Range Popover */}
           {showCustomPicker && (
-            <div className="flex items-center gap-1.5 bg-white border border-teal-300 p-1.5 rounded-xl shadow-md text-xs animate-in fade-in duration-150">
+            <div className="flex items-center gap-1.5 bg-white border border-teal-300 p-1.5 rounded-xl shadow-md text-sm animate-in fade-in duration-150">
               <input
                 type="date"
                 value={customStartDate}
                 onChange={(e) => setCustomStartDate(e.target.value)}
-                className="px-2 py-1 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold text-slate-800 outline-none"
+                className="px-2 py-1 bg-slate-50 border border-slate-200 rounded-lg text-sm font-bold text-slate-800 outline-none"
               />
               <span className="text-slate-400 font-bold">to</span>
               <input
                 type="date"
                 value={customEndDate}
                 onChange={(e) => setCustomEndDate(e.target.value)}
-                className="px-2 py-1 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold text-slate-800 outline-none"
+                className="px-2 py-1 bg-slate-50 border border-slate-200 rounded-lg text-sm font-bold text-slate-800 outline-none"
               />
               <button
                 onClick={() => setShowCustomPicker(false)}
@@ -394,7 +394,7 @@ const Dashboard: React.FC = () => {
           {/* Quick Actions */}
           <button
             onClick={() => window.print()}
-            className="h-8 px-2.5 bg-white border border-slate-200/90 text-slate-700 hover:text-slate-900 hover:bg-slate-50 rounded-xl text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer"
+            className="h-8 px-2.5 bg-white border border-slate-200/90 text-slate-700 hover:text-slate-900 hover:bg-slate-50 rounded-xl text-sm font-bold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer"
             title="Print Brief Report"
           >
             <Printer size={14} className="text-slate-500" />
@@ -404,7 +404,7 @@ const Dashboard: React.FC = () => {
           <button
             onClick={refreshInsights}
             disabled={loadingInsight}
-            className="h-8 px-2.5 bg-white border border-slate-200/90 text-slate-700 hover:text-teal-700 hover:bg-teal-50/50 rounded-xl text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+            className="h-8 px-2.5 bg-white border border-slate-200/90 text-slate-700 hover:text-teal-700 hover:bg-teal-50/50 rounded-xl text-sm font-bold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
             title="Sync Data & Refresh AI Directives"
           >
             <RefreshCw size={14} className={loadingInsight ? 'animate-spin text-teal-600' : 'text-slate-500'} />
@@ -413,7 +413,7 @@ const Dashboard: React.FC = () => {
 
           <button
             onClick={() => setShowCustomizerModal(true)}
-            className="h-8 px-2.5 bg-white border border-slate-200/90 text-slate-700 hover:text-teal-700 hover:bg-teal-50/50 rounded-xl text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer"
+            className="h-8 px-2.5 bg-white border border-slate-200/90 text-slate-700 hover:text-teal-700 hover:bg-teal-50/50 rounded-xl text-sm font-bold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer"
             title="Customize Dashboard Layout & Widgets"
           >
             <SlidersHorizontal size={14} className="text-slate-500" />
@@ -422,7 +422,7 @@ const Dashboard: React.FC = () => {
 
           <button
             onClick={() => navigate('/registration')}
-            className="h-8 px-3 bg-teal-700 hover:bg-teal-800 text-white rounded-xl text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer active:scale-95 shrink-0"
+            className="h-8 px-3 bg-teal-700 hover:bg-teal-800 text-white rounded-xl text-sm font-bold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer active:scale-95 shrink-0"
           >
             <Users size={14} />
             <span>+ Add Patient</span>
@@ -448,7 +448,7 @@ const Dashboard: React.FC = () => {
             <button
               key={hub.id}
               onClick={() => setActiveHub(hub.id as any)}
-              className={`flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${isActive
+              className={`flex items-center gap-2 px-3 py-1.5 rounded-xl text-sm font-bold transition-all cursor-pointer ${isActive
                 ? 'bg-gradient-to-r from-teal-700 to-teal-800 text-white shadow-xs font-black ring-1 ring-teal-700'
                 : 'bg-white text-slate-700 border border-slate-200/80 hover:bg-teal-50/60 hover:text-teal-800 hover:border-teal-300'
                 }`}
@@ -456,7 +456,7 @@ const Dashboard: React.FC = () => {
               <Icon size={14} className={isActive ? 'text-teal-200' : 'text-slate-500'} />
               <span>{hub.label}</span>
               {hub.count !== null && (
-                <span className={`px-1.5 py-0.2 rounded-full text-[10px] font-black ${isActive ? 'bg-white/25 text-white' : 'bg-slate-100 text-slate-700'
+                <span className={`px-1.5 py-0.2 rounded-full text-[12px] font-black ${isActive ? 'bg-white/25 text-white' : 'bg-slate-100 text-slate-700'
                   }`}>
                   {hub.count}
                 </span>
@@ -478,21 +478,21 @@ const Dashboard: React.FC = () => {
             className="bg-white border border-slate-200/90 rounded-2xl p-3.5 hover:shadow-md hover:border-indigo-300 transition-all cursor-pointer group flex flex-col justify-between"
           >
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-black text-slate-400 uppercase tracking-wider">Total Patients</span>
+              <span className="text-[12px] font-black text-slate-400 uppercase tracking-wider">Total Patients</span>
               <div className="w-7 h-7 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition-all">
                 <Users size={14} />
               </div>
             </div>
             <div className="my-1.5">
               <div className="flex items-baseline gap-1.5">
-                <span className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">{totalPatients}</span>
-                <span className="text-[10px] font-black text-emerald-600 bg-emerald-50 px-1 py-0.2 rounded flex items-center gap-0.5">
+                <span className="text-[22px] sm:text-[26px] font-black text-slate-900 tracking-tight">{totalPatients}</span>
+                <span className="text-[12px] font-black text-emerald-600 bg-emerald-50 px-1 py-0.2 rounded flex items-center gap-0.5">
                   <TrendingUp size={10} /> +12.4%
                 </span>
               </div>
-              <p className="text-[10px] text-slate-500 font-medium">Hospital Registry</p>
+              <p className="text-[12px] text-slate-500 font-medium">Hospital Registry</p>
             </div>
-            <div className="flex items-center justify-between pt-1.5 border-t border-slate-100 text-[10px] font-bold">
+            <div className="flex items-center justify-between pt-1.5 border-t border-slate-100 text-[12px] font-bold">
               <span className="text-indigo-600">OPD: {opdCount}</span>
               <span className="text-emerald-600">IPD: {ipdCount}</span>
               <span className="text-slate-400">D/C: {dischargedCount}</span>
@@ -505,19 +505,19 @@ const Dashboard: React.FC = () => {
             className="bg-white border border-slate-200/90 rounded-2xl p-3.5 hover:shadow-md hover:border-emerald-300 transition-all cursor-pointer group flex flex-col justify-between"
           >
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-black text-slate-400 uppercase tracking-wider">Gross Revenue</span>
+              <span className="text-[12px] font-black text-slate-400 uppercase tracking-wider">Gross Revenue</span>
               <div className="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition-all">
                 <Wallet size={14} />
               </div>
             </div>
             <div className="my-1.5">
               <div className="flex items-baseline gap-1.5">
-                <span className="text-lg sm:text-xl font-black text-slate-900 tracking-tight">{formatCurrency(totalIncome)}</span>
+                <span className="text-xl sm:text-[22px] font-black text-slate-900 tracking-tight">{formatCurrency(totalIncome)}</span>
               </div>
-              <p className="text-[10px] text-slate-500 font-medium">Margin: <strong className="text-emerald-700">{netMargin}%</strong></p>
+              <p className="text-[12px] text-slate-500 font-medium">Margin: <strong className="text-emerald-700">{netMargin}%</strong></p>
             </div>
             <div className="pt-1.5 border-t border-slate-100">
-              <div className="flex justify-between text-[10px] font-bold text-slate-500 mb-0.5">
+              <div className="flex justify-between text-[12px] font-bold text-slate-500 mb-0.5">
                 <span>Target</span>
                 <span className="text-emerald-600 font-black">88.5%</span>
               </div>
@@ -533,19 +533,19 @@ const Dashboard: React.FC = () => {
             className="bg-white border border-slate-200/90 rounded-2xl p-3.5 hover:shadow-md hover:border-rose-300 transition-all cursor-pointer group flex flex-col justify-between"
           >
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-black text-slate-400 uppercase tracking-wider">Bed Occupancy</span>
+              <span className="text-[12px] font-black text-slate-400 uppercase tracking-wider">Bed Occupancy</span>
               <div className="w-7 h-7 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center group-hover:bg-rose-600 group-hover:text-white transition-all">
                 <BedDouble size={14} />
               </div>
             </div>
             <div className="my-1.5">
               <div className="flex items-baseline gap-1.5">
-                <span className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">{activeAdmissions} / {totalBeds}</span>
+                <span className="text-[22px] sm:text-[26px] font-black text-slate-900 tracking-tight">{activeAdmissions} / {totalBeds}</span>
               </div>
-              <p className="text-[10px] text-slate-500 font-medium">{bedOccupancyRate}% Occupancy Rate</p>
+              <p className="text-[12px] text-slate-500 font-medium">{bedOccupancyRate}% Occupancy Rate</p>
             </div>
             <div className="pt-1.5 border-t border-slate-100">
-              <div className="flex justify-between text-[10px] font-bold text-slate-500 mb-0.5">
+              <div className="flex justify-between text-[12px] font-bold text-slate-500 mb-0.5">
                 <span>Utilization</span>
                 <span className="text-rose-600 font-black">{bedOccupancyRate < 75 ? 'Optimal' : 'High Load'}</span>
               </div>
@@ -564,21 +564,21 @@ const Dashboard: React.FC = () => {
             className="bg-white border border-slate-200/90 rounded-2xl p-3.5 hover:shadow-md hover:border-amber-300 transition-all cursor-pointer group flex flex-col justify-between"
           >
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-black text-slate-400 uppercase tracking-wider">Surgeries</span>
+              <span className="text-[12px] font-black text-slate-400 uppercase tracking-wider">Surgeries</span>
               <div className="w-7 h-7 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center group-hover:bg-amber-600 group-hover:text-white transition-all">
                 <Scissors size={14} />
               </div>
             </div>
             <div className="my-1.5">
               <div className="flex items-baseline gap-1.5">
-                <span className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">{totalSurgeriesCount}</span>
-                <span className="text-[10px] font-bold text-amber-700 bg-amber-50 px-1 py-0.2 rounded">
+                <span className="text-[22px] sm:text-[26px] font-black text-slate-900 tracking-tight">{totalSurgeriesCount}</span>
+                <span className="text-[12px] font-bold text-amber-700 bg-amber-50 px-1 py-0.2 rounded">
                   Today
                 </span>
               </div>
-              <p className="text-[10px] text-slate-500 font-medium">Phaco IOL & Retina</p>
+              <p className="text-[12px] text-slate-500 font-medium">Phaco IOL & Retina</p>
             </div>
-            <div className="flex items-center justify-between pt-1.5 border-t border-slate-100 text-[10px] font-bold">
+            <div className="flex items-center justify-between pt-1.5 border-t border-slate-100 text-[12px] font-bold">
               <span className="text-slate-600">OT Suite 1: Ready</span>
               <span className="text-teal-700 flex items-center gap-0.5">Details <ArrowRight size={10} /></span>
             </div>
@@ -590,16 +590,16 @@ const Dashboard: React.FC = () => {
             className="bg-white border border-slate-200/90 rounded-2xl p-3.5 hover:shadow-md hover:border-cyan-300 transition-all cursor-pointer group flex flex-col justify-between"
           >
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-black text-slate-400 uppercase tracking-wider">Inventory</span>
+              <span className="text-[12px] font-black text-slate-400 uppercase tracking-wider">Inventory</span>
               <div className="w-7 h-7 rounded-lg bg-cyan-50 text-cyan-600 flex items-center justify-center group-hover:bg-cyan-600 group-hover:text-white transition-all">
                 <Package size={14} />
               </div>
             </div>
             <div className="my-1.5">
               <div className="flex items-baseline gap-1.5">
-                <span className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">{inventoryCount} SKUs</span>
+                <span className="text-[22px] sm:text-[26px] font-black text-slate-900 tracking-tight">{inventoryCount} SKUs</span>
               </div>
-              <p className="text-[10px] text-slate-500 font-medium">
+              <p className="text-[12px] text-slate-500 font-medium">
                 {lowStockCount > 0 ? (
                   <span className="text-rose-600 font-bold">{lowStockCount} near reorder</span>
                 ) : (
@@ -607,7 +607,7 @@ const Dashboard: React.FC = () => {
                 )}
               </p>
             </div>
-            <div className="flex items-center justify-between pt-1.5 border-t border-slate-100 text-[10px] font-bold">
+            <div className="flex items-center justify-between pt-1.5 border-t border-slate-100 text-[12px] font-bold">
               <span className="text-slate-500">ISO Health</span>
               <span className="text-cyan-800">97.8%</span>
             </div>
@@ -619,21 +619,21 @@ const Dashboard: React.FC = () => {
             className="bg-white border border-slate-200/90 rounded-2xl p-3.5 hover:shadow-md hover:border-teal-300 transition-all cursor-pointer group flex flex-col justify-between"
           >
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-black text-slate-400 uppercase tracking-wider">Eye Camps</span>
+              <span className="text-[12px] font-black text-slate-400 uppercase tracking-wider">Eye Camps</span>
               <div className="w-7 h-7 rounded-lg bg-teal-50 text-teal-700 flex items-center justify-center group-hover:bg-teal-700 group-hover:text-white transition-all">
                 <Tent size={14} />
               </div>
             </div>
             <div className="my-1.5">
               <div className="flex items-baseline gap-1.5">
-                <span className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">{totalCamps}</span>
-                <span className="text-[10px] font-bold text-teal-800 bg-teal-50 px-1 py-0.2 rounded">
+                <span className="text-[22px] sm:text-[26px] font-black text-slate-900 tracking-tight">{totalCamps}</span>
+                <span className="text-[12px] font-bold text-teal-800 bg-teal-50 px-1 py-0.2 rounded">
                   {ongoingCamps > 0 ? `${ongoingCamps} Active` : 'Scheduled'}
                 </span>
               </div>
-              <p className="text-[10px] text-slate-500 font-medium">Outreach Drives</p>
+              <p className="text-[12px] text-slate-500 font-medium">Outreach Drives</p>
             </div>
-            <div className="flex items-center justify-between pt-1.5 border-t border-slate-100 text-[10px] font-bold">
+            <div className="flex items-center justify-between pt-1.5 border-t border-slate-100 text-[12px] font-bold">
               <span className="text-slate-600">Screened: {patientsScreened}</span>
               <span className="text-teal-700 flex items-center gap-0.5">View <ArrowRight size={10} /></span>
             </div>
@@ -657,10 +657,10 @@ const Dashboard: React.FC = () => {
                     <Workflow size={15} />
                   </div>
                   <div>
-                    <h3 className="text-xs font-black text-slate-900 uppercase tracking-wider">
+                    <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider">
                       Clinical Operations
                     </h3>
-                    <p className="text-[11px] text-slate-500 font-medium">
+                    <p className="text-[13px] text-slate-500 font-medium">
                       Ophthalmic clinical throughput from registration to completed visits
                     </p>
                   </div>
@@ -668,7 +668,7 @@ const Dashboard: React.FC = () => {
 
                 <button
                   onClick={() => setActiveHub('clinical')}
-                  className="text-xs font-bold text-teal-700 hover:text-teal-900 flex items-center gap-1 cursor-pointer"
+                  className="text-sm font-bold text-teal-700 hover:text-teal-900 flex items-center gap-1 cursor-pointer"
                 >
                   <span>Detailed Queue & Room Availability</span>
                   <ArrowRight size={13} />
@@ -684,15 +684,15 @@ const Dashboard: React.FC = () => {
                     className="p-2.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white hover:border-teal-400 hover:shadow-xs transition-all cursor-pointer flex flex-col justify-between"
                   >
                     <div>
-                      <span className="text-[10px] font-black text-slate-600 uppercase tracking-tight block truncate">
+                      <span className="text-[12px] font-black text-slate-600 uppercase tracking-tight block truncate">
                         {st.name}
                       </span>
                       <div className="flex items-baseline justify-between mt-1.5">
-                        <span className="text-base font-black text-slate-900">{st.count}</span>
-                        <span className="text-[10px] font-mono text-slate-500 font-bold">~{st.avg}</span>
+                        <span className="text-lg font-black text-slate-900">{st.count}</span>
+                        <span className="text-[12px] font-mono text-slate-500 font-bold">~{st.avg}</span>
                       </div>
                     </div>
-                    <div className="mt-2 pt-1.5 border-t border-slate-200/80 flex items-center justify-between text-[10px]">
+                    <div className="mt-2 pt-1.5 border-t border-slate-200/80 flex items-center justify-between text-[12px]">
                       <span className="font-bold text-amber-600">Wait: {st.wait}</span>
                       <span className="font-bold text-emerald-600">Done: {st.done}</span>
                     </div>
@@ -713,10 +713,10 @@ const Dashboard: React.FC = () => {
                     <Tent size={15} />
                   </div>
                   <div>
-                    <h3 className="text-xs font-black text-slate-900 uppercase tracking-wider">
+                    <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider">
                       Eye Camps & Outreach
                     </h3>
-                    <p className="text-[11px] text-slate-500 font-medium">
+                    <p className="text-[13px] text-slate-500 font-medium">
                       Rural vision screening, community camps, hospital referrals & surgeries
                     </p>
                   </div>
@@ -725,13 +725,13 @@ const Dashboard: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => navigate('/campaigns')}
-                    className="px-2.5 py-1 bg-teal-50 border border-teal-200 text-teal-800 rounded-lg text-xs font-bold hover:bg-teal-100 transition-colors cursor-pointer"
+                    className="px-2.5 py-1 bg-teal-50 border border-teal-200 text-teal-800 rounded-lg text-sm font-bold hover:bg-teal-100 transition-colors cursor-pointer"
                   >
                     Manage Camps
                   </button>
                   <button
                     onClick={() => setActiveHub('camps')}
-                    className="text-xs font-bold text-teal-700 hover:text-teal-900 flex items-center gap-1 cursor-pointer"
+                    className="text-sm font-bold text-teal-700 hover:text-teal-900 flex items-center gap-1 cursor-pointer"
                   >
                     <span>Full Outreach Hub</span>
                     <ArrowRight size={13} />
@@ -752,11 +752,11 @@ const Dashboard: React.FC = () => {
                   { label: 'Camp Surgeries', value: campSurgeries, sub: 'IOL Procedures' },
                 ].map((item, idx) => (
                   <div key={idx} className="p-2.5 bg-slate-50 border border-slate-200/90 rounded-xl text-center">
-                    <span className="text-[10px] font-black text-slate-500 uppercase tracking-tight block truncate">
+                    <span className="text-[12px] font-black text-slate-500 uppercase tracking-tight block truncate">
                       {item.label}
                     </span>
-                    <p className="text-base font-black text-slate-900 my-0.5">{item.value}</p>
-                    <span className="text-[9px] font-bold text-teal-700 block truncate">{item.sub}</span>
+                    <p className="text-lg font-black text-slate-900 my-0.5">{item.value}</p>
+                    <span className="text-[11px] font-bold text-teal-700 block truncate">{item.sub}</span>
                   </div>
                 ))}
               </div>
@@ -764,14 +764,14 @@ const Dashboard: React.FC = () => {
               {/* Upcoming & Recent Camps Table */}
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <h4 className="text-[11px] font-black uppercase tracking-wider text-slate-700">Upcoming & Recent Camps</h4>
-                  <span className="text-[10px] text-slate-400 font-medium">Actual Camp Records</span>
+                  <h4 className="text-[13px] font-black uppercase tracking-wider text-slate-700">Upcoming & Recent Camps</h4>
+                  <span className="text-[12px] text-slate-400 font-medium">Actual Camp Records</span>
                 </div>
 
                 <div className="overflow-x-auto">
-                  <table className="w-full text-left text-xs">
+                  <table className="w-full text-left text-sm">
                     <thead>
-                      <tr className="border-b border-slate-100 text-[10px] font-black uppercase text-slate-400 tracking-wider">
+                      <tr className="border-b border-slate-100 text-[12px] font-black uppercase text-slate-400 tracking-wider">
                         <th className="pb-2">Camp Name</th>
                         <th className="pb-2">Date</th>
                         <th className="pb-2">Location</th>
@@ -793,21 +793,21 @@ const Dashboard: React.FC = () => {
                                 <span>{camp.name}</span>
                               </div>
                             </td>
-                            <td className="py-2.5 font-mono text-slate-600 text-[11px]">
+                            <td className="py-2.5 font-mono text-slate-600 text-[13px]">
                               {camp.date}
                             </td>
-                            <td className="py-2.5 text-slate-600 text-[11px]">
+                            <td className="py-2.5 text-slate-600 text-[13px]">
                               <div className="flex items-center gap-1">
                                 <MapPin size={11} className="text-slate-400 shrink-0" />
                                 <span>{camp.location}</span>
                               </div>
                             </td>
-                            <td className="py-2.5 text-slate-800 font-bold text-[11px]">
+                            <td className="py-2.5 text-slate-800 font-bold text-[13px]">
                               <span>{camp.screenedPatients || 0}</span>
                               <span className="text-slate-400 font-normal"> / {camp.targetPatients} target</span>
                             </td>
                             <td className="py-2.5">
-                              <span className={`px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${camp.status === 'Active'
+                              <span className={`px-2 py-0.5 rounded-full text-[12px] font-black uppercase tracking-wider ${camp.status === 'Active'
                                 ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                                 : camp.status === 'Completed'
                                   ? 'bg-blue-50 text-blue-700 border border-blue-200'
@@ -843,18 +843,18 @@ const Dashboard: React.FC = () => {
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-3">
                   <div>
                     <div className="flex items-center gap-2">
-                      <h3 className="text-xs font-black text-slate-900 uppercase tracking-wider">Financial Overview</h3>
-                      <span className="text-[10px] font-black bg-teal-50 text-teal-800 px-2 py-0.5 rounded-md border border-teal-200">
+                      <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider">Financial Overview</h3>
+                      <span className="text-[12px] font-black bg-teal-50 text-teal-800 px-2 py-0.5 rounded-md border border-teal-200">
                         Revenue Performance (৳)
                       </span>
                     </div>
-                    <p className="text-[11px] text-slate-500 font-medium">
+                    <p className="text-[13px] text-slate-500 font-medium">
                       Consultation receipts, optical & surgical procedure billing
                     </p>
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <div className="flex items-center bg-slate-100 p-0.5 rounded-lg text-xs font-bold border border-slate-200">
+                    <div className="flex items-center bg-slate-100 p-0.5 rounded-lg text-sm font-bold border border-slate-200">
                       <button
                         onClick={() => setRevenueMetric('revenue')}
                         className={`px-2.5 py-1 rounded-md transition-all cursor-pointer ${revenueMetric === 'revenue' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500'
@@ -960,16 +960,16 @@ const Dashboard: React.FC = () => {
                 {/* Chart Footer Quick Stats */}
                 <div className="grid grid-cols-3 gap-2 pt-3 border-t border-slate-100 mt-1">
                   <div className="text-center">
-                    <p className="text-[10px] font-bold text-slate-400 uppercase">Avg Daily Collections</p>
-                    <p className="text-xs font-black text-slate-800">{formatCurrency(Math.round(totalIncome / 7))}</p>
+                    <p className="text-[12px] font-bold text-slate-400 uppercase">Avg Daily Collections</p>
+                    <p className="text-sm font-black text-slate-800">{formatCurrency(Math.round(totalIncome / 7))}</p>
                   </div>
                   <div className="text-center border-x border-slate-100">
-                    <p className="text-[10px] font-bold text-slate-400 uppercase">Operating Margin</p>
-                    <p className="text-xs font-black text-emerald-600">{netMargin}%</p>
+                    <p className="text-[12px] font-bold text-slate-400 uppercase">Operating Margin</p>
+                    <p className="text-sm font-black text-emerald-600">{netMargin}%</p>
                   </div>
                   <div className="text-center">
-                    <p className="text-[10px] font-bold text-slate-400 uppercase">Fiscal Standing</p>
-                    <p className="text-xs font-black text-teal-800">AAA Health</p>
+                    <p className="text-[12px] font-bold text-slate-400 uppercase">Fiscal Standing</p>
+                    <p className="text-sm font-black text-teal-800">AAA Health</p>
                   </div>
                 </div>
 
@@ -983,8 +983,8 @@ const Dashboard: React.FC = () => {
                 <div>
                   <div className="flex justify-between items-start mb-1">
                     <div>
-                      <h3 className="text-xs font-black text-slate-900 uppercase tracking-wider">Clinical Specialty Mix</h3>
-                      <p className="text-[11px] text-slate-500 font-medium">Department-Wise Patients</p>
+                      <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider">Clinical Specialty Mix</h3>
+                      <p className="text-[13px] text-slate-500 font-medium">Department-Wise Patients</p>
                     </div>
                     <div className="p-1.5 bg-indigo-50 text-indigo-600 rounded-lg">
                       <Eye size={15} />
@@ -1024,8 +1024,8 @@ const Dashboard: React.FC = () => {
 
                     {/* Center Text */}
                     <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                      <span className="text-lg font-black text-slate-900 leading-none">{totalPatients}</span>
-                      <span className="text-[9px] font-black uppercase text-slate-400 tracking-wider">Patients</span>
+                      <span className="text-xl font-black text-slate-900 leading-none">{totalPatients}</span>
+                      <span className="text-[11px] font-black uppercase text-slate-400 tracking-wider">Patients</span>
                     </div>
                   </div>
                 </div>
@@ -1038,15 +1038,15 @@ const Dashboard: React.FC = () => {
                       <div
                         key={idx}
                         onClick={() => navigate('/opd')}
-                        className="flex items-center justify-between p-1 rounded-lg hover:bg-slate-50 transition-colors cursor-pointer text-xs"
+                        className="flex items-center justify-between p-1 rounded-lg hover:bg-slate-50 transition-colors cursor-pointer text-sm"
                       >
                         <div className="flex items-center gap-1.5 min-w-0">
                           <div className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: PIE_COLORS[idx % PIE_COLORS.length] }}></div>
-                          <span className="font-bold text-slate-700 truncate text-[11px]">{item.name}</span>
+                          <span className="font-bold text-slate-700 truncate text-[13px]">{item.name}</span>
                         </div>
                         <div className="flex items-center gap-1.5 shrink-0">
-                          <span className="font-mono text-slate-400 text-[10px]">{pct}%</span>
-                          <span className="font-black text-slate-800 bg-slate-100 px-1.5 py-0.2 rounded text-[10px]">{item.value}</span>
+                          <span className="font-mono text-slate-400 text-[12px]">{pct}%</span>
+                          <span className="font-black text-slate-800 bg-slate-100 px-1.5 py-0.2 rounded text-[12px]">{item.value}</span>
                         </div>
                       </div>
                     );
@@ -1068,8 +1068,8 @@ const Dashboard: React.FC = () => {
                 <div>
                   <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-3">
                     <div>
-                      <h3 className="text-xs font-black text-slate-900 uppercase tracking-wider">Live Patient Inflow</h3>
-                      <p className="text-[11px] text-slate-500 font-medium">Recent registrations & triage assignment</p>
+                      <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider">Live Patient Inflow</h3>
+                      <p className="text-[13px] text-slate-500 font-medium">Recent registrations & triage assignment</p>
                     </div>
 
                     {/* Search Filter */}
@@ -1080,16 +1080,16 @@ const Dashboard: React.FC = () => {
                         placeholder="Search patient..."
                         value={patientSearch}
                         onChange={(e) => setPatientSearch(e.target.value)}
-                        className="w-full pl-8 pr-2.5 py-1 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400 focus:outline-none focus:border-teal-500 transition-all font-medium"
+                        className="w-full pl-8 pr-2.5 py-1 text-sm bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400 focus:outline-none focus:border-teal-500 transition-all font-medium"
                       />
                     </div>
                   </div>
 
                   {/* Patient Table */}
                   <div className="overflow-x-auto">
-                    <table className="w-full text-left text-xs">
+                    <table className="w-full text-left text-sm">
                       <thead>
-                        <tr className="border-b border-slate-100 text-[10px] font-black uppercase text-slate-400 tracking-wider">
+                        <tr className="border-b border-slate-100 text-[12px] font-black uppercase text-slate-400 tracking-wider">
                           <th className="pb-2">Patient ID</th>
                           <th className="pb-2">Name & Demographics</th>
                           <th className="pb-2">Diagnosis / Service</th>
@@ -1105,32 +1105,32 @@ const Dashboard: React.FC = () => {
                               onClick={() => navigate('/opd')}
                               className="hover:bg-teal-50/40 transition-colors cursor-pointer group"
                             >
-                              <td className="py-2 font-mono font-bold text-slate-600 text-[11px]">
+                              <td className="py-2 font-mono font-bold text-slate-600 text-[13px]">
                                 {p.id}
                               </td>
                               <td className="py-2">
-                                <p className="font-extrabold text-slate-900 group-hover:text-teal-700 transition-colors text-xs">
+                                <p className="font-extrabold text-slate-900 group-hover:text-teal-700 transition-colors text-sm">
                                   {p.name}
                                 </p>
-                                <span className="text-[10px] text-slate-400 font-medium">
+                                <span className="text-[12px] text-slate-400 font-medium">
                                   {p.age} Yrs • {p.gender}
                                 </span>
                               </td>
                               <td className="py-2">
-                                <span className="px-2 py-0.5 bg-slate-100 text-slate-700 rounded text-[10px] font-semibold">
+                                <span className="px-2 py-0.5 bg-slate-100 text-slate-700 rounded text-[12px] font-semibold">
                                   {p.diagnosis || p.speciality || 'Ophthalmic Exam'}
                                 </span>
                               </td>
                               <td className="py-2">
-                                <p className="font-semibold text-slate-700 text-[11px]">
+                                <p className="font-semibold text-slate-700 text-[13px]">
                                   {p.assignedDoctor || 'Dr. Shafiqul Alam'}
                                 </p>
-                                <span className="text-[10px] text-slate-400 font-mono">
+                                <span className="text-[12px] text-slate-400 font-mono">
                                   Room {p.assignedRoom || '101'}
                                 </span>
                               </td>
                               <td className="py-2">
-                                <span className={`px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${p.status === 'OPD'
+                                <span className={`px-2 py-0.5 rounded-full text-[12px] font-black uppercase tracking-wider ${p.status === 'OPD'
                                   ? 'bg-blue-50 text-blue-700 border border-blue-200'
                                   : p.status === 'IPD'
                                     ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
@@ -1154,13 +1154,13 @@ const Dashboard: React.FC = () => {
                 </div>
 
                 {/* Roster Footer */}
-                <div className="flex items-center justify-between pt-2.5 border-t border-slate-100 mt-2 text-xs">
-                  <span className="text-[10px] text-slate-400 font-medium">
+                <div className="flex items-center justify-between pt-2.5 border-t border-slate-100 mt-2 text-sm">
+                  <span className="text-[12px] text-slate-400 font-medium">
                     Showing recent entries • Total {totalPatients} registrations
                   </span>
                   <button
                     onClick={() => navigate('/patients')}
-                    className="font-bold text-teal-700 hover:text-teal-900 flex items-center gap-1 transition-colors cursor-pointer text-[11px]"
+                    className="font-bold text-teal-700 hover:text-teal-900 flex items-center gap-1 transition-colors cursor-pointer text-[13px]"
                   >
                     View Full Registry <ArrowRight size={11} />
                   </button>
@@ -1183,31 +1183,31 @@ const Dashboard: React.FC = () => {
                         <Sparkles size={14} />
                       </div>
                       <div>
-                        <h4 className="font-extrabold text-xs tracking-tight text-white flex items-center gap-1.5">
+                        <h4 className="font-extrabold text-sm tracking-tight text-white flex items-center gap-1.5">
                           EXECUTIVE INTELLIGENCE
                         </h4>
-                        <p className="text-[9px] text-teal-200/70 font-semibold uppercase tracking-wider">
+                        <p className="text-[11px] text-teal-200/70 font-semibold uppercase tracking-wider">
                           AI Clinical & Operational Digest
                         </p>
                       </div>
                     </div>
 
-                    <span className="px-2 py-0.5 rounded-full text-[9px] font-black bg-teal-400/20 text-teal-300 border border-teal-400/30">
+                    <span className="px-2 py-0.5 rounded-full text-[11px] font-black bg-teal-400/20 text-teal-300 border border-teal-400/30">
                       DGHS & ISO
                     </span>
                   </div>
 
                   {/* Insight Body */}
-                  <div className="space-y-2 text-xs text-slate-300 max-h-[220px] overflow-y-auto">
+                  <div className="space-y-2 text-sm text-slate-300 max-h-[220px] overflow-y-auto">
                     {loadingInsight ? (
                       <div className="py-8 flex flex-col items-center justify-center gap-2 text-slate-400">
                         <RefreshCw size={18} className="animate-spin text-teal-400" />
-                        <span className="text-[11px] font-medium">Synthesizing clinical & supply metrics...</span>
+                        <span className="text-[13px] font-medium">Synthesizing clinical & supply metrics...</span>
                       </div>
                     ) : (
                       insight.split('\n\n').map((para, i) => (
                         <div key={i} className="p-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-teal-400/30 transition-all">
-                          <p className="text-[11px] font-medium text-slate-200 leading-relaxed">
+                          <p className="text-[13px] font-medium text-slate-200 leading-relaxed">
                             {para}
                           </p>
                         </div>
@@ -1219,7 +1219,7 @@ const Dashboard: React.FC = () => {
                 <div className="relative z-10 pt-3 border-t border-white/10 mt-2">
                   <button
                     onClick={() => navigate('/reports')}
-                    className="w-full py-2 bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-400 hover:to-cyan-400 text-slate-950 font-black text-xs uppercase tracking-wider rounded-xl transition-all shadow-md flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="w-full py-2 bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-400 hover:to-cyan-400 text-slate-950 font-black text-sm uppercase tracking-wider rounded-xl transition-all shadow-md flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <span>Audit Reports & Intelligence</span>
                     <ArrowRight size={13} />
@@ -1242,7 +1242,7 @@ const Dashboard: React.FC = () => {
 
           {/* 8 Clinical Stages Summary Bar */}
           <div className="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-xs">
-            <h3 className="text-xs font-black text-slate-900 uppercase tracking-wider mb-2 flex items-center gap-2">
+            <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider mb-2 flex items-center gap-2">
               <Workflow size={15} className="text-teal-700" />
               <span>Real-Time Patient Flow Stages & Queue Volumes</span>
             </h3>
@@ -1250,13 +1250,13 @@ const Dashboard: React.FC = () => {
             <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
               {clinicalStages.map((item, idx) => (
                 <div key={idx} className="p-2.5 bg-slate-50 border border-slate-200/90 rounded-xl text-center">
-                  <span className="text-[10px] font-black text-slate-600 uppercase block truncate">{item.name}</span>
+                  <span className="text-[12px] font-black text-slate-600 uppercase block truncate">{item.name}</span>
                   <div className="my-1 flex items-center justify-center gap-2">
-                    <span className="text-sm font-black text-amber-600">{item.wait} Wait</span>
+                    <span className="text-base font-black text-amber-600">{item.wait} Wait</span>
                     <span className="text-slate-300">•</span>
-                    <span className="text-xs font-bold text-emerald-600">{item.done} Done</span>
+                    <span className="text-sm font-bold text-emerald-600">{item.done} Done</span>
                   </div>
-                  <span className="text-[10px] font-mono text-slate-400">Avg Wait: {item.avg}</span>
+                  <span className="text-[12px] font-mono text-slate-400">Avg Wait: {item.avg}</span>
                 </div>
               ))}
             </div>
@@ -1266,18 +1266,18 @@ const Dashboard: React.FC = () => {
           <div className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-xs">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-3">
               <div>
-                <h3 className="text-xs font-black text-slate-900 uppercase tracking-wider flex items-center gap-2">
+                <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider flex items-center gap-2">
                   <Building2 size={15} className="text-teal-700" />
                   <span>Physical Room Queue & Doctor Availability Roster</span>
                 </h3>
-                <p className="text-[11px] text-slate-500 font-medium">
+                <p className="text-[13px] text-slate-500 font-medium">
                   Real-time status of Consultation, VAT, Refraction, and Investigation suites
                 </p>
               </div>
 
               <button
                 onClick={() => navigate('/room-management')}
-                className="px-3 py-1 bg-teal-50 border border-teal-200 text-teal-800 rounded-lg text-xs font-bold hover:bg-teal-100 transition-colors cursor-pointer"
+                className="px-3 py-1 bg-teal-50 border border-teal-200 text-teal-800 rounded-lg text-sm font-bold hover:bg-teal-100 transition-colors cursor-pointer"
               >
                 Room Master Config
               </button>
@@ -1291,13 +1291,13 @@ const Dashboard: React.FC = () => {
                 >
                   <div className="flex items-start justify-between">
                     <div>
-                      <span className="text-[10px] font-mono font-bold text-teal-800 bg-teal-50 px-1.5 py-0.2 rounded border border-teal-200">
+                      <span className="text-[12px] font-mono font-bold text-teal-800 bg-teal-50 px-1.5 py-0.2 rounded border border-teal-200">
                         Room {r.room}
                       </span>
-                      <h4 className="text-xs font-black text-slate-900 mt-1 truncate max-w-[170px]">{r.name}</h4>
-                      <p className="text-[10px] text-slate-500 font-medium mt-0.5 truncate">{r.doctor}</p>
+                      <h4 className="text-sm font-black text-slate-900 mt-1 truncate max-w-[170px]">{r.name}</h4>
+                      <p className="text-[12px] text-slate-500 font-medium mt-0.5 truncate">{r.doctor}</p>
                     </div>
-                    <span className={`px-2 py-0.5 rounded text-[10px] font-black uppercase ${r.status === 'In Consultation' ? 'bg-amber-50 text-amber-700 border border-amber-200' :
+                    <span className={`px-2 py-0.5 rounded text-[12px] font-black uppercase ${r.status === 'In Consultation' ? 'bg-amber-50 text-amber-700 border border-amber-200' :
                       r.status === 'Available' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' :
                         'bg-slate-100 text-slate-700 border border-slate-200'
                       }`}>
@@ -1305,9 +1305,9 @@ const Dashboard: React.FC = () => {
                     </span>
                   </div>
 
-                  <div className="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px]">
+                  <div className="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between text-[13px]">
                     <span className="font-bold text-slate-600">Queue: <strong className="text-teal-800">{r.queue} Patients</strong></span>
-                    <span className="text-[10px] font-medium text-slate-400">Cap: {r.capacity}</span>
+                    <span className="text-[12px] font-medium text-slate-400">Cap: {r.capacity}</span>
                   </div>
                 </div>
               ))}
@@ -1328,12 +1328,12 @@ const Dashboard: React.FC = () => {
             <div className="col-span-12 lg:col-span-7 bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-xs">
               <div className="flex items-center justify-between mb-2">
                 <div>
-                  <h3 className="text-xs font-black text-slate-900 uppercase tracking-wider">Diagnostic Laboratory & Ocular Imaging</h3>
-                  <p className="text-[11px] text-slate-500 font-medium">Verified vs Pending Turnaround</p>
+                  <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider">Diagnostic Laboratory & Ocular Imaging</h3>
+                  <p className="text-[13px] text-slate-500 font-medium">Verified vs Pending Turnaround</p>
                 </div>
                 <button
                   onClick={() => navigate('/lab')}
-                  className="text-xs font-bold text-teal-700 hover:text-teal-900 flex items-center gap-1 cursor-pointer"
+                  className="text-sm font-bold text-teal-700 hover:text-teal-900 flex items-center gap-1 cursor-pointer"
                 >
                   Go to Lab <ArrowRight size={12} />
                 </button>
@@ -1364,12 +1364,12 @@ const Dashboard: React.FC = () => {
               <div>
                 <div className="flex items-center justify-between mb-2">
                   <div>
-                    <h3 className="text-xs font-black text-slate-900 uppercase tracking-wider">Critical Ophthalmic Consumables</h3>
-                    <p className="text-[11px] text-slate-500 font-medium">Reorder thresholds & stock health</p>
+                    <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider">Critical Ophthalmic Consumables</h3>
+                    <p className="text-[13px] text-slate-500 font-medium">Reorder thresholds & stock health</p>
                   </div>
                   <button
                     onClick={() => navigate('/pharmacy')}
-                    className="text-xs font-bold text-teal-700 hover:text-teal-900 flex items-center gap-1 cursor-pointer"
+                    className="text-sm font-bold text-teal-700 hover:text-teal-900 flex items-center gap-1 cursor-pointer"
                   >
                     Inventory <ArrowRight size={12} />
                   </button>
@@ -1378,9 +1378,9 @@ const Dashboard: React.FC = () => {
                 <div className="space-y-3 mt-3">
                   {supplyMatrix.map((item, idx) => (
                     <div key={idx} className="space-y-1">
-                      <div className="flex justify-between items-center text-xs">
-                        <span className="font-bold text-slate-700 truncate text-[11px]">{item.name}</span>
-                        <span className={`px-2 py-0.2 rounded text-[10px] font-black uppercase ${item.status === 'Critical' ? 'bg-rose-50 text-rose-700 border border-rose-200' :
+                      <div className="flex justify-between items-center text-sm">
+                        <span className="font-bold text-slate-700 truncate text-[13px]">{item.name}</span>
+                        <span className={`px-2 py-0.2 rounded text-[12px] font-black uppercase ${item.status === 'Critical' ? 'bg-rose-50 text-rose-700 border border-rose-200' :
                           item.status === 'Warning' ? 'bg-amber-50 text-amber-700 border border-amber-200' :
                             'bg-emerald-50 text-emerald-700 border border-emerald-200'
                           }`}>
@@ -1401,9 +1401,9 @@ const Dashboard: React.FC = () => {
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-slate-100 mt-3 flex items-center justify-between text-xs">
-                <span className="text-[11px] text-slate-500">Total Active Pharmacy SKUs: <strong>{inventoryCount}</strong></span>
-                <span className="text-[11px] font-black text-emerald-600">ISO 9001 Compliant</span>
+              <div className="pt-3 border-t border-slate-100 mt-3 flex items-center justify-between text-sm">
+                <span className="text-[13px] text-slate-500">Total Active Pharmacy SKUs: <strong>{inventoryCount}</strong></span>
+                <span className="text-[13px] font-black text-emerald-600">ISO 9001 Compliant</span>
               </div>
             </div>
 
@@ -1420,38 +1420,38 @@ const Dashboard: React.FC = () => {
           {/* Fiscal KPI Summary Bar */}
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-3">
             <div className="p-3 bg-white border border-slate-200/90 rounded-2xl">
-              <span className="text-[10px] font-black text-slate-400 uppercase">Gross Collections</span>
-              <p className="text-lg font-black text-slate-900 mt-0.5">{formatCurrency(totalIncome)}</p>
-              <span className="text-[10px] font-bold text-emerald-600">+14.2% vs target</span>
+              <span className="text-[12px] font-black text-slate-400 uppercase">Gross Collections</span>
+              <p className="text-xl font-black text-slate-900 mt-0.5">{formatCurrency(totalIncome)}</p>
+              <span className="text-[12px] font-bold text-emerald-600">+14.2% vs target</span>
             </div>
             <div className="p-3 bg-white border border-slate-200/90 rounded-2xl">
-              <span className="text-[10px] font-black text-slate-400 uppercase">Operating Expenses</span>
-              <p className="text-lg font-black text-slate-900 mt-0.5">{formatCurrency(totalExpense)}</p>
-              <span className="text-[10px] font-bold text-slate-500">Salaries & Consumables</span>
+              <span className="text-[12px] font-black text-slate-400 uppercase">Operating Expenses</span>
+              <p className="text-xl font-black text-slate-900 mt-0.5">{formatCurrency(totalExpense)}</p>
+              <span className="text-[12px] font-bold text-slate-500">Salaries & Consumables</span>
             </div>
             <div className="p-3 bg-white border border-slate-200/90 rounded-2xl">
-              <span className="text-[10px] font-black text-slate-400 uppercase">Net Profit Margin</span>
-              <p className="text-lg font-black text-emerald-600 mt-0.5">{formatCurrency(totalIncome - totalExpense)}</p>
-              <span className="text-[10px] font-bold text-emerald-600">{netMargin}% margin</span>
+              <span className="text-[12px] font-black text-slate-400 uppercase">Net Profit Margin</span>
+              <p className="text-xl font-black text-emerald-600 mt-0.5">{formatCurrency(totalIncome - totalExpense)}</p>
+              <span className="text-[12px] font-bold text-emerald-600">{netMargin}% margin</span>
             </div>
             <div className="p-3 bg-white border border-slate-200/90 rounded-2xl">
-              <span className="text-[10px] font-black text-slate-400 uppercase">Outstanding Dues</span>
-              <p className="text-lg font-black text-amber-600 mt-0.5">{formatCurrency(outstandingDues)}</p>
-              <span className="text-[10px] font-bold text-amber-700">Pending clearance</span>
+              <span className="text-[12px] font-black text-slate-400 uppercase">Outstanding Dues</span>
+              <p className="text-xl font-black text-amber-600 mt-0.5">{formatCurrency(outstandingDues)}</p>
+              <span className="text-[12px] font-bold text-amber-700">Pending clearance</span>
             </div>
             <div className="p-3 bg-white border border-slate-200/90 rounded-2xl">
-              <span className="text-[10px] font-black text-slate-400 uppercase">Patient Concessions</span>
-              <p className="text-lg font-black text-indigo-600 mt-0.5">৳45,000</p>
-              <span className="text-[10px] font-bold text-indigo-700">Welfare & discounts</span>
+              <span className="text-[12px] font-black text-slate-400 uppercase">Patient Concessions</span>
+              <p className="text-xl font-black text-indigo-600 mt-0.5">৳45,000</p>
+              <span className="text-[12px] font-bold text-indigo-700">Welfare & discounts</span>
             </div>
           </div>
 
           {/* Revenue vs Target Projection Chart */}
           <div className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-xs">
-            <h3 className="text-xs font-black text-slate-900 uppercase tracking-wider mb-1">
+            <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider mb-1">
               Quarterly Revenue Performance & Projections (৳)
             </h3>
-            <p className="text-[11px] text-slate-500 mb-3">Gross revenue intake vs forecasted clinical target</p>
+            <p className="text-[13px] text-slate-500 mb-3">Gross revenue intake vs forecasted clinical target</p>
 
             <div className="h-[260px]">
               <ResponsiveContainer width="100%" height="100%">
@@ -1470,8 +1470,8 @@ const Dashboard: React.FC = () => {
           {/* Department Breakdown & Payment Methods */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-xs">
-              <h4 className="text-xs font-black text-slate-900 uppercase tracking-wider mb-2">Department-Wise Revenue</h4>
-              <div className="space-y-2 text-xs">
+              <h4 className="text-sm font-black text-slate-900 uppercase tracking-wider mb-2">Department-Wise Revenue</h4>
+              <div className="space-y-2 text-sm">
                 {[
                   { name: 'Surgical OT (Phaco & Retina)', amount: 620000, pct: 48 },
                   { name: 'OPD Consultations & VAT', amount: 245000, pct: 19 },
@@ -1482,7 +1482,7 @@ const Dashboard: React.FC = () => {
                   <div key={i} className="flex justify-between items-center py-1 border-b border-slate-50">
                     <span className="font-bold text-slate-700">{dep.name}</span>
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-slate-500 text-[10px]">{dep.pct}%</span>
+                      <span className="font-mono text-slate-500 text-[12px]">{dep.pct}%</span>
                       <span className="font-black text-slate-900">{formatCurrency(dep.amount)}</span>
                     </div>
                   </div>
@@ -1491,8 +1491,8 @@ const Dashboard: React.FC = () => {
             </div>
 
             <div className="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-xs">
-              <h4 className="text-xs font-black text-slate-900 uppercase tracking-wider mb-2">Payment Method Distribution</h4>
-              <div className="space-y-2 text-xs">
+              <h4 className="text-sm font-black text-slate-900 uppercase tracking-wider mb-2">Payment Method Distribution</h4>
+              <div className="space-y-2 text-sm">
                 {[
                   { method: 'Cash Counter Collections', amount: 680000, pct: 53, color: 'bg-emerald-500' },
                   { method: 'Mobile Banking (bKash & Nagad)', amount: 320000, pct: 25, color: 'bg-teal-500' },
@@ -1500,7 +1500,7 @@ const Dashboard: React.FC = () => {
                   { method: 'Corporate & Insurance Billing', amount: 75000, pct: 6, color: 'bg-amber-500' },
                 ].map((pm, i) => (
                   <div key={i} className="space-y-1">
-                    <div className="flex justify-between items-center text-xs">
+                    <div className="flex justify-between items-center text-sm">
                       <span className="font-bold text-slate-700">{pm.method}</span>
                       <span className="font-black text-slate-900">{formatCurrency(pm.amount)} ({pm.pct}%)</span>
                     </div>
@@ -1526,16 +1526,16 @@ const Dashboard: React.FC = () => {
           <div className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-xs">
             <div className="flex items-center justify-between mb-3">
               <div>
-                <h3 className="text-xs font-black text-slate-900 uppercase tracking-wider flex items-center gap-2">
+                <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider flex items-center gap-2">
                   <Scissors size={15} className="text-teal-700" />
                   <span>Operation Theatre Suites & Sterility Status</span>
                 </h3>
-                <p className="text-[11px] text-slate-500 font-medium">Live OT schedule, airflow, and sterilization log</p>
+                <p className="text-[13px] text-slate-500 font-medium">Live OT schedule, airflow, and sterilization log</p>
               </div>
 
               <button
                 onClick={() => navigate('/ot')}
-                className="px-3 py-1 bg-teal-50 border border-teal-200 text-teal-800 rounded-lg text-xs font-bold hover:bg-teal-100 transition-colors cursor-pointer"
+                className="px-3 py-1 bg-teal-50 border border-teal-200 text-teal-800 rounded-lg text-sm font-bold hover:bg-teal-100 transition-colors cursor-pointer"
               >
                 Full OT Module
               </button>
@@ -1545,13 +1545,13 @@ const Dashboard: React.FC = () => {
               <div className="p-3.5 rounded-xl border border-teal-200 bg-teal-50/40 flex flex-col justify-between">
                 <div>
                   <div className="flex justify-between items-start">
-                    <h4 className="font-black text-xs text-slate-900">OT Suite 1 (Phaco / Anterior)</h4>
-                    <span className="px-2 py-0.5 bg-emerald-600 text-white rounded text-[10px] font-bold">In Surgery</span>
+                    <h4 className="font-black text-sm text-slate-900">OT Suite 1 (Phaco / Anterior)</h4>
+                    <span className="px-2 py-0.5 bg-emerald-600 text-white rounded text-[12px] font-bold">In Surgery</span>
                   </div>
-                  <p className="text-[11px] text-slate-600 mt-1">Procedure: Phaco + Foldable Monofocal IOL</p>
-                  <p className="text-[10px] text-slate-400 mt-0.5">Surgeon: Dr. Farhana Ahmed</p>
+                  <p className="text-[13px] text-slate-600 mt-1">Procedure: Phaco + Foldable Monofocal IOL</p>
+                  <p className="text-[12px] text-slate-400 mt-0.5">Surgeon: Dr. Farhana Ahmed</p>
                 </div>
-                <div className="mt-3 pt-2 border-t border-teal-200/60 flex justify-between text-[10px] text-teal-800 font-bold">
+                <div className="mt-3 pt-2 border-t border-teal-200/60 flex justify-between text-[12px] text-teal-800 font-bold">
                   <span>HEPA: Clean</span>
                   <span>Sterility: 99.9%</span>
                 </div>
@@ -1560,13 +1560,13 @@ const Dashboard: React.FC = () => {
               <div className="p-3.5 rounded-xl border border-slate-200 bg-slate-50 flex flex-col justify-between">
                 <div>
                   <div className="flex justify-between items-start">
-                    <h4 className="font-black text-xs text-slate-900">OT Suite 2 (Posterior & Retina)</h4>
-                    <span className="px-2 py-0.5 bg-teal-100 text-teal-800 rounded text-[10px] font-bold">Standby Ready</span>
+                    <h4 className="font-black text-sm text-slate-900">OT Suite 2 (Posterior & Retina)</h4>
+                    <span className="px-2 py-0.5 bg-teal-100 text-teal-800 rounded text-[12px] font-bold">Standby Ready</span>
                   </div>
-                  <p className="text-[11px] text-slate-600 mt-1">Microscope: Zeiss Lumera Ready</p>
-                  <p className="text-[10px] text-slate-400 mt-0.5">Scheduled at 02:30 PM</p>
+                  <p className="text-[13px] text-slate-600 mt-1">Microscope: Zeiss Lumera Ready</p>
+                  <p className="text-[12px] text-slate-400 mt-0.5">Scheduled at 02:30 PM</p>
                 </div>
-                <div className="mt-3 pt-2 border-t border-slate-200 flex justify-between text-[10px] text-slate-600 font-bold">
+                <div className="mt-3 pt-2 border-t border-slate-200 flex justify-between text-[12px] text-slate-600 font-bold">
                   <span>HEPA: Clean</span>
                   <span>Sterility: 100%</span>
                 </div>
@@ -1575,13 +1575,13 @@ const Dashboard: React.FC = () => {
               <div className="p-3.5 rounded-xl border border-slate-200 bg-slate-50 flex flex-col justify-between">
                 <div>
                   <div className="flex justify-between items-start">
-                    <h4 className="font-black text-xs text-slate-900">OT Suite 3 (Minor Laser)</h4>
-                    <span className="px-2 py-0.5 bg-slate-200 text-slate-700 rounded text-[10px] font-bold">Available</span>
+                    <h4 className="font-black text-sm text-slate-900">OT Suite 3 (Minor Laser)</h4>
+                    <span className="px-2 py-0.5 bg-slate-200 text-slate-700 rounded text-[12px] font-bold">Available</span>
                   </div>
-                  <p className="text-[11px] text-slate-600 mt-1">YAG Laser Capsulotomy</p>
-                  <p className="text-[10px] text-slate-400 mt-0.5">Day-care procedures</p>
+                  <p className="text-[13px] text-slate-600 mt-1">YAG Laser Capsulotomy</p>
+                  <p className="text-[12px] text-slate-400 mt-0.5">Day-care procedures</p>
                 </div>
-                <div className="mt-3 pt-2 border-t border-slate-200 flex justify-between text-[10px] text-slate-600 font-bold">
+                <div className="mt-3 pt-2 border-t border-slate-200 flex justify-between text-[12px] text-slate-600 font-bold">
                   <span>Ready for intake</span>
                 </div>
               </div>
@@ -1590,31 +1590,31 @@ const Dashboard: React.FC = () => {
 
           {/* Inpatient Ward & Cabin Bed Occupancy Map */}
           <div className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-xs">
-            <h3 className="text-xs font-black text-slate-900 uppercase tracking-wider mb-2 flex items-center gap-2">
+            <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider mb-2 flex items-center gap-2">
               <BedDouble size={15} className="text-teal-700" />
               <span>Ward, Recovery & Cabin Bed Load Distribution</span>
             </h3>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div className="p-3 bg-slate-50 rounded-xl border border-slate-200/90 text-center">
-                <p className="text-[10px] text-slate-500 font-bold uppercase">General Male Ward</p>
-                <p className="text-lg font-black text-slate-800 my-0.5">2 / 2 Beds</p>
-                <span className="text-[10px] font-bold text-amber-600">100% Load</span>
+                <p className="text-[12px] text-slate-500 font-bold uppercase">General Male Ward</p>
+                <p className="text-xl font-black text-slate-800 my-0.5">2 / 2 Beds</p>
+                <span className="text-[12px] font-bold text-amber-600">100% Load</span>
               </div>
               <div className="p-3 bg-slate-50 rounded-xl border border-slate-200/90 text-center">
-                <p className="text-[10px] text-slate-500 font-bold uppercase">General Female Ward</p>
-                <p className="text-lg font-black text-slate-800 my-0.5">0 / 1 Beds</p>
-                <span className="text-[10px] font-bold text-emerald-600">Available</span>
+                <p className="text-[12px] text-slate-500 font-bold uppercase">General Female Ward</p>
+                <p className="text-xl font-black text-slate-800 my-0.5">0 / 1 Beds</p>
+                <span className="text-[12px] font-bold text-emerald-600">Available</span>
               </div>
               <div className="p-3 bg-slate-50 rounded-xl border border-slate-200/90 text-center">
-                <p className="text-[10px] text-slate-500 font-bold uppercase">Post-Op Recovery</p>
-                <p className="text-lg font-black text-slate-800 my-0.5">2 / 4 Units</p>
-                <span className="text-[10px] font-bold text-emerald-600">50% Load</span>
+                <p className="text-[12px] text-slate-500 font-bold uppercase">Post-Op Recovery</p>
+                <p className="text-xl font-black text-slate-800 my-0.5">2 / 4 Units</p>
+                <span className="text-[12px] font-bold text-emerald-600">50% Load</span>
               </div>
               <div className="p-3 bg-slate-50 rounded-xl border border-slate-200/90 text-center">
-                <p className="text-[10px] text-slate-500 font-bold uppercase">VIP Private Cabins</p>
-                <p className="text-lg font-black text-slate-800 my-0.5">2 / 4 Units</p>
-                <span className="text-[10px] font-bold text-emerald-600">50% Load</span>
+                <p className="text-[12px] text-slate-500 font-bold uppercase">VIP Private Cabins</p>
+                <p className="text-xl font-black text-slate-800 my-0.5">2 / 4 Units</p>
+                <span className="text-[12px] font-bold text-emerald-600">50% Load</span>
               </div>
             </div>
           </div>
@@ -1632,16 +1632,16 @@ const Dashboard: React.FC = () => {
           <div className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-xs">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-3">
               <div>
-                <h3 className="text-xs font-black text-slate-900 uppercase tracking-wider flex items-center gap-2">
+                <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider flex items-center gap-2">
                   <Tent size={15} className="text-teal-700" />
                   <span>Eye Camp Outreach Conversion Funnel</span>
                 </h3>
-                <p className="text-[11px] text-slate-500 font-medium">Community screening to hospital surgical restoration</p>
+                <p className="text-[13px] text-slate-500 font-medium">Community screening to hospital surgical restoration</p>
               </div>
 
               <button
                 onClick={() => navigate('/campaigns')}
-                className="px-3 py-1 bg-teal-700 text-white rounded-lg text-xs font-bold hover:bg-teal-800 transition-colors cursor-pointer"
+                className="px-3 py-1 bg-teal-700 text-white rounded-lg text-sm font-bold hover:bg-teal-800 transition-colors cursor-pointer"
               >
                 + Register New Eye Camp
               </button>
@@ -1649,36 +1649,36 @@ const Dashboard: React.FC = () => {
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div className="p-3.5 bg-indigo-50/70 border border-indigo-200/80 rounded-xl text-center">
-                <span className="text-[10px] font-black text-indigo-700 uppercase">1. Patients Screened</span>
-                <p className="text-2xl font-black text-slate-900 my-1">{patientsScreened}</p>
-                <span className="text-[10px] text-indigo-600 font-bold">Field Vision Triage</span>
+                <span className="text-[12px] font-black text-indigo-700 uppercase">1. Patients Screened</span>
+                <p className="text-[26px] font-black text-slate-900 my-1">{patientsScreened}</p>
+                <span className="text-[12px] text-indigo-600 font-bold">Field Vision Triage</span>
               </div>
               <div className="p-3.5 bg-teal-50/70 border border-teal-200/80 rounded-xl text-center">
-                <span className="text-[10px] font-black text-teal-800 uppercase">2. Hospital Referrals</span>
-                <p className="text-2xl font-black text-slate-900 my-1">{hospitalReferrals}</p>
-                <span className="text-[10px] text-teal-700 font-bold">18% Conversion Rate</span>
+                <span className="text-[12px] font-black text-teal-800 uppercase">2. Hospital Referrals</span>
+                <p className="text-[26px] font-black text-slate-900 my-1">{hospitalReferrals}</p>
+                <span className="text-[12px] text-teal-700 font-bold">18% Conversion Rate</span>
               </div>
               <div className="p-3.5 bg-amber-50/70 border border-amber-200/80 rounded-xl text-center">
-                <span className="text-[10px] font-black text-amber-700 uppercase">3. Hospital Visits</span>
-                <p className="text-2xl font-black text-slate-900 my-1">{hospitalVisits}</p>
-                <span className="text-[10px] text-amber-700 font-bold">72% Arrival Rate</span>
+                <span className="text-[12px] font-black text-amber-700 uppercase">3. Hospital Visits</span>
+                <p className="text-[26px] font-black text-slate-900 my-1">{hospitalVisits}</p>
+                <span className="text-[12px] text-amber-700 font-bold">72% Arrival Rate</span>
               </div>
               <div className="p-3.5 bg-emerald-50/70 border border-emerald-200/80 rounded-xl text-center">
-                <span className="text-[10px] font-black text-emerald-700 uppercase">4. Camp Surgeries</span>
-                <p className="text-2xl font-black text-emerald-600 my-1">{campSurgeries}</p>
-                <span className="text-[10px] text-emerald-700 font-bold">Cataract Restored</span>
+                <span className="text-[12px] font-black text-emerald-700 uppercase">4. Camp Surgeries</span>
+                <p className="text-[26px] font-black text-emerald-600 my-1">{campSurgeries}</p>
+                <span className="text-[12px] text-emerald-700 font-bold">Cataract Restored</span>
               </div>
             </div>
           </div>
 
           {/* Full Camp Records Directory */}
           <div className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-xs">
-            <h3 className="text-xs font-black text-slate-900 uppercase tracking-wider mb-3">All Active & Historical Outreach Camps</h3>
+            <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider mb-3">All Active & Historical Outreach Camps</h3>
 
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
+              <table className="w-full text-left text-sm">
                 <thead>
-                  <tr className="border-b border-slate-100 text-[10px] font-black uppercase text-slate-400 tracking-wider">
+                  <tr className="border-b border-slate-100 text-[12px] font-black uppercase text-slate-400 tracking-wider">
                     <th className="pb-2">Camp ID & Name</th>
                     <th className="pb-2">Date</th>
                     <th className="pb-2">District / Location</th>
@@ -1692,11 +1692,11 @@ const Dashboard: React.FC = () => {
                   {campList.map((c) => (
                     <tr key={c.id} className="hover:bg-slate-50/80 transition-colors">
                       <td className="py-2.5">
-                        <span className="font-mono text-[10px] text-slate-400 block">{c.id}</span>
-                        <span className="font-extrabold text-slate-900 text-xs">{c.name}</span>
+                        <span className="font-mono text-[12px] text-slate-400 block">{c.id}</span>
+                        <span className="font-extrabold text-slate-900 text-sm">{c.name}</span>
                       </td>
-                      <td className="py-2.5 font-mono text-slate-600 text-[11px]">{c.date}</td>
-                      <td className="py-2.5 text-slate-700 text-[11px]">
+                      <td className="py-2.5 font-mono text-slate-600 text-[13px]">{c.date}</td>
+                      <td className="py-2.5 text-slate-700 text-[13px]">
                         <div className="flex items-center gap-1">
                           <MapPin size={12} className="text-slate-400" />
                           <span>{c.location}</span>
@@ -1705,7 +1705,7 @@ const Dashboard: React.FC = () => {
                       <td className="py-2.5 text-slate-700 font-bold">{c.targetPatients}</td>
                       <td className="py-2.5 text-teal-800 font-black">{c.screenedPatients || 0}</td>
                       <td className="py-2.5">
-                        <span className={`px-2 py-0.5 rounded-full text-[10px] font-black uppercase ${c.status === 'Active'
+                        <span className={`px-2 py-0.5 rounded-full text-[12px] font-black uppercase ${c.status === 'Active'
                           ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                           : c.status === 'Completed'
                             ? 'bg-blue-50 text-blue-700 border border-blue-200'
@@ -1717,7 +1717,7 @@ const Dashboard: React.FC = () => {
                       <td className="py-2.5 text-right">
                         <button
                           onClick={() => navigate('/campaigns')}
-                          className="px-2.5 py-1 text-[11px] font-bold text-teal-700 hover:text-teal-900 hover:bg-teal-50 rounded-lg cursor-pointer"
+                          className="px-2.5 py-1 text-[13px] font-bold text-teal-700 hover:text-teal-900 hover:bg-teal-50 rounded-lg cursor-pointer"
                         >
                           View Details
                         </button>
@@ -1743,14 +1743,14 @@ const Dashboard: React.FC = () => {
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h4 className="text-[11px] font-black text-slate-900 uppercase tracking-wide">
+                <h4 className="text-[13px] font-black text-slate-900 uppercase tracking-wide">
                   OPERATIONAL INTEGRITY SAFE • DGHS & ISO 9001:2015 COMPLIANT
                 </h4>
-                <span className="bg-emerald-100 text-emerald-800 text-[9px] font-black px-1.5 py-0.2 rounded">
+                <span className="bg-emerald-100 text-emerald-800 text-[11px] font-black px-1.5 py-0.2 rounded">
                   VERIFIED
                 </span>
               </div>
-              <p className="text-[10px] font-medium text-slate-400">
+              <p className="text-[12px] font-medium text-slate-400">
                 Hospital Telemetry Index: <strong className="text-slate-700">99.4%</strong> • Encrypted Database Active
               </p>
             </div>
@@ -1765,7 +1765,7 @@ const Dashboard: React.FC = () => {
               <button
                 key={i}
                 onClick={() => navigate(action.path)}
-                className="px-3 py-1 bg-slate-50 hover:bg-teal-700 hover:text-white text-slate-700 rounded-xl text-xs font-bold transition-all border border-slate-200/90 cursor-pointer shadow-2xs"
+                className="px-3 py-1 bg-slate-50 hover:bg-teal-700 hover:text-white text-slate-700 rounded-xl text-sm font-bold transition-all border border-slate-200/90 cursor-pointer shadow-2xs"
               >
                 {action.label}
               </button>
@@ -1787,8 +1787,8 @@ const Dashboard: React.FC = () => {
                   <SlidersHorizontal size={16} />
                 </div>
                 <div>
-                  <h3 className="text-sm font-black uppercase tracking-wider">Dashboard Customization</h3>
-                  <p className="text-[10px] text-slate-400">Personalize executive widgets and default views</p>
+                  <h3 className="text-base font-black uppercase tracking-wider">Dashboard Customization</h3>
+                  <p className="text-[12px] text-slate-400">Personalize executive widgets and default views</p>
                 </div>
               </div>
               <button
@@ -1803,8 +1803,8 @@ const Dashboard: React.FC = () => {
 
               {/* Widget Visibility */}
               <div>
-                <h4 className="text-xs font-black text-slate-900 uppercase tracking-wider mb-2">Active Overview Widgets</h4>
-                <div className="grid grid-cols-2 gap-2 text-xs">
+                <h4 className="text-sm font-black text-slate-900 uppercase tracking-wider mb-2">Active Overview Widgets</h4>
+                <div className="grid grid-cols-2 gap-2 text-sm">
                   {[
                     { key: 'kpis', label: 'Primary KPI Cards (6)' },
                     { key: 'flowPipeline', label: 'Clinical Operations (8 Stages)' },
@@ -1831,7 +1831,7 @@ const Dashboard: React.FC = () => {
                         }}
                         className="rounded text-teal-600 focus:ring-teal-500"
                       />
-                      <span className="font-bold text-slate-700 text-[11px]">{w.label}</span>
+                      <span className="font-bold text-slate-700 text-[13px]">{w.label}</span>
                     </label>
                   ))}
                 </div>
@@ -1839,7 +1839,7 @@ const Dashboard: React.FC = () => {
 
               {/* Default Timeframe */}
               <div>
-                <h4 className="text-xs font-black text-slate-900 uppercase tracking-wider mb-2">Default Timeframe</h4>
+                <h4 className="text-sm font-black text-slate-900 uppercase tracking-wider mb-2">Default Timeframe</h4>
                 <div className="flex items-center gap-2">
                   {(['today', 'week', 'month', 'quarter'] as const).map((tf) => (
                     <button
@@ -1848,7 +1848,7 @@ const Dashboard: React.FC = () => {
                         const updated = { ...prefs, defaultTimeframe: tf };
                         savePreferences(updated);
                       }}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-bold capitalize transition-all cursor-pointer ${prefs.defaultTimeframe === tf
+                      className={`px-3 py-1.5 rounded-lg text-sm font-bold capitalize transition-all cursor-pointer ${prefs.defaultTimeframe === tf
                         ? 'bg-teal-700 text-white font-black'
                         : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                         }`}
@@ -1864,7 +1864,7 @@ const Dashboard: React.FC = () => {
             <div className="p-4 bg-slate-50 border-t border-slate-200 flex justify-between items-center">
               <button
                 onClick={resetPreferences}
-                className="px-3 py-1.5 text-xs font-bold text-rose-600 hover:text-rose-800 flex items-center gap-1 cursor-pointer"
+                className="px-3 py-1.5 text-sm font-bold text-rose-600 hover:text-rose-800 flex items-center gap-1 cursor-pointer"
               >
                 <RotateCcw size={12} />
                 <span>Restore Defaults</span>
@@ -1872,7 +1872,7 @@ const Dashboard: React.FC = () => {
 
               <button
                 onClick={() => setShowCustomizerModal(false)}
-                className="px-4 py-1.5 bg-teal-700 hover:bg-teal-800 text-white rounded-lg text-xs font-bold transition-all cursor-pointer"
+                className="px-4 py-1.5 bg-teal-700 hover:bg-teal-800 text-white rounded-lg text-sm font-bold transition-all cursor-pointer"
               >
                 Done
               </button>
@@ -1885,32 +1885,32 @@ const Dashboard: React.FC = () => {
       {/* ======================================================== */}
       {/* 12. PRINTABLE EXECUTIVE BRIEF (Visible only on print)     */}
       {/* ======================================================== */}
-      <div id="printable-brief" className="hidden print:block text-slate-900 bg-white font-sans text-xs">
+      <div id="printable-brief" className="hidden print:block text-slate-900 bg-white font-sans text-sm">
         {/* Hospital Header Banner */}
         <div className="border-b-2 border-teal-700 pb-3 mb-4">
           <div className="flex justify-between items-start">
             <div>
-              <h1 className="text-xl font-black text-teal-800 uppercase tracking-tight">
+              <h1 className="text-[22px] font-black text-teal-800 uppercase tracking-tight">
                 VISIONARY CARE EYE HOSPITAL & RESEARCH INSTITUTE
               </h1>
-              <p className="text-xs font-bold text-slate-600 mt-0.5">
+              <p className="text-sm font-bold text-slate-600 mt-0.5">
                 Executive Operations Brief & Daily Telemetry Summary
               </p>
-              <p className="text-[10px] text-slate-500 mt-0.5">
+              <p className="text-[12px] text-slate-500 mt-0.5">
                 DGHS Registered Specialized Eye Care Facility • ISO 9001:2015 Certified
               </p>
             </div>
             <div className="text-right">
-              <span className="inline-block px-2.5 py-1 bg-teal-50 border border-teal-200 text-teal-800 text-[10px] font-black rounded uppercase">
+              <span className="inline-block px-2.5 py-1 bg-teal-50 border border-teal-200 text-teal-800 text-[12px] font-black rounded uppercase">
                 EXECUTIVE REPORT
               </span>
-              <p className="text-[10px] font-mono text-slate-500 mt-1">
+              <p className="text-[12px] font-mono text-slate-500 mt-1">
                 Generated: {new Date().toLocaleDateString(undefined, { day: '2-digit', month: 'short', year: 'numeric' })} • {currentTime} BST
               </p>
             </div>
           </div>
 
-          <div className="flex justify-between items-center mt-2.5 pt-2 border-t border-slate-100 text-[10px] text-slate-600">
+          <div className="flex justify-between items-center mt-2.5 pt-2 border-t border-slate-100 text-[12px] text-slate-600">
             <span><strong>Branch:</strong> Main Campus - Dhanmondi, Dhaka</span>
             <span><strong>Audited By:</strong> {currentUser?.name || 'Dr. Shafiqul Alam'} ({role || 'SuperAdmin'})</span>
             <span><strong>Report Period:</strong> {timeframe === 'week' ? 'Last 7 Days' : timeframe === 'today' ? 'Today' : timeframe === 'month' ? 'This Month' : timeframe === 'quarter' ? 'Quarter' : `${customStartDate} to ${customEndDate}`}</span>
@@ -1920,49 +1920,49 @@ const Dashboard: React.FC = () => {
 
         {/* Executive KPI Overview (6 Cards) */}
         <div className="mb-4">
-          <h2 className="text-[11px] font-black uppercase tracking-wider text-teal-800 mb-1.5">
+          <h2 className="text-[13px] font-black uppercase tracking-wider text-teal-800 mb-1.5">
             1. Key Performance Indicators (KPIs)
           </h2>
           <div className="grid grid-cols-6 gap-2">
             <div className="p-2 border border-slate-200 rounded-lg bg-slate-50 text-center">
-              <span className="text-[9px] font-black text-slate-500 uppercase block">Total Patients</span>
-              <p className="text-base font-black text-slate-900 mt-0.5">{totalPatients}</p>
-              <span className="text-[8px] text-slate-500 block">OPD: {opdCount} | IPD: {ipdCount}</span>
+              <span className="text-[11px] font-black text-slate-500 uppercase block">Total Patients</span>
+              <p className="text-lg font-black text-slate-900 mt-0.5">{totalPatients}</p>
+              <span className="text-[10px] text-slate-500 block">OPD: {opdCount} | IPD: {ipdCount}</span>
             </div>
             <div className="p-2 border border-slate-200 rounded-lg bg-slate-50 text-center">
-              <span className="text-[9px] font-black text-slate-500 uppercase block">Gross Revenue</span>
-              <p className="text-base font-black text-teal-800 mt-0.5">{formatCurrency(totalIncome)}</p>
-              <span className="text-[8px] text-emerald-700 font-bold block">Margin: {netMargin}%</span>
+              <span className="text-[11px] font-black text-slate-500 uppercase block">Gross Revenue</span>
+              <p className="text-lg font-black text-teal-800 mt-0.5">{formatCurrency(totalIncome)}</p>
+              <span className="text-[10px] text-emerald-700 font-bold block">Margin: {netMargin}%</span>
             </div>
             <div className="p-2 border border-slate-200 rounded-lg bg-slate-50 text-center">
-              <span className="text-[9px] font-black text-slate-500 uppercase block">Bed Occupancy</span>
-              <p className="text-base font-black text-slate-900 mt-0.5">{activeAdmissions} / {totalBeds}</p>
-              <span className="text-[8px] text-slate-500 block">{bedOccupancyRate}% Occupied</span>
+              <span className="text-[11px] font-black text-slate-500 uppercase block">Bed Occupancy</span>
+              <p className="text-lg font-black text-slate-900 mt-0.5">{activeAdmissions} / {totalBeds}</p>
+              <span className="text-[10px] text-slate-500 block">{bedOccupancyRate}% Occupied</span>
             </div>
             <div className="p-2 border border-slate-200 rounded-lg bg-slate-50 text-center">
-              <span className="text-[9px] font-black text-slate-500 uppercase block">Surgeries</span>
-              <p className="text-base font-black text-slate-900 mt-0.5">{totalSurgeriesCount}</p>
-              <span className="text-[8px] text-amber-700 font-bold block">Phaco & Retina</span>
+              <span className="text-[11px] font-black text-slate-500 uppercase block">Surgeries</span>
+              <p className="text-lg font-black text-slate-900 mt-0.5">{totalSurgeriesCount}</p>
+              <span className="text-[10px] text-amber-700 font-bold block">Phaco & Retina</span>
             </div>
             <div className="p-2 border border-slate-200 rounded-lg bg-slate-50 text-center">
-              <span className="text-[9px] font-black text-slate-500 uppercase block">Inventory</span>
-              <p className="text-base font-black text-slate-900 mt-0.5">{inventoryCount} SKUs</p>
-              <span className="text-[8px] text-slate-500 block">Health: 97.8%</span>
+              <span className="text-[11px] font-black text-slate-500 uppercase block">Inventory</span>
+              <p className="text-lg font-black text-slate-900 mt-0.5">{inventoryCount} SKUs</p>
+              <span className="text-[10px] text-slate-500 block">Health: 97.8%</span>
             </div>
             <div className="p-2 border border-slate-200 rounded-lg bg-slate-50 text-center">
-              <span className="text-[9px] font-black text-slate-500 uppercase block">Eye Camps</span>
-              <p className="text-base font-black text-slate-900 mt-0.5">{totalCamps}</p>
-              <span className="text-[8px] text-teal-800 font-bold block">{patientsScreened} Screened</span>
+              <span className="text-[11px] font-black text-slate-500 uppercase block">Eye Camps</span>
+              <p className="text-lg font-black text-slate-900 mt-0.5">{totalCamps}</p>
+              <span className="text-[10px] text-teal-800 font-bold block">{patientsScreened} Screened</span>
             </div>
           </div>
         </div>
 
         {/* Clinical Operations Summary Table */}
         <div className="mb-4">
-          <h2 className="text-[11px] font-black uppercase tracking-wider text-teal-800 mb-1.5">
+          <h2 className="text-[13px] font-black uppercase tracking-wider text-teal-800 mb-1.5">
             2. Clinical Operations & Patient Flow Triage
           </h2>
-          <table className="w-full text-left text-[10px] border border-slate-200 border-collapse">
+          <table className="w-full text-left text-[12px] border border-slate-200 border-collapse">
             <thead>
               <tr className="bg-slate-100 text-slate-700 border-b border-slate-200 font-bold">
                 <th className="p-1.5">Operational Flow Stage</th>
@@ -1991,14 +1991,14 @@ const Dashboard: React.FC = () => {
         {/* Eye Camps & Community Outreach Program */}
         <div className="mb-4">
           <div className="flex justify-between items-center mb-1.5">
-            <h2 className="text-[11px] font-black uppercase tracking-wider text-teal-800">
+            <h2 className="text-[13px] font-black uppercase tracking-wider text-teal-800">
               3. Community Eye Camps & Outreach Program
             </h2>
-            <span className="text-[9px] text-slate-500">
+            <span className="text-[11px] text-slate-500">
               Conversion Funnel: {patientsScreened} Screened &rarr; {hospitalReferrals} Referrals &rarr; {hospitalVisits} Visits &rarr; {campSurgeries} Surgeries
             </span>
           </div>
-          <table className="w-full text-left text-[10px] border border-slate-200 border-collapse">
+          <table className="w-full text-left text-[12px] border border-slate-200 border-collapse">
             <thead>
               <tr className="bg-slate-100 text-slate-700 border-b border-slate-200 font-bold">
                 <th className="p-1.5">Camp Title</th>
@@ -2029,10 +2029,10 @@ const Dashboard: React.FC = () => {
         {/* Financial & Departmental Summary */}
         <div className="mb-4 grid grid-cols-2 gap-3">
           <div className="border border-slate-200 rounded-lg p-2.5 bg-slate-50/50">
-            <h3 className="text-[10px] font-black uppercase tracking-wider text-slate-700 mb-1.5">
+            <h3 className="text-[12px] font-black uppercase tracking-wider text-slate-700 mb-1.5">
               Departmental Revenue Intake
             </h3>
-            <div className="space-y-1 text-[10px]">
+            <div className="space-y-1 text-[12px]">
               <div className="flex justify-between py-0.5 border-b border-slate-200/60">
                 <span>Surgical OT (Phaco & Retina)</span>
                 <span className="font-bold">৳6,20,000 (48%)</span>
@@ -2057,10 +2057,10 @@ const Dashboard: React.FC = () => {
           </div>
 
           <div className="border border-slate-200 rounded-lg p-2.5 bg-slate-50/50">
-            <h3 className="text-[10px] font-black uppercase tracking-wider text-slate-700 mb-1.5">
+            <h3 className="text-[12px] font-black uppercase tracking-wider text-slate-700 mb-1.5">
               Fiscal Health & Payment Mode Split
             </h3>
-            <div className="space-y-1 text-[10px]">
+            <div className="space-y-1 text-[12px]">
               <div className="flex justify-between py-0.5 border-b border-slate-200/60">
                 <span>Gross Collections:</span>
                 <span className="font-bold text-teal-800">{formatCurrency(totalIncome)}</span>
@@ -2086,29 +2086,29 @@ const Dashboard: React.FC = () => {
 
         {/* Executive Directives Summary */}
         <div className="mb-4 border border-slate-200 rounded-lg p-2.5 bg-slate-50/50">
-          <h3 className="text-[10px] font-black uppercase tracking-wider text-slate-700 mb-1">
+          <h3 className="text-[12px] font-black uppercase tracking-wider text-slate-700 mb-1">
             4. Executive Clinical Directives & Recommendations
           </h3>
-          <p className="text-[10px] text-slate-700 leading-relaxed">
+          <p className="text-[12px] text-slate-700 leading-relaxed">
             {insight || "Hospital operational telemetry active. Diagnostic queue clearance and pharmacy inventory maintained within DGHS & international healthcare standards. Patient inflow is healthy across consultation and refraction suites."}
           </p>
         </div>
 
         {/* Sign-off & Audit Seal */}
-        <div className="pt-3 border-t-2 border-slate-300 mt-6 flex justify-between items-end text-[10px] text-slate-600 print-no-break">
+        <div className="pt-3 border-t-2 border-slate-300 mt-6 flex justify-between items-end text-[12px] text-slate-600 print-no-break">
           <div>
             <p className="font-bold text-slate-800">Hospital Administration & IT Systems</p>
-            <p className="text-[9px] text-slate-500">Auto-generated via VCE-HMS Enterprise Core</p>
+            <p className="text-[11px] text-slate-500">Auto-generated via VCE-HMS Enterprise Core</p>
           </div>
           <div className="text-center">
             <div className="w-36 border-b border-slate-400 mb-1"></div>
             <p className="font-bold text-slate-800">Medical Records Officer</p>
-            <p className="text-[9px] text-slate-500">Signature & Date</p>
+            <p className="text-[11px] text-slate-500">Signature & Date</p>
           </div>
           <div className="text-center">
             <div className="w-36 border-b border-slate-400 mb-1"></div>
             <p className="font-bold text-slate-800">Executive Medical Director</p>
-            <p className="text-[9px] text-slate-500">Official Seal & Approval</p>
+            <p className="text-[11px] text-slate-500">Official Seal & Approval</p>
           </div>
         </div>
       </div>

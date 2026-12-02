@@ -11,6 +11,7 @@ import Patients from './pages/Patients';
 import Registration from './pages/Registration';
 import Pharmacy from './pages/Pharmacy';
 import OPD from './pages/OPD';
+import VATRoomManagement from './pages/VATRoomManagement';
 import IPD from './pages/IPD';
 import Lab from './pages/Lab';
 import Appointments from './pages/Appointments';
@@ -140,6 +141,11 @@ const App: React.FC = () => {
             <Route path="/opd" element={
               <ProtectedRoute permissionRequired="OPD Queue">
                 <OPD />
+              </ProtectedRoute>
+            } />
+            <Route path="/vat-room" element={
+              <ProtectedRoute permissionRequired="VAT Room Management">
+                <VATRoomManagement />
               </ProtectedRoute>
             } />
             <Route path="/emr" element={
