@@ -314,6 +314,19 @@ const DataContext = createContext<DataContextType | undefined>(undefined);
 
 const PATIENTS_STORAGE_VERSION = 'v4_bangladesh_hospital_unique';
 
+const loadStoredArray = <T,>(key: string, fallback: T[]): T[] => {
+  try {
+    const stored = localStorage.getItem(key);
+    if (stored) {
+      const parsed: unknown = JSON.parse(stored);
+      if (Array.isArray(parsed)) return parsed as T[];
+    }
+  } catch (error) {
+    console.error(`Failed to load ${key} from localStorage:`, error);
+  }
+  return fallback;
+};
+
 export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { role, currentUser, activeBranchId } = useAuth();
   const [patients, setPatients] = useState<Patient[]>(() => {
@@ -383,9 +396,27 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     { id: 'LD022', name: 'Calcium (Serum)', code: 'CA', price: 200, referenceRange: '8.5-10.5 mg/dL', department: 'Biochemistry', assignedRoom: 'L01' },
   ]);
   const [employees, setEmployees] = useState<Employee[]>(MOCK_EMPLOYEES);
-  const [finance, setFinance] = useState<FinanceRecord[]>(MOCK_FINANCE);
+  const [finance, setFinance] = useState<FinanceRecord[]>(() =>
+    loadStoredArray<FinanceRecord>('vce_finance', MOCK_FINANCE).map(record => ({
+      ...record,
+      branchId: record.branchId && record.branchId !== 'consolidated' ? record.branchId : 'BR001'
+    }))
+  );
   const [suppliers, setSuppliers] = useState<Supplier[]>(MOCK_SUPPLIERS);
-  const [invoices, setInvoices] = useState<Invoice[]>(MOCK_INVOICES);
+  const [invoices, setInvoices] = useState<Invoice[]>(() =>
+    loadStoredArray<Invoice>('vce_invoices', MOCK_INVOICES).map(invoice => ({
+      ...invoice,
+      branchId: invoice.branchId && invoice.branchId !== 'consolidated' ? invoice.branchId : 'BR001'
+    }))
+  );
+  React.useEffect(() => {
+    try {
+      localStorage.setItem('vce_finance', JSON.stringify(finance));
+      localStorage.setItem('vce_invoices', JSON.stringify(invoices));
+    } catch (error) {
+      console.error('Failed to save financial records to localStorage:', error);
+    }
+  }, [finance, invoices]);
   const [prescriptions, setPrescriptions] = useState<Prescription[]>(MOCK_PRESCRIPTIONS);
   const [billingItems, setBillingItems] = useState<BillingItem[]>(INITIAL_BILLING_ITEMS);
   const [surgeries, setSurgeries] = useState<Surgery[]>(MOCK_SURGERIES);
@@ -701,9 +732,19 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const addLabTestDefinition = (d: LabTestDefinition) => setLabTestDefinitions(prev => [...prev, d]);
   const updateLabTestDefinition = (id: string, updates: Partial<LabTestDefinition>) => setLabTestDefinitions(prev => prev.map(d => d.id === id ? { ...d, ...updates } : d));
 
-  const addTransaction = (r: FinanceRecord) => setFinance(prev => [r, ...prev]);
-  const addInvoice = (i: Invoice) => setInvoices(prev => [i, ...prev]);
-  const updateInvoice = (id: string, u: Partial<Invoice>) => setInvoices(prev => prev.map(inv => inv.id === id ? { ...inv, ...u } : inv));
+  const resolveBranchId = (branchId?: string) =>
+    branchId && branchId !== 'consolidated'
+      ? branchId
+      : (activeBranchId && activeBranchId !== 'consolidated' ? activeBranchId : 'BR001');
+  const addTransaction = (r: FinanceRecord) =>
+    setFinance(prev => [{ ...r, branchId: resolveBranchId(r.branchId) }, ...prev]);
+  const addInvoice = (i: Invoice) =>
+    setInvoices(prev => [{ ...i, branchId: resolveBranchId(i.branchId) }, ...prev]);
+  const updateInvoice = (id: string, u: Partial<Invoice>) => setInvoices(prev => prev.map(inv =>
+    inv.id === id
+      ? { ...inv, ...u, branchId: resolveBranchId(u.branchId || inv.branchId) }
+      : inv
+  ));
   const deleteInvoice = (id: string) => setInvoices(prev => prev.filter(i => i.id !== id));
 
   const addPrescription = (r: Prescription) => setPrescriptions(prev => [r, ...prev]);

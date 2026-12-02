@@ -865,6 +865,7 @@ export const MENU_GROUPS = [
     group: "Clinical Services",
     items: [
       { name: 'OPD Queue', icon: Stethoscope, path: '/opd' },
+      { name: 'VAT Room Management', icon: Eye, path: '/vat-room' },
       { name: 'EMR (Medical Records)', icon: ClipboardList, path: '/emr' },
       { name: 'E-Prescription', icon: FilePlus, path: '/e-prescription' },
       { name: 'IPD & Bed Mgmt', icon: BedIcon, path: '/ipd' },
@@ -927,6 +928,7 @@ export const INITIAL_ROLE_PERMISSIONS: Record<string, ModulePermissions> = {
     'Dashboard': FULL_ACTIONS,
     'Patient List': READ_ONLY,
     'OPD Queue': FULL_ACTIONS,
+    'VAT Room Management': READ_ONLY,
     'EMR (Medical Records)': FULL_ACTIONS,
     'E-Prescription': FULL_ACTIONS,
     'OT & Surgeries': { ...DEFAULT_ACTIONS, edit: true },
@@ -940,6 +942,7 @@ export const INITIAL_ROLE_PERMISSIONS: Record<string, ModulePermissions> = {
     'Dashboard': READ_ONLY,
     'Patient List': READ_ONLY,
     'OPD Queue': { ...READ_ONLY, edit: true },
+    'VAT Room Management': { ...READ_ONLY, edit: true },
     'EMR (Medical Records)': { ...READ_ONLY, edit: true },
     'IPD & Bed Mgmt': { ...DEFAULT_ACTIONS, edit: true },
     'User Manual': READ_ONLY,
@@ -955,6 +958,7 @@ export const INITIAL_ROLE_PERMISSIONS: Record<string, ModulePermissions> = {
   [UserRole.RECEPTIONIST]: {
     'Dashboard': READ_ONLY,
     'Patient List': READ_ONLY,
+    'VAT Room Management': READ_ONLY,
     'Patient Registration': FULL_ACTIONS,
     'Appointments': FULL_ACTIONS,
     'Billing & POS': { ...DEFAULT_ACTIONS, add: true, view: true },

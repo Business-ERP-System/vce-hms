@@ -111,6 +111,8 @@ body {
   #printable-slip *,
   #invoice-sheet,
   #invoice-sheet *,
+  #ledger-print,
+  #ledger-print *,
   #printable-brief,
   #printable-brief * {
     visibility: visible !important;

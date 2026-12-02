@@ -5,9 +5,15 @@ import { DollarSign, TrendingUp, TrendingDown, FileText, Download, Receipt, Cale
 import { useNavigate } from 'react-router-dom';
 import { FinanceRecord } from '../types';
 import { CustomDatePicker } from '../components/CustomDatePicker';
+import { useAuth } from '../contexts/AuthContext';
+
+type FinancialStatementRow = Pick<FinanceRecord, 'id' | 'date' | 'description' | 'category' | 'amount'> & {
+  method: string;
+};
 
 const Finance = () => {
   const { invoices, finance, addTransaction, formatCurrency, currency } = useData();
+  const { activeBranchId } = useAuth();
   const navigate = useNavigate();
   const [filter, setFilter] = useState<'All' | 'Income' | 'Expense'>('All');
   const [viewMode, setViewMode] = useState<'Dashboard' | 'General Ledger'>('Dashboard');
@@ -28,7 +34,7 @@ const Finance = () => {
 
   // Filter logic
   const isWithinRange = (dateStr: string) => {
-      return dateStr >= dateRange.start && dateStr <= dateRange.end;
+      return Boolean(dateStr) && dateRange.start <= dateRange.end && dateStr >= dateRange.start && dateStr <= dateRange.end;
   };
 
   // Filtered Data
@@ -36,36 +42,54 @@ const Finance = () => {
   const filteredFinance = finance.filter(f => isWithinRange(f.date));
 
   // Calculations
-  const billingIncome = filteredInvoices.reduce((acc, inv) => acc + inv.totalAmount, 0);
+  const billingIncome = filteredInvoices.reduce((acc, inv) => acc + (Number(inv.totalAmount) || 0), 0);
   
   const manualIncome = filteredFinance
     .filter(t => t.category === 'Income' && !t.description.startsWith('Inv #'))
-    .reduce((acc, curr) => acc + curr.amount, 0);
+    .reduce((acc, curr) => acc + (Number(curr.amount) || 0), 0);
     
   const totalExpense = filteredFinance
     .filter(t => t.category === 'Expense')
-    .reduce((acc, curr) => acc + curr.amount, 0);
+    .reduce((acc, curr) => acc + (Number(curr.amount) || 0), 0);
   
   const totalIncome = billingIncome + manualIncome;
   const netProfit = totalIncome - totalExpense;
 
-  const allTransactions = [...filteredFinance].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  // Invoices are the source of billing revenue. Include them as ledger rows,
+  // while omitting legacy invoice mirror entries to avoid double counting.
+  const invoiceRows: FinancialStatementRow[] = filteredInvoices.map(inv => ({
+      id: inv.id,
+      date: inv.date,
+      description: `Invoice ${inv.id} — ${inv.patientName} (${inv.paymentStatus})`,
+      category: 'Income',
+      amount: Number(inv.totalAmount) || 0,
+      method: inv.paymentMethod === 'Online' ? (inv.paymentGateway || 'Online') : (inv.paymentMethod || 'Cash')
+  }));
+  const allTransactions: FinancialStatementRow[] = [
+      ...filteredFinance
+          .filter(t => !(t.category === 'Income' && t.description.startsWith('Inv #')))
+          .map(t => ({ ...t, amount: Number(t.amount) || 0 })),
+      ...invoiceRows
+  ].sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
 
   const displayTransactions = filter === 'All' 
     ? allTransactions 
     : allTransactions.filter(t => t.category === filter);
+  const ledgerTransactions = allTransactions;
 
   const handleAddExpense = (e: React.FormEvent) => {
       e.preventDefault();
-      if (!expenseForm.description || !expenseForm.amount) return;
+      const amount = Number(expenseForm.amount);
+      if (!expenseForm.description.trim() || !Number.isFinite(amount) || amount <= 0) return;
 
       const newExpense: FinanceRecord = {
           id: `EXP-${Date.now()}`,
+          branchId: activeBranchId === 'consolidated' ? 'BR001' : activeBranchId,
           date: new Date().toISOString().split('T')[0],
-          description: expenseForm.description,
+          description: expenseForm.description.trim(),
           category: 'Expense',
-          amount: parseFloat(expenseForm.amount),
-          method: expenseForm.method as any
+          amount,
+          method: expenseForm.method as FinanceRecord['method']
       };
 
       addTransaction(newExpense);
@@ -151,7 +175,7 @@ const Finance = () => {
                         <div className="p-2 bg-red-50 rounded-lg text-red-600"><TrendingDown size={20} /></div>
                     </div>
                     <div className="w-full bg-slate-100 h-1.5 rounded-full mt-2 overflow-hidden">
-                        <div className="bg-red-500 h-1.5 rounded-full" style={{ width: totalIncome > 0 ? `${(totalExpense/totalIncome)*100}%` : '0%' }}></div>
+                        <div className="bg-red-500 h-1.5 rounded-full" style={{ width: totalIncome > 0 ? `${Math.min(100, (totalExpense / totalIncome) * 100)}%` : '0%' }}></div>
                     </div>
                 </div>
 
@@ -163,36 +187,34 @@ const Finance = () => {
                         </div>
                         <div className="p-2 bg-blue-50 rounded-lg text-blue-600 font-bold">{currency === 'BDT' ? '৳' : '$'}</div>
                     </div>
-                    <p className="text-xs text-slate-400 mt-2">Available Cash Flow</p>
+                    <p className="text-xs text-slate-400 mt-2">Income less expenses for this period</p>
                 </div>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 {/* Expense Breakdown */}
                 <div className="lg:col-span-1 bg-white p-6 rounded-xl shadow-sm border border-slate-100">
-                    <h3 className="font-bold text-slate-800 mb-4">Expense Distribution</h3>
+                    <h3 className="font-bold text-slate-800 mb-4">Expense by Payment Method</h3>
                     <div className="space-y-4">
-                        <div>
-                            <div className="flex justify-between text-sm mb-1">
-                                <span className="text-slate-600">Inventory & Supplies</span>
-                                <span className="font-bold text-slate-900">45%</span>
-                            </div>
-                            <div className="w-full bg-slate-100 h-2 rounded-full"><div className="bg-indigo-500 h-2 rounded-full" style={{width: '45%'}}></div></div>
-                        </div>
-                        <div>
-                            <div className="flex justify-between text-sm mb-1">
-                                <span className="text-slate-600">Salaries & Wages</span>
-                                <span className="font-bold text-slate-900">30%</span>
-                            </div>
-                            <div className="w-full bg-slate-100 h-2 rounded-full"><div className="bg-pink-500 h-2 rounded-full" style={{width: '30%'}}></div></div>
-                        </div>
-                        <div>
-                            <div className="flex justify-between text-sm mb-1">
-                                <span className="text-slate-600">Utilities & Maintenance</span>
-                                <span className="font-bold text-slate-900">15%</span>
-                            </div>
-                            <div className="w-full bg-slate-100 h-2 rounded-full"><div className="bg-amber-500 h-2 rounded-full" style={{width: '15%'}}></div></div>
-                        </div>
+                        {(['Cash', 'Card', 'Insurance', 'Bank Transfer'] as const).map((method, index) => {
+                            const amount = filteredFinance
+                                .filter(entry => entry.category === 'Expense' && entry.method === method)
+                                .reduce((sum, entry) => sum + (Number(entry.amount) || 0), 0);
+                            const share = totalExpense > 0 ? (amount / totalExpense) * 100 : 0;
+                            const colors = ['bg-indigo-500', 'bg-pink-500', 'bg-amber-500', 'bg-teal-500'];
+                            return (
+                                <div key={method}>
+                                    <div className="flex justify-between text-sm mb-1">
+                                        <span className="text-slate-600">{method}</span>
+                                        <span className="font-bold text-slate-900">{formatCurrency(amount)} ({share.toFixed(1)}%)</span>
+                                    </div>
+                                    <div className="w-full bg-slate-100 h-2 rounded-full">
+                                        <div className={`${colors[index]} h-2 rounded-full`} style={{ width: `${share}%` }}></div>
+                                    </div>
+                                </div>
+                            );
+                        })}
+                        {totalExpense === 0 && <p className="text-sm text-slate-400">No expenses recorded in this period.</p>}
                     </div>
                 </div>
 
@@ -290,7 +312,7 @@ const Finance = () => {
                               </tr>
                           </thead>
                           <tbody>
-                              {displayTransactions.map(txn => (
+                              {ledgerTransactions.length > 0 ? ledgerTransactions.map(txn => (
                                   <tr key={txn.id}>
                                       <td className="px-4 py-3 border border-slate-200">{txn.date}</td>
                                       <td className="px-4 py-3 border border-slate-200 font-mono text-xs">{txn.id}</td>
@@ -302,7 +324,11 @@ const Finance = () => {
                                           {txn.category === 'Income' ? formatCurrency(txn.amount) : '-'}
                                       </td>
                                   </tr>
-                              ))}
+                              )) : (
+                                  <tr>
+                                      <td colSpan={5} className="px-4 py-8 border border-slate-200 text-center text-slate-400">No transactions found in this date range.</td>
+                                  </tr>
+                              )}
                           </tbody>
                           <tfoot className="font-bold bg-slate-100 print:bg-gray-100">
                               <tr>

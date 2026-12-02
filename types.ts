@@ -53,6 +53,13 @@ export interface PreviousVisionHistory {
   notes: string;
 }
 
+export interface VATResult {
+  od: string;
+  os: string;
+  recordedAt: string;
+  recordedBy: string;
+}
+
 export interface Vitals {
   bp: string;
   pulse: string;
@@ -85,6 +92,13 @@ export interface Patient {
   assignedDoctor?: string;
   assignedRoom?: string;
   vatRoom?: string;
+  tokenNumber?: string;
+  registrationTime?: string;
+  vatQueueEnteredAt?: string;
+  vatQueueStatus?: 'Waiting' | 'Called' | 'Completed';
+  vatCalledAt?: string;
+  vatCalledBy?: string;
+  vatResult?: VATResult;
   flowStage?: PatientFlowStage;
   currentRoom?: string;
   referredClinic?: string;
