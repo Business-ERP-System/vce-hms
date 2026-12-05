@@ -1,12 +1,9 @@
-
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import {
-  Lock, User, Eye, EyeOff, ShieldCheck,
-  Activity, ArrowRight, Building2, Globe,
-  Server, Database, HelpCircle, Languages,
-  ChevronDown, CheckCircle2, AlertCircle, Download
+  Lock, User, Eye, EyeOff, ShieldCheck, Activity, ArrowRight, Building2,
+  Server, Database, ChevronDown, CheckCircle2, AlertCircle, Download, Languages
 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useData } from '../contexts/DataContext';
@@ -21,307 +18,127 @@ const Login: React.FC = () => {
   const [error, setError] = useState('');
   const [branch, setBranch] = useState(branches[0]?.name || 'Main Campus');
   const [language, setLanguage] = useState('English (US)');
-
-  const [formData, setFormData] = useState({
-    username: '',
-    password: '',
-    role: UserRole.SUPER_ADMIN
-  });
+  const [formData, setFormData] = useState({ username: '', password: '', role: UserRole.SUPER_ADMIN });
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
     setError('');
 
-    // Simulated authentication logic
+    // Keep the existing authentication behavior unchanged.
     setTimeout(() => {
       if (formData.username && formData.password) {
         login(formData.username, formData.role);
         navigate('/');
       } else {
-        setError('Invalid credentials. Please verify your Employee ID and Security Key.');
+        setError('Invalid credentials. Please verify your Employee ID / Username and Password.');
         setIsLoading(false);
       }
     }, 1500);
   };
 
+  const features = [
+    { icon: ShieldCheck, title: 'Secure Access', description: 'Protected hospital information' },
+    { icon: Database, title: 'Unified Medical Records', description: 'Connected clinical operations' },
+    { icon: Server, title: 'Intelligent Management', description: 'Efficient hospital workflows' }
+  ];
+
   return (
-    <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4 md:p-8 font-sans selection:bg-teal-500/30 selection:text-slate-900 overflow-hidden">
-      {/* Dynamic Background */}
-      <div className="fixed inset-0 z-0">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,_rgba(20,184,166,0.1),_transparent_50%)]"></div>
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_100%_100%,_rgba(59,130,246,0.1),_transparent_50%)]"></div>
-        <div className="absolute top-0 left-0 w-full h-full bg-[url('https://picsum.photos/id/122/1920/1080')] bg-cover bg-center opacity-[0.03] grayscale"></div>
-        <div className="absolute inset-0 bg-white/40 backdrop-blur-[100px]"></div>
-      </div>
-
-      <motion.div
-        initial={{ opacity: 0, scale: 0.98, y: 10 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className="w-full max-w-[1040px] min-h-[640px] bg-white rounded-[2.5rem] shadow-[0_40px_100px_-20px_rgba(0,0,0,0.1)] overflow-hidden flex flex-col md:flex-row relative z-10 border border-slate-200"
+    <main className="relative min-h-dvh overflow-x-hidden bg-cover bg-center bg-no-repeat px-3 py-4 font-sans selection:bg-teal-500/20 selection:text-slate-900 sm:px-6 sm:py-6 lg:flex lg:items-center lg:justify-center lg:p-4" style={{ backgroundImage: "linear-gradient(rgba(246,250,250,0.38), rgba(246,249,252,0.42)), url('/eye-care-login-background.png')" }}>
+      <motion.section
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.35, ease: 'easeOut' }}
+        className="relative z-10 mx-auto flex w-full max-w-[1320px] flex-col overflow-hidden rounded-[1.75rem] border border-white/80 bg-white shadow-[0_30px_90px_-28px_rgba(15,23,42,0.34)] lg:h-[min(760px,calc(100dvh-2rem))] lg:min-h-0 lg:flex-row"
       >
-
-        {/* Left Side: Immersive Branding */}
-        <div className="md:w-[42%] p-10 md:p-14 flex flex-col justify-between relative overflow-hidden border-b md:border-b-0 md:border-r border-slate-100 bg-slate-50/50">
-          <div className="relative z-10">
-            <motion.div
-              initial={{ x: -20, opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              transition={{ delay: 0.2 }}
-              className="flex items-center gap-3 mb-14"
-            >
-              <div className="w-12 h-12 bg-gradient-to-br from-teal-500 to-teal-600 rounded-xl flex items-center justify-center shadow-lg shadow-teal-500/20">
-                <Activity size={28} className="text-white" />
-              </div>
+        {/* Hospital product branding */}
+        <section className="flex flex-col justify-between border-b border-slate-200 bg-gradient-to-br from-teal-50/95 to-slate-50/95 p-5 sm:p-7 lg:w-[43%] lg:border-b-0 lg:border-r lg:p-7 xl:p-8">
+          <div>
+            <div className="flex items-center gap-3">
+              <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-teal-700 text-white shadow-sm"><Activity size={29} /></div>
               <div>
-                <h1 className="text-2xl font-black tracking-tighter text-slate-900 uppercase leading-none font-display">Visionary</h1>
-                <p className="text-xs font-black tracking-[0.4em] uppercase text-teal-600 mt-1">HMS ERP System</p>
+                <h1 className="text-[1.5rem] font-black uppercase leading-none tracking-tight text-slate-900 sm:text-[1.6rem]">Visionary</h1>
+                <p className="mt-1.5 text-[0.72rem] font-black uppercase tracking-[0.2em] text-teal-700">HMS ERP System</p>
               </div>
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.4 }}
-            >
-              <h2 className="text-4xl font-bold text-slate-900 leading-[1.15] mb-6 tracking-tight font-display">
-                The Future of <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-600 to-blue-600">Clinical Intelligence.</span>
+            <div className="mt-7 sm:mt-8 lg:mt-9">
+              <p className="mb-2 text-[0.82rem] font-bold uppercase tracking-[0.12em] text-teal-700">Hospital Management Platform</p>
+              <h2 className="max-w-lg text-[2.1rem] font-bold leading-[1.05] tracking-tight text-slate-900 sm:text-[2.35rem] xl:text-[2.45rem]">
+                Intelligent<br />
+                Eye Care<br />
+                <span className="text-teal-700">Management.</span>
               </h2>
-              <p className="text-slate-500 text-base font-medium leading-relaxed max-w-xs mb-10">
-                A unified, secure, and intelligent ecosystem designed for modern healthcare excellence.
-              </p>
-            </motion.div>
+              <p className="mt-3 max-w-md text-[0.92rem] leading-relaxed text-slate-600">A unified hospital management platform designed for modern eye care operations.</p>
+            </div>
 
-            <div className="space-y-5">
-              {[
-                { icon: ShieldCheck, title: "Secure Infrastructure", desc: "End-to-end encrypted data protocols." },
-                { icon: Database, title: "Unified Records", desc: "Real-time sync across all campuses." },
-                { icon: Server, title: "High Availability", desc: "99.99% uptime for critical care." }
-              ].map((item, idx) => (
-                <motion.div
-                  key={idx}
-                  initial={{ x: -20, opacity: 0 }}
-                  animate={{ x: 0, opacity: 1 }}
-                  transition={{ delay: 0.6 + (idx * 0.1) }}
-                  className="flex items-start gap-4 group"
-                >
-                  <div className="w-9 h-9 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-teal-600 group-hover:bg-teal-500 group-hover:text-white transition-all duration-300 shadow-sm">
-                    <item.icon size={18} />
-                  </div>
-                  <div>
-                    <h4 className="text-sm font-bold text-slate-900 font-display">{item.title}</h4>
-                    <p className="text-xs text-slate-500 font-medium">{item.desc}</p>
-                  </div>
-                </motion.div>
-              ))}
+            <div className="mt-6 space-y-3.5 border-t border-slate-200 pt-4 sm:mt-7 sm:pt-5 lg:mt-7">
+              {features.map(feature => <div key={feature.title} className="flex items-center gap-3">
+                <div className="flex h-10 w-10 flex-none items-center justify-center rounded-xl border border-teal-100 bg-white text-teal-700"><feature.icon size={19} /></div>
+                <div><h3 className="text-[0.92rem] font-bold text-slate-900">{feature.title}</h3><p className="text-[0.82rem] text-slate-600">{feature.description}</p></div>
+              </div>)}
             </div>
           </div>
+          <p className="mt-4 border-t border-slate-200 pt-3 text-[0.82rem] font-semibold uppercase tracking-[0.1em] text-slate-700 lg:mt-3">Visionary · HMS Enterprise</p>
+        </section>
 
-          <div className="relative z-10 mt-12 pt-8 border-t border-slate-100 flex items-center justify-between">
-            <div className="flex items-center gap-4">
-              <div className="flex -space-x-2">
-                {[1, 2, 3].map(i => (
-                  <div key={i} className="w-7 h-7 rounded-full border-2 border-white bg-slate-200 flex items-center justify-center overflow-hidden">
-                    <img src={`https://i.pravatar.cc/100?img=${i + 20}`} alt="User" />
-                  </div>
-                ))}
-              </div>
-              <p className="text-xs font-black text-slate-400 uppercase tracking-widest">
-                Trusted by <span className="text-slate-900">100+</span> Orgs
-              </p>
-            </div>
-            <div className="flex gap-3">
-              <a
-                href="https://www.businesserpsystem.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-slate-400 hover:text-teal-600 transition-colors"
-                title="Help Center"
-              >
-                <HelpCircle size={16} />
-              </a>
-              <a
-                href="https://www.businesserpsystem.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-slate-400 hover:text-teal-600 transition-colors"
-                title="Global Website"
-              >
-                <Globe size={16} />
-              </a>
-            </div>
-          </div>
-        </div>
-
-        {/* Right Side: Sophisticated Login Form */}
-        <div className="md:w-[58%] p-10 md:p-16 flex flex-col justify-center bg-white relative">
-          <div className="max-w-[400px] mx-auto w-full">
-            <div className="flex justify-between items-center mb-10">
-              <div className="flex items-center gap-2 px-3 py-1.5 bg-teal-50 border border-teal-100 rounded-full">
-                <div className="w-1.5 h-1.5 bg-teal-500 rounded-full animate-pulse"></div>
-                <span className="text-xs font-black text-teal-600 uppercase tracking-widest">System Operational</span>
-              </div>
-              <div className="flex items-center gap-2 text-slate-400 hover:text-slate-900 cursor-pointer transition-colors">
-                <Languages size={14} />
-                <span className="text-xs font-black uppercase tracking-widest">{language}</span>
-                <ChevronDown size={12} />
-              </div>
+        {/* Staff login and separate patient portal */}
+        <section className="flex min-h-0 flex-1 flex-col justify-center bg-white/95 p-4 sm:p-6 lg:w-[57%] lg:overflow-y-auto lg:p-5 xl:p-5">
+          <div className="mx-auto w-full max-w-[560px]">
+            <div className="mb-3 flex items-center justify-between gap-3">
+              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-[0.82rem] font-semibold text-emerald-800"><span className="h-2 w-2 rounded-full bg-emerald-500" />System Operational</div>
+              <button type="button" className="inline-flex items-center gap-1.5 text-[0.82rem] font-medium text-slate-600 transition-colors hover:text-slate-900" aria-label={`Language: ${language}`}><Languages size={16} />{language}<ChevronDown size={15} /></button>
             </div>
 
-            <div className="mb-8">
-              <h3 className="text-3xl font-black text-slate-900 tracking-tight mb-2 uppercase font-display">Authorization</h3>
-              <p className="text-slate-400 font-medium text-sm">Access your enterprise dashboard.</p>
+            <div className="mb-3">
+              <h2 className="text-[2.4rem] font-bold tracking-tight text-slate-900">Staff Login</h2>
+              <p className="mt-1 text-[0.92rem] text-slate-600">Sign in to access your hospital workspace.</p>
             </div>
 
             <AnimatePresence mode="wait">
-              {error && (
-                <motion.div
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: 'auto', opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  className="mb-6 p-4 bg-rose-50 border border-rose-100 rounded-2xl text-rose-600 text-xs font-bold flex items-center gap-3"
-                >
-                  <AlertCircle size={18} />
-                  {error}
-                </motion.div>
-              )}
+              {error && <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} role="alert" className="mb-3 flex items-center gap-2.5 overflow-hidden rounded-xl border border-rose-200 bg-rose-50 p-3 text-[0.76rem] font-semibold text-rose-700"><AlertCircle size={18} />{error}</motion.div>}
             </AnimatePresence>
 
-            <form onSubmit={handleSubmit} className="space-y-5">
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-1.5">
-                  <label className="text-xs font-black text-slate-400 uppercase tracking-widest ml-1">Branch</label>
-                  <div className="relative">
-                    <Building2 className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={16} />
-                    <select
-                      className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 font-bold text-xs focus:ring-4 focus:ring-teal-500/10 focus:border-teal-500 outline-none transition-all appearance-none cursor-pointer"
-                      value={branch}
-                      onChange={e => setBranch(e.target.value)}
-                    >
-                      {branches.map(b => (
-                        <option key={b.id}>{b.name}</option>
-                      ))}
-                    </select>
-                    <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" size={14} />
-                  </div>
-                </div>
-                <div className="space-y-1.5">
-                  <label className="text-xs font-black text-slate-400 uppercase tracking-widest ml-1">Profile</label>
-                  <div className="relative">
-                    <ShieldCheck className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={16} />
-                    <select
-                      className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 font-bold text-xs focus:ring-4 focus:ring-teal-500/10 focus:border-teal-500 outline-none transition-all appearance-none cursor-pointer"
-                      value={formData.role}
-                      onChange={e => setFormData({ ...formData, role: e.target.value as UserRole })}
-                    >
-                      {Object.values(UserRole).map(role => (
-                        <option key={role} value={role}>{role}</option>
-                      ))}
-                    </select>
-                    <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" size={14} />
-                  </div>
-                </div>
+            <form onSubmit={handleSubmit} className="space-y-2">
+              <div className="space-y-1">
+                <label htmlFor="login-branch" className="text-[0.82rem] font-semibold text-slate-700">Select Branch</label>
+                <div className="relative"><Building2 className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" size={18} /><select id="login-branch" className="h-11 w-full appearance-none rounded-xl border border-slate-200 bg-white pl-10 pr-9 text-[0.82rem] font-semibold text-slate-800 outline-none transition focus:border-teal-600 focus:ring-2 focus:ring-teal-100" value={branch} onChange={event => setBranch(event.target.value)}>{branches.map(item => <option key={item.id} value={item.name}>{item.name}</option>)}</select><ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400" size={16} /></div>
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-black text-slate-400 uppercase tracking-widest ml-1">Employee ID</label>
-                <div className="relative group">
-                  <User className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-teal-600 transition-colors" size={18} />
-                  <input
-                    required
-                    type="text"
-                    className="w-full pl-11 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 font-bold placeholder:text-slate-300 focus:ring-4 focus:ring-teal-500/10 focus:border-teal-500 outline-none transition-all text-sm"
-                    placeholder="VIS-2026-001"
-                    value={formData.username}
-                    onChange={e => setFormData({ ...formData, username: e.target.value })}
-                  />
-                </div>
+                <label htmlFor="login-username" className="text-[0.82rem] font-semibold text-slate-700">Employee ID / Username</label>
+                <div className="relative"><User className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" size={19} /><input id="login-username" required autoComplete="username" type="text" className="h-11 w-full rounded-xl border border-slate-200 bg-white pl-10 pr-3.5 text-[0.92rem] font-medium text-slate-900 outline-none transition placeholder:font-normal placeholder:text-slate-400 focus:border-teal-600 focus:ring-2 focus:ring-teal-100" placeholder="Enter your employee ID or username" value={formData.username} onChange={event => setFormData({ ...formData, username: event.target.value })} /></div>
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-black text-slate-400 uppercase tracking-widest ml-1">Security Key</label>
-                <div className="relative group">
-                  <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-teal-600 transition-colors" size={18} />
-                  <input
-                    required
-                    type={showPassword ? 'text' : 'password'}
-                    className="w-full pl-11 pr-11 py-3.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 font-bold placeholder:text-slate-300 focus:ring-4 focus:ring-teal-500/10 focus:border-teal-500 outline-none transition-all text-sm"
-                    placeholder="••••••••"
-                    value={formData.password}
-                    onChange={e => setFormData({ ...formData, password: e.target.value })}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-300 hover:text-slate-600 transition-colors"
-                  >
-                    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-                  </button>
-                </div>
+                <label htmlFor="login-password" className="text-[0.82rem] font-semibold text-slate-700">Password</label>
+                <div className="relative"><Lock className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" size={19} /><input id="login-password" required autoComplete="current-password" type={showPassword ? 'text' : 'password'} className="h-11 w-full rounded-xl border border-slate-200 bg-white pl-10 pr-11 text-[0.92rem] font-medium text-slate-900 outline-none transition placeholder:font-normal placeholder:text-slate-400 focus:border-teal-600 focus:ring-2 focus:ring-teal-100" placeholder="Enter your password" value={formData.password} onChange={event => setFormData({ ...formData, password: event.target.value })} /><button type="button" onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? 'Hide password' : 'Show password'} aria-pressed={showPassword} className="absolute right-3.5 top-1/2 -translate-y-1/2 rounded p-1 text-slate-600 transition hover:text-teal-700">{showPassword ? <EyeOff size={19} /> : <Eye size={19} />}</button></div>
               </div>
 
-              <div className="flex items-center justify-between pt-1">
-                <label className="flex items-center gap-2.5 cursor-pointer group">
-                  <div className="relative flex items-center">
-                    <input type="checkbox" className="peer w-4.5 h-4.5 rounded-md border-slate-200 text-teal-600 focus:ring-teal-500/20 transition-all cursor-pointer appearance-none bg-slate-50 border" />
-                    <CheckCircle2 className="absolute left-0.5 top-0.5 w-3.5 h-3.5 text-teal-600 opacity-0 peer-checked:opacity-100 transition-opacity pointer-events-none" />
-                  </div>
-                  <span className="text-xs font-bold text-slate-500 group-hover:text-slate-900 transition-colors">Remember me</span>
-                </label>
-                <a href="#" className="text-xs font-bold text-teal-600 hover:text-teal-700 transition-colors">Forgot Key?</a>
+              <div className="flex items-center justify-between gap-3 pt-0.5">
+                <label className="group flex cursor-pointer items-center gap-2.5"><span className="relative flex h-5 w-5 items-center justify-center"><input type="checkbox" className="peer h-5 w-5 appearance-none rounded-md border border-slate-300 bg-white transition checked:border-teal-700 checked:bg-teal-700 focus:ring-2 focus:ring-teal-200" /><CheckCircle2 className="pointer-events-none absolute h-3.5 w-3.5 text-white opacity-0 transition peer-checked:opacity-100" /></span><span className="text-[0.82rem] font-medium text-slate-700 transition group-hover:text-slate-900">Remember me</span></label>
+                <a href="#" className="text-[0.82rem] font-semibold text-teal-700 transition hover:text-teal-900 hover:underline">Forgot Password?</a>
               </div>
 
-              <button
-                type="submit"
-                disabled={isLoading}
-                className="w-full py-4 bg-slate-900 text-white rounded-xl font-black uppercase tracking-widest text-xs flex items-center justify-center gap-3 shadow-xl shadow-slate-900/20 hover:bg-slate-800 transition-all active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed mt-4"
-              >
-                {isLoading ? (
-                  <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
-                ) : (
-                  <>
-                    Authorize Access
-                    <ArrowRight size={18} />
-                  </>
-                )}
+              <button type="submit" disabled={isLoading} className="mt-0.5 flex h-12 w-full items-center justify-center gap-2.5 rounded-xl bg-teal-700 text-[0.92rem] font-bold text-white shadow-sm transition hover:bg-teal-800 active:scale-[0.99] disabled:cursor-wait disabled:opacity-70">
+                {isLoading ? <span className="h-5 w-5 animate-spin rounded-full border-2 border-white/40 border-t-white" /> : <>Sign In <ArrowRight size={17} /></>}
               </button>
             </form>
 
-            <div className="mt-8 pt-8 border-t border-slate-100">
-              <button
-                onClick={() => navigate('/portal')}
-                className="w-full py-4 bg-white border-2 border-slate-900 border-dashed text-slate-900 rounded-xl font-black uppercase tracking-widest text-xs flex items-center justify-center gap-3 hover:bg-slate-50 transition-all group"
-              >
-                <Download size={18} className="text-indigo-600 group-hover:scale-110 transition-transform" />
-                Patient Portal: Download Reports
-              </button>
-              <p className="text-xs font-bold text-slate-400 text-center mt-3 uppercase tracking-widest">Access diagnostics with Patient ID & Invoice</p>
-            </div>
+            <div className="my-2.5 border-t border-slate-200" />
+            <button type="button" onClick={() => navigate('/portal')} className="flex min-h-16 w-full items-center justify-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-left transition hover:border-teal-300 hover:bg-teal-50/50">
+              <span className="flex h-11 w-11 flex-none items-center justify-center rounded-lg bg-white text-teal-700"><Download size={20} /></span><span><span className="block text-[0.92rem] font-bold text-slate-800">Patient Portal</span><span className="mt-0.5 block text-[0.82rem] text-slate-600">Download Reports</span></span>
+            </button>
 
-            <div className="mt-10 flex flex-col items-center gap-2 text-center">
-              <p className="text-xs font-black text-slate-400 uppercase tracking-[0.2em]">Developed by</p>
-              <p className="text-xs font-black text-slate-900 uppercase tracking-tighter">BUSINESS ERP SYSTEM</p>
-              <div className="flex items-center gap-4 text-xs font-bold text-slate-500">
-                <span>+8801738658455</span>
-                <span className="w-1 h-1 bg-slate-200 rounded-full"></span>
-                <a href="https://www.businesserpsystem.com" target="_blank" rel="noopener noreferrer" className="text-teal-600 hover:underline">www.businesserpsystem.com</a>
-              </div>
-            </div>
+            <footer className="mt-2.5 border-t border-slate-100 pt-2 text-center">
+              <p className="text-[0.72rem] font-bold uppercase tracking-[0.12em] text-slate-500">Developed by</p>
+              <p className="mt-0.5 text-[0.82rem] font-black uppercase tracking-wide text-slate-800">Business ERP System</p>
+              <div className="mt-1 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[0.72rem] font-medium text-slate-600"><a href="tel:+8801738658455" className="hover:text-teal-700">+8801738658455</a><span aria-hidden="true" className="text-slate-300">·</span><a href="https://www.businesserpsystem.com" target="_blank" rel="noopener noreferrer" className="text-teal-700 hover:underline">www.businesserpsystem.com</a></div>
+            </footer>
           </div>
-        </div>
-      </motion.div>
-
-      {/* Footer Micro-details */}
-      <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-10 hidden md:flex items-center gap-6 text-xs font-black text-slate-400 uppercase tracking-[0.4em]">
-        <span className="flex items-center gap-2"><div className="w-1 h-1 bg-teal-500 rounded-full"></div> Visionary v4.2</span>
-        <span className="opacity-20">|</span>
-        <span className="hover:text-slate-900 cursor-pointer transition-colors">Support</span>
-        <span className="opacity-20">|</span>
-        <span className="hover:text-slate-900 cursor-pointer transition-colors">Infrastructure</span>
-      </div>
-    </div>
+        </section>
+      </motion.section>
+    </main>
   );
 };
 
