@@ -1,8 +1,8 @@
 
 import React, { useState, useRef, useEffect } from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import { MENU_GROUPS, APP_NAME } from '../constants';
-import { Eye, ChevronLeft, ChevronRight, LogOut, Shield, X } from 'lucide-react';
+import { Eye, ChevronLeft, ChevronRight, ChevronDown, LogOut, Shield, X } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useData } from '../contexts/DataContext';
 import { motion } from 'motion/react';
@@ -28,7 +28,9 @@ const Sidebar: React.FC<SidebarProps> = ({
 }) => {
   const { role, currentUser, logout } = useAuth();
   const { hasPermission } = useData();
+  const location = useLocation();
   const [isHovered, setIsHovered] = useState(false);
+  const [expandedGroups, setExpandedGroups] = useState<Set<string>>(() => new Set(['OPD']));
   const hoverTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' && window.innerWidth < 768);
@@ -49,6 +51,23 @@ const Sidebar: React.FC<SidebarProps> = ({
   const isAllowed = (name: string) => {
     return hasPermission(name, 'list') || hasPermission(name, 'view');
   };
+
+  useEffect(() => {
+    const currentPath = location.pathname.replace(/\/+$/, '') || '/';
+    const activeExpandableGroup = MENU_GROUPS.find(group =>
+      ('collapsible' in group && group.collapsible && group.items.some(item => item.path === currentPath)) ||
+      ('submenus' in group && group.submenus?.some(submenu => submenu.items.some(item => item.path === currentPath)))
+    );
+    if (!activeExpandableGroup) return;
+    const activeSubmenu = 'submenus' in activeExpandableGroup
+      ? activeExpandableGroup.submenus?.find(submenu => submenu.items.some(item => item.path === currentPath))
+      : undefined;
+    setExpandedGroups(previous => {
+      const next = new Set(previous).add(activeExpandableGroup.group);
+      if (activeSubmenu) next.add(`${activeExpandableGroup.group}/${activeSubmenu.group}`);
+      return next;
+    });
+  }, [location.pathname]);
 
   const handleMouseEnter = () => {
     if (isMobile) return;
@@ -210,47 +229,107 @@ const Sidebar: React.FC<SidebarProps> = ({
           {/* Navigation Groups */}
           <div className="flex-1 overflow-y-auto py-6 px-3 space-y-6 custom-scrollbar">
             {MENU_GROUPS.map((group) => {
-              const allowedGroupItems = group.items.filter(i => isAllowed(i.name));
-              if (allowedGroupItems.length === 0) return null;
+              const allowedGroupItems = group.items.filter(i => isAllowed('permission' in i && typeof i.permission === 'string' ? i.permission : i.name));
+              const nestedGroups = 'submenus' in group ? group.submenus : [];
+              const allowedNestedGroups = nestedGroups?.map(submenu => ({
+                ...submenu,
+                items: submenu.items.filter(item => isAllowed('permission' in item && typeof item.permission === 'string' ? item.permission : item.name))
+              })).filter(submenu => submenu.items.length > 0) || [];
+              const navEntries = allowedGroupItems.flatMap(item => [
+                { kind: 'item' as const, item },
+                ...allowedNestedGroups.filter(submenu => submenu.after === item.name).map(submenu => ({ kind: 'submenu' as const, submenu }))
+              ]);
+              navEntries.push(...allowedNestedGroups
+                .filter(submenu => !submenu.after || !allowedGroupItems.some(item => item.name === submenu.after))
+                .map(submenu => ({ kind: 'submenu' as const, submenu })));
+              if (allowedGroupItems.length === 0 && allowedNestedGroups.length === 0) return null;
+              const isCollapsible = 'collapsible' in group && group.collapsible;
+              const isGroupExpanded = !isCollapsible || expandedGroups.has(group.group);
 
               return (
                 <div key={group.group} className="space-y-2">
-                  {isExpanded && (
+                  {isCollapsible ? (
+                    <button
+                      type="button"
+                      aria-expanded={isGroupExpanded}
+                      onClick={() => setExpandedGroups(previous => {
+                        const next = new Set(previous);
+                        if (next.has(group.group)) next.delete(group.group);
+                        else next.add(group.group);
+                        return next;
+                      })}
+                      className={`flex w-full items-center rounded-xl py-2 text-xs font-black uppercase tracking-[0.2em] text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800 ${isExpanded ? 'gap-2 px-3' : 'justify-center px-1'}`}
+                      title={!isExpanded ? group.group : undefined}
+                    >
+                      {'icon' in group && group.icon && <group.icon size={15} className="shrink-0 text-teal-700" />}
+                      {isExpanded && <><span className="flex-1 text-left">{group.group}</span>{isGroupExpanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />}</>}
+                    </button>
+                  ) : isExpanded && (
                     <h4 className="px-3 text-xs font-black text-slate-400 uppercase tracking-[0.2em] mb-3">
                       {group.group}
                     </h4>
                   )}
-                  <div className="space-y-1">
-                    {allowedGroupItems.map((item) => (
-                      <NavLink
-                        key={item.name}
-                        to={item.path}
-                        end
-                        onClick={() => {
-                          if (isMobile) setMobileOpen?.(false);
-                        }}
-                        className={({ isActive }) => `
-                          flex items-center gap-3 px-4 py-2.5 rounded-[1.2rem] transition-all duration-300 group relative
-                          ${isActive
-                            ? 'bg-gradient-to-r from-teal-600 to-teal-700 text-white shadow-[0_8px_16px_-4px_rgba(13,148,136,0.3)]'
-                            : 'text-slate-500 hover:bg-slate-100/80 hover:text-slate-900'
-                          }
-                          ${!isExpanded && 'justify-center mx-1'}
-                        `}
-                        title={!isExpanded ? item.name : ''}
-                      >
-                        {({ isActive }) => (
-                          <>
-                            <item.icon className={`w-4 h-4 flex-shrink-0 transition-transform duration-300 ${isActive ? 'scale-110' : 'group-hover:scale-110'}`} />
-                            {isExpanded && <span className="text-sm font-bold tracking-tight">{item.name}</span>}
-                            {isActive && !isExpanded && (
-                              <div className="absolute left-0 w-1 h-6 bg-teal-500 rounded-r-full"></div>
-                            )}
-                          </>
-                        )}
-                      </NavLink>
-                    ))}
-                  </div>
+                  {isGroupExpanded && <div className="space-y-1">
+                    {navEntries.map(entry => {
+                      if (entry.kind === 'item') {
+                        const { item } = entry;
+                        return <NavLink
+                          key={item.name}
+                          to={item.path}
+                          end
+                          onClick={() => { if (isMobile) setMobileOpen?.(false); }}
+                          className={({ isActive }) => `
+                            flex items-center gap-3 rounded-[1.2rem] transition-all duration-300 group relative
+                            ${'parent' in item && item.parent ? 'ml-5 px-3 py-2 text-[13px] before:absolute before:-left-3 before:top-0 before:h-1/2 before:w-px before:bg-slate-200 after:absolute after:-left-3 after:top-1/2 after:h-px after:w-3 after:bg-slate-200' : 'px-4 py-2.5'}
+                            ${isActive
+                              ? 'bg-gradient-to-r from-teal-600 to-teal-700 text-white shadow-[0_8px_16px_-4px_rgba(13,148,136,0.3)]'
+                              : 'text-slate-500 hover:bg-slate-100/80 hover:text-slate-900'
+                            }
+                            ${!isExpanded && 'justify-center mx-1'}
+                          `}
+                          title={!isExpanded ? ('label' in item && item.label ? item.label : item.name) : ''}
+                        >
+                          {({ isActive }) => <>
+                            <item.icon className={`${'parent' in item && item.parent ? 'w-3.5 h-3.5' : 'w-4 h-4'} flex-shrink-0 transition-transform duration-300 ${isActive ? 'scale-110' : 'group-hover:scale-110'}`} />
+                            {isExpanded && <span className={`${'parent' in item && item.parent ? 'text-xs' : 'text-sm'} font-bold tracking-tight`}>{'label' in item && item.label ? item.label : item.name}</span>}
+                            {isActive && !isExpanded && <div className="absolute left-0 w-1 h-6 bg-teal-500 rounded-r-full"></div>}
+                          </>}
+                        </NavLink>;
+                      }
+                      const { submenu } = entry;
+                      const submenuKey = `${group.group}/${submenu.group}`;
+                      const isSubmenuExpanded = expandedGroups.has(submenuKey);
+                      return <div key={submenuKey} className="space-y-1">
+                        <button
+                          type="button"
+                          aria-expanded={isSubmenuExpanded}
+                          onClick={() => setExpandedGroups(previous => {
+                            const next = new Set(previous);
+                            if (next.has(submenuKey)) next.delete(submenuKey);
+                            else next.add(submenuKey);
+                            return next;
+                          })}
+                          className={`ml-5 flex w-[calc(100%-1.25rem)] items-center gap-2 rounded-xl px-3 py-2 text-xs font-bold text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 ${isExpanded ? '' : 'justify-center'}`}
+                          title={!isExpanded ? submenu.group : undefined}
+                        >
+                          <submenu.icon size={14} className="shrink-0 text-teal-700" />
+                          {isExpanded && <><span className="flex-1 text-left">{submenu.group}</span>{isSubmenuExpanded ? <ChevronDown size={13} /> : <ChevronRight size={13} />}</>}
+                        </button>
+                        {isSubmenuExpanded && <div className="space-y-1">
+                          {submenu.items.map(item => <NavLink
+                            key={item.name}
+                            to={item.path}
+                            end
+                            onClick={() => { if (isMobile) setMobileOpen?.(false); }}
+                            className={({ isActive }) => `ml-9 flex w-[calc(100%-2.25rem)] items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-bold transition-all duration-300 ${isActive ? 'bg-gradient-to-r from-teal-600 to-teal-700 text-white shadow-[0_8px_16px_-4px_rgba(13,148,136,0.3)]' : 'text-slate-500 hover:bg-slate-100/80 hover:text-slate-900'}`}
+                            title={!isExpanded ? item.name : undefined}
+                          >
+                            {({ isActive }) => <><item.icon className={`h-3.5 w-3.5 flex-shrink-0 ${isActive ? 'scale-110' : ''}`} /><span className="truncate">{item.name}</span></>}
+                          </NavLink>)}
+                        </div>}
+                      </div>;
+                    })}
+                  </div>}
                 </div>
               );
             })}

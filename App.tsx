@@ -12,6 +12,7 @@ import Registration from './pages/Registration';
 import Pharmacy from './pages/Pharmacy';
 import OPD from './pages/OPD';
 import VATRoomManagement from './pages/VATRoomManagement';
+import RefractionRoomManagement from './pages/RefractionRoomManagement';
 import IPD from './pages/IPD';
 import Lab from './pages/Lab';
 import Appointments from './pages/Appointments';
@@ -148,6 +149,11 @@ const App: React.FC = () => {
                 <VATRoomManagement />
               </ProtectedRoute>
             } />
+            <Route path="/refraction-room" element={
+              <ProtectedRoute permissionRequired="Refraction Room Management">
+                <RefractionRoomManagement />
+              </ProtectedRoute>
+            } />
             <Route path="/emr" element={
               <ProtectedRoute permissionRequired="EMR (Medical Records)">
                 <EMR />
@@ -235,7 +241,7 @@ const App: React.FC = () => {
             } />
             <Route path="/settings" element={
               <ProtectedRoute permissionRequired="System Settings">
-                <Settings />
+                <Settings />z
               </ProtectedRoute>
             } />
             <Route path="/settings-demo" element={<SystemSettingsDemo />} />

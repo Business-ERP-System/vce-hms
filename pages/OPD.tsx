@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { useData } from '../contexts/DataContext';
+import { normalizeRoomCategory, useData } from '../contexts/DataContext';
 import { Patient, Vitals, PatientFlowStage } from '../types';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation, useParams } from 'react-router-dom';
 import {
     Search, Clock, FileText, Printer, Save, Plus, Trash2, Eye,
     Thermometer, Activity, User, ChevronRight, HeartPulse,
@@ -16,33 +16,49 @@ import { PatientFlowAdminModal } from '../components/PatientFlowAdminModal';
 const OPD: React.FC = () => {
     const {
         patients, updatePatient, deletePatient, beds, updateBed,
-        progressPatientFlow, getGeneralConsultationRoom, getSpecializedClinicRoom,
+        progressPatientFlow, transferPatientToSpecializedClinic, getGeneralConsultationRoom, getSpecializedClinicRoom,
         getBillingCounter, getNextRefractionRoom, flowConfig, rooms
     } = useData();
     const navigate = useNavigate();
     const location = useLocation();
+    const { clinicSlug } = useParams<{ clinicSlug: string }>();
 
     // View State
     const [viewMode, setViewMode] = useState<'list' | 'tiles'>('list');
     const [selectedPatient, setSelectedPatient] = useState<Patient | null>(null);
     const [searchQuery, setSearchQuery] = useState('');
 
+    const activeClinic = useMemo(() => {
+        if (!clinicSlug) return null;
+        const normalizedSlug = clinicSlug.toLowerCase();
+        return flowConfig.specializedClinics.find(clinic =>
+            clinic.specialty.toLowerCase() === normalizedSlug || clinic.clinic.toLowerCase().replace(/[^a-z0-9]+/g, '-') === normalizedSlug
+        ) || null;
+    }, [clinicSlug, flowConfig.specializedClinics]);
+
+    const activeClinicRoom = useMemo(() => {
+        if (!activeClinic) return null;
+        return rooms.find(room =>
+            room.roomNumber === activeClinic.roomNumber && normalizeRoomCategory(room.category) === 'Specialized Clinics'
+        ) || null;
+    }, [activeClinic, rooms]);
+
     // Patient Flow & Admin Controls
     const [showFlowAdminModal, setShowFlowAdminModal] = useState(false);
     const [selectedFlowStage, setSelectedFlowStage] = useState<string>(() => {
-        return (location.state?.stage as string) || 'All';
+        return (location.state?.stage as string) || (clinicSlug ? 'Specialized Clinic' : 'All');
     });
 
     useEffect(() => {
-        if (location.state?.stage) {
-            setSelectedFlowStage(location.state.stage);
-        }
-    }, [location.state?.stage]);
+        setSelectedFlowStage(clinicSlug ? 'Specialized Clinic' : ((location.state?.stage as string) || 'All'));
+    }, [clinicSlug, location.state?.stage]);
 
     const [showReassignModal, setShowReassignModal] = useState(false);
     const [reassignPatient, setReassignPatient] = useState<Patient | null>(null);
     const [reassignStage, setReassignStage] = useState<PatientFlowStage>('General Consultation');
     const [reassignRoom, setReassignRoom] = useState<string>('9-A');
+    const [reassignClinic, setReassignClinic] = useState<string>('Cataract Clinic');
+    const [reassignError, setReassignError] = useState('');
 
     // Action Modal States
     const [showTransferModal, setShowTransferModal] = useState(false);
@@ -96,6 +112,12 @@ const OPD: React.FC = () => {
 
             if (!stageMatches) return false;
 
+            if (clinicSlug) {
+                if (!activeClinic || !activeClinicRoom || p.flowStage !== 'Specialized Clinic') return false;
+                const assignedRoom = (p.currentRoom || p.assignedRoom || '').trim().replace(/^room\s+/i, '').trim();
+                if (assignedRoom !== activeClinicRoom.roomNumber || p.specializedClinicQueueStatus === 'Completed') return false;
+            }
+
             // Search filter
             if (!searchQuery.trim()) return true;
             const q = searchQuery.toLowerCase().trim();
@@ -109,7 +131,7 @@ const OPD: React.FC = () => {
                 (p.diagnosis && p.diagnosis.toLowerCase().includes(q))
             );
         });
-    }, [opdPatients, selectedFlowStage, searchQuery]);
+    }, [opdPatients, selectedFlowStage, searchQuery, clinicSlug, activeClinic, activeClinicRoom]);
 
     const handleQuickVatComplete = (p: Patient) => {
         const nextRoom = getGeneralConsultationRoom();
@@ -122,11 +144,29 @@ const OPD: React.FC = () => {
         setReassignPatient(p);
         setReassignStage(p.flowStage || 'General Consultation');
         setReassignRoom(p.currentRoom || p.assignedRoom || '9-A');
+        setReassignClinic(p.referredClinic || 'Cataract Clinic');
+        setReassignError('');
         setShowReassignModal(true);
     };
 
     const handleConfirmReassign = () => {
         if (!reassignPatient || !reassignRoom) return;
+        if (reassignStage === 'Specialized Clinic') {
+            const result = transferPatientToSpecializedClinic(
+                reassignPatient.id, reassignClinic, reassignRoom,
+                reassignPatient.currentRoom || reassignPatient.assignedRoom || 'Unassigned'
+            );
+            if (!result.ok) {
+                setReassignError(`${result.error || 'Transfer could not be saved.'} The patient remains in the sending queue; retry when ready.`);
+                return;
+            }
+            alert(result.alreadyTransferred
+                ? `${reassignPatient.name} is already waiting in ${reassignClinic}, Room ${reassignRoom}.`
+                : `Transfer saved. ${reassignPatient.name} is now waiting in ${reassignClinic}, Room ${reassignRoom}.`);
+            setShowReassignModal(false);
+            setReassignPatient(null);
+            return;
+        }
         progressPatientFlow(reassignPatient.id, reassignStage, reassignRoom);
         alert(`Patient ${reassignPatient.name} reassigned to ${reassignStage} in Room ${reassignRoom}.`);
         setShowReassignModal(false);
@@ -244,13 +284,13 @@ const OPD: React.FC = () => {
                     </div>
                     <div>
                         <div className="flex items-center gap-2">
-                            <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">OPD Queue & Triage</h1>
+                            <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">{clinicSlug ? `${activeClinic?.clinic || 'Specialized Clinic'} — Room ${activeClinicRoom?.roomNumber || activeClinic?.roomNumber || ''}` : 'OPD Queue & Triage'}</h1>
                             <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200/80">
                                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Live Stream
                             </span>
                         </div>
                         <p className="text-xs text-slate-500 font-medium mt-0.5">
-                            Manage daily outpatient visits, triage visual acuity, and clinical room allocation.
+                            {clinicSlug ? `Specialized clinic patient queue · ${opdPatients.filter(p => p.flowStage === 'Specialized Clinic' && p.specializedClinicQueueStatus !== 'Completed' && (p.currentRoom || p.assignedRoom || '').trim().replace(/^room\s+/i, '').trim() === activeClinicRoom?.roomNumber).length} waiting${activeClinicRoom?.id ? ` · ${activeClinicRoom.id}` : ''}` : 'Manage daily outpatient visits, triage visual acuity, and clinical room allocation.'}
                         </p>
                     </div>
                 </div>
@@ -367,8 +407,9 @@ const OPD: React.FC = () => {
                                 <button
                                     key={stage.id}
                                     type="button"
+                                    disabled={Boolean(clinicSlug)}
                                     onClick={() => setSelectedFlowStage(stage.id)}
-                                    className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer ${
+                                    className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5 ${clinicSlug ? 'cursor-default' : 'cursor-pointer'} disabled:opacity-100 ${
                                         isActive
                                             ? 'bg-teal-700 text-white shadow-2xs'
                                             : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/90 border border-transparent'
@@ -516,7 +557,7 @@ const OPD: React.FC = () => {
                                             {/* Status */}
                                             <td className="px-4 sm:px-5 py-3 text-center">
                                                 <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200/80">
-                                                    In Queue
+                                                    {clinicSlug ? (patient.specializedClinicQueueStatus || 'Waiting') : 'In Queue'}
                                                 </span>
                                             </td>
 
@@ -999,7 +1040,7 @@ const OPD: React.FC = () => {
                                         setReassignStage(newStg);
                                         if (newStg === 'VAT') setReassignRoom(reassignPatient.gender === 'Female' ? '41' : '40');
                                         else if (newStg === 'General Consultation') setReassignRoom('9-A');
-                                        else if (newStg === 'Specialized Clinic') setReassignRoom('22');
+                                        else if (newStg === 'Specialized Clinic') setReassignRoom(getSpecializedClinicRoom(reassignClinic));
                                         else if (newStg === 'Post-Op Follow-up') setReassignRoom('14');
                                         else if (newStg === 'Billing') setReassignRoom('08');
                                         else if (newStg === 'Refraction') setReassignRoom('36');
@@ -1016,7 +1057,26 @@ const OPD: React.FC = () => {
                                 </select>
                             </div>
 
-                            <div>
+                            {reassignStage === 'Specialized Clinic' ? (
+                                <div>
+                                    <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block mb-1">Destination clinic</label>
+                                    <select
+                                        className="w-full p-2.5 border border-slate-200 rounded-xl text-xs font-bold bg-slate-50"
+                                        value={reassignClinic}
+                                        onChange={event => {
+                                            const clinic = flowConfig.specializedClinics.find(item => item.clinic === event.target.value);
+                                            setReassignClinic(event.target.value);
+                                            if (clinic) setReassignRoom(clinic.roomNumber);
+                                            setReassignError('');
+                                        }}
+                                    >
+                                        {flowConfig.specializedClinics.map(clinic => {
+                                            const configuredRoom = rooms.find(room => room.roomNumber === clinic.roomNumber && normalizeRoomCategory(room.category) === 'Specialized Clinics');
+                                            return <option key={clinic.specialty} value={clinic.clinic} disabled={!configuredRoom || configuredRoom.isActive === false}>{clinic.clinic} — Room {clinic.roomNumber}</option>;
+                                        })}
+                                    </select>
+                                </div>
+                            ) : <div>
                                 <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block mb-1">Select Room Number</label>
                                 <select
                                     className="w-full p-2.5 border border-slate-200 rounded-xl text-xs font-bold bg-slate-50 font-mono"
@@ -1024,12 +1084,18 @@ const OPD: React.FC = () => {
                                     onChange={(e) => setReassignRoom(e.target.value)}
                                 >
                                     {rooms.filter(r => r.isActive !== false).map((r) => (
-                                        <option key={r.id} value={r.number}>
-                                            Room {r.number} - {r.name} ({r.category})
+                                        <option key={r.id} value={r.roomNumber}>
+                                            Room {r.roomNumber} - {r.name} ({r.category})
                                         </option>
                                     ))}
                                 </select>
-                            </div>
+                            </div>}
+                            {reassignStage === 'Specialized Clinic' && <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-slate-700">
+                                <p><b>Patient:</b> {reassignPatient.name} · <b>ID:</b> {reassignPatient.id}</p>
+                                <p><b>OPD Visit:</b> {reassignPatient.opdVisitId || (reassignPatient.tokenNumber ? `OPD-${reassignPatient.tokenNumber}` : `OPD-${reassignPatient.id}`)}</p>
+                                <p><b>From:</b> Room {reassignPatient.currentRoom || reassignPatient.assignedRoom || 'Unassigned'} · <b>To:</b> {reassignClinic} — Room {reassignRoom}</p>
+                            </div>}
+                            {reassignError && <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs font-semibold text-rose-800">{reassignError}</div>}
                         </div>
 
                         <div className="flex gap-3 mt-6">

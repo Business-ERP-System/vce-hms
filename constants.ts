@@ -4,7 +4,7 @@ import {
   LayoutDashboard, Users, Bed as BedIcon, Calendar, Stethoscope,
   TestTube, Pill, ShoppingCart, UserCog, FileText,
   Ambulance as AmbulanceIcon, Eye, TrendingUp, Activity, Scissors, Briefcase, ShieldCheck, UserPlus, List, FilePlus, Glasses, Package, Landmark, ClipboardList, Info, Sparkles, Download, Database, BookOpen, Coins, RefreshCw,
-  ReceiptText, BookText
+  ReceiptText, BookText, Building2
 } from 'lucide-react';
 
 export const APP_NAME = "Visionary Care HMS";
@@ -856,18 +856,40 @@ export const MENU_GROUPS = [
   {
     group: "Front Office",
     items: [
-      { name: 'Patient List', icon: Users, path: '/patients' },
       { name: 'Patient Registration', icon: UserPlus, path: '/patients/register' },
+      { name: 'Patient List', icon: Users, path: '/patients' },
       { name: 'Appointments', icon: Calendar, path: '/appointments' },
+    ]
+  },
+  {
+    group: "OPD",
+    collapsible: true,
+    icon: Stethoscope,
+    submenus: [
+      {
+        group: 'Specialized Clinics',
+        collapsible: true,
+        icon: Building2,
+        after: 'Refraction Room Management',
+        items: [
+          { name: 'Cataract Clinic — Room 22', icon: Eye, path: '/opd/clinic/cataract', parent: 'Specialized Clinics', permission: 'OPD Queue' },
+          { name: 'Retina Clinic — Room 27', icon: Eye, path: '/opd/clinic/retina', parent: 'Specialized Clinics', permission: 'OPD Queue' },
+          { name: 'Glaucoma Clinic — Room 21', icon: Eye, path: '/opd/clinic/glaucoma', parent: 'Specialized Clinics', permission: 'OPD Queue' },
+          { name: 'Cornea Clinic — Room 15', icon: Eye, path: '/opd/clinic/cornea', parent: 'Specialized Clinics', permission: 'OPD Queue' },
+        ]
+      }
+    ],
+    items: [
+      { name: 'OPD Queue', icon: Stethoscope, path: '/opd', parent: 'OPD' },
+      { name: 'VAT Room Management', icon: Eye, path: '/vat-room', parent: 'OPD' },
+      { name: 'Refraction Room Management', icon: Glasses, path: '/refraction-room', parent: 'OPD' },
+      { name: 'EMR (Medical Records)', label: 'Medical Records & Clinical Hub', icon: ClipboardList, path: '/emr', parent: 'OPD' },
+      { name: 'E-Prescription', icon: FilePlus, path: '/e-prescription', parent: 'OPD' },
     ]
   },
   {
     group: "Clinical Services",
     items: [
-      { name: 'OPD Queue', icon: Stethoscope, path: '/opd' },
-      { name: 'VAT Room Management', icon: Eye, path: '/vat-room' },
-      { name: 'EMR (Medical Records)', icon: ClipboardList, path: '/emr' },
-      { name: 'E-Prescription', icon: FilePlus, path: '/e-prescription' },
       { name: 'IPD & Bed Mgmt', icon: BedIcon, path: '/ipd' },
       { name: 'OT & Surgeries', icon: Scissors, path: '/ot' },
       { name: 'Lab & Diagnostics', icon: TestTube, path: '/lab' },
@@ -912,7 +934,10 @@ export const FEATURE_PERMISSIONS = [
   { name: 'Bulk Data Export', icon: Download }
 ];
 
-export const MENU_ITEMS = MENU_GROUPS.flatMap(g => g.items);
+export const MENU_ITEMS = MENU_GROUPS.flatMap(g => [
+  ...g.items,
+  ...(('submenus' in g && Array.isArray(g.submenus)) ? g.submenus.flatMap(submenu => submenu.items) : [])
+]).filter(item => !('permission' in item));
 export const ALL_PERMISSION_ENTITIES = [...MENU_ITEMS, ...FEATURE_PERMISSIONS];
 
 const createAdminPermissions = (): ModulePermissions => {
@@ -928,6 +953,7 @@ export const INITIAL_ROLE_PERMISSIONS: Record<string, ModulePermissions> = {
     'Dashboard': FULL_ACTIONS,
     'Patient List': READ_ONLY,
     'OPD Queue': FULL_ACTIONS,
+    'Refraction Room Management': { ...READ_ONLY, edit: true },
     'VAT Room Management': READ_ONLY,
     'EMR (Medical Records)': FULL_ACTIONS,
     'E-Prescription': FULL_ACTIONS,
@@ -942,6 +968,7 @@ export const INITIAL_ROLE_PERMISSIONS: Record<string, ModulePermissions> = {
     'Dashboard': READ_ONLY,
     'Patient List': READ_ONLY,
     'OPD Queue': { ...READ_ONLY, edit: true },
+    'Refraction Room Management': { ...READ_ONLY, edit: true },
     'VAT Room Management': { ...READ_ONLY, edit: true },
     'EMR (Medical Records)': { ...READ_ONLY, edit: true },
     'IPD & Bed Mgmt': { ...DEFAULT_ACTIONS, edit: true },
@@ -958,6 +985,7 @@ export const INITIAL_ROLE_PERMISSIONS: Record<string, ModulePermissions> = {
   [UserRole.RECEPTIONIST]: {
     'Dashboard': READ_ONLY,
     'Patient List': READ_ONLY,
+    'Refraction Room Management': READ_ONLY,
     'VAT Room Management': READ_ONLY,
     'Patient Registration': FULL_ACTIONS,
     'Appointments': FULL_ACTIONS,
