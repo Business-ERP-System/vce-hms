@@ -120,7 +120,7 @@ const Login: React.FC = () => {
                 <a href="#" className="text-[0.82rem] font-semibold text-teal-700 transition hover:text-teal-900 hover:underline">Forgot Password?</a>
               </div>
 
-              <button type="submit" disabled={isLoading} className="mt-0.5 flex h-11 w-full items-center justify-center gap-2.5 rounded-xl bg-teal-700 text-[0.9rem] font-bold text-white shadow-sm transition hover:bg-teal-800 active:scale-[0.99] disabled:cursor-wait disabled:opacity-70">
+              <button type="submit" disabled={isLoading} className="mt-2.5 flex h-11 w-full items-center justify-center gap-2.5 rounded-xl bg-teal-700 text-[0.9rem] font-bold text-white shadow-sm transition hover:bg-teal-800 active:scale-[0.99] disabled:cursor-wait disabled:opacity-70">
                 {isLoading ? <span className="h-5 w-5 animate-spin rounded-full border-2 border-white/40 border-t-white" /> : <>Sign In <ArrowRight size={17} /></>}
               </button>
             </form>
