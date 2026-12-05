@@ -4,7 +4,7 @@ import {
   LayoutDashboard, Users, Bed as BedIcon, Calendar, Stethoscope,
   TestTube, Pill, ShoppingCart, UserCog, FileText,
   Ambulance as AmbulanceIcon, Eye, TrendingUp, Activity, Scissors, Briefcase, ShieldCheck, UserPlus, List, FilePlus, Glasses, Package, Landmark, ClipboardList, Info, Sparkles, Download, Database, BookOpen, Coins, RefreshCw,
-  ReceiptText, BookText, Building2
+  ReceiptText, BookText, Building2, Clock3
 } from 'lucide-react';
 
 export const APP_NAME = "Visionary Care HMS";
@@ -881,6 +881,7 @@ export const MENU_GROUPS = [
     ],
     items: [
       { name: 'OPD Queue', icon: Stethoscope, path: '/opd', parent: 'OPD' },
+      { name: 'Post-Op Follow-up', icon: Clock3, path: '/post-op-follow-up', parent: 'OPD', permission: 'OPD Queue' },
       { name: 'VAT Room Management', icon: Eye, path: '/vat-room', parent: 'OPD' },
       { name: 'Refraction Room Management', icon: Glasses, path: '/refraction-room', parent: 'OPD' },
       { name: 'EMR (Medical Records)', label: 'Medical Records & Clinical Hub', icon: ClipboardList, path: '/emr', parent: 'OPD' },
