@@ -144,11 +144,6 @@ const App: React.FC = () => {
                 <OPD />
               </ProtectedRoute>
             } />
-            <Route path="/opd/clinic/:clinicSlug" element={
-              <ProtectedRoute permissionRequired="OPD Queue">
-                <OPD />
-              </ProtectedRoute>
-            } />
             <Route path="/vat-room" element={
               <ProtectedRoute permissionRequired="VAT Room Management">
                 <VATRoomManagement />
@@ -246,7 +241,7 @@ const App: React.FC = () => {
             } />
             <Route path="/settings" element={
               <ProtectedRoute permissionRequired="System Settings">
-                <Settings />
+                <Settings />z
               </ProtectedRoute>
             } />
             <Route path="/settings-demo" element={<SystemSettingsDemo />} />
