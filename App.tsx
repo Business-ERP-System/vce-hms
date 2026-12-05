@@ -144,6 +144,11 @@ const App: React.FC = () => {
                 <OPD />
               </ProtectedRoute>
             } />
+            <Route path="/opd/clinic/:clinicSlug" element={
+              <ProtectedRoute permissionRequired="OPD Queue">
+                <OPD />
+              </ProtectedRoute>
+            } />
             <Route path="/vat-room" element={
               <ProtectedRoute permissionRequired="VAT Room Management">
                 <VATRoomManagement />
