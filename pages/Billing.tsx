@@ -280,6 +280,8 @@ const Billing = () => {
                 const nextRoom = allocatedRefraction || allocatedInvestigations[0];
                 progressPatientFlow(selectedPatient.id, nextStage, nextRoom, {
                     refractionRoom: allocatedRefraction,
+                    refractionQueueStatus: allocatedRefraction ? 'Waiting' : undefined,
+                    refractionQueueEnteredAt: allocatedRefraction ? new Date().toISOString() : undefined,
                     investigationRooms: allocatedInvestigations.length > 0 ? allocatedInvestigations : undefined
                 });
                 setLastAllocationNotice({

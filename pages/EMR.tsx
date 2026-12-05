@@ -1,6 +1,6 @@
 
 import React, { useState, useRef, useEffect } from 'react';
-import { useData } from '../contexts/DataContext';
+import { normalizeRoomCategory, useData } from '../contexts/DataContext';
 import { Patient, PrescribedMedicine, Prescription, GlassPrescription } from '../types';
 import { useLocation, useNavigate } from 'react-router-dom';
 import {
@@ -16,7 +16,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { extractVitalsFromImage } from '../services/geminiService';
 
 const EMR = () => {
-    const { patients, updatePatient, addPrescription, appointments, updateAppointment, admissions, addAdmissionItem, billingItems, formatCurrency, progressPatientFlow, getSpecializedClinicRoom, getBillingCounter, flowConfig } = useData();
+    const { patients, updatePatient, addPrescription, appointments, updateAppointment, admissions, addAdmissionItem, billingItems, formatCurrency, progressPatientFlow, transferPatientToSpecializedClinic, getSpecializedClinicRoom, getBillingCounter, flowConfig, rooms } = useData();
     const { role } = useAuth();
     const location = useLocation();
     const navigate = useNavigate();
@@ -91,16 +91,49 @@ const EMR = () => {
     const [showClinicReferModal, setShowClinicReferModal] = useState(false);
     const [showBillingDispatchModal, setShowBillingDispatchModal] = useState(false);
     const [selectedClinic, setSelectedClinic] = useState<string>('Cataract Clinic');
+    const [clinicTransferError, setClinicTransferError] = useState('');
+    const [clinicTransferSaving, setClinicTransferSaving] = useState(false);
+    const [clinicReferralNotes, setClinicReferralNotes] = useState('');
     const [prescribedServicesSelection, setPrescribedServicesSelection] = useState<string[]>(['Refraction']);
 
     const handleReferToClinic = (clinicName: string) => {
-        if (!patient) return;
+        if (!patient || clinicTransferSaving) return;
+        setClinicTransferSaving(true);
+        setClinicTransferError('');
         const targetRoom = getSpecializedClinicRoom(clinicName);
-        progressPatientFlow(patient.id, 'Specialized Clinic', targetRoom, {
-            referredClinic: clinicName
-        });
-        alert(`Patient ${patient.name} has been referred to ${clinicName} in Room ${targetRoom}. Queue updated.`);
+        const hasRefraction = Boolean(
+            glRx.acc.re.dv.sph || glRx.acc.re.dv.cyl || glRx.acc.re.dv.axis || glRx.acc.re.dv.va ||
+            glRx.acc.le.dv.sph || glRx.acc.le.dv.cyl || glRx.acc.le.dv.axis || glRx.acc.le.dv.va
+        );
+        const hasVitals = Boolean(vitals.bp || vitals.pulse || vitals.temp || vitals.weight || vitals.spo2 || vitals.rbs);
+        const workSnapshot: Partial<Patient> = {
+            ...(hasVitals ? { currentVitals: { ...vitals, vaRight: refraction.od.va, vaLeft: refraction.os.va } } : {}),
+            ...(hasRefraction ? {
+                glassPrescription: glRx,
+                previousVisionHistory: {
+                    re: { sph: glRx.acc.re.dv.sph || refraction.od.sph, cyl: glRx.acc.re.dv.cyl || refraction.od.cyl, axis: glRx.acc.re.dv.axis || refraction.od.axis, va: glRx.acc.re.dv.va || refraction.od.va },
+                    le: { sph: glRx.acc.le.dv.sph || refraction.os.sph, cyl: glRx.acc.le.dv.cyl || refraction.os.cyl, axis: glRx.acc.le.dv.axis || refraction.os.axis, va: glRx.acc.le.dv.va || refraction.os.va },
+                    notes: `Referral work saved for ${clinicName}`
+                }
+            } : {})
+        };
+        const sendingRoom = patient.currentRoom || patient.assignedRoom || 'Unassigned';
+        const visitId = patient.opdVisitId || (patient.tokenNumber ? `OPD-${patient.tokenNumber}` : `OPD-${patient.id}`);
+        const result = transferPatientToSpecializedClinic(
+            patient.id, clinicName, targetRoom, sendingRoom,
+            [clinicReferralNotes.trim(), clinicalData.chiefComplaint.trim() ? `Chief complaint: ${clinicalData.chiefComplaint.trim()}` : '', advice.trim() ? `Plan: ${advice.trim()}` : ''].filter(Boolean).join(' | '),
+            { ...workSnapshot, opdVisitId: visitId }
+        );
+        setClinicTransferSaving(false);
+        if (!result.ok) {
+            setClinicTransferError(`${result.error || 'Transfer could not be saved.'} Your findings are still available; retry when ready.`);
+            return;
+        }
         setShowClinicReferModal(false);
+        setClinicReferralNotes('');
+        alert(result.alreadyTransferred
+            ? `${patient.name} is already waiting in ${clinicName}, Room ${targetRoom}.`
+            : `Transfer saved. ${patient.name} is now waiting in ${clinicName}, Room ${targetRoom}.`);
         navigate('/opd');
     };
 
@@ -151,6 +184,21 @@ const EMR = () => {
                 ...prev,
                 od: { ...prev.od, ...p.previousVisionHistory!.re },
                 os: { ...prev.os, ...p.previousVisionHistory!.le }
+            }));
+        }
+        setGlRx(p.glassPrescription || {
+            ar: { re: { sph: '', cyl: '', axis: '' }, le: { sph: '', cyl: '', axis: '' } },
+            acc: {
+                re: { dv: { sph: '', cyl: '', axis: '', va: '' }, add: { sph: '', va: '' } },
+                le: { dv: { sph: '', cyl: '', axis: '', va: '' }, add: { sph: '', va: '' } }
+            },
+            pd: { dist: '', near: '' }, lensTypes: [], instructions: '', refractionist: ''
+        });
+        if (p.glassPrescription) {
+            setRefraction(prev => ({
+                ...prev,
+                od: { ...prev.od, ...p.glassPrescription!.acc.re.dv },
+                os: { ...prev.os, ...p.glassPrescription!.acc.le.dv }
             }));
         }
     };
@@ -302,7 +350,10 @@ const EMR = () => {
             doctorName: patient.assignedDoctor || 'Unknown', date: new Date().toISOString().split('T')[0],
             diagnosis: diagnosisList.join(', '), medicines, notes: advice,
             vitals: { bp: vitals.bp, pulse: vitals.pulse, temp: vitals.temp, weight: vitals.weight },
-            vision: { re: `${refraction.od.sph}/${refraction.od.va}`, le: `${refraction.os.sph}/${refraction.os.va}` },
+            vision: {
+                re: `${glRx.acc.re.dv.sph || refraction.od.sph}/${glRx.acc.re.dv.va || refraction.od.va}`,
+                le: `${glRx.acc.le.dv.sph || refraction.os.sph}/${glRx.acc.le.dv.va || refraction.os.va}`
+            },
             glassPrescription: glRx
         };
         addPrescription(newRx);
@@ -318,9 +369,20 @@ const EMR = () => {
             diagnosis: diagnosisList.join(', '),
             status: 'Discharged',
             currentVitals: undefined,
+            glassPrescription: glRx,
             previousVisionHistory: {
-                re: { sph: refraction.od.sph, cyl: refraction.od.cyl, axis: refraction.od.axis, va: refraction.od.va },
-                le: { sph: refraction.os.sph, cyl: refraction.os.cyl, axis: refraction.os.axis, va: refraction.os.va },
+                re: {
+                    sph: glRx.acc.re.dv.sph || refraction.od.sph,
+                    cyl: glRx.acc.re.dv.cyl || refraction.od.cyl,
+                    axis: glRx.acc.re.dv.axis || refraction.od.axis,
+                    va: glRx.acc.re.dv.va || refraction.od.va
+                },
+                le: {
+                    sph: glRx.acc.le.dv.sph || refraction.os.sph,
+                    cyl: glRx.acc.le.dv.cyl || refraction.os.cyl,
+                    axis: glRx.acc.le.dv.axis || refraction.os.axis,
+                    va: glRx.acc.le.dv.va || refraction.os.va
+                },
                 notes: 'Saved from EMR Consultation'
             }
         });
@@ -1104,25 +1166,32 @@ const EMR = () => {
             )}
             {/* Specialized Clinic Referral Modal (Requirement 3) */}
             {showClinicReferModal && patient && (
-                <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[100] flex items-center justify-center p-4 animate-in fade-in duration-200">
-                    <div className="bg-white w-full max-w-lg rounded-[2rem] shadow-2xl overflow-hidden border border-slate-100">
-                        <div className="p-6 bg-purple-900 text-white flex justify-between items-center">
+                <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[100] flex items-center justify-center p-2 sm:p-4 animate-in fade-in duration-200">
+                    <div role="dialog" aria-modal="true" aria-labelledby="clinic-referral-title" className="flex max-h-[calc(100dvh-1rem)] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-2xl sm:max-h-[calc(100dvh-2rem)] sm:rounded-3xl">
+                        <div className="flex shrink-0 items-center justify-between gap-3 bg-purple-900 px-4 py-3 text-white sm:px-5">
                             <div className="flex items-center gap-3">
                                 <div className="p-2 bg-white/10 rounded-xl">
                                     <ArrowRightLeft size={20} className="text-purple-300" />
                                 </div>
                                 <div>
-                                    <h3 className="font-black text-lg">Specialized Clinic Referral</h3>
-                                    <p className="text-xs text-purple-200">Transfer {patient.name} ({patient.id}) to sub-specialty</p>
+                                    <h3 id="clinic-referral-title" className="font-black text-base sm:text-lg">Specialized Clinic Referral</h3>
+                                    <p className="text-xs text-purple-200">Review the active visit and destination before transferring</p>
                                 </div>
                             </div>
                             <button onClick={() => setShowClinicReferModal(false)} className="p-2 hover:bg-white/10 rounded-full transition-colors">
                                 <X size={20} />
                             </button>
                         </div>
-                        <div className="p-6 space-y-4">
+                        <div className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain px-4 py-3 sm:px-5">
+                            <div className="grid grid-cols-2 gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs sm:grid-cols-3">
+                                <div><span className="block text-[10px] font-bold uppercase text-slate-500">Patient</span><strong className="text-slate-900">{patient.name}</strong></div>
+                                <div><span className="block text-[10px] font-bold uppercase text-slate-500">Patient ID</span><strong className="text-slate-900">{patient.id}</strong></div>
+                                <div><span className="block text-[10px] font-bold uppercase text-slate-500">OPD Visit ID</span><strong className="text-slate-900">{patient.opdVisitId || (patient.tokenNumber ? `OPD-${patient.tokenNumber}` : `OPD-${patient.id}`)}</strong></div>
+                                <div><span className="block text-[10px] font-bold uppercase text-slate-500">Sending Room</span><strong className="text-slate-900">Room {patient.currentRoom || patient.assignedRoom || 'Unassigned'}</strong></div>
+                                <div className="col-span-2 sm:col-span-2"><span className="block text-[10px] font-bold uppercase text-slate-500">Destination</span><strong className="text-teal-800">{selectedClinic} — Room {getSpecializedClinicRoom(selectedClinic)}</strong></div>
+                            </div>
                             <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">Select Designated Specialized Clinic:</p>
-                            <div className="grid grid-cols-1 gap-2.5">
+                            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                                 {[
                                     { name: 'Cataract Clinic', defaultRoom: '22', desc: 'Phacoemulsification, IOL evaluation & anterior segment' },
                                     { name: 'Retina Clinic', defaultRoom: '27', desc: 'Vitreoretinal disorders, diabetic retinopathy, ARMD' },
@@ -1130,13 +1199,17 @@ const EMR = () => {
                                     { name: 'Cornea Clinic', defaultRoom: '15', desc: 'Keratoconus, corneal ulcers, refractive surgery' }
                                 ].map((clinic) => {
                                     const actualRoom = getSpecializedClinicRoom(clinic.name);
+                                    const configuredMapping = flowConfig.specializedClinics.find(item => item.clinic === clinic.name);
+                                    const roomRecord = rooms.find(room => room.roomNumber === actualRoom && normalizeRoomCategory(room.category) === 'Specialized Clinics');
+                                    const isAvailable = Boolean(configuredMapping && configuredMapping.roomNumber === actualRoom && roomRecord && roomRecord.isActive !== false);
                                     const isSelected = selectedClinic === clinic.name;
                                     return (
                                         <button
                                             key={clinic.name}
                                             type="button"
-                                            onClick={() => setSelectedClinic(clinic.name)}
-                                            className={`w-full p-4 rounded-2xl border text-left flex items-center justify-between transition-all ${isSelected
+                                            disabled={!isAvailable}
+                                            onClick={() => { setSelectedClinic(clinic.name); setClinicTransferError(''); }}
+                                            className={`flex w-full min-h-[76px] items-center justify-between gap-2 rounded-xl border p-3 text-left transition-all disabled:cursor-not-allowed disabled:opacity-50 ${isSelected
                                                     ? 'border-purple-600 bg-purple-50 ring-2 ring-purple-500/20 shadow-sm'
                                                     : 'border-slate-200 hover:border-purple-300 hover:bg-slate-50'
                                                 }`}
@@ -1146,7 +1219,7 @@ const EMR = () => {
                                                     {clinic.name}
                                                     {isSelected && <span className="p-0.5 bg-purple-600 text-white rounded-full"><Check size={12} /></span>}
                                                 </div>
-                                                <p className="text-xs text-slate-500 mt-0.5">{clinic.desc}</p>
+                                                <p className="mt-0.5 line-clamp-2 text-xs text-slate-500">{clinic.desc}</p>
                                             </div>
                                             <div className="text-right pl-3 shrink-0">
                                                 <span className="text-[10px] font-black uppercase text-purple-700 block">Allocated Room</span>
@@ -1158,19 +1231,25 @@ const EMR = () => {
                                     );
                                 })}
                             </div>
+                            <div>
+                                <label className="mb-1 block text-xs font-bold text-slate-600">Referral notes</label>
+                                <textarea value={clinicReferralNotes} onChange={event => setClinicReferralNotes(event.target.value)} rows={2} placeholder="Add referral details for the receiving clinic" className="max-h-20 w-full resize-none rounded-xl border border-slate-200 p-2.5 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100" />
+                            </div>
+                            {clinicTransferError && <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs font-semibold text-rose-800">{clinicTransferError}</div>}
                         </div>
-                        <div className="p-6 bg-slate-50 border-t border-slate-100 flex justify-end gap-3">
+                        <div className="flex shrink-0 flex-col-reverse gap-2 border-t border-slate-100 bg-slate-50 px-4 py-3 sm:flex-row sm:justify-end sm:gap-3 sm:px-5">
                             <button
                                 onClick={() => setShowClinicReferModal(false)}
-                                className="px-5 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-white transition-all"
+                                className="rounded-xl border border-slate-200 px-5 py-2.5 text-xs font-bold text-slate-600 transition-all hover:bg-white"
                             >
                                 Cancel
                             </button>
                             <button
                                 onClick={() => handleReferToClinic(selectedClinic)}
-                                className="px-6 py-2.5 bg-purple-700 text-white rounded-xl text-xs font-black uppercase tracking-wider hover:bg-purple-800 transition-all shadow-md flex items-center gap-2"
+                                disabled={clinicTransferSaving || !flowConfig.specializedClinics.some(item => item.clinic === selectedClinic && item.roomNumber === getSpecializedClinicRoom(selectedClinic)) || !rooms.some(room => room.roomNumber === getSpecializedClinicRoom(selectedClinic) && normalizeRoomCategory(room.category) === 'Specialized Clinics' && room.isActive !== false)}
+                                className="flex items-center justify-center gap-2 rounded-xl bg-purple-700 px-5 py-2.5 text-xs font-black uppercase tracking-wider text-white shadow-md transition-all hover:bg-purple-800 disabled:cursor-wait disabled:opacity-60 sm:flex-none"
                             >
-                                <ArrowRightLeft size={14} /> Transfer to Clinic Queue
+                                <ArrowRightLeft size={14} /> {clinicTransferSaving ? 'Saving Transfer…' : 'Confirm & Transfer to Clinic Queue'}
                             </button>
                         </div>
                     </div>

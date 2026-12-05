@@ -1,5 +1,5 @@
 
-import React, { createContext, useContext, useState, useCallback } from 'react';
+import React, { createContext, useContext, useState, useCallback, useRef } from 'react';
 import {
   Patient, Appointment, InventoryItem, Bed, LabTest, Surgery, Employee,
   Ambulance, FinanceRecord, Supplier, Invoice, InvoiceItem, LabTestDefinition, PurchaseOrder,
@@ -168,6 +168,7 @@ interface DataContextType {
   getBillingCounter: () => string;
   getInvestigationRoomsForTests: (testNames: string[]) => string[];
   progressPatientFlow: (patientId: string, nextStage: PatientFlowStage, assignedRoom?: string, extra?: Partial<Patient>) => void;
+  transferPatientToSpecializedClinic: (patientId: string, clinic: string, roomNumber: string, fromRoom: string, notes?: string, workSnapshot?: Partial<Patient>) => { ok: boolean; alreadyTransferred?: boolean; error?: string };
   toggleRoomActive: (roomId: string) => void;
   setCategoryRoomsActive: (category: string, active: boolean) => void;
 
@@ -349,6 +350,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     } catch { }
     return MOCK_PATIENTS;
   });
+  const patientsRef = useRef(patients);
 
   const resetToDefaultPatients = () => {
     try {
@@ -361,6 +363,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   React.useEffect(() => {
+    patientsRef.current = patients;
     try {
       localStorage.setItem('vce_patients', JSON.stringify(patients));
     } catch (e) {
@@ -631,11 +634,6 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
       c => c.specialty.toLowerCase() === specialty.toLowerCase() || c.clinic.toLowerCase().includes(specialty.toLowerCase())
     );
     const target = found ? found.roomNumber : '22';
-    const roomObj = rooms.find(r => r.roomNumber === target && normalizeRoomCategory(r.category) === 'Specialized Clinics');
-    if (roomObj && roomObj.isActive === false) {
-      const activeClinic = rooms.find(r => normalizeRoomCategory(r.category) === 'Specialized Clinics' && r.isActive !== false);
-      if (activeClinic) return activeClinic.roomNumber;
-    }
     return target;
   };
 
@@ -718,6 +716,76 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
       try { localStorage.setItem('vce_patients', JSON.stringify(next)); } catch {}
       return next;
     });
+  };
+
+  const transferPatientToSpecializedClinic: DataContextType['transferPatientToSpecializedClinic'] = (
+    patientId, clinic, roomNumber, fromRoom, notes = '', workSnapshot = {}
+  ) => {
+    const clinicMapping = flowConfig.specializedClinics.find(item =>
+      item.clinic === clinic || item.specialty === clinic
+    );
+    const configuredRoom = clinicMapping && rooms.find(room =>
+      room.roomNumber === clinicMapping.roomNumber && normalizeRoomCategory(room.category) === 'Specialized Clinics'
+    );
+    if (!clinicMapping || clinicMapping.roomNumber !== roomNumber || !configuredRoom || configuredRoom.isActive === false) {
+      return { ok: false, error: `The configured room for ${clinic} is unavailable. No transfer was saved; please retry after checking Room Master.` };
+    }
+
+    const current = patientsRef.current;
+    const existing = current.find(item => item.id === patientId);
+    if (!existing) return { ok: false, error: 'The patient record is no longer available. Refresh the queue and retry.' };
+
+    // An already committed retry is successful but does not create another queue entry or transfer record.
+    if (existing.flowStage === 'Specialized Clinic' &&
+      (existing.currentRoom || existing.assignedRoom) === roomNumber &&
+      existing.specializedClinicQueueStatus === 'Waiting' && existing.referredClinic === clinicMapping.clinic) {
+      return { ok: true, alreadyTransferred: true };
+    }
+
+    const now = new Date().toISOString();
+    const visitId = existing.opdVisitId || (existing.tokenNumber ? `OPD-${existing.tokenNumber}` : `OPD-${existing.id}`);
+    const transferId = `${visitId}-${roomNumber}`;
+    const transfer = {
+      id: transferId,
+      visitId,
+      clinic: clinicMapping.clinic,
+      roomNumber,
+      fromRoom,
+      transferredAt: now,
+      transferredBy: currentUser || role || 'OPD Staff',
+      ...(notes.trim() ? { notes: notes.trim() } : {})
+    };
+    const nextPatient: Patient = {
+      ...existing,
+      ...workSnapshot,
+      opdVisitId: visitId,
+      flowStage: 'Specialized Clinic',
+      currentRoom: roomNumber,
+      assignedRoom: roomNumber,
+      referredClinic: clinicMapping.clinic,
+      specializedClinicQueueStatus: 'Waiting',
+      specializedClinicTransferHistory: [
+        ...(existing.specializedClinicTransferHistory || []).filter(item => item.id !== transferId),
+        transfer
+      ]
+    };
+    const next = current.map(item => item.id === patientId ? nextPatient : item);
+    const previousSerialized = JSON.stringify(current);
+    try {
+      const serialized = JSON.stringify(next);
+      localStorage.setItem('vce_patients', serialized);
+      const persisted = JSON.parse(localStorage.getItem('vce_patients') || 'null') as Patient[] | null;
+      const persistedPatient = persisted?.find(item => item.id === patientId);
+      if (!persistedPatient || persistedPatient.flowStage !== 'Specialized Clinic' || persistedPatient.currentRoom !== roomNumber || persistedPatient.specializedClinicQueueStatus !== 'Waiting') {
+        throw new Error('Saved patient transfer could not be verified.');
+      }
+      patientsRef.current = next;
+      setPatients(next);
+      return { ok: true };
+    } catch (error) {
+      try { localStorage.setItem('vce_patients', previousSerialized); } catch { /* Original queue state remains in React memory. */ }
+      return { ok: false, error: `Transfer could not be saved. Your work is still available; please retry${error instanceof Error ? ` (${error.message})` : ''}.` };
+    }
   };
 
   const addLabTest = (t: LabTest) => {
@@ -949,7 +1017,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
       flowConfig, updateFlowConfig, resetFlowConfig,
       getNextRefractionRoom, getVatRoomForGender, getGeneralConsultationRoom,
       getSpecializedClinicRoom, getPostOpFollowupRoom, getBillingCounter,
-      getInvestigationRoomsForTests, progressPatientFlow, toggleRoomActive, setCategoryRoomsActive
+      getInvestigationRoomsForTests, progressPatientFlow, transferPatientToSpecializedClinic, toggleRoomActive, setCategoryRoomsActive
     }}>
       {children}
     </DataContext.Provider>

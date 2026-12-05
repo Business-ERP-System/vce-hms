@@ -1168,6 +1168,9 @@ const Registration = () => {
                 ? registrationAt
                 : location.state?.patient?.vatQueueEnteredAt,
             tokenNumber: token,
+            opdVisitId: shouldQueueForVat
+                ? `OPD-${token}`
+                : (location.state?.patient?.opdVisitId || `OPD-${token}`),
             name: formData.name,
             age: parseInt(formData.ageYrs) || 0,
             ageMonths: parseInt(formData.ageMns) || 0,

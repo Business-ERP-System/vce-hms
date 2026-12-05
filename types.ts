@@ -93,6 +93,8 @@ export interface Patient {
   assignedRoom?: string;
   vatRoom?: string;
   tokenNumber?: string;
+  /** Stable identifier for the active OPD visit (distinct from the patient ID). */
+  opdVisitId?: string;
   registrationTime?: string;
   vatQueueEnteredAt?: string;
   vatQueueStatus?: 'Waiting' | 'Called' | 'Completed';
@@ -102,7 +104,24 @@ export interface Patient {
   flowStage?: PatientFlowStage;
   currentRoom?: string;
   referredClinic?: string;
+  specializedClinicQueueStatus?: 'Waiting' | 'Called' | 'In Progress' | 'Completed';
+  specializedClinicTransferHistory?: Array<{
+    id: string;
+    visitId: string;
+    clinic: string;
+    roomNumber: string;
+    fromRoom: string;
+    transferredAt: string;
+    transferredBy: string;
+    notes?: string;
+  }>;
   refractionRoom?: string;
+  refractionQueueStatus?: 'Waiting' | 'Called' | 'In Progress' | 'Completed';
+  refractionQueueEnteredAt?: string;
+  refractionCalledAt?: string;
+  refractionCalledBy?: string;
+  refractionStartedAt?: string;
+  refractionStartedBy?: string;
   investigationRooms?: string[];
   prescribedServices?: string[];
   postOpType?: 'Cataract' | 'Retina' | 'Glaucoma' | 'Cornea';
@@ -136,6 +155,7 @@ export interface Patient {
 
   previousHistory?: string;
   previousVisionHistory?: PreviousVisionHistory;
+  glassPrescription?: GlassPrescription;
   currentVitals?: Vitals;
   prescriptionNotes?: string;
   visitHistory?: VisitLog[];
