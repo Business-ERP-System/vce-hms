@@ -881,9 +881,10 @@ export const MENU_GROUPS = [
     ],
     items: [
       { name: 'OPD Queue', icon: Stethoscope, path: '/opd', parent: 'OPD' },
-      { name: 'Post-Op Follow-up', icon: Clock3, path: '/post-op-follow-up', parent: 'OPD', permission: 'OPD Queue' },
       { name: 'VAT Room Management', icon: Eye, path: '/vat-room', parent: 'OPD' },
+      { name: 'General Doctors', icon: Stethoscope, path: '/general-doctors', parent: 'OPD', permission: 'OPD Queue' },
       { name: 'Refraction Room Management', icon: Glasses, path: '/refraction-room', parent: 'OPD' },
+      { name: 'Post-Op Follow-up', icon: Clock3, path: '/post-op-follow-up', parent: 'OPD', permission: 'OPD Queue' },
       { name: 'EMR (Medical Records)', label: 'Medical Records & Clinical Hub', icon: ClipboardList, path: '/emr', parent: 'OPD' },
       { name: 'E-Prescription', icon: FilePlus, path: '/e-prescription', parent: 'OPD' },
     ]
