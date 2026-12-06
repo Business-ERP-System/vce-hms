@@ -214,18 +214,18 @@ export const SearchableSelect: React.FC<SearchableSelectProps> = ({
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
           autoComplete="off"
-          className={`w-full pl-2.5 pr-7 py-1 border rounded-md text-[16px] font-medium text-slate-900 bg-white outline-none transition-all ${disabled
-            ? 'bg-slate-100 text-slate-500 cursor-not-allowed border-slate-200'
+          className={`w-full pl-2.5 pr-7 py-1 border rounded-md text-[16px] font-medium text-black bg-white outline-none transition-all ${disabled
+            ? 'bg-slate-100 text-black cursor-not-allowed border-slate-200'
             : 'border-slate-200 hover:border-slate-300 focus:border-teal-500 focus:ring-1 focus:ring-teal-500'
             }`}
         />
 
-        <div className="absolute right-2 flex items-center gap-1 text-slate-400">
+        <div className="absolute right-2 flex items-center gap-1 text-black">
           {value && !disabled && (
             <button
               type="button"
               onClick={handleClear}
-              className="p-0.5 hover:text-slate-600 rounded transition-colors"
+              className="p-0.5 hover:text-black rounded transition-colors"
               title="Clear"
             >
               <X size={12} />
@@ -236,7 +236,7 @@ export const SearchableSelect: React.FC<SearchableSelectProps> = ({
             tabIndex={-1}
             disabled={disabled}
             onClick={handleToggleOpen}
-            className="p-0.5 hover:text-slate-600 transition-colors"
+            className="p-0.5 hover:text-black transition-colors"
           >
             <ChevronDown size={14} className={`transition-transform duration-200 ${isOpen ? 'rotate-180 text-teal-600' : ''}`} />
           </button>
@@ -262,14 +262,14 @@ export const SearchableSelect: React.FC<SearchableSelectProps> = ({
                     className={`px-3 py-2 cursor-pointer flex items-center justify-between transition-colors ${isSelected
                       ? 'bg-teal-50 text-teal-900 font-semibold'
                       : isHighlighted
-                        ? 'bg-slate-50 text-slate-900'
-                        : 'text-slate-700 hover:bg-slate-50'
+                        ? 'bg-slate-50 text-black'
+                        : 'text-black hover:bg-slate-50'
                       }`}
                   >
                     <div className="flex flex-col min-w-0 pr-2">
                       <span className="truncate">{opt.label}</span>
                       {opt.subText && (
-                        <span className="text-[14px] text-slate-400 truncate font-normal">
+                        <span className="text-[14px] text-black truncate font-normal">
                           {opt.subText}
                         </span>
                       )}
@@ -281,7 +281,7 @@ export const SearchableSelect: React.FC<SearchableSelectProps> = ({
                 );
               })
             ) : (
-              <li className="px-3 py-3 text-center text-slate-400 italic">
+              <li className="px-3 py-3 text-center text-black italic">
                 {allowCustom && searchTerm.trim() ? (
                   <span>
                     Press Enter to use "<strong>{searchTerm}</strong>"
@@ -292,7 +292,7 @@ export const SearchableSelect: React.FC<SearchableSelectProps> = ({
               </li>
             )}
             {filteredOptions.length > 150 && (
-              <li className="px-3 py-1.5 text-center text-[10px] text-slate-400 bg-slate-50/80 font-medium">
+              <li className="px-3 py-1.5 text-center text-[10px] text-black bg-slate-50/80 font-medium">
                 Showing top 150 results. Type to narrow down.
               </li>
             )}

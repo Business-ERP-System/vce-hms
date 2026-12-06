@@ -168,7 +168,7 @@ export const GlobalSearch: React.FC = () => {
           subtitle: `${p.id} • ${p.age}Y/${p.gender} • Ph: ${p.contact || 'N/A'}`,
           metadata: `Doctor: ${p.assignedDoctor || 'General'} • Room: ${p.currentRoom || p.assignedRoom || 'Queue'} • Diag: ${p.diagnosis || 'General Examination'}`,
           badge: p.status,
-          badgeColor: p.status === 'OPD' ? 'bg-teal-50 text-teal-700' : p.status === 'IPD' ? 'bg-indigo-50 text-indigo-700' : 'bg-slate-100 text-slate-600',
+          badgeColor: p.status === 'OPD' ? 'bg-teal-50 text-teal-700' : p.status === 'IPD' ? 'bg-indigo-50 text-indigo-700' : 'bg-slate-100 text-black',
           icon: Users,
           iconBg: 'bg-blue-50',
           iconColor: 'text-blue-600',
@@ -332,7 +332,7 @@ export const GlobalSearch: React.FC = () => {
           subtitle: `Dept: ${def.dept} • Rate: ৳ ${def.price}`,
           metadata: `Normal Range: ${def.normalRange || 'Standard'}`,
           badge: def.code,
-          badgeColor: 'bg-slate-100 text-slate-700',
+          badgeColor: 'bg-slate-100 text-black',
           icon: FlaskConical,
           iconBg: 'bg-indigo-50',
           iconColor: 'text-indigo-700',
@@ -433,7 +433,7 @@ export const GlobalSearch: React.FC = () => {
           subtitle: `Location: ${c.location} • Date: ${c.date}`,
           metadata: `Target: ${c.targetPatients} patients • Screened: ${c.screenedPatients || 0} • ID: ${c.id}`,
           badge: c.status,
-          badgeColor: c.status === 'Active' ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-700',
+          badgeColor: c.status === 'Active' ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-black',
           icon: Tent,
           iconBg: 'bg-violet-50',
           iconColor: 'text-violet-700',
@@ -475,10 +475,10 @@ export const GlobalSearch: React.FC = () => {
           subtitle: m.desc,
           metadata: `Route: ${m.path} • Authorized`,
           badge: 'Module',
-          badgeColor: 'bg-slate-100 text-slate-800 font-semibold',
+          badgeColor: 'bg-slate-100 text-black font-semibold',
           icon: Compass,
           iconBg: 'bg-slate-100',
-          iconColor: 'text-slate-700',
+          iconColor: 'text-black',
           path: m.path
         });
       }
@@ -538,7 +538,7 @@ export const GlobalSearch: React.FC = () => {
           badgeColor: 'bg-slate-800 text-white',
           icon: Settings,
           iconBg: 'bg-slate-100',
-          iconColor: 'text-slate-800',
+          iconColor: 'text-black',
           path: c.path,
           state: c.state
         });
@@ -705,7 +705,7 @@ export const GlobalSearch: React.FC = () => {
         <Search
           size={15}
           className={`flex-shrink-0 mr-2 transition-colors ${
-            isOpen ? 'text-teal-600' : 'text-slate-400 group-hover:text-teal-600'
+            isOpen ? 'text-teal-600' : 'text-black group-hover:text-teal-600'
           }`}
         />
         <input
@@ -719,20 +719,20 @@ export const GlobalSearch: React.FC = () => {
           onFocus={() => setIsOpen(true)}
           onKeyDown={handleKeyDown}
           placeholder="Search anything..."
-          className="bg-transparent border-none outline-none text-xs sm:text-sm font-medium text-slate-800 placeholder-slate-400 w-full min-w-0"
+          className="bg-transparent border-none outline-none text-xs sm:text-sm font-medium text-black placeholder-slate-400 w-full min-w-0"
         />
 
         {searchQuery ? (
           <button
             type="button"
             onClick={handleClear}
-            className="p-1 text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 rounded-md transition-all ml-1 cursor-pointer flex-shrink-0"
+            className="p-1 text-black hover:text-black hover:bg-slate-200/70 rounded-md transition-all ml-1 cursor-pointer flex-shrink-0"
             title="Clear search"
           >
             <X size={13} />
           </button>
         ) : (
-          <kbd className="hidden sm:inline-flex items-center text-[10px] font-bold text-slate-400 bg-white border border-slate-200/90 px-1.5 py-0.5 rounded shadow-2xs ml-1 flex-shrink-0 select-none">
+          <kbd className="hidden sm:inline-flex items-center text-[10px] font-bold text-black bg-white border border-slate-200/90 px-1.5 py-0.5 rounded shadow-2xs ml-1 flex-shrink-0 select-none">
             Ctrl + K
           </kbd>
         )}
@@ -761,13 +761,13 @@ export const GlobalSearch: React.FC = () => {
                   className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
                     isSelected
                       ? 'bg-teal-700 text-white shadow-2xs'
-                      : 'text-slate-600 hover:bg-white hover:text-slate-900 border border-transparent hover:border-slate-200'
+                      : 'text-black hover:bg-white hover:text-black border border-transparent hover:border-slate-200'
                   }`}
                 >
                   <span>{cat.label}</span>
                   <span
                     className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
-                      isSelected ? 'bg-teal-800 text-teal-100' : 'bg-slate-200/70 text-slate-500'
+                      isSelected ? 'bg-teal-800 text-teal-100' : 'bg-slate-200/70 text-black'
                     }`}
                   >
                     {count}
@@ -784,7 +784,7 @@ export const GlobalSearch: React.FC = () => {
                 <div key={categoryName} className="space-y-1">
                   {/* Category Header */}
                   <div className="flex items-center justify-between px-2 pt-1 pb-1">
-                    <span className="text-[11px] font-black uppercase tracking-wider text-slate-400">
+                    <span className="text-[11px] font-black uppercase tracking-wider text-black">
                       {categoryName} ({items.length})
                     </span>
                     {selectedCategory === 'all' && (
@@ -816,7 +816,7 @@ export const GlobalSearch: React.FC = () => {
                         className={`w-full flex items-start justify-between p-2.5 rounded-xl text-left transition-all cursor-pointer group ${
                           isSelected
                             ? 'bg-teal-50/90 border border-teal-200/90 text-teal-950 shadow-2xs'
-                            : 'hover:bg-slate-50 border border-transparent text-slate-700'
+                            : 'hover:bg-slate-50 border border-transparent text-black'
                         }`}
                       >
                         <div className="flex items-start gap-3 min-w-0 pr-3">
@@ -830,16 +830,16 @@ export const GlobalSearch: React.FC = () => {
                           <div className="min-w-0">
                             <p
                               className={`text-xs sm:text-sm font-bold truncate leading-tight ${
-                                isSelected ? 'text-teal-950' : 'text-slate-900'
+                                isSelected ? 'text-teal-950' : 'text-black'
                               }`}
                             >
                               {renderHighlighted(item.title)}
                             </p>
-                            <p className="text-[11px] sm:text-xs text-slate-500 font-medium truncate mt-0.5">
+                            <p className="text-[11px] sm:text-xs text-black font-medium truncate mt-0.5">
                               {renderHighlighted(item.subtitle)}
                             </p>
                             {item.metadata && (
-                              <p className="text-[10px] sm:text-[11px] text-slate-400 truncate mt-0.5">
+                              <p className="text-[10px] sm:text-[11px] text-black truncate mt-0.5">
                                 {renderHighlighted(item.metadata)}
                               </p>
                             )}
@@ -849,7 +849,7 @@ export const GlobalSearch: React.FC = () => {
                         {item.badge && (
                           <span
                             className={`text-[10px] font-bold px-2 py-0.5 rounded-md flex-shrink-0 mt-0.5 ${
-                              item.badgeColor || 'bg-slate-100 text-slate-600'
+                              item.badgeColor || 'bg-slate-100 text-black'
                             }`}
                           >
                             {item.badge}
@@ -863,11 +863,11 @@ export const GlobalSearch: React.FC = () => {
             ) : (
               /* No Results State */
               <div className="py-12 px-4 text-center">
-                <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center mx-auto text-slate-400 mb-3">
+                <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center mx-auto text-black mb-3">
                   <Search size={22} />
                 </div>
-                <h4 className="text-sm font-bold text-slate-800">No results found for "{searchQuery}"</h4>
-                <p className="text-xs text-slate-500 max-w-sm mx-auto mt-1">
+                <h4 className="text-sm font-bold text-black">No results found for "{searchQuery}"</h4>
+                <p className="text-xs text-black max-w-sm mx-auto mt-1">
                   Try searching for a patient name, UHID, appointment, doctor, medicine, invoice number, or application module.
                 </p>
                 {selectedCategory !== 'all' && (
@@ -884,19 +884,19 @@ export const GlobalSearch: React.FC = () => {
           </div>
 
           {/* Footer Bar */}
-          <div className="px-4 py-2.5 bg-slate-50 border-t border-slate-100 flex flex-wrap items-center justify-between text-[11px] text-slate-500 font-medium select-none">
-            <span className="font-semibold text-slate-700">
+          <div className="px-4 py-2.5 bg-slate-50 border-t border-slate-100 flex flex-wrap items-center justify-between text-[11px] text-black font-medium select-none">
+            <span className="font-semibold text-black">
               {filteredResults.length} {filteredResults.length === 1 ? 'result' : 'results'} across authorized modules
             </span>
             <div className="flex items-center gap-3">
               <span className="hidden sm:inline-flex items-center gap-1">
-                <kbd className="px-1 py-0.2 bg-white border border-slate-200 rounded font-bold text-slate-600">↑ ↓</kbd> Navigate
+                <kbd className="px-1 py-0.2 bg-white border border-slate-200 rounded font-bold text-black">↑ ↓</kbd> Navigate
               </span>
               <span className="hidden sm:inline-flex items-center gap-1">
-                <kbd className="px-1 py-0.2 bg-white border border-slate-200 rounded font-bold text-slate-600">Enter</kbd> Open
+                <kbd className="px-1 py-0.2 bg-white border border-slate-200 rounded font-bold text-black">Enter</kbd> Open
               </span>
               <span className="inline-flex items-center gap-1">
-                <kbd className="px-1 py-0.2 bg-white border border-slate-200 rounded font-bold text-slate-600">Esc</kbd> Close
+                <kbd className="px-1 py-0.2 bg-white border border-slate-200 rounded font-bold text-black">Esc</kbd> Close
               </span>
             </div>
           </div>

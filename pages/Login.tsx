@@ -44,7 +44,7 @@ const Login: React.FC = () => {
   ];
 
   return (
-    <main className="relative min-h-dvh overflow-x-hidden bg-cover bg-center bg-no-repeat px-3 py-4 font-sans selection:bg-teal-500/20 selection:text-slate-900 sm:px-6 sm:py-6 lg:flex lg:items-center lg:justify-center lg:p-4" style={{ backgroundImage: "linear-gradient(rgba(246,250,250,0.38), rgba(246,249,252,0.42)), url('/eye-care-login-background.png')" }}>
+    <main className="relative min-h-dvh overflow-x-hidden bg-cover bg-center bg-no-repeat px-3 py-4 font-sans selection:bg-teal-500/20 selection:text-black sm:px-6 sm:py-6 lg:flex lg:items-center lg:justify-center lg:p-4" style={{ backgroundImage: "linear-gradient(rgba(246,250,250,0.38), rgba(246,249,252,0.42)), url('/eye-care-login-background.png')" }}>
       <motion.section
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
@@ -57,29 +57,29 @@ const Login: React.FC = () => {
             <div className="flex items-center gap-3">
               <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-teal-700 text-white shadow-sm"><Activity size={29} /></div>
               <div>
-                <h1 className="text-[1.5rem] font-black uppercase leading-none tracking-tight text-slate-900 sm:text-[1.6rem]">Visionary</h1>
+                <h1 className="text-[1.5rem] font-black uppercase leading-none tracking-tight text-black sm:text-[1.6rem]">Visionary</h1>
                 <p className="mt-1.5 text-[0.72rem] font-black uppercase tracking-[0.2em] text-teal-700">HMS ERP System</p>
               </div>
             </div>
 
             <div className="mt-4 sm:mt-5 lg:mt-5">
               <p className="mb-2 text-[0.82rem] font-bold uppercase tracking-[0.12em] text-teal-700">Hospital Management Platform</p>
-              <h2 className="max-w-lg text-[2.05rem] font-bold leading-[1.05] tracking-tight text-slate-900 sm:text-[2.3rem] xl:text-[2.35rem]">
+              <h2 className="max-w-lg text-[2.05rem] font-bold leading-[1.05] tracking-tight text-black sm:text-[2.3rem] xl:text-[2.35rem]">
                 Intelligent<br />
                 Eye Care<br />
                 <span className="text-teal-700">Management.</span>
               </h2>
-              <p className="mt-2.5 max-w-md text-[0.9rem] leading-relaxed text-slate-600">A unified hospital management platform designed for modern eye care operations.</p>
+              <p className="mt-2.5 max-w-md text-[0.9rem] leading-relaxed text-black">A unified hospital management platform designed for modern eye care operations.</p>
             </div>
 
             <div className="mt-4 space-y-2.5 border-t border-slate-200 pt-2.5 sm:mt-5 sm:pt-3 lg:mt-4">
               {features.map(feature => <div key={feature.title} className="flex items-center gap-3">
                 <div className="flex h-10 w-10 flex-none items-center justify-center rounded-xl border border-teal-100 bg-white text-teal-700"><feature.icon size={19} /></div>
-                <div><h3 className="text-[0.9rem] font-bold text-slate-900">{feature.title}</h3><p className="text-[0.82rem] text-slate-600">{feature.description}</p></div>
+                <div><h3 className="text-[0.9rem] font-bold text-black">{feature.title}</h3><p className="text-[0.82rem] text-black">{feature.description}</p></div>
               </div>)}
             </div>
           </div>
-          <p className="mt-3 border-t border-slate-200 pt-2 text-[0.82rem] font-semibold uppercase tracking-[0.1em] text-slate-700 lg:mt-2">Visionary · HMS Enterprise</p>
+          <p className="mt-3 border-t border-slate-200 pt-2 text-[0.82rem] font-semibold uppercase tracking-[0.1em] text-black lg:mt-2">Visionary · HMS Enterprise</p>
         </section>
 
         {/* Staff login and separate patient portal */}
@@ -87,12 +87,12 @@ const Login: React.FC = () => {
           <div className="mx-auto w-full max-w-[560px]">
             <div className="mb-1.5 flex items-center justify-between gap-3">
               <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-[0.82rem] font-semibold text-emerald-800"><span className="h-2 w-2 rounded-full bg-emerald-500" />System Operational</div>
-              <button type="button" className="inline-flex items-center gap-1.5 text-[0.82rem] font-medium text-slate-600 transition-colors hover:text-slate-900" aria-label={`Language: ${language}`}><Languages size={16} />{language}<ChevronDown size={15} /></button>
+              <button type="button" className="inline-flex items-center gap-1.5 text-[0.82rem] font-medium text-black transition-colors hover:text-black" aria-label={`Language: ${language}`}><Languages size={16} />{language}<ChevronDown size={15} /></button>
             </div>
 
             <div className="mb-1.5">
-              <h2 className="text-[2.3rem] font-bold tracking-tight text-slate-900">Staff Login</h2>
-              <p className="mt-1 text-[0.9rem] text-slate-600">Sign in to access your hospital workspace.</p>
+              <h2 className="text-[2.3rem] font-bold tracking-tight text-black">Staff Login</h2>
+              <p className="mt-1 text-[0.9rem] text-black">Sign in to access your hospital workspace.</p>
             </div>
 
             <AnimatePresence mode="wait">
@@ -101,22 +101,22 @@ const Login: React.FC = () => {
 
             <form onSubmit={handleSubmit} className="space-y-1">
               <div className="space-y-1">
-                <label htmlFor="login-branch" className="text-[0.82rem] font-semibold text-slate-700">Select Branch</label>
-                <div className="relative"><Building2 className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" size={18} /><select id="login-branch" className="h-[42px] w-full appearance-none rounded-xl border border-slate-200 bg-white pl-10 pr-9 text-[0.82rem] font-semibold text-slate-800 outline-none transition focus:border-teal-600 focus:ring-2 focus:ring-teal-100" value={branch} onChange={event => setBranch(event.target.value)}>{branches.map(item => <option key={item.id} value={item.name}>{item.name}</option>)}</select><ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400" size={16} /></div>
+                <label htmlFor="login-branch" className="text-[0.82rem] font-semibold text-black">Select Branch</label>
+                <div className="relative"><Building2 className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-black" size={18} /><select id="login-branch" className="h-[42px] w-full appearance-none rounded-xl border border-slate-200 bg-white pl-10 pr-9 text-[0.82rem] font-semibold text-black outline-none transition focus:border-teal-600 focus:ring-2 focus:ring-teal-100" value={branch} onChange={event => setBranch(event.target.value)}>{branches.map(item => <option key={item.id} value={item.name}>{item.name}</option>)}</select><ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-black" size={16} /></div>
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="login-username" className="text-[0.82rem] font-semibold text-slate-700">Employee ID / Username</label>
-                <div className="relative"><User className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" size={19} /><input id="login-username" required autoComplete="username" type="text" className="h-[42px] w-full rounded-xl border border-slate-200 bg-white pl-10 pr-3.5 text-[0.9rem] font-medium text-slate-900 outline-none transition placeholder:font-normal placeholder:text-slate-400 focus:border-teal-600 focus:ring-2 focus:ring-teal-100" placeholder="Enter your employee ID or username" value={formData.username} onChange={event => setFormData({ ...formData, username: event.target.value })} /></div>
+                <label htmlFor="login-username" className="text-[0.82rem] font-semibold text-black">Employee ID / Username</label>
+                <div className="relative"><User className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-black" size={19} /><input id="login-username" required autoComplete="username" type="text" className="h-[42px] w-full rounded-xl border border-slate-200 bg-white pl-10 pr-3.5 text-[0.9rem] font-medium text-black outline-none transition placeholder:font-normal placeholder:text-black focus:border-teal-600 focus:ring-2 focus:ring-teal-100" placeholder="Enter your employee ID or username" value={formData.username} onChange={event => setFormData({ ...formData, username: event.target.value })} /></div>
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="login-password" className="text-[0.82rem] font-semibold text-slate-700">Password</label>
-                <div className="relative"><Lock className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" size={19} /><input id="login-password" required autoComplete="current-password" type={showPassword ? 'text' : 'password'} className="h-[42px] w-full rounded-xl border border-slate-200 bg-white pl-10 pr-11 text-[0.9rem] font-medium text-slate-900 outline-none transition placeholder:font-normal placeholder:text-slate-400 focus:border-teal-600 focus:ring-2 focus:ring-teal-100" placeholder="Enter your password" value={formData.password} onChange={event => setFormData({ ...formData, password: event.target.value })} /><button type="button" onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? 'Hide password' : 'Show password'} aria-pressed={showPassword} className="absolute right-3.5 top-1/2 -translate-y-1/2 rounded p-1 text-slate-600 transition hover:text-teal-700">{showPassword ? <EyeOff size={19} /> : <Eye size={19} />}</button></div>
+                <label htmlFor="login-password" className="text-[0.82rem] font-semibold text-black">Password</label>
+                <div className="relative"><Lock className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-black" size={19} /><input id="login-password" required autoComplete="current-password" type={showPassword ? 'text' : 'password'} className="h-[42px] w-full rounded-xl border border-slate-200 bg-white pl-10 pr-11 text-[0.9rem] font-medium text-black outline-none transition placeholder:font-normal placeholder:text-black focus:border-teal-600 focus:ring-2 focus:ring-teal-100" placeholder="Enter your password" value={formData.password} onChange={event => setFormData({ ...formData, password: event.target.value })} /><button type="button" onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? 'Hide password' : 'Show password'} aria-pressed={showPassword} className="absolute right-3.5 top-1/2 -translate-y-1/2 rounded p-1 text-black transition hover:text-teal-700">{showPassword ? <EyeOff size={19} /> : <Eye size={19} />}</button></div>
               </div>
 
               <div className="flex items-center justify-between gap-3 pt-0.5">
-                <label className="group flex cursor-pointer items-center gap-2.5"><span className="relative flex h-5 w-5 items-center justify-center"><input type="checkbox" className="peer h-5 w-5 appearance-none rounded-md border border-slate-300 bg-white transition checked:border-teal-700 checked:bg-teal-700 focus:ring-2 focus:ring-teal-200" /><CheckCircle2 className="pointer-events-none absolute h-3.5 w-3.5 text-white opacity-0 transition peer-checked:opacity-100" /></span><span className="text-[0.82rem] font-medium text-slate-700 transition group-hover:text-slate-900">Remember me</span></label>
+                <label className="group flex cursor-pointer items-center gap-2.5"><span className="relative flex h-5 w-5 items-center justify-center"><input type="checkbox" className="peer h-5 w-5 appearance-none rounded-md border border-slate-300 bg-white transition checked:border-teal-700 checked:bg-teal-700 focus:ring-2 focus:ring-teal-200" /><CheckCircle2 className="pointer-events-none absolute h-3.5 w-3.5 text-white opacity-0 transition peer-checked:opacity-100" /></span><span className="text-[0.82rem] font-medium text-black transition group-hover:text-black">Remember me</span></label>
                 <a href="#" className="text-[0.82rem] font-semibold text-teal-700 transition hover:text-teal-900 hover:underline">Forgot Password?</a>
               </div>
 
@@ -127,13 +127,13 @@ const Login: React.FC = () => {
 
             <div className="my-1.5 border-t border-slate-200" />
             <button type="button" onClick={() => navigate('/portal')} className="flex min-h-12 w-full items-center justify-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-1.5 text-left transition hover:border-teal-300 hover:bg-teal-50/50">
-              <span className="flex h-9 w-9 flex-none items-center justify-center rounded-lg bg-white text-teal-700"><Download size={20} /></span><span><span className="block text-[0.9rem] font-bold text-slate-800">Patient Portal</span><span className="mt-0.5 block text-[0.82rem] text-slate-600">Download Reports</span></span>
+              <span className="flex h-9 w-9 flex-none items-center justify-center rounded-lg bg-white text-teal-700"><Download size={20} /></span><span><span className="block text-[0.9rem] font-bold text-black">Patient Portal</span><span className="mt-0.5 block text-[0.82rem] text-black">Download Reports</span></span>
             </button>
 
             <footer className="mt-1.5 border-t border-slate-100 pt-1 text-center">
-              <p className="text-[0.72rem] font-bold uppercase tracking-[0.12em] text-slate-500">Developed by</p>
-              <p className="mt-0.5 text-[0.82rem] font-black uppercase tracking-wide text-slate-800">Business ERP System</p>
-              <div className="mt-1 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[0.72rem] font-medium text-slate-600"><a href="tel:+8801738658455" className="hover:text-teal-700">+8801738658455</a><span aria-hidden="true" className="text-slate-300">·</span><a href="https://www.businesserpsystem.com" target="_blank" rel="noopener noreferrer" className="text-teal-700 hover:underline">www.businesserpsystem.com</a></div>
+              <p className="text-[0.72rem] font-bold uppercase tracking-[0.12em] text-black">Developed by</p>
+              <p className="mt-0.5 text-[0.82rem] font-black uppercase tracking-wide text-black">Business ERP System</p>
+              <div className="mt-1 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[0.72rem] font-medium text-black"><a href="tel:+8801738658455" className="hover:text-teal-700">+8801738658455</a><span aria-hidden="true" className="text-black">·</span><a href="https://www.businesserpsystem.com" target="_blank" rel="noopener noreferrer" className="text-teal-700 hover:underline">www.businesserpsystem.com</a></div>
             </footer>
           </div>
         </section>

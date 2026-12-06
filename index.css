@@ -114,7 +114,9 @@ body {
   #ledger-print,
   #ledger-print *,
   #printable-brief,
-  #printable-brief * {
+  #printable-brief *,
+  #ipd-print,
+  #ipd-print * {
     visibility: visible !important;
   }
 
@@ -165,7 +167,7 @@ body {
     margin: 0 !important;
     padding: 0 !important;
     background: white !important;
-    color: #0f172a !important;
+    color: #000000 !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
     display: block !important;
@@ -175,21 +177,44 @@ body {
     font-family: var(--font-sans) !important;
   }
 
+  #ipd-print {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 8mm !important;
+    background: white !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    display: block !important;
+    border: none !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    z-index: 1000000 !important;
+    font-family: var(--font-sans) !important;
+  }
+
   #printable-rx .font-display,
   #printable-slip .font-display,
-  #printable-brief .font-display {
+  #printable-brief .font-display,
+  #ipd-print .font-display {
     font-family: var(--font-display) !important;
   }
 
   #printable-rx .flex,
   #printable-slip .flex,
-  #printable-brief .flex {
+  #printable-brief .flex,
+  #ipd-print .flex {
     display: flex !important;
   }
 
   #printable-rx .grid,
   #printable-slip .grid,
-  #printable-brief .grid {
+  #printable-brief .grid,
+  #ipd-print .grid {
     display: grid !important;
   }
 
@@ -206,7 +231,8 @@ body {
   }
 
   #printable-rx .flex-col.md\:flex-row,
-  #printable-slip .flex-col.md\:flex-row {
+  #printable-slip .flex-col.md\:flex-row,
+  #ipd-print .flex-col.md\:flex-row {
     flex-direction: row !important;
   }
 }

@@ -91,18 +91,18 @@ const Campaigns = () => {
             {/* Header Section */}
             <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
                 <div>
-                    <h1 className="text-2xl font-black text-slate-900 flex items-center gap-3">
+                    <h1 className="text-2xl font-black text-black flex items-center gap-3">
                         <div className="p-2 bg-teal-100 text-teal-600 rounded-xl">
                             <Award size={24} />
                         </div>
                         Eye Campaigns & Outreach
                     </h1>
-                    <p className="text-sm text-slate-500 mt-1 font-medium">Community screening, champion allocation, and surgical outreach management.</p>
+                    <p className="text-sm text-black mt-1 font-medium">Community screening, champion allocation, and surgical outreach management.</p>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3 w-full lg:w-auto">
                     <div className="relative flex-1 lg:w-64">
-                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={16} />
+                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-black" size={16} />
                         <input
                             type="text"
                             placeholder="Search camps..."
@@ -122,7 +122,7 @@ const Campaigns = () => {
                                 onClick={() => setActiveTab(tab.id as any)}
                                 className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-black uppercase tracking-wider transition-all ${activeTab === tab.id
                                     ? 'bg-white shadow-md text-teal-700'
-                                    : 'text-slate-500 hover:text-slate-700'
+                                    : 'text-black hover:text-black'
                                     }`}
                             >
                                 <tab.icon size={14} />
@@ -172,7 +172,7 @@ const Campaigns = () => {
                                 <div className="p-6 flex-1">
                                     <div className="flex justify-between items-start mb-4">
                                         <div className="p-3 bg-slate-50 rounded-xl group-hover:bg-teal-50 transition-colors">
-                                            <Building2 className="text-slate-400 group-hover:text-teal-600" size={20} />
+                                            <Building2 className="text-black group-hover:text-teal-600" size={20} />
                                         </div>
                                         <span className={`px-2.5 py-1 text-xs font-black uppercase tracking-wider rounded-lg border ${camp.status === 'Completed' ? 'bg-emerald-50 text-emerald-700 border-emerald-100' :
                                             camp.status === 'Active' ? 'bg-blue-50 text-blue-700 border-blue-100 animate-pulse' :
@@ -182,11 +182,11 @@ const Campaigns = () => {
                                         </span>
                                     </div>
 
-                                    <h3 className="text-lg font-black text-slate-900 mb-1 group-hover:text-teal-600 transition-colors">
+                                    <h3 className="text-lg font-black text-black mb-1 group-hover:text-teal-600 transition-colors">
                                         {camp.name}
                                     </h3>
 
-                                    <div className="flex items-center gap-4 text-xs font-bold text-slate-400 mb-6">
+                                    <div className="flex items-center gap-4 text-xs font-bold text-black mb-6">
                                         <div className="flex items-center gap-1.5">
                                             <MapPin size={14} className="text-rose-400" /> {camp.location}
                                         </div>
@@ -198,8 +198,8 @@ const Campaigns = () => {
                                     <div className="space-y-4 bg-slate-50/50 p-4 rounded-xl border border-dashed border-slate-200">
                                         <div className="flex justify-between items-end">
                                             <div className="flex flex-col">
-                                                <span className="text-xs font-black text-slate-400 uppercase">Screened / Target</span>
-                                                <span className="text-sm font-black text-slate-900">{getPatientsInCamp(camp.id).length} / {camp.targetPatients}</span>
+                                                <span className="text-xs font-black text-black uppercase">Screened / Target</span>
+                                                <span className="text-sm font-black text-black">{getPatientsInCamp(camp.id).length} / {camp.targetPatients}</span>
                                             </div>
                                             <span className="text-xs font-black text-teal-600">
                                                 {Math.round((getPatientsInCamp(camp.id).length / camp.targetPatients) * 100)}%
@@ -215,11 +215,11 @@ const Campaigns = () => {
                                 </div>
 
                                 <div className="px-6 py-4 bg-slate-50/80 border-t border-slate-100 flex justify-between items-center">
-                                    <span className="text-xs font-mono text-slate-400">#{camp.id}</span>
+                                    <span className="text-xs font-mono text-black">#{camp.id}</span>
                                     <div className="flex items-center gap-1">
                                         <button
                                             onClick={() => handleOpenEdit(camp)}
-                                            className="p-2 hover:bg-white hover:text-blue-600 rounded-lg text-slate-400 transition-all"
+                                            className="p-2 hover:bg-white hover:text-blue-600 rounded-lg text-black transition-all"
                                         >
                                             <Edit size={16} />
                                         </button>
@@ -227,7 +227,7 @@ const Campaigns = () => {
                                             onClick={() => {
                                                 if (window.confirm('Delete this campaign?')) deleteCampaign(camp.id);
                                             }}
-                                            className="p-2 hover:bg-white hover:text-rose-600 rounded-lg text-slate-400 transition-all"
+                                            className="p-2 hover:bg-white hover:text-rose-600 rounded-lg text-black transition-all"
                                         >
                                             <Trash2 size={16} />
                                         </button>
@@ -254,13 +254,13 @@ const Campaigns = () => {
                 <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
                     <div className="p-6 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
                         <div>
-                            <h3 className="text-lg font-black text-slate-900 flex items-center gap-2">
+                            <h3 className="text-lg font-black text-black flex items-center gap-2">
                                 <UserCheck className="text-teal-600" /> Champion & Resource Allocation
                             </h3>
-                            <p className="text-xs text-slate-500 font-medium">Coordinate clinical staff deployment for community outreach.</p>
+                            <p className="text-xs text-black font-medium">Coordinate clinical staff deployment for community outreach.</p>
                         </div>
                         <div className="flex gap-2">
-                            <button className="bg-white border border-slate-200 text-slate-600 px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider hover:bg-slate-50 shadow-sm flex items-center gap-2">
+                            <button className="bg-white border border-slate-200 text-black px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider hover:bg-slate-50 shadow-sm flex items-center gap-2">
                                 <Download size={14} /> Export Schedule
                             </button>
                             <button className="bg-teal-600 text-white px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider hover:bg-teal-700 shadow-md flex items-center gap-2">
@@ -273,25 +273,25 @@ const Campaigns = () => {
                         <table className="w-full text-sm text-left">
                             <thead className="bg-slate-50/50 border-b border-slate-100">
                                 <tr>
-                                    <th className="px-6 py-4 text-xs font-black uppercase text-slate-400 tracking-widest">Campaign Information</th>
-                                    <th className="px-6 py-4 text-xs font-black uppercase text-slate-400 tracking-widest">Location & Slot</th>
-                                    <th className="px-6 py-4 text-xs font-black uppercase text-slate-400 tracking-widest">Lead Champion</th>
-                                    <th className="px-6 py-4 text-xs font-black uppercase text-slate-400 tracking-widest">Assigned Staff</th>
-                                    <th className="px-6 py-4 text-xs font-black uppercase text-slate-400 tracking-widest">Deployment</th>
-                                    <th className="px-6 py-4 text-xs font-black uppercase text-slate-400 tracking-widest text-right">Action</th>
+                                    <th className="px-6 py-4 text-xs font-black uppercase text-black tracking-widest">Campaign Information</th>
+                                    <th className="px-6 py-4 text-xs font-black uppercase text-black tracking-widest">Location & Slot</th>
+                                    <th className="px-6 py-4 text-xs font-black uppercase text-black tracking-widest">Lead Champion</th>
+                                    <th className="px-6 py-4 text-xs font-black uppercase text-black tracking-widest">Assigned Staff</th>
+                                    <th className="px-6 py-4 text-xs font-black uppercase text-black tracking-widest">Deployment</th>
+                                    <th className="px-6 py-4 text-xs font-black uppercase text-black tracking-widest text-right">Action</th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-slate-50">
                                 {campaigns.map(camp => (
                                     <tr key={camp.id} className="hover:bg-slate-50/50 group transition-colors">
                                         <td className="px-6 py-4">
-                                            <p className="font-black text-slate-900">{camp.name}</p>
-                                            <p className="text-xs font-mono text-slate-400">ID: {camp.id}</p>
+                                            <p className="font-black text-black">{camp.name}</p>
+                                            <p className="text-xs font-mono text-black">ID: {camp.id}</p>
                                         </td>
                                         <td className="px-6 py-4">
                                             <div className="space-y-1">
-                                                <p className="text-xs font-bold text-slate-700 flex items-center gap-1.5"><MapPin size={12} className="text-rose-400" /> {camp.location}</p>
-                                                <p className="text-xs font-bold text-slate-500 flex items-center gap-1.5"><Calendar size={12} className="text-blue-400" /> {camp.date}</p>
+                                                <p className="text-xs font-bold text-black flex items-center gap-1.5"><MapPin size={12} className="text-rose-400" /> {camp.location}</p>
+                                                <p className="text-xs font-bold text-black flex items-center gap-1.5"><Calendar size={12} className="text-blue-400" /> {camp.date}</p>
                                             </div>
                                         </td>
                                         <td className="px-6 py-4">
@@ -300,8 +300,8 @@ const Campaigns = () => {
                                                     CH
                                                 </div>
                                                 <div>
-                                                    <p className="text-xs font-black text-slate-800">Dr. Arshad Khan</p>
-                                                    <p className="text-xs font-bold text-slate-400">Phaco Specialist</p>
+                                                    <p className="text-xs font-black text-black">Dr. Arshad Khan</p>
+                                                    <p className="text-xs font-bold text-black">Phaco Specialist</p>
                                                 </div>
                                             </div>
                                         </td>
@@ -318,14 +318,14 @@ const Campaigns = () => {
                                             </div>
                                         </td>
                                         <td className="px-6 py-4">
-                                            <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black uppercase tracking-tighter ${camp.status === 'Active' ? 'bg-blue-50 text-blue-700' : 'bg-slate-100 text-slate-500'
+                                            <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black uppercase tracking-tighter ${camp.status === 'Active' ? 'bg-blue-50 text-blue-700' : 'bg-slate-100 text-black'
                                                 }`}>
                                                 <div className={`w-1.5 h-1.5 rounded-full ${camp.status === 'Active' ? 'bg-blue-600 animate-ping' : 'bg-slate-400'}`}></div>
                                                 {camp.status === 'Active' ? 'Deployed' : 'Standby'}
                                             </span>
                                         </td>
                                         <td className="px-6 py-4 text-right">
-                                            <button className="p-2 hover:bg-white rounded-lg text-slate-400 hover:text-teal-600 transition-all">
+                                            <button className="p-2 hover:bg-white rounded-lg text-black hover:text-teal-600 transition-all">
                                                 <ChevronRight size={18} />
                                             </button>
                                         </td>
@@ -343,17 +343,17 @@ const Campaigns = () => {
                     <div className="p-8 border-b border-slate-100 bg-rose-50/30">
                         <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
                             <div className="space-y-1">
-                                <h3 className="text-xl font-black text-slate-900 flex items-center gap-3">
+                                <h3 className="text-xl font-black text-black flex items-center gap-3">
                                     <div className="p-2 bg-rose-100 text-rose-600 rounded-xl">
                                         <Stethoscope size={24} />
                                     </div>
                                     Specialized Outreach OT
                                 </h3>
-                                <p className="text-sm font-medium text-slate-500">Managing surgical pipelines generated from community screening drives.</p>
+                                <p className="text-sm font-medium text-black">Managing surgical pipelines generated from community screening drives.</p>
                             </div>
                             <div className="flex flex-wrap gap-3">
                                 <div className="bg-white p-1 rounded-xl border border-slate-200 flex items-center pr-3">
-                                    <div className="bg-slate-100 p-2 rounded-lg text-slate-500 mr-2">
+                                    <div className="bg-slate-100 p-2 rounded-lg text-black mr-2">
                                         <Filter size={16} />
                                     </div>
                                     <select className="bg-transparent border-none text-xs font-black uppercase tracking-widest outline-none cursor-pointer pr-4">
@@ -371,7 +371,7 @@ const Campaigns = () => {
                     <div className="grid grid-cols-1 lg:grid-cols-12">
                         <div className="lg:col-span-3 border-r border-slate-100 p-8 space-y-8 bg-slate-50/30">
                             <div>
-                                <h4 className="text-xs font-black text-slate-400 uppercase tracking-[0.2em] mb-4">Referral Analytics</h4>
+                                <h4 className="text-xs font-black text-black uppercase tracking-[0.2em] mb-4">Referral Analytics</h4>
                                 <div className="space-y-4">
                                     {[
                                         { label: 'Cataract Cases', val: 42, color: 'emerald' },
@@ -381,8 +381,8 @@ const Campaigns = () => {
                                     ].map(item => (
                                         <div key={item.label} className="space-y-1.5">
                                             <div className="flex justify-between text-xs font-black uppercase">
-                                                <span className="text-slate-500">{item.label}</span>
-                                                <span className="text-slate-900">{item.val}</span>
+                                                <span className="text-black">{item.label}</span>
+                                                <span className="text-black">{item.val}</span>
                                             </div>
                                             <div className="w-full bg-white h-1 rounded-full overflow-hidden border border-slate-100">
                                                 <div className={`h-full bg-${item.color}-500`} style={{ width: `${(item.val / 77) * 100}%` }}></div>
@@ -428,25 +428,25 @@ const Campaigns = () => {
                                             <tr key={idx} className="hover:bg-slate-50 transition-colors group">
                                                 <td className="px-6 py-4">
                                                     <div className="flex items-center gap-3">
-                                                        <div className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center font-black text-slate-400 text-xs group-hover:bg-rose-100 group-hover:text-rose-600 transition-colors">
+                                                        <div className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center font-black text-black text-xs group-hover:bg-rose-100 group-hover:text-rose-600 transition-colors">
                                                             {surg.patientName.charAt(0)}
                                                         </div>
                                                         <div>
-                                                            <p className="font-black text-slate-900">{surg.patientName}</p>
-                                                            <p className="text-xs font-bold text-slate-400 uppercase tracking-tighter">
+                                                            <p className="font-black text-black">{surg.patientName}</p>
+                                                            <p className="text-xs font-bold text-black uppercase tracking-tighter">
                                                                 {campaigns.find(c => c.id === patients.find(p => p.id === surg.patientId)?.campaignId)?.name || 'Outreach Referral'}
                                                             </p>
                                                         </div>
                                                     </div>
                                                 </td>
                                                 <td className="px-6 py-4">
-                                                    <span className="px-2 py-1 bg-slate-100 text-slate-600 rounded-md text-xs font-black uppercase tracking-tighter">
+                                                    <span className="px-2 py-1 bg-slate-100 text-black rounded-md text-xs font-black uppercase tracking-tighter">
                                                         {surg.procedure}
                                                     </span>
                                                 </td>
-                                                <td className="px-6 py-4 text-xs font-black text-slate-600">{surg.surgeon}</td>
+                                                <td className="px-6 py-4 text-xs font-black text-black">{surg.surgeon}</td>
                                                 <td className="px-6 py-4">
-                                                    <div className="flex items-center justify-center gap-1.5 text-xs font-black text-slate-500 bg-slate-100/50 py-1 rounded-lg">
+                                                    <div className="flex items-center justify-center gap-1.5 text-xs font-black text-black bg-slate-100/50 py-1 rounded-lg">
                                                         <Clock size={12} className="text-teal-500" /> {surg.time}
                                                     </div>
                                                 </td>
@@ -456,7 +456,7 @@ const Campaigns = () => {
                                                             }`}>
                                                             {surg.status}
                                                         </span>
-                                                        <button className="p-1.5 hover:bg-slate-200 rounded-lg text-slate-400">
+                                                        <button className="p-1.5 hover:bg-slate-200 rounded-lg text-black">
                                                             <ChevronRight size={14} />
                                                         </button>
                                                     </div>
@@ -488,7 +488,7 @@ const Campaigns = () => {
                                 </div>
                                 <div>
                                     <h2 className="text-2xl font-black uppercase tracking-tight">{isEditing ? 'Update Campaign' : 'Schedule New Camp'}</h2>
-                                    <p className="text-sm text-slate-400 font-medium">Community outreach and clinical screening drive.</p>
+                                    <p className="text-sm text-black font-medium">Community outreach and clinical screening drive.</p>
                                 </div>
                             </div>
                         </div>
@@ -497,20 +497,20 @@ const Campaigns = () => {
                             <div className="space-y-4">
                                 <div className="grid grid-cols-1 gap-4">
                                     <div className="space-y-1.5">
-                                        <label className="text-xs font-black text-slate-400 uppercase tracking-[0.2em] ml-1">Campaign Name</label>
+                                        <label className="text-xs font-black text-black uppercase tracking-[0.2em] ml-1">Campaign Name</label>
                                         <input
                                             required
-                                            className="w-full bg-slate-50 border border-slate-200 rounded-2xl p-4 text-slate-900 font-bold focus:ring-2 focus:ring-teal-500 outline-none transition-all"
+                                            className="w-full bg-slate-50 border border-slate-200 rounded-2xl p-4 text-black font-bold focus:ring-2 focus:ring-teal-500 outline-none transition-all"
                                             value={formData.name}
                                             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                                             placeholder="e.g. Remote Vision Drive - Chittagong"
                                         />
                                     </div>
                                     <div className="space-y-1.5">
-                                        <label className="text-xs font-black text-slate-400 uppercase tracking-[0.2em] ml-1">Venue / Location</label>
+                                        <label className="text-xs font-black text-black uppercase tracking-[0.2em] ml-1">Venue / Location</label>
                                         <input
                                             required
-                                            className="w-full bg-slate-50 border border-slate-200 rounded-2xl p-4 text-slate-900 font-bold focus:ring-2 focus:ring-teal-500 outline-none transition-all"
+                                            className="w-full bg-slate-50 border border-slate-200 rounded-2xl p-4 text-black font-bold focus:ring-2 focus:ring-teal-500 outline-none transition-all"
                                             value={formData.location}
                                             onChange={(e) => setFormData({ ...formData, location: e.target.value })}
                                             placeholder="e.g. Sonaichari Primary School"
@@ -520,7 +520,7 @@ const Campaigns = () => {
 
                                 <div className="grid grid-cols-2 gap-4">
                                     <div className="space-y-1.5">
-                                        <label className="text-xs font-black text-slate-400 uppercase tracking-[0.2em] ml-1">Date</label>
+                                        <label className="text-xs font-black text-black uppercase tracking-[0.2em] ml-1">Date</label>
                                         <CustomDatePicker
                                             required
                                             value={formData.date || ''}
@@ -529,11 +529,11 @@ const Campaigns = () => {
                                         />
                                     </div>
                                     <div className="space-y-1.5">
-                                        <label className="text-xs font-black text-slate-400 uppercase tracking-[0.2em] ml-1">Initial Target</label>
+                                        <label className="text-xs font-black text-black uppercase tracking-[0.2em] ml-1">Initial Target</label>
                                         <input
                                             required
                                             type="number"
-                                            className="w-full bg-slate-50 border border-slate-200 rounded-2xl p-4 text-slate-900 font-bold focus:ring-2 focus:ring-teal-500 outline-none transition-all"
+                                            className="w-full bg-slate-50 border border-slate-200 rounded-2xl p-4 text-black font-bold focus:ring-2 focus:ring-teal-500 outline-none transition-all"
                                             value={formData.targetPatients}
                                             onChange={(e) => setFormData({ ...formData, targetPatients: parseInt(e.target.value) })}
                                         />
@@ -541,7 +541,7 @@ const Campaigns = () => {
                                 </div>
 
                                 <div className="space-y-1.5">
-                                    <label className="text-xs font-black text-slate-400 uppercase tracking-[0.2em] ml-1">Objective & Status</label>
+                                    <label className="text-xs font-black text-black uppercase tracking-[0.2em] ml-1">Objective & Status</label>
                                     <div className="grid grid-cols-3 gap-2">
                                         {['Planned', 'Active', 'Completed'].map(s => (
                                             <button
@@ -550,7 +550,7 @@ const Campaigns = () => {
                                                 onClick={() => setFormData({ ...formData, status: s as any })}
                                                 className={`py-3 rounded-xl text-xs font-black uppercase tracking-widest border transition-all ${formData.status === s
                                                     ? 'bg-slate-900 text-white border-slate-900 shadow-md'
-                                                    : 'bg-white text-slate-400 border-slate-200 hover:border-slate-300'
+                                                    : 'bg-white text-black border-slate-200 hover:border-slate-300'
                                                     }`}
                                             >
                                                 {s}
@@ -564,7 +564,7 @@ const Campaigns = () => {
                                 <button
                                     type="button"
                                     onClick={() => setShowAddModal(false)}
-                                    className="flex-1 px-6 py-4 rounded-2xl text-slate-500 font-black uppercase tracking-widest text-xs hover:bg-slate-50 transition-colors"
+                                    className="flex-1 px-6 py-4 rounded-2xl text-black font-black uppercase tracking-widest text-xs hover:bg-slate-50 transition-colors"
                                 >
                                     Dismiss
                                 </button>
@@ -585,18 +585,18 @@ const Campaigns = () => {
                     <div className="bg-white rounded-3xl w-full max-w-4xl max-h-[90vh] overflow-hidden shadow-2xl animate-in zoom-in duration-300 flex flex-col">
                         <div className="p-6 border-b border-slate-100 flex justify-between items-center bg-slate-50">
                             <div>
-                                <h3 className="text-xl font-black text-slate-900">{selectedCampForView.name} - Screened Patients</h3>
-                                <p className="text-xs text-slate-500 font-bold uppercase tracking-widest mt-1">Location: {selectedCampForView.location} | Date: {new Date(selectedCampForView.date).toLocaleDateString()}</p>
+                                <h3 className="text-xl font-black text-black">{selectedCampForView.name} - Screened Patients</h3>
+                                <p className="text-xs text-black font-bold uppercase tracking-widest mt-1">Location: {selectedCampForView.location} | Date: {new Date(selectedCampForView.date).toLocaleDateString()}</p>
                             </div>
                             <button onClick={() => setShowDetailsModal(false)} className="p-2 hover:bg-slate-200 rounded-full transition-all">
-                                <X size={20} className="text-slate-400" />
+                                <X size={20} className="text-black" />
                             </button>
                         </div>
                         <div className="p-8 overflow-y-auto">
                             {getPatientsInCamp(selectedCampForView.id).length === 0 ? (
                                 <div className="text-center py-20 bg-slate-50 rounded-2xl border border-dashed border-slate-200">
-                                    <Users size={48} className="mx-auto text-slate-300 mb-4" />
-                                    <p className="text-slate-500 font-black uppercase tracking-widest text-sm">No patients registered for this camp yet.</p>
+                                    <Users size={48} className="mx-auto text-black mb-4" />
+                                    <p className="text-black font-black uppercase tracking-widest text-sm">No patients registered for this camp yet.</p>
                                 </div>
                             ) : (
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -604,15 +604,15 @@ const Campaigns = () => {
                                         <div key={p.id} className="p-4 bg-white border border-slate-100 rounded-2xl shadow-sm hover:border-teal-300 transition-all group">
                                             <div className="flex justify-between items-start">
                                                 <div>
-                                                    <p className="font-black text-slate-900 group-hover:text-teal-600 transition-colors">{p.name}</p>
-                                                    <p className="text-xs font-bold text-slate-400 uppercase tracking-tighter mt-0.5">{p.id} | {p.age}Y, {p.gender}</p>
+                                                    <p className="font-black text-black group-hover:text-teal-600 transition-colors">{p.name}</p>
+                                                    <p className="text-xs font-bold text-black uppercase tracking-tighter mt-0.5">{p.id} | {p.age}Y, {p.gender}</p>
                                                 </div>
                                                 <span className={`px-2 py-0.5 rounded text-xs font-black uppercase tracking-widest ${p.status === 'OPD' ? 'bg-blue-50 text-blue-600' : 'bg-emerald-50 text-emerald-600'}`}>
                                                     {p.status}
                                                 </span>
                                             </div>
                                             <div className="mt-3 pt-3 border-t border-slate-50 flex justify-between items-center">
-                                                <div className="flex items-center gap-2 text-slate-400">
+                                                <div className="flex items-center gap-2 text-black">
                                                     <Activity size={12} />
                                                     <span className="text-xs font-bold uppercase">{p.diagnosis || 'General Screening'}</span>
                                                 </div>

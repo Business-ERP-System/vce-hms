@@ -1,5 +1,5 @@
 
-import React, { createContext, useContext, useState, useCallback, useRef } from 'react';
+import React, { createContext, useContext, useState, useCallback, useRef, useEffect } from 'react';
 import {
   Patient, Appointment, InventoryItem, Bed, LabTest, Surgery, Employee,
   Ambulance, FinanceRecord, Supplier, Invoice, InvoiceItem, LabTestDefinition, PurchaseOrder,
@@ -59,8 +59,9 @@ interface DataContextType {
   biometricMachines: BiometricMachine[];
   companies: Company[];
   branches: Branch[];
-  currency: 'BDT' | 'USD';
-  toggleCurrency: () => void;
+  currency: 'BDT';
+  dateFormat: 'DD/MM/YYYY' | 'YYYY-MM-DD';
+  setDateFormat: (format: 'DD/MM/YYYY' | 'YYYY-MM-DD') => void;
   formatCurrency: (amount: number) => string;
 
   // Actions
@@ -458,13 +459,21 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [itemGroups, setItemGroups] = useState<ItemGroup[]>(MOCK_ITEM_GROUPS);
   const [itemCategories, setItemCategories] = useState<ItemCategory[]>(MOCK_ITEM_CATEGORIES);
   const [itemUnits, setItemUnits] = useState<ItemUnit[]>(MOCK_ITEM_UNITS);
-  const [currency, setCurrency] = useState<'BDT' | 'USD'>('BDT');
+  const currency: 'BDT' = 'BDT';
   const [attendance, setAttendance] = useState<AttendanceRecord[]>(MOCK_ATTENDANCE);
   const [leaves, setLeaves] = useState<LeaveRequest[]>(MOCK_LEAVES);
   const [payroll, setPayroll] = useState<PayrollRecord[]>(MOCK_PAYROLL);
   const [biometricMachines, setBiometricMachines] = useState<BiometricMachine[]>(MOCK_BIOMETRIC);
   const [companies, setCompanies] = useState<Company[]>(MOCK_COMPANIES);
   const [branches, setBranches] = useState<Branch[]>(MOCK_BRANCHES);
+  const [dateFormat, setDateFormat] = useState<'DD/MM/YYYY' | 'YYYY-MM-DD'>(() => {
+    const savedFormat = localStorage.getItem('vce_system_date_format_v2');
+    return savedFormat === 'YYYY-MM-DD' ? 'YYYY-MM-DD' : 'DD/MM/YYYY';
+  });
+
+  useEffect(() => {
+    localStorage.setItem('vce_system_date_format_v2', dateFormat);
+  }, [dateFormat]);
 
   const FLOW_CONFIG_KEY = 'vce_patient_flow_config_v2';
   const ROOMS_CONFIG_KEY = 'vce_hospital_rooms_v8';
@@ -507,8 +516,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [wards, setWards] = useState<WardMaster[]>(INITIAL_WARDS);
   const [floors, setFloors] = useState<FloorMaster[]>(INITIAL_FLOORS);
 
-  const toggleCurrency = () => setCurrency(prev => prev === 'BDT' ? 'USD' : 'BDT');
-  const formatCurrency = (amount: number) => currency === 'BDT' ? `৳${amount.toLocaleString('en-BD')}` : `$${amount.toLocaleString('en-US')}`;
+  const formatCurrency = (amount: number) => `৳${amount.toLocaleString('en-BD')}`;
 
   const hasPermission = useCallback((module: string, action: keyof ActionPermission): boolean => {
     if (role === UserRole.SUPER_ADMIN) return true;
@@ -1001,7 +1009,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
       purchaseOrders: filteredPurchaseOrders, admissions: filteredAdmissions, databases, userDbMappings, savedQueries, dynamicModules,
       rolesPermissions, bedCategories, availableRoles,
       shops, itemGroups, itemCategories, itemUnits, attendance, leaves, payroll, biometricMachines, companies, branches,
-      currency, toggleCurrency, formatCurrency,
+      currency, dateFormat, setDateFormat, formatCurrency,
       addPatient, updatePatient, deletePatient, resetToDefaultPatients, addBed, updateBed, deleteBed, addWard, updateWard, deleteWard, addFloor, updateFloor, deleteFloor, addRoom, updateRoom, deleteRoom,
       addLabTest, updateLabTest, addLabTestDefinition, updateLabTestDefinition, addTransaction, addInvoice, updateInvoice, deleteInvoice, addPrescription, addBillingItem, updateBillingItem, deleteBillingItem,
       addEmployee, updateEmployee, deleteEmployee, addRole, deleteRole, updateRolePermissions, updateEmployeeCustomPermissions,

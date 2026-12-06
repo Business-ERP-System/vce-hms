@@ -441,31 +441,31 @@ const EMR = () => {
         return (
             <div className="space-y-5 animate-in fade-in duration-300">
                 {/* Header Section */}
-                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3" style={{ backgroundImage: "linear-gradient(90deg, rgba(255,255,255,0.78), rgba(255,255,255,0.68)), url('/ipd-ward-background.png')", backgroundPosition: 'center 42%', backgroundSize: 'cover' }}>
                     <div>
                         <div className="flex items-center gap-2.5">
-                            <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Medical Records & Clinical Hub</h1>
+                            <h1 className="text-2xl font-bold text-black tracking-tight">Medical Records & Clinical Hub</h1>
                             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-50 text-teal-700 border border-teal-200/60">
                                 <span className="w-1.5 h-1.5 rounded-full bg-teal-500 animate-pulse"></span>
                                 OPD Queue: {clinicalQueue.length}
                             </span>
                         </div>
-                        <p className="text-xs sm:text-sm text-slate-500 mt-0.5">Manage patient clinical files and active triage queues.</p>
+                        <p className="text-xs sm:text-sm text-black mt-0.5">Manage patient clinical files and active triage queues.</p>
                     </div>
                     <div className="flex items-center gap-3 w-full sm:w-auto">
                         <div className="relative w-full sm:w-64">
-                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4 pointer-events-none" />
+                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-black w-4 h-4 pointer-events-none" />
                             <input
                                 type="text"
                                 placeholder="Search clinical files..."
-                                className="w-full pl-9 pr-8 py-2 bg-white border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-600 transition-all shadow-2xs"
+                                className="w-full pl-9 pr-8 py-2 bg-white border border-slate-200 rounded-xl text-sm text-black placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-600 transition-all shadow-2xs"
                                 value={searchTerm}
                                 onChange={(e) => setSearchTerm(e.target.value)}
                             />
                             {searchTerm && (
                                 <button
                                     onClick={() => setSearchTerm('')}
-                                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5 rounded-full"
+                                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-black hover:text-black p-0.5 rounded-full"
                                     title="Clear search"
                                 >
                                     <X size={14} />
@@ -486,7 +486,7 @@ const EMR = () => {
                                         <Activity size={16} />
                                     </div>
                                     <div>
-                                        <h3 className="font-bold text-slate-800 text-sm">
+                                        <h3 className="font-bold text-black text-sm">
                                             {role === 'Nurse' ? 'Nursing Station Queue' : "Doctor's Active Consultation Queue"}
                                         </h3>
                                     </div>
@@ -511,7 +511,7 @@ const EMR = () => {
                                         {clinicalQueue.slice(0, 10).map((p, idx) => (
                                             <tr key={p.id} className="hover:bg-teal-50/20 transition-colors group">
                                                 <td className="px-5 py-3.5 whitespace-nowrap">
-                                                    <span className="font-mono font-bold text-xs text-slate-700 bg-slate-100/90 px-2.5 py-1 rounded-md border border-slate-200/70 tracking-tight whitespace-nowrap inline-block">
+                                                    <span className="font-mono font-bold text-xs text-black bg-slate-100/90 px-2.5 py-1 rounded-md border border-slate-200/70 tracking-tight whitespace-nowrap inline-block">
                                                         {p.id}
                                                     </span>
                                                 </td>
@@ -521,14 +521,14 @@ const EMR = () => {
                                                             {p.name.charAt(0)}
                                                         </div>
                                                         <div className="min-w-0">
-                                                            <div className="font-bold text-slate-900 truncate leading-snug">{p.name}</div>
-                                                            <div className="text-xs text-slate-500">{p.age}Y / {p.gender}</div>
+                                                            <div className="font-bold text-black truncate leading-snug">{p.name}</div>
+                                                            <div className="text-xs text-black">{p.age}Y / {p.gender}</div>
                                                         </div>
                                                     </div>
                                                 </td>
                                                 <td className="px-5 py-3.5 whitespace-nowrap">
-                                                    <div className="inline-flex items-center gap-1.5 text-xs text-slate-600 bg-slate-50 px-2.5 py-1 rounded-md border border-slate-150">
-                                                        <Clock size={13} className="text-slate-400" />
+                                                    <div className="inline-flex items-center gap-1.5 text-xs text-black bg-slate-50 px-2.5 py-1 rounded-md border border-slate-150">
+                                                        <Clock size={13} className="text-black" />
                                                         <span className="font-medium">{10 + (idx * 5)}m</span>
                                                     </div>
                                                 </td>
@@ -555,10 +555,10 @@ const EMR = () => {
                                         {clinicalQueue.length === 0 && (
                                             <tr>
                                                 <td colSpan={5} className="px-6 py-12 text-center">
-                                                    <div className="flex flex-col items-center justify-center text-slate-400">
-                                                        <Activity size={32} className="stroke-1 mb-2 text-slate-300" />
-                                                        <p className="text-sm font-medium text-slate-500">No patients in the clinical workup queue</p>
-                                                        <p className="text-xs text-slate-400 mt-0.5">Patients registered for OPD will appear here automatically.</p>
+                                                    <div className="flex flex-col items-center justify-center text-black">
+                                                        <Activity size={32} className="stroke-1 mb-2 text-black" />
+                                                        <p className="text-sm font-medium text-black">No patients in the clinical workup queue</p>
+                                                        <p className="text-xs text-black mt-0.5">Patients registered for OPD will appear here automatically.</p>
                                                     </div>
                                                 </td>
                                             </tr>
@@ -614,16 +614,16 @@ const EMR = () => {
                                 <div className="w-7 h-7 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center border border-amber-200/60">
                                     <HeartPulse size={15} />
                                 </div>
-                                <h4 className="font-bold text-xs uppercase tracking-wider text-slate-800">Clinical Triage Protocol</h4>
+                                <h4 className="font-bold text-xs uppercase tracking-wider text-black">Clinical Triage Protocol</h4>
                             </div>
-                            <p className="text-xs text-slate-500 leading-relaxed">
+                            <p className="text-xs text-black leading-relaxed">
                                 Prioritize emergency cases: sudden vision loss, severe ocular trauma, chemical injury, or acute spike IOP directly to emergency consultation.
                             </p>
-                            <div className="pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                            <div className="pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs text-black">
                                 <span className="flex items-center gap-1.5 font-medium text-teal-700">
                                     <CheckCircle size={13} className="text-teal-600" /> DGHS & ISO Compliant
                                 </span>
-                                <span className="font-mono text-[11px] text-slate-400">v2.4</span>
+                                <span className="font-mono text-[11px] text-black">v2.4</span>
                             </div>
                         </div>
                     </div>
@@ -637,19 +637,19 @@ const EMR = () => {
             <div className="h-[calc(100vh-100px)] flex flex-col gap-4 animate-in fade-in duration-300">
                 <div className="flex justify-between items-center shrink-0">
                     <div className="flex items-center gap-4">
-                        <button onClick={() => setPatient(null)} className="p-2 hover:bg-slate-100 rounded-full text-slate-500 transition-colors"><ArrowLeft size={20} /></button>
+                        <button onClick={() => setPatient(null)} className="p-2 hover:bg-slate-100 rounded-full text-black transition-colors"><ArrowLeft size={20} /></button>
                         <div className="flex items-center gap-3">
                             <div className="w-10 h-10 bg-teal-100 rounded-full flex items-center justify-center text-teal-700 font-bold">{patient.name.charAt(0)}</div>
                             <div>
-                                <h1 className="text-xl font-bold text-slate-900">{patient.name}</h1>
-                                <p className="text-xs text-slate-500 font-mono">ID: {patient.id} • {patient.age}Y / {patient.gender}</p>
+                                <h1 className="text-xl font-bold text-black">{patient.name}</h1>
+                                <p className="text-xs text-black font-mono">ID: {patient.id} • {patient.age}Y / {patient.gender}</p>
                             </div>
                         </div>
                     </div>
                     <div className="flex gap-2">
                         <button
                             onClick={() => setShowClinicalSummary(true)}
-                            className="px-4 py-2 bg-white border border-slate-200 text-slate-700 rounded-lg text-sm font-bold hover:bg-slate-50 shadow-sm flex items-center gap-2"
+                            className="px-4 py-2 bg-white border border-slate-200 text-black rounded-lg text-sm font-bold hover:bg-slate-50 shadow-sm flex items-center gap-2"
                         >
                             <ClipboardList size={16} className="text-indigo-600" /> View Clinical Summary
                         </button>
@@ -691,7 +691,7 @@ const EMR = () => {
                                 { id: 'visual', label: 'Drawings', roles: ['Doctor', 'Admin'] },
                                 { id: 'diagnosis', label: 'Prescription', roles: ['Doctor', 'Admin'] }
                             ].filter(tab => tab.roles.includes(role)).map(tab => (
-                                <button key={tab.id} onClick={() => setActiveTab(tab.id as any)} className={`px-6 py-4 text-sm font-bold border-b-2 transition-colors ${activeTab === tab.id ? 'border-teal-600 text-teal-700 bg-white' : 'border-transparent text-slate-500 hover:text-slate-700'}`}>
+                                <button key={tab.id} onClick={() => setActiveTab(tab.id as any)} className={`px-6 py-4 text-sm font-bold border-b-2 transition-colors ${activeTab === tab.id ? 'border-teal-600 text-teal-700 bg-white' : 'border-transparent text-black hover:text-black'}`}>
                                     {tab.label}
                                 </button>
                             ))}
@@ -701,7 +701,7 @@ const EMR = () => {
                             {activeTab === 'vitals' && (
                                 <div className="space-y-8">
                                     <div className="flex items-center justify-between mb-2">
-                                        <h3 className="text-sm font-black text-slate-400 uppercase tracking-widest">Biometric & Vision Screening</h3>
+                                        <h3 className="text-sm font-black text-black uppercase tracking-widest">Biometric & Vision Screening</h3>
                                         <label className="flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white rounded-xl text-xs font-bold hover:bg-indigo-700 cursor-pointer shadow-lg shadow-indigo-100 transition-all">
                                             {isScanningVitals ? <RefreshCw size={14} className="animate-spin" /> : <Camera size={14} />}
                                             {isScanningVitals ? 'AI Extracting...' : 'Scan Vitals (OCR)'}
@@ -711,44 +711,44 @@ const EMR = () => {
 
                                     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
                                         <div className="space-y-2">
-                                            <label className="text-xs font-black text-slate-400 uppercase tracking-widest flex items-center gap-1"><HeartPulse size={12} /> BP (mmHg)</label>
+                                            <label className="text-xs font-black text-black uppercase tracking-widest flex items-center gap-1"><HeartPulse size={12} /> BP (mmHg)</label>
                                             <input className="w-full p-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none font-bold" value={vitals.bp} onChange={e => setVitals({ ...vitals, bp: e.target.value })} placeholder="120/80" />
                                         </div>
                                         <div className="space-y-2">
-                                            <label className="text-xs font-black text-slate-400 uppercase tracking-widest flex items-center gap-1"><Activity size={12} /> Pulse</label>
+                                            <label className="text-xs font-black text-black uppercase tracking-widest flex items-center gap-1"><Activity size={12} /> Pulse</label>
                                             <input className="w-full p-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none font-bold" value={vitals.pulse} onChange={e => setVitals({ ...vitals, pulse: e.target.value })} placeholder="72" />
                                         </div>
                                         <div className="space-y-2">
-                                            <label className="text-xs font-black text-slate-400 uppercase tracking-widest flex items-center gap-1"><Thermometer size={12} /> Temp (°F)</label>
+                                            <label className="text-xs font-black text-black uppercase tracking-widest flex items-center gap-1"><Thermometer size={12} /> Temp (°F)</label>
                                             <input className="w-full p-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none font-bold" value={vitals.temp} onChange={e => setVitals({ ...vitals, temp: e.target.value })} placeholder="98.6" />
                                         </div>
                                         <div className="space-y-2">
-                                            <label className="text-xs font-black text-slate-400 uppercase tracking-widest flex items-center gap-1"><Zap size={12} /> SpO2 (%)</label>
+                                            <label className="text-xs font-black text-black uppercase tracking-widest flex items-center gap-1"><Zap size={12} /> SpO2 (%)</label>
                                             <input className="w-full p-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none font-bold" value={vitals.spo2} onChange={e => setVitals({ ...vitals, spo2: e.target.value })} placeholder="99" />
                                         </div>
                                     </div>
 
                                     {/* Visual Acuity Screening Section - Mandatory for Eye Hospital Triage */}
                                     <div className="pt-6 border-t border-slate-100">
-                                        <h3 className="text-sm font-black text-slate-400 uppercase tracking-widest mb-6">Patient Refraction & Visual Acuity (VA)</h3>
+                                        <h3 className="text-sm font-black text-black uppercase tracking-widest mb-6">Patient Refraction & Visual Acuity (VA)</h3>
                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                                             {/* Right Eye */}
                                             <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200 shadow-inner">
                                                 <div className="flex items-center gap-2 mb-4">
                                                     <div className="w-8 h-8 bg-teal-600 text-white rounded-lg flex items-center justify-center font-black text-xs shadow-sm">RE</div>
-                                                    <h4 className="text-sm font-bold text-slate-700 uppercase">Right Eye (OD)</h4>
+                                                    <h4 className="text-sm font-bold text-black uppercase">Right Eye (OD)</h4>
                                                 </div>
                                                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
                                                     <div className="space-y-1">
-                                                        <label className="text-xs font-black text-slate-400 uppercase">Sphere (SPH)</label>
+                                                        <label className="text-xs font-black text-black uppercase">Sphere (SPH)</label>
                                                         <input className="w-full p-2 border rounded-lg font-bold text-center text-sm" value={refraction.od.sph} onChange={e => setRefraction({ ...refraction, od: { ...refraction.od, sph: e.target.value } })} placeholder="0.00" />
                                                     </div>
                                                     <div className="space-y-1">
-                                                        <label className="text-xs font-black text-slate-400 uppercase">Cylinder (CYL)</label>
+                                                        <label className="text-xs font-black text-black uppercase">Cylinder (CYL)</label>
                                                         <input className="w-full p-2 border rounded-lg font-bold text-center text-sm" value={refraction.od.cyl} onChange={e => setRefraction({ ...refraction, od: { ...refraction.od, cyl: e.target.value } })} placeholder="0.00" />
                                                     </div>
                                                     <div className="space-y-1">
-                                                        <label className="text-xs font-black text-slate-400 uppercase">Axis</label>
+                                                        <label className="text-xs font-black text-black uppercase">Axis</label>
                                                         <input className="w-full p-2 border rounded-lg font-bold text-center text-sm" value={refraction.od.axis} onChange={e => setRefraction({ ...refraction, od: { ...refraction.od, axis: e.target.value } })} placeholder="0" />
                                                     </div>
                                                     <div className="space-y-1">
@@ -762,19 +762,19 @@ const EMR = () => {
                                             <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200 shadow-inner">
                                                 <div className="flex items-center gap-2 mb-4">
                                                     <div className="w-8 h-8 bg-blue-600 text-white rounded-lg flex items-center justify-center font-black text-xs shadow-sm">LE</div>
-                                                    <h4 className="text-sm font-bold text-slate-700 uppercase">Left Eye (OS)</h4>
+                                                    <h4 className="text-sm font-bold text-black uppercase">Left Eye (OS)</h4>
                                                 </div>
                                                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
                                                     <div className="space-y-1">
-                                                        <label className="text-xs font-black text-slate-400 uppercase">Sphere (SPH)</label>
+                                                        <label className="text-xs font-black text-black uppercase">Sphere (SPH)</label>
                                                         <input className="w-full p-2 border rounded-lg font-bold text-center text-sm" value={refraction.os.sph} onChange={e => setRefraction({ ...refraction, os: { ...refraction.os, sph: e.target.value } })} placeholder="0.00" />
                                                     </div>
                                                     <div className="space-y-1">
-                                                        <label className="text-xs font-black text-slate-400 uppercase">Cylinder (CYL)</label>
+                                                        <label className="text-xs font-black text-black uppercase">Cylinder (CYL)</label>
                                                         <input className="w-full p-2 border rounded-lg font-bold text-center text-sm" value={refraction.os.cyl} onChange={e => setRefraction({ ...refraction, os: { ...refraction.os, cyl: e.target.value } })} placeholder="0.00" />
                                                     </div>
                                                     <div className="space-y-1">
-                                                        <label className="text-xs font-black text-slate-400 uppercase">Axis</label>
+                                                        <label className="text-xs font-black text-black uppercase">Axis</label>
                                                         <input className="w-full p-2 border rounded-lg font-bold text-center text-sm" value={refraction.os.axis} onChange={e => setRefraction({ ...refraction, os: { ...refraction.os, axis: e.target.value } })} placeholder="0" />
                                                     </div>
                                                     <div className="space-y-1">
@@ -791,11 +791,11 @@ const EMR = () => {
                             {activeTab === 'clinical' && (
                                 <div className="space-y-6">
                                     <div className="space-y-2">
-                                        <label className="text-sm font-bold text-slate-700">Chief Complaints</label>
+                                        <label className="text-sm font-bold text-black">Chief Complaints</label>
                                         <textarea className="w-full p-3 border border-slate-200 rounded-lg focus:ring-2 focus:ring-teal-500 outline-none resize-none" rows={3} value={clinicalData.chiefComplaint} onChange={e => setClinicalData({ ...clinicalData, chiefComplaint: e.target.value })} />
                                     </div>
                                     <div className="space-y-2">
-                                        <label className="text-sm font-bold text-slate-700">Allergies</label>
+                                        <label className="text-sm font-bold text-black">Allergies</label>
                                         <textarea className="w-full p-3 border border-slate-200 rounded-lg focus:ring-2 focus:ring-teal-500 outline-none resize-none" rows={2} value={clinicalData.allergies} onChange={e => setClinicalData({ ...clinicalData, allergies: e.target.value })} />
                                     </div>
                                 </div>
@@ -808,31 +808,31 @@ const EMR = () => {
                                             <h3 className="text-xs font-black uppercase tracking-[0.2em] flex items-center gap-2">
                                                 <Glasses size={16} className="text-teal-400" /> Glasses Prescription (Advanced Refraction)
                                             </h3>
-                                            <span className="text-xs font-bold text-slate-400 uppercase">Refraction Details Entry</span>
+                                            <span className="text-xs font-bold text-black uppercase">Refraction Details Entry</span>
                                         </div>
 
                                         <div className="p-8 space-y-8">
                                             {/* AR Section */}
                                             <div className="relative">
-                                                <div className="absolute -left-4 top-1/2 -translate-y-1/2 -rotate-90 text-xs font-black text-slate-500 uppercase tracking-widest hidden lg:block">AR Record</div>
+                                                <div className="absolute -left-4 top-1/2 -translate-y-1/2 -rotate-90 text-xs font-black text-black uppercase tracking-widest hidden lg:block">AR Record</div>
                                                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 bg-slate-800/50 p-6 rounded-2xl border border-slate-700">
                                                     <div className="space-y-4">
-                                                        <h4 className="text-xs font-black text-teal-400 uppercase tracking-widest flex items-center gap-2">Right Eye <span className="text-slate-500">(OD)</span></h4>
+                                                        <h4 className="text-xs font-black text-teal-400 uppercase tracking-widest flex items-center gap-2">Right Eye <span className="text-black">(OD)</span></h4>
                                                         <div className="grid grid-cols-3 gap-3">
                                                             {['sph', 'cyl', 'axis'].map(f => (
                                                                 <div key={f} className="space-y-1">
-                                                                    <label className="text-xs font-black text-slate-500 uppercase">{f}</label>
+                                                                    <label className="text-xs font-black text-black uppercase">{f}</label>
                                                                     <input className="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-white font-bold text-center text-xs focus:border-teal-500 outline-none" value={(glRx.ar?.re as any)[f]} onChange={e => setGlRx({ ...glRx, ar: { ...glRx.ar!, re: { ...glRx.ar!.re, [f]: e.target.value } } })} />
                                                                 </div>
                                                             ))}
                                                         </div>
                                                     </div>
                                                     <div className="space-y-4">
-                                                        <h4 className="text-xs font-black text-blue-400 uppercase tracking-widest flex items-center gap-2">Left Eye <span className="text-slate-500">(OS)</span></h4>
+                                                        <h4 className="text-xs font-black text-blue-400 uppercase tracking-widest flex items-center gap-2">Left Eye <span className="text-black">(OS)</span></h4>
                                                         <div className="grid grid-cols-3 gap-3">
                                                             {['sph', 'cyl', 'axis'].map(f => (
                                                                 <div key={f} className="space-y-1">
-                                                                    <label className="text-xs font-black text-slate-500 uppercase">{f}</label>
+                                                                    <label className="text-xs font-black text-black uppercase">{f}</label>
                                                                     <input className="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-white font-bold text-center text-xs focus:border-blue-500 outline-none" value={(glRx.ar?.le as any)[f]} onChange={e => setGlRx({ ...glRx, ar: { ...glRx.ar!, le: { ...glRx.ar!.le, [f]: e.target.value } } })} />
                                                                 </div>
                                                             ))}
@@ -843,13 +843,13 @@ const EMR = () => {
 
                                             {/* ACC Section */}
                                             <div className="relative">
-                                                <div className="absolute -left-4 top-1/2 -translate-y-1/2 -rotate-90 text-xs font-black text-slate-500 uppercase tracking-widest hidden lg:block">Subjective</div>
+                                                <div className="absolute -left-4 top-1/2 -translate-y-1/2 -rotate-90 text-xs font-black text-black uppercase tracking-widest hidden lg:block">Subjective</div>
                                                 <div className="space-y-4 bg-slate-900 p-6 rounded-2xl border border-slate-700 shadow-inner">
                                                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
                                                         {/* RE ACC */}
                                                         <div className="space-y-6">
                                                             <div className="space-y-3">
-                                                                <div className="flex justify-between items-center text-xs font-black uppercase"><span className="text-teal-400">Right DV</span><span className="text-slate-500">Distance Vision</span></div>
+                                                                <div className="flex justify-between items-center text-xs font-black uppercase"><span className="text-teal-400">Right DV</span><span className="text-black">Distance Vision</span></div>
                                                                 <div className="grid grid-cols-4 gap-2">
                                                                     {['sph', 'cyl', 'axis', 'va'].map(f => (
                                                                         <input key={f} className="bg-slate-800 border border-slate-700 rounded-lg p-2 text-white font-bold text-center text-xs focus:ring-1 focus:ring-teal-500 outline-none" placeholder={f.toUpperCase()} value={(glRx.acc.re.dv as any)[f]} onChange={e => setGlRx({ ...glRx, acc: { ...glRx.acc, re: { ...glRx.acc.re, dv: { ...glRx.acc.re.dv, [f]: e.target.value } } } })} />
@@ -868,7 +868,7 @@ const EMR = () => {
                                                         {/* LE ACC */}
                                                         <div className="space-y-6">
                                                             <div className="space-y-3">
-                                                                <div className="flex justify-between items-center text-xs font-black uppercase"><span className="text-blue-400">Left DV</span><span className="text-slate-500">Distance Vision</span></div>
+                                                                <div className="flex justify-between items-center text-xs font-black uppercase"><span className="text-blue-400">Left DV</span><span className="text-black">Distance Vision</span></div>
                                                                 <div className="grid grid-cols-4 gap-2">
                                                                     {['sph', 'cyl', 'axis', 'va'].map(f => (
                                                                         <input key={f} className="bg-slate-800 border border-slate-700 rounded-lg p-2 text-white font-bold text-center text-xs focus:ring-1 focus:ring-blue-500 outline-none" placeholder={f.toUpperCase()} value={(glRx.acc.le.dv as any)[f]} onChange={e => setGlRx({ ...glRx, acc: { ...glRx.acc, le: { ...glRx.acc.le, dv: { ...glRx.acc.le.dv, [f]: e.target.value } } } })} />
@@ -893,11 +893,11 @@ const EMR = () => {
                                                     <h4 className="text-xs font-black text-rose-400 uppercase tracking-widest">Pupillary Distance</h4>
                                                     <div className="space-y-3">
                                                         <div className="flex items-center gap-3">
-                                                            <label className="text-xs font-black text-slate-500 uppercase w-12">Dist</label>
+                                                            <label className="text-xs font-black text-black uppercase w-12">Dist</label>
                                                             <input className="flex-1 bg-slate-800 border border-slate-700 rounded-lg p-2 text-white font-bold text-center text-xs" value={glRx.pd?.dist} onChange={e => setGlRx({ ...glRx, pd: { ...glRx.pd!, dist: e.target.value } })} />
                                                         </div>
                                                         <div className="flex items-center gap-3">
-                                                            <label className="text-xs font-black text-slate-500 uppercase w-12">Near</label>
+                                                            <label className="text-xs font-black text-black uppercase w-12">Near</label>
                                                             <input className="flex-1 bg-slate-800 border border-slate-700 rounded-lg p-2 text-white font-bold text-center text-xs" value={glRx.pd?.near} onChange={e => setGlRx({ ...glRx, pd: { ...glRx.pd!, near: e.target.value } })} />
                                                         </div>
                                                     </div>
@@ -918,7 +918,7 @@ const EMR = () => {
                                                                     const next = current.includes(lens) ? current.filter(l => l !== lens) : [...current, lens];
                                                                     setGlRx({ ...glRx, lensTypes: next });
                                                                 }}
-                                                                className={`p-2 rounded-lg text-[10px] font-black uppercase tracking-tighter border transition-all ${glRx.lensTypes?.includes(lens) ? 'bg-emerald-600 text-white border-emerald-500 shadow-lg shadow-emerald-900/20' : 'bg-slate-800 text-slate-500 border-slate-700'}`}
+                                                                className={`p-2 rounded-lg text-[10px] font-black uppercase tracking-tighter border transition-all ${glRx.lensTypes?.includes(lens) ? 'bg-emerald-600 text-white border-emerald-500 shadow-lg shadow-emerald-900/20' : 'bg-slate-800 text-black border-slate-700'}`}
                                                             >
                                                                 {lens}
                                                             </button>
@@ -930,11 +930,11 @@ const EMR = () => {
                                             {/* Instructions & Refractionist */}
                                             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 pt-6 border-t border-slate-700">
                                                 <div className="lg:col-span-2 space-y-2">
-                                                    <label className="text-xs font-black text-slate-500 uppercase tracking-widest">Special Instructions</label>
+                                                    <label className="text-xs font-black text-black uppercase tracking-widest">Special Instructions</label>
                                                     <textarea className="w-full bg-slate-800 border border-slate-700 rounded-xl p-4 text-white text-xs font-medium focus:ring-1 focus:ring-teal-500 outline-none h-24 resize-none" placeholder="Lens dispensing notes, frame preference, or clinical precautions..." value={glRx.instructions} onChange={e => setGlRx({ ...glRx, instructions: e.target.value })} />
                                                 </div>
                                                 <div className="space-y-2">
-                                                    <label className="text-xs font-black text-slate-500 uppercase tracking-widest">Refractionist Name</label>
+                                                    <label className="text-xs font-black text-black uppercase tracking-widest">Refractionist Name</label>
                                                     <input className="w-full bg-slate-800 border border-slate-700 rounded-xl p-4 text-white font-bold text-sm focus:ring-1 focus:ring-teal-500 outline-none" value={glRx.refractionist} onChange={e => setGlRx({ ...glRx, refractionist: e.target.value })} placeholder="Technician Name" />
                                                     <div className="mt-4 p-4 bg-teal-900/20 rounded-xl border border-teal-800/50">
                                                         <p className="text-xs font-bold text-teal-400 leading-relaxed uppercase">Validated clinical data will be automatically embedded in the digital prescription ledger once finalized.</p>
@@ -945,14 +945,14 @@ const EMR = () => {
                                     </div>
 
                                     <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200">
-                                        <h4 className="text-xs font-black text-slate-400 uppercase mb-4 tracking-widest">Intraocular Pressure (IOP)</h4>
+                                        <h4 className="text-xs font-black text-black uppercase mb-4 tracking-widest">Intraocular Pressure (IOP)</h4>
                                         <div className="grid grid-cols-2 gap-4">
                                             <div className="space-y-2">
-                                                <label className="text-xs font-black text-slate-500">IOP Right (OD)</label>
+                                                <label className="text-xs font-black text-black">IOP Right (OD)</label>
                                                 <input className="w-full p-3 border rounded-xl font-bold" value={refraction.iop.od} onChange={e => setRefraction({ ...refraction, iop: { ...refraction.iop, od: e.target.value } })} placeholder="mmHg" />
                                             </div>
                                             <div className="space-y-2">
-                                                <label className="text-xs font-black text-slate-500">IOP Left (OS)</label>
+                                                <label className="text-xs font-black text-black">IOP Left (OS)</label>
                                                 <input className="w-full p-3 border rounded-xl font-bold" value={refraction.iop.os} onChange={e => setRefraction({ ...refraction, iop: { ...refraction.iop, os: e.target.value } })} placeholder="mmHg" />
                                             </div>
                                         </div>
@@ -964,10 +964,10 @@ const EMR = () => {
                                 <div className="flex flex-col h-full">
                                     <div className="flex justify-between items-center mb-4">
                                         <div className="flex gap-2">
-                                            <button onClick={() => setVisualTemplate('anterior')} className={`px-4 py-2 rounded-lg text-xs font-bold ${visualTemplate === 'anterior' ? 'bg-teal-600 text-white' : 'bg-slate-100 text-slate-600'}`}>Anterior</button>
-                                            <button onClick={() => setVisualTemplate('posterior')} className={`px-4 py-2 rounded-lg text-xs font-bold ${visualTemplate === 'posterior' ? 'bg-teal-600 text-white' : 'bg-slate-100 text-slate-600'}`}>Fundus</button>
+                                            <button onClick={() => setVisualTemplate('anterior')} className={`px-4 py-2 rounded-lg text-xs font-bold ${visualTemplate === 'anterior' ? 'bg-teal-600 text-white' : 'bg-slate-100 text-black'}`}>Anterior</button>
+                                            <button onClick={() => setVisualTemplate('posterior')} className={`px-4 py-2 rounded-lg text-xs font-bold ${visualTemplate === 'posterior' ? 'bg-teal-600 text-white' : 'bg-slate-100 text-black'}`}>Fundus</button>
                                         </div>
-                                        <button onClick={initCanvases} className="p-2 text-slate-500 hover:bg-slate-100 rounded-lg"><Eraser size={18} /></button>
+                                        <button onClick={initCanvases} className="p-2 text-black hover:bg-slate-100 rounded-lg"><Eraser size={18} /></button>
                                     </div>
                                     <div className="grid grid-cols-2 gap-6 flex-1">
                                         <div className="border-2 border-slate-100 rounded-2xl bg-slate-50 flex items-center justify-center p-4 relative">
@@ -983,7 +983,7 @@ const EMR = () => {
                             {activeTab === 'diagnosis' && (
                                 <div className="space-y-6">
                                     <div>
-                                        <h3 className="text-sm font-bold text-slate-700 mb-3 uppercase tracking-wider">Clinical Impression</h3>
+                                        <h3 className="text-sm font-bold text-black mb-3 uppercase tracking-wider">Clinical Impression</h3>
                                         <div className="flex gap-2 mb-3">
                                             <input className="flex-1 p-2 border border-slate-200 rounded-lg text-sm" placeholder="Add diagnosis..." value={newDiagnosis} onChange={e => setNewDiagnosis(e.target.value)} onKeyDown={e => e.key === 'Enter' && (setDiagnosisList([...diagnosisList, newDiagnosis]), setNewDiagnosis(''))} />
                                             <button onClick={() => (setDiagnosisList([...diagnosisList, newDiagnosis]), setNewDiagnosis(''))} className="px-4 py-2 bg-slate-800 text-white rounded-lg"><Plus size={14} /></button>
@@ -998,7 +998,7 @@ const EMR = () => {
                                     </div>
 
                                     <div className="pt-6 border-t border-slate-100">
-                                        <h3 className="text-sm font-bold text-slate-700 mb-3 uppercase tracking-wider flex items-center gap-2">
+                                        <h3 className="text-sm font-bold text-black mb-3 uppercase tracking-wider flex items-center gap-2">
                                             <Pill size={16} className="text-teal-600" /> Prescribe Medications
                                         </h3>
                                         <div className="grid grid-cols-1 md:grid-cols-4 gap-2 mb-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
@@ -1014,9 +1014,9 @@ const EMR = () => {
                                             {medicines.map((m, idx) => (
                                                 <div key={idx} className="flex items-center justify-between p-3 bg-white border rounded-xl shadow-sm">
                                                     <div>
-                                                        <span className="font-bold text-slate-800 text-sm">{m.name}</span>
-                                                        <span className="text-xs text-slate-500 ml-2 uppercase font-black">{m.dosage} • {m.duration}</span>
-                                                        <p className="text-xs text-slate-400 italic">{m.instruction}</p>
+                                                        <span className="font-bold text-black text-sm">{m.name}</span>
+                                                        <span className="text-xs text-black ml-2 uppercase font-black">{m.dosage} • {m.duration}</span>
+                                                        <p className="text-xs text-black italic">{m.instruction}</p>
                                                     </div>
                                                     <button onClick={() => setMedicines(medicines.filter((_, i) => i !== idx))} className="text-rose-500 p-1 hover:bg-rose-50 rounded"><Trash2 size={14} /></button>
                                                 </div>
@@ -1025,7 +1025,7 @@ const EMR = () => {
                                     </div>
 
                                     <div className="pt-6 border-t border-slate-100">
-                                        <h3 className="text-sm font-bold text-slate-700 mb-2 uppercase tracking-wider">Clinical Advice</h3>
+                                        <h3 className="text-sm font-bold text-black mb-2 uppercase tracking-wider">Clinical Advice</h3>
                                         <textarea className="w-full p-3 border border-slate-200 rounded-lg text-sm resize-none" rows={4} value={advice} onChange={e => setAdvice(e.target.value)} placeholder="Taper dose of steroids, cold compresses..." />
                                     </div>
                                 </div>
@@ -1037,17 +1037,17 @@ const EMR = () => {
                         <div className="p-4 bg-slate-900 text-white flex items-center justify-between rounded-t-xl">
                             <div>
                                 <h3 className="font-bold flex items-center gap-2"><Sparkles size={16} className="text-teal-400" /> AI Specialist Hub</h3>
-                                <p className="text-xs text-slate-400">Gemini 3 Pro Clinical Reasoning</p>
+                                <p className="text-xs text-black">Gemini 3 Pro Clinical Reasoning</p>
                             </div>
                             {isAiAnalyzing && <div className="w-4 h-4 border-2 border-teal-400 border-t-transparent animate-spin rounded-full"></div>}
                         </div>
                         <div className="flex-1 p-5 overflow-y-auto">
                             {aiSuggestion ? (
-                                <div className="prose prose-sm text-xs text-slate-700">
+                                <div className="prose prose-sm text-xs text-black">
                                     <div dangerouslySetInnerHTML={{ __html: aiSuggestion.replace(/\n/g, '<br/>').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
                                 </div>
                             ) : (
-                                <div className="text-center py-12 text-slate-400">
+                                <div className="text-center py-12 text-black">
                                     <BrainCircuit size={40} className="mx-auto mb-4 opacity-10" />
                                     <p className="text-xs px-6 font-medium leading-relaxed">Enter chief complaints and vitals data, then click analyze for AI insights.</p>
                                 </div>
@@ -1073,13 +1073,13 @@ const EMR = () => {
                                 </div>
                                 <div>
                                     <h3 className="font-black text-lg">Clinical Summary</h3>
-                                    <p className="text-xs text-slate-400 uppercase tracking-widest">Patient: {patient.name} ({patient.id})</p>
+                                    <p className="text-xs text-black uppercase tracking-widest">Patient: {patient.name} ({patient.id})</p>
                                 </div>
                             </div>
                             <div className="flex items-center gap-2">
                                 <button
                                     onClick={() => downloadPDF('emr-clinical-summary', `ClinicalSummary_${patient.name}.pdf`)}
-                                    className="p-2 hover:bg-white/10 rounded-lg text-slate-400 transition-colors"
+                                    className="p-2 hover:bg-white/10 rounded-lg text-black transition-colors"
                                     title="Export PDF"
                                 >
                                     <Download size={18} />
@@ -1102,7 +1102,7 @@ const EMR = () => {
 
                         <div className="p-8 space-y-8 max-h-[70vh] overflow-y-auto custom-scrollbar" id="emr-clinical-summary">
                             <div className="space-y-3">
-                                <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest flex items-center gap-2">
+                                <h4 className="text-xs font-black text-black uppercase tracking-widest flex items-center gap-2">
                                     <BrainCircuit size={14} className="text-teal-600" /> Primary Diagnosis
                                 </h4>
                                 <div className="p-4 bg-teal-50 border border-teal-100 rounded-2xl">
@@ -1113,7 +1113,7 @@ const EMR = () => {
                             </div>
 
                             <div className="space-y-3">
-                                <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest flex items-center gap-2">
+                                <h4 className="text-xs font-black text-black uppercase tracking-widest flex items-center gap-2">
                                     <Activity size={14} className="text-indigo-600" /> Chief Complaint
                                 </h4>
                                 <div className="p-4 bg-indigo-50 border border-indigo-100 rounded-2xl">
@@ -1124,7 +1124,7 @@ const EMR = () => {
                             </div>
 
                             <div className="space-y-3">
-                                <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest flex items-center gap-2">
+                                <h4 className="text-xs font-black text-black uppercase tracking-widest flex items-center gap-2">
                                     <FileText size={14} className="text-amber-600" /> Current Prescription Notes
                                 </h4>
                                 <div className="p-4 bg-amber-50 border border-amber-100 rounded-2xl">
@@ -1136,15 +1136,15 @@ const EMR = () => {
 
                             {medicines.length > 0 && (
                                 <div className="space-y-3">
-                                    <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest flex items-center gap-2">
+                                    <h4 className="text-xs font-black text-black uppercase tracking-widest flex items-center gap-2">
                                         <Pill size={14} className="text-rose-600" /> Current Medications (Draft)
                                     </h4>
                                     <div className="space-y-2">
                                         {medicines.map((m, idx) => (
                                             <div key={idx} className="flex items-center justify-between p-3 bg-slate-50 border border-slate-200 rounded-xl">
                                                 <div>
-                                                    <span className="font-bold text-slate-800 text-sm">{m.name}</span>
-                                                    <span className="text-xs text-slate-500 ml-2 uppercase font-black">{m.dosage} • {m.duration}</span>
+                                                    <span className="font-bold text-black text-sm">{m.name}</span>
+                                                    <span className="text-xs text-black ml-2 uppercase font-black">{m.dosage} • {m.duration}</span>
                                                 </div>
                                             </div>
                                         ))}
@@ -1184,13 +1184,13 @@ const EMR = () => {
                         </div>
                         <div className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain px-4 py-3 sm:px-5">
                             <div className="grid grid-cols-2 gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs sm:grid-cols-3">
-                                <div><span className="block text-[10px] font-bold uppercase text-slate-500">Patient</span><strong className="text-slate-900">{patient.name}</strong></div>
-                                <div><span className="block text-[10px] font-bold uppercase text-slate-500">Patient ID</span><strong className="text-slate-900">{patient.id}</strong></div>
-                                <div><span className="block text-[10px] font-bold uppercase text-slate-500">OPD Visit ID</span><strong className="text-slate-900">{patient.opdVisitId || (patient.tokenNumber ? `OPD-${patient.tokenNumber}` : `OPD-${patient.id}`)}</strong></div>
-                                <div><span className="block text-[10px] font-bold uppercase text-slate-500">Sending Room</span><strong className="text-slate-900">Room {patient.currentRoom || patient.assignedRoom || 'Unassigned'}</strong></div>
-                                <div className="col-span-2 sm:col-span-2"><span className="block text-[10px] font-bold uppercase text-slate-500">Destination</span><strong className="text-teal-800">{selectedClinic} — Room {getSpecializedClinicRoom(selectedClinic)}</strong></div>
+                                <div><span className="block text-[10px] font-bold uppercase text-black">Patient</span><strong className="text-black">{patient.name}</strong></div>
+                                <div><span className="block text-[10px] font-bold uppercase text-black">Patient ID</span><strong className="text-black">{patient.id}</strong></div>
+                                <div><span className="block text-[10px] font-bold uppercase text-black">OPD Visit ID</span><strong className="text-black">{patient.opdVisitId || (patient.tokenNumber ? `OPD-${patient.tokenNumber}` : `OPD-${patient.id}`)}</strong></div>
+                                <div><span className="block text-[10px] font-bold uppercase text-black">Sending Room</span><strong className="text-black">Room {patient.currentRoom || patient.assignedRoom || 'Unassigned'}</strong></div>
+                                <div className="col-span-2 sm:col-span-2"><span className="block text-[10px] font-bold uppercase text-black">Destination</span><strong className="text-teal-800">{selectedClinic} — Room {getSpecializedClinicRoom(selectedClinic)}</strong></div>
                             </div>
-                            <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">Select Designated Specialized Clinic:</p>
+                            <p className="text-xs font-bold text-black uppercase tracking-wider">Select Designated Specialized Clinic:</p>
                             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                                 {[
                                     { name: 'Cataract Clinic', defaultRoom: '22', desc: 'Phacoemulsification, IOL evaluation & anterior segment' },
@@ -1215,11 +1215,11 @@ const EMR = () => {
                                                 }`}
                                         >
                                             <div>
-                                                <div className="font-bold text-slate-900 text-sm flex items-center gap-2">
+                                                <div className="font-bold text-black text-sm flex items-center gap-2">
                                                     {clinic.name}
                                                     {isSelected && <span className="p-0.5 bg-purple-600 text-white rounded-full"><Check size={12} /></span>}
                                                 </div>
-                                                <p className="mt-0.5 line-clamp-2 text-xs text-slate-500">{clinic.desc}</p>
+                                                <p className="mt-0.5 line-clamp-2 text-xs text-black">{clinic.desc}</p>
                                             </div>
                                             <div className="text-right pl-3 shrink-0">
                                                 <span className="text-[10px] font-black uppercase text-purple-700 block">Allocated Room</span>
@@ -1232,7 +1232,7 @@ const EMR = () => {
                                 })}
                             </div>
                             <div>
-                                <label className="mb-1 block text-xs font-bold text-slate-600">Referral notes</label>
+                                <label className="mb-1 block text-xs font-bold text-black">Referral notes</label>
                                 <textarea value={clinicReferralNotes} onChange={event => setClinicReferralNotes(event.target.value)} rows={2} placeholder="Add referral details for the receiving clinic" className="max-h-20 w-full resize-none rounded-xl border border-slate-200 p-2.5 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100" />
                             </div>
                             {clinicTransferError && <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs font-semibold text-rose-800">{clinicTransferError}</div>}
@@ -1240,7 +1240,7 @@ const EMR = () => {
                         <div className="flex shrink-0 flex-col-reverse gap-2 border-t border-slate-100 bg-slate-50 px-4 py-3 sm:flex-row sm:justify-end sm:gap-3 sm:px-5">
                             <button
                                 onClick={() => setShowClinicReferModal(false)}
-                                className="rounded-xl border border-slate-200 px-5 py-2.5 text-xs font-bold text-slate-600 transition-all hover:bg-white"
+                                className="rounded-xl border border-slate-200 px-5 py-2.5 text-xs font-bold text-black transition-all hover:bg-white"
                             >
                                 Cancel
                             </button>
@@ -1267,7 +1267,7 @@ const EMR = () => {
                                 </div>
                                 <div>
                                     <h3 className="font-black text-lg">Prescribe Services & Direct to Billing</h3>
-                                    <p className="text-xs text-slate-400">Direct {patient.name} to Billing Counter (Room 08 / 26)</p>
+                                    <p className="text-xs text-black">Direct {patient.name} to Billing Counter (Room 08 / 26)</p>
                                 </div>
                             </div>
                             <button onClick={() => setShowBillingDispatchModal(false)} className="p-2 hover:bg-white/10 rounded-full transition-colors">
@@ -1282,7 +1282,7 @@ const EMR = () => {
                                 <span className="font-mono bg-white px-2 py-0.5 rounded font-bold border border-amber-300">Next Counter: Room {getBillingCounter()}</span>
                             </div>
 
-                            <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">Select Prescribed Services to be Billed:</p>
+                            <p className="text-xs font-bold text-black uppercase tracking-wider">Select Prescribed Services to be Billed:</p>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                                 {[
                                     { name: 'Refraction', category: 'Refraction (Rotational Rooms 36, 37, 21-1, 21-2)' },
@@ -1317,8 +1317,8 @@ const EMR = () => {
                                                 className="mt-0.5 accent-amber-600 rounded"
                                             />
                                             <div className="flex-1">
-                                                <div className="font-bold text-xs text-slate-900">{svc.name}</div>
-                                                <div className="text-[10px] text-slate-500 font-medium">{svc.category}</div>
+                                                <div className="font-bold text-xs text-black">{svc.name}</div>
+                                                <div className="text-[10px] text-black font-medium">{svc.category}</div>
                                             </div>
                                         </label>
                                     );
@@ -1328,7 +1328,7 @@ const EMR = () => {
                         <div className="p-6 bg-slate-50 border-t border-slate-100 flex justify-end gap-3">
                             <button
                                 onClick={() => setShowBillingDispatchModal(false)}
-                                className="px-5 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-white transition-all"
+                                className="px-5 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-black hover:bg-white transition-all"
                             >
                                 Cancel
                             </button>

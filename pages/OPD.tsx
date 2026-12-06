@@ -277,19 +277,19 @@ const OPD: React.FC = () => {
     return (
         <div className="space-y-4 sm:space-y-5 animate-in fade-in duration-200">
             {/* 1. Header Toolbar */}
-            <div className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-xs flex flex-col md:flex-row justify-between items-start md:items-center gap-4" style={{ backgroundImage: "linear-gradient(90deg, rgba(255,255,255,0.78), rgba(255,255,255,0.68)), url('/opd-header-background.png')", backgroundPosition: 'center 42%', backgroundSize: 'cover' }}>
                 <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-xl bg-teal-50 border border-teal-200/80 flex items-center justify-center text-teal-700 shadow-2xs">
                         <Stethoscope size={22} />
                     </div>
                     <div>
                         <div className="flex items-center gap-2">
-                            <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">{clinicSlug ? `${activeClinic?.clinic || 'Specialized Clinic'} — Room ${activeClinicRoom?.roomNumber || activeClinic?.roomNumber || ''}` : 'OPD Queue & Triage'}</h1>
+                            <h1 className="text-xl sm:text-2xl font-black text-black tracking-tight">{clinicSlug ? `${activeClinic?.clinic || 'Specialized Clinic'} — Room ${activeClinicRoom?.roomNumber || activeClinic?.roomNumber || ''}` : 'OPD Queue & Triage'}</h1>
                             <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200/80">
                                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Live Stream
                             </span>
                         </div>
-                        <p className="text-xs text-slate-500 font-medium mt-0.5">
+                        <p className="text-xs text-black font-medium mt-0.5">
                             {clinicSlug ? `Specialized clinic patient queue · ${opdPatients.filter(p => p.flowStage === 'Specialized Clinic' && p.specializedClinicQueueStatus !== 'Completed' && (p.currentRoom || p.assignedRoom || '').trim().replace(/^room\s+/i, '').trim() === activeClinicRoom?.roomNumber).length} waiting${activeClinicRoom?.id ? ` · ${activeClinicRoom.id}` : ''}` : 'Manage daily outpatient visits, triage visual acuity, and clinical room allocation.'}
                         </p>
                     </div>
@@ -313,7 +313,7 @@ const OPD: React.FC = () => {
                             type="button"
                             onClick={() => setViewMode('list')}
                             className={`p-1.5 rounded-lg transition-all cursor-pointer ${
-                                viewMode === 'list' ? 'bg-white text-teal-800 shadow-2xs font-bold' : 'text-slate-500 hover:text-slate-800'
+                                viewMode === 'list' ? 'bg-white text-teal-800 shadow-2xs font-bold' : 'text-black hover:text-black'
                             }`}
                             title="List View"
                         >
@@ -323,7 +323,7 @@ const OPD: React.FC = () => {
                             type="button"
                             onClick={() => setViewMode('tiles')}
                             className={`p-1.5 rounded-lg transition-all cursor-pointer ${
-                                viewMode === 'tiles' ? 'bg-white text-teal-800 shadow-2xs font-bold' : 'text-slate-500 hover:text-slate-800'
+                                viewMode === 'tiles' ? 'bg-white text-teal-800 shadow-2xs font-bold' : 'text-black hover:text-black'
                             }`}
                             title="Grid Tiles View"
                         >
@@ -348,11 +348,11 @@ const OPD: React.FC = () => {
                 {/* Total Visits */}
                 <div className="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
                     <div>
-                        <p className="text-[10px] sm:text-[11px] font-black uppercase tracking-wider text-slate-400">Total Visits Today</p>
-                        <h3 className="text-xl sm:text-2xl font-black text-slate-800 tracking-tight mt-0.5">{stats.total}</h3>
-                        <span className="text-[10px] font-semibold text-slate-400">Registered inflow</span>
+                        <p className="text-[10px] sm:text-[11px] font-black uppercase tracking-wider text-black">Total Visits Today</p>
+                        <h3 className="text-xl sm:text-2xl font-black text-black tracking-tight mt-0.5">{stats.total}</h3>
+                        <span className="text-[10px] font-semibold text-black">Registered inflow</span>
                     </div>
-                    <div className="w-10 h-10 rounded-xl bg-slate-100 border border-slate-200/60 flex items-center justify-center text-slate-600">
+                    <div className="w-10 h-10 rounded-xl bg-slate-100 border border-slate-200/60 flex items-center justify-center text-black">
                         <Users size={18} />
                     </div>
                 </div>
@@ -412,16 +412,16 @@ const OPD: React.FC = () => {
                                     className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5 ${clinicSlug ? 'cursor-default' : 'cursor-pointer'} disabled:opacity-100 ${
                                         isActive
                                             ? 'bg-teal-700 text-white shadow-2xs'
-                                            : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/90 border border-transparent'
+                                            : 'text-black hover:text-black hover:bg-slate-100/90 border border-transparent'
                                     }`}
                                 >
-                                    <StageIcon size={13} className={isActive ? 'text-teal-200' : 'text-slate-400'} />
+                                    <StageIcon size={13} className={isActive ? 'text-teal-200' : 'text-black'} />
                                     <span>{stage.label}</span>
                                     <span
                                         className={`px-1.5 py-0.2 rounded-full text-[10px] font-black ${
                                             isActive
                                                 ? 'bg-teal-800 text-teal-100'
-                                                : stage.count > 0 ? 'bg-amber-100 text-amber-800' : 'bg-slate-200/60 text-slate-500'
+                                                : stage.count > 0 ? 'bg-amber-100 text-amber-800' : 'bg-slate-200/60 text-black'
                                         }`}
                                     >
                                         {stage.count}
@@ -433,19 +433,19 @@ const OPD: React.FC = () => {
 
                     {/* Quick Queue Filter */}
                     <div className="relative w-full lg:w-72 flex-shrink-0">
-                        <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                        <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-black" />
                         <input
                             type="text"
                             placeholder="Filter queue by name, ID, room..."
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            className="w-full pl-8 pr-7 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl text-slate-800 placeholder-slate-400 focus:outline-none focus:border-teal-500 focus:bg-white transition-all font-medium"
+                            className="w-full pl-8 pr-7 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl text-black placeholder-slate-400 focus:outline-none focus:border-teal-500 focus:bg-white transition-all font-medium"
                         />
                         {searchQuery && (
                             <button
                                 type="button"
                                 onClick={() => setSearchQuery('')}
-                                className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5"
+                                className="absolute right-2 top-1/2 -translate-y-1/2 text-black hover:text-black p-0.5"
                             >
                                 <X size={12} />
                             </button>
@@ -459,7 +459,7 @@ const OPD: React.FC = () => {
                 <div className="bg-white rounded-2xl shadow-xs border border-slate-200/90 overflow-hidden">
                     <div className="overflow-x-auto">
                         <table className="w-full text-xs text-left">
-                            <thead className="bg-slate-50/90 text-slate-500 font-bold border-b border-slate-200/80 uppercase text-[10px] tracking-wider select-none">
+                            <thead className="bg-slate-50/90 text-black font-bold border-b border-slate-200/80 uppercase text-[10px] tracking-wider select-none">
                                 <tr>
                                     <th className="px-4 sm:px-5 py-3 w-16 text-center">Queue No</th>
                                     <th className="px-4 sm:px-5 py-3 min-w-[200px]">Patient Details</th>
@@ -483,7 +483,7 @@ const OPD: React.FC = () => {
                                         <tr key={patient.id} className="hover:bg-teal-50/20 transition-colors group">
                                             {/* Queue No */}
                                             <td className="px-4 sm:px-5 py-3 text-center">
-                                                <div className="w-8 h-8 rounded-lg bg-slate-100/90 border border-slate-200/80 font-mono font-black text-xs text-slate-700 flex items-center justify-center mx-auto shadow-2xs group-hover:border-teal-300 group-hover:bg-teal-50 transition-colors">
+                                                <div className="w-8 h-8 rounded-lg bg-slate-100/90 border border-slate-200/80 font-mono font-black text-xs text-black flex items-center justify-center mx-auto shadow-2xs group-hover:border-teal-300 group-hover:bg-teal-50 transition-colors">
                                                     #{String(idx + 1).padStart(2, '0')}
                                                 </div>
                                             </td>
@@ -495,12 +495,12 @@ const OPD: React.FC = () => {
                                                         {patient.name.charAt(0)}
                                                     </div>
                                                     <div className="min-w-0">
-                                                        <div className="font-bold text-slate-900 group-hover:text-teal-900 text-xs sm:text-sm truncate">
+                                                        <div className="font-bold text-black group-hover:text-teal-900 text-xs sm:text-sm truncate">
                                                             {patient.name}
                                                         </div>
-                                                        <div className="text-[11px] text-slate-500 font-medium truncate flex items-center gap-1.5 mt-0.5">
-                                                            <span className="font-mono text-slate-600 font-semibold">{patient.id}</span>
-                                                            <span className="text-slate-300">•</span>
+                                                        <div className="text-[11px] text-black font-medium truncate flex items-center gap-1.5 mt-0.5">
+                                                            <span className="font-mono text-black font-semibold">{patient.id}</span>
+                                                            <span className="text-black">•</span>
                                                             <span>{patient.age}Y / {patient.gender}</span>
                                                         </div>
                                                     </div>
@@ -527,7 +527,7 @@ const OPD: React.FC = () => {
                                                             <CheckCircle size={12} className="text-emerald-600" />
                                                             <span>Vitals Recorded</span>
                                                         </span>
-                                                        <span className="text-[10px] text-slate-500 font-mono font-semibold">
+                                                        <span className="text-[10px] text-black font-mono font-semibold">
                                                             BP: {patient.currentVitals.bp || '120/80'} | VA: {patient.currentVitals.vaRight || '6/6'}/{patient.currentVitals.vaLeft || '6/6'}
                                                         </span>
                                                     </div>
@@ -548,7 +548,7 @@ const OPD: React.FC = () => {
                                             <td className="px-4 sm:px-5 py-3">
                                                 <div className="flex items-center gap-1.5">
                                                     <div className="w-2 h-2 rounded-full bg-teal-600 flex-shrink-0"></div>
-                                                    <span className="font-semibold text-slate-800 truncate">
+                                                    <span className="font-semibold text-black truncate">
                                                         {patient.assignedDoctor || 'General Pool'}
                                                     </span>
                                                 </div>
@@ -581,7 +581,7 @@ const OPD: React.FC = () => {
                                                     <button
                                                         type="button"
                                                         onClick={(e) => handleOpenReassignModal(e, patient)}
-                                                        className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-slate-100 hover:bg-teal-50 text-slate-600 hover:text-teal-700 border border-slate-200/70 flex items-center justify-center transition-all cursor-pointer"
+                                                        className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-slate-100 hover:bg-teal-50 text-black hover:text-teal-700 border border-slate-200/70 flex items-center justify-center transition-all cursor-pointer"
                                                         title="Reassign Room or Flow Stage"
                                                     >
                                                         <Compass size={15} />
@@ -611,7 +611,7 @@ const OPD: React.FC = () => {
                                                     <button
                                                         type="button"
                                                         onClick={(e) => openStatusModal(e, patient)}
-                                                        className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-500 hover:text-slate-800 border border-slate-200/70 flex items-center justify-center transition-all cursor-pointer"
+                                                        className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-slate-50 hover:bg-slate-100 text-black hover:text-black border border-slate-200/70 flex items-center justify-center transition-all cursor-pointer"
                                                         title="Update Status"
                                                     >
                                                         <RefreshCw size={14} />
@@ -641,7 +641,7 @@ const OPD: React.FC = () => {
                                                     <button
                                                         type="button"
                                                         onClick={(e) => { e.stopPropagation(); navigate('/patients/register', { state: { patient } }); }}
-                                                        className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-500 hover:text-slate-800 border border-slate-200/70 flex items-center justify-center transition-all cursor-pointer"
+                                                        className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-slate-50 hover:bg-slate-100 text-black hover:text-black border border-slate-200/70 flex items-center justify-center transition-all cursor-pointer"
                                                         title="Edit Patient Information"
                                                     >
                                                         <Edit size={14} />
@@ -665,11 +665,11 @@ const OPD: React.FC = () => {
                                 {filteredPatients.length === 0 && (
                                     <tr>
                                         <td colSpan={7} className="px-6 py-12 text-center">
-                                            <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center mx-auto text-slate-400 mb-3">
+                                            <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center mx-auto text-black mb-3">
                                                 <Users size={22} />
                                             </div>
-                                            <p className="text-sm font-bold text-slate-800">No patients in this queue stage</p>
-                                            <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
+                                            <p className="text-sm font-bold text-black">No patients in this queue stage</p>
+                                            <p className="text-xs text-black mt-1 max-w-sm mx-auto">
                                                 {searchQuery ? `No results match "${searchQuery}".` : 'Patients routed to this clinical stage will appear here automatically.'}
                                             </p>
                                             {searchQuery ? (
@@ -721,7 +721,7 @@ const OPD: React.FC = () => {
                                             <span className="w-7 h-7 rounded-lg bg-teal-50 border border-teal-200/80 font-mono font-black text-xs text-teal-800 flex items-center justify-center">
                                                 #{String(idx + 1).padStart(2, '0')}
                                             </span>
-                                            <span className="font-mono text-xs font-semibold text-slate-500">{patient.id}</span>
+                                            <span className="font-mono text-xs font-semibold text-black">{patient.id}</span>
                                         </div>
                                         <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200/70">
                                             In Queue
@@ -734,33 +734,33 @@ const OPD: React.FC = () => {
                                             {patient.name.charAt(0)}
                                         </div>
                                         <div className="min-w-0">
-                                            <h3 className="font-bold text-slate-900 text-sm truncate">{patient.name}</h3>
-                                            <p className="text-xs text-slate-500 font-medium">{patient.age} Yrs • {patient.gender}</p>
+                                            <h3 className="font-bold text-black text-sm truncate">{patient.name}</h3>
+                                            <p className="text-xs text-black font-medium">{patient.age} Yrs • {patient.gender}</p>
                                         </div>
                                     </div>
 
                                     {/* Details Grid */}
                                     <div className="space-y-2 bg-slate-50/70 p-3 rounded-xl border border-slate-100 mb-4 text-xs">
                                         <div className="flex justify-between items-center">
-                                            <span className="text-slate-500 font-medium">Allocated Room</span>
+                                            <span className="text-black font-medium">Allocated Room</span>
                                             <span className="font-mono font-bold text-teal-800 bg-white border border-slate-200 px-2 py-0.5 rounded-md shadow-2xs">
                                                 {cleanRoomText}
                                             </span>
                                         </div>
                                         <div className="flex justify-between items-center">
-                                            <span className="text-slate-500 font-medium">Stage</span>
+                                            <span className="text-black font-medium">Stage</span>
                                             <span className="text-[10px] font-bold uppercase tracking-wider text-teal-800 bg-teal-50 px-2 py-0.5 rounded-full border border-teal-200/70">
                                                 {patient.referredClinic || currentStage}
                                             </span>
                                         </div>
                                         <div className="flex justify-between items-center">
-                                            <span className="text-slate-500 font-medium">Doctor</span>
-                                            <span className="font-semibold text-slate-800 truncate max-w-[150px]">
+                                            <span className="text-black font-medium">Doctor</span>
+                                            <span className="font-semibold text-black truncate max-w-[150px]">
                                                 {patient.assignedDoctor || 'General Pool'}
                                             </span>
                                         </div>
                                         <div className="flex justify-between items-center">
-                                            <span className="text-slate-500 font-medium">Triage Vitals</span>
+                                            <span className="text-black font-medium">Triage Vitals</span>
                                             <span className={`font-bold text-[11px] ${patient.currentVitals ? 'text-emerald-700' : 'text-amber-600'}`}>
                                                 {patient.currentVitals ? 'Recorded' : 'Pending'}
                                             </span>
@@ -783,7 +783,7 @@ const OPD: React.FC = () => {
                                         <button
                                             type="button"
                                             onClick={(e) => handleOpenReassignModal(e, patient)}
-                                            className="p-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition-colors"
+                                            className="p-2 bg-slate-100 hover:bg-slate-200 text-black rounded-xl text-xs font-bold transition-colors"
                                             title="Reassign Room"
                                         >
                                             <Compass size={16} />
@@ -837,54 +837,54 @@ const OPD: React.FC = () => {
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 {/* Physical Vitals */}
                                 <div className="space-y-4">
-                                    <h4 className="text-xs font-black text-slate-400 uppercase tracking-wider border-b border-slate-100 pb-2">
+                                    <h4 className="text-xs font-black text-black uppercase tracking-wider border-b border-slate-100 pb-2">
                                         Physical Vitals
                                     </h4>
                                     <div className="grid grid-cols-2 gap-3.5">
                                         <div className="space-y-1">
-                                            <label className="text-[11px] font-bold text-slate-500 uppercase">BP (mmHg)</label>
-                                            <input className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-800 outline-none focus:border-teal-500 focus:bg-white transition-all" value={triageForm.bp} onChange={e => setTriageForm({ ...triageForm, bp: e.target.value })} placeholder="120/80" />
+                                            <label className="text-[11px] font-bold text-black uppercase">BP (mmHg)</label>
+                                            <input className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-black outline-none focus:border-teal-500 focus:bg-white transition-all" value={triageForm.bp} onChange={e => setTriageForm({ ...triageForm, bp: e.target.value })} placeholder="120/80" />
                                         </div>
                                         <div className="space-y-1">
-                                            <label className="text-[11px] font-bold text-slate-500 uppercase">Pulse (bpm)</label>
-                                            <input className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-800 outline-none focus:border-teal-500 focus:bg-white transition-all" value={triageForm.pulse} onChange={e => setTriageForm({ ...triageForm, pulse: e.target.value })} placeholder="72" />
+                                            <label className="text-[11px] font-bold text-black uppercase">Pulse (bpm)</label>
+                                            <input className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-black outline-none focus:border-teal-500 focus:bg-white transition-all" value={triageForm.pulse} onChange={e => setTriageForm({ ...triageForm, pulse: e.target.value })} placeholder="72" />
                                         </div>
                                         <div className="space-y-1">
-                                            <label className="text-[11px] font-bold text-slate-500 uppercase">Temp (°F)</label>
-                                            <input className="w-full p-2.5 border border-slate-200 rounded-xl text-xs font-bold text-slate-800 outline-none focus:border-teal-500 focus:bg-white transition-all" value={triageForm.temp} onChange={e => setTriageForm({ ...triageForm, temp: e.target.value })} placeholder="98.6" />
+                                            <label className="text-[11px] font-bold text-black uppercase">Temp (°F)</label>
+                                            <input className="w-full p-2.5 border border-slate-200 rounded-xl text-xs font-bold text-black outline-none focus:border-teal-500 focus:bg-white transition-all" value={triageForm.temp} onChange={e => setTriageForm({ ...triageForm, temp: e.target.value })} placeholder="98.6" />
                                         </div>
                                         <div className="space-y-1">
-                                            <label className="text-[11px] font-bold text-slate-500 uppercase">Weight (kg)</label>
-                                            <input className="w-full p-2.5 border border-slate-200 rounded-xl text-xs font-bold text-slate-800 outline-none focus:border-teal-500 focus:bg-white transition-all" value={triageForm.weight} onChange={e => setTriageForm({ ...triageForm, weight: e.target.value })} placeholder="70" />
+                                            <label className="text-[11px] font-bold text-black uppercase">Weight (kg)</label>
+                                            <input className="w-full p-2.5 border border-slate-200 rounded-xl text-xs font-bold text-black outline-none focus:border-teal-500 focus:bg-white transition-all" value={triageForm.weight} onChange={e => setTriageForm({ ...triageForm, weight: e.target.value })} placeholder="70" />
                                         </div>
                                         <div className="space-y-1">
-                                            <label className="text-[11px] font-bold text-slate-500 uppercase">SPO2 (%)</label>
-                                            <input className="w-full p-2.5 border border-slate-200 rounded-xl text-xs font-bold text-slate-800 outline-none focus:border-teal-500 focus:bg-white transition-all" value={triageForm.spo2} onChange={e => setTriageForm({ ...triageForm, spo2: e.target.value })} placeholder="99" />
+                                            <label className="text-[11px] font-bold text-black uppercase">SPO2 (%)</label>
+                                            <input className="w-full p-2.5 border border-slate-200 rounded-xl text-xs font-bold text-black outline-none focus:border-teal-500 focus:bg-white transition-all" value={triageForm.spo2} onChange={e => setTriageForm({ ...triageForm, spo2: e.target.value })} placeholder="99" />
                                         </div>
                                         <div className="space-y-1">
-                                            <label className="text-[11px] font-bold text-slate-500 uppercase">RBS (mg/dL)</label>
-                                            <input className="w-full p-2.5 border border-slate-200 rounded-xl text-xs font-bold text-slate-800 outline-none focus:border-teal-500 focus:bg-white transition-all" value={triageForm.rbs} onChange={e => setTriageForm({ ...triageForm, rbs: e.target.value })} placeholder="110" />
+                                            <label className="text-[11px] font-bold text-black uppercase">RBS (mg/dL)</label>
+                                            <input className="w-full p-2.5 border border-slate-200 rounded-xl text-xs font-bold text-black outline-none focus:border-teal-500 focus:bg-white transition-all" value={triageForm.rbs} onChange={e => setTriageForm({ ...triageForm, rbs: e.target.value })} placeholder="110" />
                                         </div>
                                     </div>
                                 </div>
 
                                 {/* Vision Triage */}
                                 <div className="space-y-4">
-                                    <h4 className="text-xs font-black text-slate-400 uppercase tracking-wider border-b border-slate-100 pb-2">
+                                    <h4 className="text-xs font-black text-black uppercase tracking-wider border-b border-slate-100 pb-2">
                                         Vision Screen
                                     </h4>
                                     <div className="bg-slate-50/80 p-4 rounded-xl border border-slate-100 space-y-3.5">
                                         <div className="space-y-1">
-                                            <label className="text-[11px] font-bold text-slate-500 uppercase">VA Right Eye (OD)</label>
+                                            <label className="text-[11px] font-bold text-black uppercase">VA Right Eye (OD)</label>
                                             <div className="relative">
-                                                <Eye className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={14} />
+                                                <Eye className="absolute left-3 top-1/2 -translate-y-1/2 text-black" size={14} />
                                                 <input className="w-full pl-9 pr-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold outline-none focus:border-teal-500" value={triageForm.vaRight} onChange={e => setTriageForm({ ...triageForm, vaRight: e.target.value })} placeholder="e.g. 6/6" />
                                             </div>
                                         </div>
                                         <div className="space-y-1">
-                                            <label className="text-[11px] font-bold text-slate-500 uppercase">VA Left Eye (OS)</label>
+                                            <label className="text-[11px] font-bold text-black uppercase">VA Left Eye (OS)</label>
                                             <div className="relative">
-                                                <Eye className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={14} />
+                                                <Eye className="absolute left-3 top-1/2 -translate-y-1/2 text-black" size={14} />
                                                 <input className="w-full pl-9 pr-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold outline-none focus:border-teal-500" value={triageForm.vaLeft} onChange={e => setTriageForm({ ...triageForm, vaLeft: e.target.value })} placeholder="e.g. 6/9" />
                                             </div>
                                         </div>
@@ -899,7 +899,7 @@ const OPD: React.FC = () => {
                             </div>
 
                             <div className="pt-3 border-t border-slate-100 flex gap-3">
-                                <button type="button" onClick={() => setShowTriageModal(false)} className="flex-1 py-2.5 border border-slate-200 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-50 transition-colors">
+                                <button type="button" onClick={() => setShowTriageModal(false)} className="flex-1 py-2.5 border border-slate-200 rounded-xl text-xs font-bold text-black hover:bg-slate-50 transition-colors">
                                     Discard
                                 </button>
                                 <button type="submit" className="flex-1 py-2.5 bg-teal-700 hover:bg-teal-800 text-white rounded-xl text-xs font-bold shadow-xs transition-all flex items-center justify-center gap-1.5">
@@ -918,9 +918,9 @@ const OPD: React.FC = () => {
                         <div className="flex justify-between items-center mb-4">
                             <div className="flex items-center gap-2">
                                 <ArrowRightLeft size={18} className="text-teal-700" />
-                                <h3 className="font-bold text-base text-slate-900">Transfer / Refer Patient</h3>
+                                <h3 className="font-bold text-base text-black">Transfer / Refer Patient</h3>
                             </div>
-                            <button type="button" onClick={() => setShowTransferModal(false)} className="text-slate-400 hover:text-slate-600">
+                            <button type="button" onClick={() => setShowTransferModal(false)} className="text-black hover:text-black">
                                 <X size={18} />
                             </button>
                         </div>
@@ -933,7 +933,7 @@ const OPD: React.FC = () => {
                                     type="button"
                                     onClick={() => { setTransferType(t as any); setTransferTarget(''); }}
                                     className={`flex-1 py-1.5 text-xs font-bold rounded-lg transition-all ${
-                                        transferType === t ? 'bg-white shadow-xs text-teal-800' : 'text-slate-500 hover:text-slate-800'
+                                        transferType === t ? 'bg-white shadow-xs text-teal-800' : 'text-black hover:text-black'
                                     }`}
                                 >
                                     {t}
@@ -942,8 +942,8 @@ const OPD: React.FC = () => {
                         </div>
 
                         <div className="space-y-4">
-                            <p className="text-xs text-slate-600">
-                                Transferring <span className="font-bold text-slate-900">{selectedPatient.name}</span> ({selectedPatient.id}) to:
+                            <p className="text-xs text-black">
+                                Transferring <span className="font-bold text-black">{selectedPatient.name}</span> ({selectedPatient.id}) to:
                             </p>
 
                             {transferType === 'Doctor' && (
@@ -972,7 +972,7 @@ const OPD: React.FC = () => {
                         </div>
 
                         <div className="flex gap-3 mt-6">
-                            <button type="button" onClick={() => setShowTransferModal(false)} className="flex-1 py-2.5 border border-slate-200 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-50">
+                            <button type="button" onClick={() => setShowTransferModal(false)} className="flex-1 py-2.5 border border-slate-200 rounded-xl text-xs font-bold text-black hover:bg-slate-50">
                                 Cancel
                             </button>
                             <button type="button" onClick={handleTransfer} disabled={!transferTarget} className="flex-1 py-2.5 bg-teal-700 hover:bg-teal-800 text-white rounded-xl text-xs font-bold disabled:opacity-50">
@@ -988,8 +988,8 @@ const OPD: React.FC = () => {
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 animate-in fade-in">
                     <div className="bg-white rounded-2xl shadow-xl w-full max-w-sm p-6 border border-slate-100">
                         <div className="flex justify-between items-center mb-4">
-                            <h3 className="font-bold text-base text-slate-900">Update Queue Status</h3>
-                            <button type="button" onClick={() => setShowStatusModal(false)} className="text-slate-400 hover:text-slate-600">
+                            <h3 className="font-bold text-base text-black">Update Queue Status</h3>
+                            <button type="button" onClick={() => setShowStatusModal(false)} className="text-black hover:text-black">
                                 <X size={18} />
                             </button>
                         </div>
@@ -1000,7 +1000,7 @@ const OPD: React.FC = () => {
                             <option value="Discharged">Discharged</option>
                         </select>
                         <div className="flex gap-2">
-                            <button type="button" onClick={() => setShowStatusModal(false)} className="flex-1 py-2.5 border border-slate-200 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-50">
+                            <button type="button" onClick={() => setShowStatusModal(false)} className="flex-1 py-2.5 border border-slate-200 rounded-xl text-xs font-bold text-black hover:bg-slate-50">
                                 Cancel
                             </button>
                             <button type="button" onClick={handleStatusUpdate} className="flex-1 py-2.5 bg-teal-700 hover:bg-teal-800 text-white rounded-xl text-xs font-bold">
@@ -1018,20 +1018,20 @@ const OPD: React.FC = () => {
                         <div className="flex justify-between items-center mb-4">
                             <div className="flex items-center gap-2">
                                 <Compass className="text-teal-700" size={18} />
-                                <h3 className="font-black text-base text-slate-900">Manual Room Reassignment</h3>
+                                <h3 className="font-black text-base text-black">Manual Room Reassignment</h3>
                             </div>
-                            <button type="button" onClick={() => setShowReassignModal(false)} className="text-slate-400 hover:text-slate-600">
+                            <button type="button" onClick={() => setShowReassignModal(false)} className="text-black hover:text-black">
                                 <X size={18} />
                             </button>
                         </div>
 
-                        <p className="text-xs text-slate-500 mb-4">
-                            Reassigning patient <strong className="text-slate-800">{reassignPatient.name}</strong> ({reassignPatient.id})
+                        <p className="text-xs text-black mb-4">
+                            Reassigning patient <strong className="text-black">{reassignPatient.name}</strong> ({reassignPatient.id})
                         </p>
 
                         <div className="space-y-4">
                             <div>
-                                <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block mb-1">Target Flow Stage</label>
+                                <label className="text-[11px] font-bold text-black uppercase tracking-wider block mb-1">Target Flow Stage</label>
                                 <select
                                     className="w-full p-2.5 border border-slate-200 rounded-xl text-xs font-bold bg-slate-50"
                                     value={reassignStage}
@@ -1059,7 +1059,7 @@ const OPD: React.FC = () => {
 
                             {reassignStage === 'Specialized Clinic' ? (
                                 <div>
-                                    <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block mb-1">Destination clinic</label>
+                                    <label className="text-[11px] font-bold text-black uppercase tracking-wider block mb-1">Destination clinic</label>
                                     <select
                                         className="w-full p-2.5 border border-slate-200 rounded-xl text-xs font-bold bg-slate-50"
                                         value={reassignClinic}
@@ -1077,7 +1077,7 @@ const OPD: React.FC = () => {
                                     </select>
                                 </div>
                             ) : <div>
-                                <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block mb-1">Select Room Number</label>
+                                <label className="text-[11px] font-bold text-black uppercase tracking-wider block mb-1">Select Room Number</label>
                                 <select
                                     className="w-full p-2.5 border border-slate-200 rounded-xl text-xs font-bold bg-slate-50 font-mono"
                                     value={reassignRoom}
@@ -1090,7 +1090,7 @@ const OPD: React.FC = () => {
                                     ))}
                                 </select>
                             </div>}
-                            {reassignStage === 'Specialized Clinic' && <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-slate-700">
+                            {reassignStage === 'Specialized Clinic' && <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-black">
                                 <p><b>Patient:</b> {reassignPatient.name} · <b>ID:</b> {reassignPatient.id}</p>
                                 <p><b>OPD Visit:</b> {reassignPatient.opdVisitId || (reassignPatient.tokenNumber ? `OPD-${reassignPatient.tokenNumber}` : `OPD-${reassignPatient.id}`)}</p>
                                 <p><b>From:</b> Room {reassignPatient.currentRoom || reassignPatient.assignedRoom || 'Unassigned'} · <b>To:</b> {reassignClinic} — Room {reassignRoom}</p>
@@ -1102,7 +1102,7 @@ const OPD: React.FC = () => {
                             <button
                                 type="button"
                                 onClick={() => setShowReassignModal(false)}
-                                className="flex-1 py-2.5 border border-slate-200 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-50 transition-colors"
+                                className="flex-1 py-2.5 border border-slate-200 rounded-xl text-xs font-bold text-black hover:bg-slate-50 transition-colors"
                             >
                                 Cancel
                             </button>

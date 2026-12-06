@@ -216,15 +216,15 @@ const Pharmacy = () => {
             {/* Header & Command Center */}
             <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 print:hidden">
                 <div>
-                    <h1 className="text-3xl font-black text-slate-900 tracking-tight flex items-center gap-3">
-                        <Pill className="text-teal-600" /> PHARMACY <span className="text-slate-400">&</span> <Glasses className="text-rose-600" /> VISION <span className="text-teal-600 uppercase">Hub</span>
+                    <h1 className="text-3xl font-black text-black tracking-tight flex items-center gap-3">
+                        <Pill className="text-teal-600" /> PHARMACY <span className="text-black">&</span> <Glasses className="text-rose-600" /> VISION <span className="text-teal-600 uppercase">Hub</span>
                     </h1>
-                    <p className="text-xs font-black text-slate-400 uppercase tracking-[0.3em] mt-1 italic">Omnichannel Healthcare Retail & Inventory Management System</p>
+                    <p className="text-xs font-black text-black uppercase tracking-[0.3em] mt-1 italic">Omnichannel Healthcare Retail & Inventory Management System</p>
                 </div>
 
                 <div className="flex flex-col gap-2">
                     <div className="bg-white/80 backdrop-blur-md border border-slate-200 p-1 rounded-xl flex items-center gap-2">
-                        <span className="text-xs font-black text-slate-400 uppercase tracking-widest pl-3">Active Hub:</span>
+                        <span className="text-xs font-black text-black uppercase tracking-widest pl-3">Active Hub:</span>
                         <select
                             value={selectedShopId}
                             onChange={(e) => { setSelectedShopId(e.target.value); setCart([]); }}
@@ -248,7 +248,7 @@ const Pharmacy = () => {
                             <button
                                 key={tab.id}
                                 onClick={() => { setActiveTab(tab.id as any); setCart([]); }}
-                                className={`px-5 py-2.5 rounded-xl transition-all flex items-center gap-2 text-xs font-black uppercase tracking-widest relative ${activeTab === tab.id ? 'bg-slate-900 text-white shadow-lg' : 'text-slate-500 hover:bg-slate-50'}`}
+                                className={`px-5 py-2.5 rounded-xl transition-all flex items-center gap-2 text-xs font-black uppercase tracking-widest relative ${activeTab === tab.id ? 'bg-slate-900 text-white shadow-lg' : 'text-black hover:bg-slate-50'}`}
                             >
                                 <tab.icon size={14} className={activeTab === tab.id ? 'text-white' : tab.color} />
                                 {tab.label}
@@ -271,7 +271,7 @@ const Pharmacy = () => {
                     <div className="col-span-12 lg:col-span-8 flex flex-col gap-6 overflow-hidden">
                         <div className="bg-white p-5 rounded-[2.5rem] border border-slate-100 shadow-sm flex flex-col md:flex-row gap-4 items-center">
                             <div className="relative flex-1">
-                                <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" />
+                                <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-black w-4 h-4" />
                                 <input
                                     type="text"
                                     placeholder={`Search ${activeTab === 'pharmacy_pos' ? 'Medicines...' : 'Frames & Lenses...'}`}
@@ -298,8 +298,8 @@ const Pharmacy = () => {
                                                     onClick={() => { setSelectedRx(p); setRxSearch(''); }}
                                                     className="px-6 py-3 hover:bg-slate-50 cursor-pointer border-b border-slate-50 last:border-0"
                                                 >
-                                                    <div className="font-black text-xs text-slate-900 uppercase">{p.patientName}</div>
-                                                    <div className="text-xs text-slate-400 font-bold uppercase tracking-widest">{p.id} • {p.date}</div>
+                                                    <div className="font-black text-xs text-black uppercase">{p.patientName}</div>
+                                                    <div className="text-xs text-black font-bold uppercase tracking-widest">{p.id} • {p.date}</div>
                                                 </div>
                                             ))}
                                         </div>
@@ -317,18 +317,18 @@ const Pharmacy = () => {
                                     <div className={`p-4 rounded-full mb-4 bg-slate-50 group-hover:bg-teal-50 transition-colors`}>
                                         {item.groupId.includes('G003') || item.groupId.includes('G004') ? <Glasses className="text-rose-600" /> : <Pill className="text-teal-600" />}
                                     </div>
-                                    <h3 className="font-black text-slate-900 text-xs uppercase tracking-tight line-clamp-2 min-h-[32px]">{item.name}</h3>
-                                    <p className="text-xs font-black text-slate-300 uppercase tracking-widest mt-1">{item.id}</p>
+                                    <h3 className="font-black text-black text-xs uppercase tracking-tight line-clamp-2 min-h-[32px]">{item.name}</h3>
+                                    <p className="text-xs font-black text-black uppercase tracking-widest mt-1">{item.id}</p>
 
                                     <div className="mt-4 w-full space-y-2">
                                         {item.batches.filter(b => b.stock > 0).slice(0, 1).map(batch => (
                                             <div key={batch.id} onClick={() => addToCart(item, batch)} className="pt-4 border-t border-slate-50 cursor-pointer">
                                                 <div className="flex justify-between items-center mb-1">
-                                                    <span className="text-[10px] font-black text-slate-400 bg-slate-50 px-2 py-0.5 rounded uppercase tracking-tighter">BN: {batch.batchNo}</span>
+                                                    <span className="text-[10px] font-black text-black bg-slate-50 px-2 py-0.5 rounded uppercase tracking-tighter">BN: {batch.batchNo}</span>
                                                     <span className="text-[10px] font-black text-rose-500">Exp: {batch.expiryDate}</span>
                                                 </div>
                                                 <div className="flex justify-between items-center">
-                                                    <span className="font-black text-sm text-slate-900">{formatCurrency(batch.salePrice)}</span>
+                                                    <span className="font-black text-sm text-black">{formatCurrency(batch.salePrice)}</span>
                                                     <span className="text-[10px] font-black px-2 py-1 rounded-lg uppercase tracking-widest bg-emerald-50 text-emerald-600">{batch.stock} Units</span>
                                                 </div>
                                             </div>
@@ -407,12 +407,12 @@ const Pharmacy = () => {
                                     cart.map(item => (
                                         <div key={item.id} className="flex justify-between items-center group">
                                             <div className="flex-1">
-                                                <div className="text-xs font-black text-slate-800 uppercase tracking-tight">{item.name}</div>
-                                                <div className="text-xs font-bold text-slate-400 uppercase tracking-widest">QTY: {item.qty} × {formatCurrency(item.price)}</div>
+                                                <div className="text-xs font-black text-black uppercase tracking-tight">{item.name}</div>
+                                                <div className="text-xs font-bold text-black uppercase tracking-widest">QTY: {item.qty} × {formatCurrency(item.price)}</div>
                                             </div>
                                             <div className="flex items-center gap-4">
-                                                <div className="text-xs font-black text-slate-900">{formatCurrency(item.price * item.qty)}</div>
-                                                <button onClick={() => removeFromCart(item.id)} className="p-2 text-slate-300 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition-all opacity-0 group-hover:opacity-100">
+                                                <div className="text-xs font-black text-black">{formatCurrency(item.price * item.qty)}</div>
+                                                <button onClick={() => removeFromCart(item.id)} className="p-2 text-black hover:text-rose-600 hover:bg-rose-50 rounded-xl transition-all opacity-0 group-hover:opacity-100">
                                                     <Trash2 size={14} />
                                                 </button>
                                             </div>
@@ -422,10 +422,10 @@ const Pharmacy = () => {
                             </div>
 
                             <div className="p-8 bg-slate-50 border-t border-slate-100 space-y-4">
-                                <div className="space-y-2 text-xs font-black uppercase tracking-widest text-slate-500">
+                                <div className="space-y-2 text-xs font-black uppercase tracking-widest text-black">
                                     <div className="flex justify-between"><span>Subtotal</span><span>{formatCurrency(subtotal)}</span></div>
                                     <div className="flex justify-between"><span>Regulatory Tax (5%)</span><span>{formatCurrency(tax)}</span></div>
-                                    <div className="flex justify-between text-slate-900 text-sm pt-4 border-t border-slate-200">
+                                    <div className="flex justify-between text-black text-sm pt-4 border-t border-slate-200">
                                         <span>Total Payable</span>
                                         <span className="text-teal-700 font-black">{formatCurrency(totalPayable)}</span>
                                     </div>
@@ -448,14 +448,14 @@ const Pharmacy = () => {
                 <div className="bg-white rounded-[3rem] shadow-sm border border-slate-100 overflow-hidden print:hidden">
                     <div className="p-8 border-b border-slate-100 flex flex-col md:flex-row justify-between items-center gap-6 bg-slate-50/20">
                         <div>
-                            <h3 className="font-black text-slate-900 text-sm uppercase tracking-widest flex items-center gap-3">
+                            <h3 className="font-black text-black text-sm uppercase tracking-widest flex items-center gap-3">
                                 <Archive className="text-blue-600" /> CENTRAL STOCK INVENTORY
                             </h3>
-                            <p className="text-xs font-black text-slate-400 uppercase tracking-widest mt-1">Real-time SKU resolution and replenishment metrics</p>
+                            <p className="text-xs font-black text-black uppercase tracking-widest mt-1">Real-time SKU resolution and replenishment metrics</p>
                         </div>
                         <div className="flex gap-3">
                             <div className="relative w-72">
-                                <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" />
+                                <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-black w-4 h-4" />
                                 <input className="w-full pl-12 pr-6 py-3 bg-white border border-slate-200 rounded-2xl text-xs font-bold uppercase tracking-widest outline-none focus:ring-4 focus:ring-blue-500/10 transition-all" placeholder="Search Master SKU..." value={searchTerm} onChange={e => setSearchTerm(e.target.value)} />
                             </div>
                             <button onClick={() => setShowAddItem(true)} className="px-6 py-3 bg-slate-900 text-white rounded-2xl text-xs font-black uppercase tracking-widest flex items-center gap-2 hover:bg-blue-600 transition-all shadow-xl shadow-slate-200">
@@ -465,7 +465,7 @@ const Pharmacy = () => {
                     </div>
                     <div className="overflow-x-auto">
                         <table className="w-full text-left text-xs">
-                            <thead className="bg-[#fbfcff] text-slate-400 font-black uppercase tracking-[0.2em] border-b border-slate-100">
+                            <thead className="bg-[#fbfcff] text-black font-black uppercase tracking-[0.2em] border-b border-slate-100">
                                 <tr><th className="px-8 py-6">SKU Identifier</th><th className="px-8 py-6">Descriptor</th><th className="px-8 py-6">Domain</th><th className="px-8 py-6">Supply Source</th><th className="px-8 py-6 text-right">Unit Price</th><th className="px-8 py-6 text-right">Available Stock</th></tr>
                             </thead>
                             <tbody className="divide-y divide-slate-50">
@@ -473,14 +473,14 @@ const Pharmacy = () => {
                                     <React.Fragment key={item.id}>
                                         <tr className="bg-white border-b border-slate-50 group">
                                             <td className="px-8 py-6 font-mono font-black text-blue-600">{item.id}</td>
-                                            <td className="px-8 py-6 font-black text-slate-900 uppercase tracking-tight">{item.name}</td>
+                                            <td className="px-8 py-6 font-black text-black uppercase tracking-tight">{item.name}</td>
                                             <td className="px-8 py-6">
-                                                <span className="px-3 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-slate-100 text-slate-600">
+                                                <span className="px-3 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-slate-100 text-black">
                                                     {itemGroups.find(g => g.id === item.groupId)?.name || 'N/A'}
                                                 </span>
                                             </td>
-                                            <td className="px-8 py-6 text-slate-500 font-bold">{itemCategories.find(c => c.id === item.categoryId)?.name || 'N/A'}</td>
-                                            <td className="px-8 py-6 text-right font-black text-slate-900">{formatCurrency(item.batches[0]?.salePrice || 0)}</td>
+                                            <td className="px-8 py-6 text-black font-bold">{itemCategories.find(c => c.id === item.categoryId)?.name || 'N/A'}</td>
+                                            <td className="px-8 py-6 text-right font-black text-black">{formatCurrency(item.batches[0]?.salePrice || 0)}</td>
                                             <td className="px-8 py-6 text-right">
                                                 <div className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-black uppercase tracking-widest ${item.totalStock < item.reorderLevel ? 'bg-rose-50 text-rose-600 border border-rose-100' : 'bg-emerald-50 text-emerald-600 border border-emerald-100'}`}>
                                                     {item.totalStock} {itemUnits.find(u => u.id === item.baseUnitId)?.abbreviation}
@@ -490,11 +490,11 @@ const Pharmacy = () => {
                                         {item.batches.map(batch => (
                                             <tr key={batch.id} className="bg-slate-50/30 text-xs border-b border-slate-50">
                                                 <td className="px-8 py-2"></td>
-                                                <td className="px-8 py-2 font-black text-slate-400">BATCH: {batch.batchNo}</td>
-                                                <td className="px-8 py-2 text-slate-400 uppercase tracking-widest">MFG: {batch.mfgDate}</td>
+                                                <td className="px-8 py-2 font-black text-black">BATCH: {batch.batchNo}</td>
+                                                <td className="px-8 py-2 text-black uppercase tracking-widest">MFG: {batch.mfgDate}</td>
                                                 <td className="px-8 py-2 text-rose-400 font-black uppercase tracking-widest">EXP: {batch.expiryDate}</td>
                                                 <td className="px-8 py-2 text-right">MRP: {formatCurrency(batch.mrp)}</td>
-                                                <td className="px-8 py-2 text-right font-black text-slate-500">{batch.stock} Units</td>
+                                                <td className="px-8 py-2 text-right font-black text-black">{batch.stock} Units</td>
                                             </tr>
                                         ))}
                                     </React.Fragment>
@@ -510,7 +510,7 @@ const Pharmacy = () => {
                 <div className="space-y-6 print:hidden">
                     <div className="flex justify-between items-center bg-white p-6 rounded-[2.5rem] border border-slate-100 shadow-sm">
                         <div>
-                            <h3 className="font-black text-slate-900 text-sm uppercase tracking-widest flex items-center gap-3">
+                            <h3 className="font-black text-black text-sm uppercase tracking-widest flex items-center gap-3">
                                 <Truck className="text-indigo-600" /> PROCUREMENT NODES
                             </h3>
                         </div>
@@ -522,21 +522,21 @@ const Pharmacy = () => {
                         {suppliers.map(sup => (
                             <div key={sup.id} className="group bg-white p-8 rounded-[3rem] border border-slate-100 shadow-sm hover:shadow-2xl hover:shadow-indigo-500/5 transition-all relative overflow-hidden">
                                 <div className="absolute top-0 right-0 p-10 opacity-5 group-hover:opacity-10 transition-opacity"><Truck size={80} /></div>
-                                <h3 className="font-black text-slate-900 text-sm uppercase tracking-tight mb-2">{sup.name}</h3>
-                                <p className="text-xs font-black text-slate-400 uppercase tracking-widest mb-6 border-b border-slate-50 pb-4">{sup.id}</p>
+                                <h3 className="font-black text-black text-sm uppercase tracking-tight mb-2">{sup.name}</h3>
+                                <p className="text-xs font-black text-black uppercase tracking-widest mb-6 border-b border-slate-50 pb-4">{sup.id}</p>
 
                                 <div className="space-y-4">
                                     <div className="flex items-center gap-4">
                                         <div className="p-2 bg-slate-50 rounded-xl text-indigo-600"><User size={14} /></div>
-                                        <span className="text-xs font-bold text-slate-600">{sup.contactPerson}</span>
+                                        <span className="text-xs font-bold text-black">{sup.contactPerson}</span>
                                     </div>
                                     <div className="flex items-center gap-4">
                                         <div className="p-2 bg-slate-50 rounded-xl text-indigo-600"><Mail size={14} /></div>
-                                        <span className="text-xs font-bold text-slate-600">{sup.email}</span>
+                                        <span className="text-xs font-bold text-black">{sup.email}</span>
                                     </div>
                                     <div className="flex items-center gap-4">
                                         <div className="p-2 bg-slate-50 rounded-xl text-indigo-600"><Phone size={14} /></div>
-                                        <span className="text-xs font-bold text-slate-600">{sup.phone}</span>
+                                        <span className="text-xs font-bold text-black">{sup.phone}</span>
                                     </div>
                                 </div>
                             </div>
@@ -563,7 +563,7 @@ const Pharmacy = () => {
                                     <input autoFocus placeholder="New Group Name" className="w-full p-3 bg-white border border-blue-200 rounded-xl text-xs font-bold uppercase outline-none" value={masterForm.name} onChange={e => setMasterForm({ ...masterForm, name: e.target.value })} />
                                     <div className="flex gap-2">
                                         <button onClick={() => { addItemGroup({ id: `G-${Date.now()}`, name: masterForm.name }); setEditingMaster(null); }} className="flex-1 py-2 bg-slate-900 text-white rounded-xl text-xs font-black uppercase">Save</button>
-                                        <button onClick={() => setEditingMaster(null)} className="flex-1 py-2 bg-slate-200 text-slate-500 rounded-xl text-xs font-black uppercase">Cancel</button>
+                                        <button onClick={() => setEditingMaster(null)} className="flex-1 py-2 bg-slate-200 text-black rounded-xl text-xs font-black uppercase">Cancel</button>
                                     </div>
                                 </div>
                             )}
@@ -577,8 +577,8 @@ const Pharmacy = () => {
                                     ) : (
                                         <>
                                             <div>
-                                                <span className="text-xs font-black text-slate-800 uppercase tracking-tight">{g.name}</span>
-                                                <div className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{g.id}</div>
+                                                <span className="text-xs font-black text-black uppercase tracking-tight">{g.name}</span>
+                                                <div className="text-[10px] font-bold text-black uppercase tracking-widest">{g.id}</div>
                                             </div>
                                             <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
                                                 <button onClick={() => { setEditingMaster({ type: 'group', id: g.id }); setMasterForm({ name: g.name }); }}><PenTool size={12} className="text-blue-500" /></button>
@@ -606,7 +606,7 @@ const Pharmacy = () => {
                                     <input autoFocus placeholder="New Category Name" className="w-full p-3 bg-white border border-blue-200 rounded-xl text-xs font-bold uppercase outline-none" value={masterForm.name} onChange={e => setMasterForm({ ...masterForm, name: e.target.value })} />
                                     <div className="flex gap-2">
                                         <button onClick={() => { addItemCategory({ id: `C-${Date.now()}`, name: masterForm.name }); setEditingMaster(null); }} className="flex-1 py-2 bg-slate-900 text-white rounded-xl text-xs font-black uppercase">Save</button>
-                                        <button onClick={() => setEditingMaster(null)} className="flex-1 py-2 bg-slate-200 text-slate-500 rounded-xl text-xs font-black uppercase">Cancel</button>
+                                        <button onClick={() => setEditingMaster(null)} className="flex-1 py-2 bg-slate-200 text-black rounded-xl text-xs font-black uppercase">Cancel</button>
                                     </div>
                                 </div>
                             )}
@@ -620,8 +620,8 @@ const Pharmacy = () => {
                                     ) : (
                                         <>
                                             <div>
-                                                <span className="text-xs font-black text-slate-800 uppercase tracking-tight">{c.name}</span>
-                                                <div className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{c.id}</div>
+                                                <span className="text-xs font-black text-black uppercase tracking-tight">{c.name}</span>
+                                                <div className="text-[10px] font-bold text-black uppercase tracking-widest">{c.id}</div>
                                             </div>
                                             <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
                                                 <button onClick={() => { setEditingMaster({ type: 'category', id: c.id }); setMasterForm({ name: c.name }); }}><PenTool size={12} className="text-blue-500" /></button>
@@ -650,7 +650,7 @@ const Pharmacy = () => {
                                     <input placeholder="Abbr (Ex: Tab)" className="w-full p-3 bg-white border border-blue-200 rounded-xl text-xs font-black uppercase outline-none" value={masterForm.abbreviation} onChange={e => setMasterForm({ ...masterForm, abbreviation: e.target.value })} />
                                     <div className="flex gap-2">
                                         <button onClick={() => { addItemUnit({ id: `U-${Date.now()}`, name: masterForm.name, abbreviation: masterForm.abbreviation }); setEditingMaster(null); }} className="flex-1 py-2 bg-slate-900 text-white rounded-xl text-xs font-black uppercase">Save</button>
-                                        <button onClick={() => setEditingMaster(null)} className="flex-1 py-2 bg-slate-200 text-slate-500 rounded-xl text-xs font-black uppercase">Cancel</button>
+                                        <button onClick={() => setEditingMaster(null)} className="flex-1 py-2 bg-slate-200 text-black rounded-xl text-xs font-black uppercase">Cancel</button>
                                     </div>
                                 </div>
                             )}
@@ -667,8 +667,8 @@ const Pharmacy = () => {
                                     ) : (
                                         <>
                                             <div>
-                                                <div className="text-xs font-black text-slate-800 uppercase tracking-tight">{u.name}</div>
-                                                <div className="text-xs font-bold text-slate-400 uppercase tracking-widest">({u.abbreviation}) • {u.id}</div>
+                                                <div className="text-xs font-black text-black uppercase tracking-tight">{u.name}</div>
+                                                <div className="text-xs font-bold text-black uppercase tracking-widest">({u.abbreviation}) • {u.id}</div>
                                             </div>
                                             <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
                                                 <button onClick={() => { setEditingMaster({ type: 'unit', id: u.id }); setMasterForm({ name: u.name, abbreviation: u.abbreviation }); }}><PenTool size={12} className="text-blue-500" /></button>
@@ -700,7 +700,7 @@ const Pharmacy = () => {
                                     <input placeholder="Location" className="w-full p-3 bg-white border rounded-xl text-xs font-bold" value={masterForm.location} onChange={e => setMasterForm({ ...masterForm, location: e.target.value })} />
                                     <div className="flex gap-2 text-[10px] font-black">
                                         <button onClick={() => { addShop({ id: `SH-${Date.now()}`, ...masterForm }); setEditingMaster(null); }} className="flex-1 py-3 bg-slate-900 text-white rounded-xl uppercase">Enroll</button>
-                                        <button onClick={() => setEditingMaster(null)} className="flex-1 py-3 bg-slate-200 text-slate-500 rounded-xl uppercase">Cancel</button>
+                                        <button onClick={() => setEditingMaster(null)} className="flex-1 py-3 bg-slate-200 text-black rounded-xl uppercase">Cancel</button>
                                     </div>
                                 </div>
                             )}
@@ -711,7 +711,7 @@ const Pharmacy = () => {
                                             <input className="w-full p-2 bg-white border rounded text-xs font-bold uppercase" value={masterForm.name} onChange={e => setMasterForm({ ...masterForm, name: e.target.value })} />
                                             <div className="flex gap-2">
                                                 <button onClick={() => { updateShop(s.id, masterForm); setEditingMaster(null); }} className="flex-1 py-2 bg-teal-600 text-white rounded-lg text-[10px] font-black uppercase tracking-widest">Update</button>
-                                                <button onClick={() => setEditingMaster(null)} className="flex-1 py-2 bg-slate-200 text-slate-500 rounded-lg text-[10px] font-black uppercase tracking-widest">X</button>
+                                                <button onClick={() => setEditingMaster(null)} className="flex-1 py-2 bg-slate-200 text-black rounded-lg text-[10px] font-black uppercase tracking-widest">X</button>
                                             </div>
                                         </div>
                                     ) : (
@@ -723,10 +723,10 @@ const Pharmacy = () => {
                                                     <button onClick={() => deleteShop(s.id)} className="p-1 hover:bg-rose-50 rounded-md"><Trash2 size={10} className="text-rose-500" /></button>
                                                 </div>
                                             </div>
-                                            <div className="text-xs font-black text-slate-800 uppercase tracking-tight truncate">{s.name}</div>
-                                            <div className="text-xs font-bold text-slate-400 uppercase tracking-widest mt-1 mb-3">{s.id}</div>
-                                            <div className="flex items-center gap-2 text-xs text-slate-500 font-medium">
-                                                <Truck size={12} className="text-slate-300" /> {s.location}
+                                            <div className="text-xs font-black text-black uppercase tracking-tight truncate">{s.name}</div>
+                                            <div className="text-xs font-bold text-black uppercase tracking-widest mt-1 mb-3">{s.id}</div>
+                                            <div className="flex items-center gap-2 text-xs text-black font-medium">
+                                                <Truck size={12} className="text-black" /> {s.location}
                                             </div>
                                         </>
                                     )}
@@ -769,8 +769,8 @@ const Pharmacy = () => {
                                         <tr key={batch.id} className="hover:bg-rose-50/30 transition-colors">
                                             <td className="px-8 py-6 font-mono font-black text-rose-600">{batch.batchNo}</td>
                                             <td className="px-8 py-6">
-                                                <div className="font-black text-slate-900 uppercase tracking-tight">{item.name}</div>
-                                                <div className="text-xs font-bold text-slate-400 uppercase tracking-widest">{item.id}</div>
+                                                <div className="font-black text-black uppercase tracking-tight">{item.name}</div>
+                                                <div className="text-xs font-bold text-black uppercase tracking-widest">{item.id}</div>
                                             </td>
                                             <td className="px-8 py-6">
                                                 <div className="font-black text-rose-600 uppercase tracking-widest">{batch.expiryDate}</div>
@@ -778,7 +778,7 @@ const Pharmacy = () => {
                                                     {Math.ceil((new Date(batch.expiryDate).getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24))} Days Remaining
                                                 </div>
                                             </td>
-                                            <td className="px-8 py-6 text-slate-500 font-bold uppercase tracking-widest">
+                                            <td className="px-8 py-6 text-black font-bold uppercase tracking-widest">
                                                 {shops.find(s => s.id === item.shopId)?.name}
                                             </td>
                                             <td className="px-8 py-6 text-right">
@@ -813,19 +813,19 @@ const Pharmacy = () => {
                                 <div className="space-y-4">
                                     <h4 className="text-xs font-black text-blue-600 uppercase tracking-widest border-b border-blue-50 pb-2">Basic Info</h4>
                                     <div className="space-y-2">
-                                        <label className="block text-xs font-black text-slate-400 uppercase tracking-widest ml-1">SKU Descriptor</label>
+                                        <label className="block text-xs font-black text-black uppercase tracking-widest ml-1">SKU Descriptor</label>
                                         <input required placeholder="Product Name" className="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-bold uppercase outline-none focus:ring-2 focus:ring-blue-500" value={newItem.name || ''} onChange={e => setNewItem({ ...newItem, name: e.target.value })} />
                                     </div>
                                     <div className="grid grid-cols-2 gap-4">
                                         <div className="space-y-2">
-                                            <label className="block text-xs font-black text-slate-400 uppercase tracking-widest ml-1">Group</label>
+                                            <label className="block text-xs font-black text-black uppercase tracking-widest ml-1">Group</label>
                                             <select required className="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-black uppercase outline-none focus:ring-2 focus:ring-blue-500" value={newItem.groupId} onChange={e => setNewItem({ ...newItem, groupId: e.target.value })}>
                                                 <option value="">-- SELECT --</option>
                                                 {itemGroups.map(g => <option key={g.id} value={g.id}>{g.name}</option>)}
                                             </select>
                                         </div>
                                         <div className="space-y-2">
-                                            <label className="block text-xs font-black text-slate-400 uppercase tracking-widest ml-1">Category</label>
+                                            <label className="block text-xs font-black text-black uppercase tracking-widest ml-1">Category</label>
                                             <select required className="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-black uppercase outline-none focus:ring-2 focus:ring-blue-500" value={newItem.categoryId} onChange={e => setNewItem({ ...newItem, categoryId: e.target.value })}>
                                                 <option value="">-- SELECT --</option>
                                                 {itemCategories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
@@ -834,14 +834,14 @@ const Pharmacy = () => {
                                     </div>
                                     <div className="grid grid-cols-2 gap-4">
                                         <div className="space-y-2">
-                                            <label className="block text-xs font-black text-slate-400 uppercase tracking-widest ml-1">Base Unit</label>
+                                            <label className="block text-xs font-black text-black uppercase tracking-widest ml-1">Base Unit</label>
                                             <select required className="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-black uppercase outline-none focus:ring-2 focus:ring-blue-500" value={newItem.baseUnitId} onChange={e => setNewItem({ ...newItem, baseUnitId: e.target.value })}>
                                                 <option value="">-- SELECT --</option>
                                                 {itemUnits.map(u => <option key={u.id} value={u.id}>{u.name}</option>)}
                                             </select>
                                         </div>
                                         <div className="space-y-2">
-                                            <label className="block text-xs font-black text-slate-400 uppercase tracking-widest ml-1">Alert Level</label>
+                                            <label className="block text-xs font-black text-black uppercase tracking-widest ml-1">Alert Level</label>
                                             <input type="number" className="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-black outline-none focus:ring-2 focus:ring-blue-500" value={newItem.reorderLevel} onChange={e => setNewItem({ ...newItem, reorderLevel: e.target.value })} />
                                         </div>
                                     </div>
@@ -850,12 +850,12 @@ const Pharmacy = () => {
                                 <div className="space-y-4">
                                     <h4 className="text-xs font-black text-rose-600 uppercase tracking-widest border-b border-rose-50 pb-2">Initial Batch</h4>
                                     <div className="space-y-2">
-                                        <label className="block text-xs font-black text-slate-400 uppercase tracking-widest ml-1">Batch Number</label>
+                                        <label className="block text-xs font-black text-black uppercase tracking-widest ml-1">Batch Number</label>
                                         <input required placeholder="Ex: BN-990" className="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-black uppercase outline-none focus:ring-2 focus:ring-rose-500" value={newBatch.batchNo} onChange={e => setNewBatch({ ...newBatch, batchNo: e.target.value })} />
                                     </div>
                                     <div className="grid grid-cols-2 gap-4">
                                         <div className="space-y-2">
-                                            <label className="block text-xs font-black text-slate-400 uppercase tracking-widest ml-1">Mfg Date</label>
+                                            <label className="block text-xs font-black text-black uppercase tracking-widest ml-1">Mfg Date</label>
                                             <CustomDatePicker
                                                 value={newBatch.mfgDate}
                                                 onChange={e => setNewBatch({ ...newBatch, mfgDate: e.target.value })}
@@ -863,7 +863,7 @@ const Pharmacy = () => {
                                             />
                                         </div>
                                         <div className="space-y-2">
-                                            <label className="block text-xs font-black text-slate-400 uppercase tracking-widest ml-1 text-rose-600">Expiry Date</label>
+                                            <label className="block text-xs font-black text-black uppercase tracking-widest ml-1 text-rose-600">Expiry Date</label>
                                             <CustomDatePicker
                                                 required
                                                 value={newBatch.expiryDate}
@@ -874,20 +874,20 @@ const Pharmacy = () => {
                                     </div>
                                     <div className="grid grid-cols-3 gap-3">
                                         <div className="space-y-2">
-                                            <label className="block text-[10px] font-black text-slate-400 uppercase tracking-widest">Buy Price</label>
+                                            <label className="block text-[10px] font-black text-black uppercase tracking-widest">Buy Price</label>
                                             <input type="number" className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-black outline-none focus:ring-2 focus:ring-rose-500" value={newBatch.purchasePrice} onChange={e => setNewBatch({ ...newBatch, purchasePrice: e.target.value })} />
                                         </div>
                                         <div className="space-y-2">
-                                            <label className="block text-[10px] font-black text-slate-400 uppercase tracking-widest">Sale Price</label>
+                                            <label className="block text-[10px] font-black text-black uppercase tracking-widest">Sale Price</label>
                                             <input type="number" className="w-full p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs font-black outline-none focus:ring-2 focus:ring-emerald-500" value={newBatch.salePrice} onChange={e => setNewBatch({ ...newBatch, salePrice: e.target.value })} />
                                         </div>
                                         <div className="space-y-2">
-                                            <label className="block text-[10px] font-black text-slate-400 uppercase tracking-widest">MRP</label>
+                                            <label className="block text-[10px] font-black text-black uppercase tracking-widest">MRP</label>
                                             <input type="number" className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-black outline-none focus:ring-2 focus:ring-rose-500" value={newBatch.mrp} onChange={e => setNewBatch({ ...newBatch, mrp: e.target.value })} />
                                         </div>
                                     </div>
                                     <div className="space-y-2">
-                                        <label className="block text-xs font-black text-slate-400 uppercase tracking-widest ml-1">Opening Stock</label>
+                                        <label className="block text-xs font-black text-black uppercase tracking-widest ml-1">Opening Stock</label>
                                         <input type="number" required className="w-full p-4 bg-blue-50 border border-blue-200 rounded-2xl text-xs font-black outline-none focus:ring-2 focus:ring-blue-500" value={newBatch.stock} onChange={e => setNewBatch({ ...newBatch, stock: e.target.value })} />
                                     </div>
                                 </div>
@@ -932,7 +932,7 @@ const Pharmacy = () => {
                         </div>
                         <form onSubmit={(e) => { e.preventDefault(); handleCreatePO(e); }} className="p-8 space-y-6">
                             <div className="space-y-2">
-                                <label className="block text-xs font-black text-slate-400 uppercase tracking-widest ml-1">Acquisition Source</label>
+                                <label className="block text-xs font-black text-black uppercase tracking-widest ml-1">Acquisition Source</label>
                                 <select className="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-black uppercase tracking-widest outline-none focus:ring-2 focus:ring-amber-500 appearance-none" value={poData.supplierId} onChange={e => setPoData({ ...poData, supplierId: e.target.value })} required>
                                     <option value="">-- SELECT SOURCE NODE --</option>
                                     {suppliers.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
@@ -940,7 +940,7 @@ const Pharmacy = () => {
                             </div>
 
                             <div className="p-6 bg-slate-50 rounded-[2rem] border border-slate-100">
-                                <p className="text-xs font-black text-slate-400 uppercase tracking-widest mb-4">SKU Manifest</p>
+                                <p className="text-xs font-black text-black uppercase tracking-widest mb-4">SKU Manifest</p>
                                 <div className="flex gap-2">
                                     <input placeholder="SKU Descriptor" className="flex-1 p-3 bg-white border border-slate-200 rounded-xl text-xs font-bold uppercase outline-none" id="poItemName" />
                                     <input placeholder="Qty" className="w-20 p-3 bg-white border border-slate-200 rounded-xl text-xs font-bold outline-none" type="number" id="poItemQty" />
@@ -952,9 +952,9 @@ const Pharmacy = () => {
                                 </div>
                                 <div className="mt-4 space-y-2 max-h-32 overflow-y-auto pr-2">
                                     {poData.items.map((i, idx) => (
-                                        <div key={idx} className="flex justify-between items-center bg-white p-3 border border-slate-100 rounded-xl text-xs font-black uppercase tracking-widest text-slate-600">
+                                        <div key={idx} className="flex justify-between items-center bg-white p-3 border border-slate-100 rounded-xl text-xs font-black uppercase tracking-widest text-black">
                                             <span>{i.itemName}</span>
-                                            <span className="bg-slate-50 px-3 py-1 rounded-full text-slate-900">N: {i.qty}</span>
+                                            <span className="bg-slate-50 px-3 py-1 rounded-full text-black">N: {i.qty}</span>
                                         </div>
                                     ))}
                                 </div>

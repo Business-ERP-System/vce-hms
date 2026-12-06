@@ -82,10 +82,10 @@ const BranchManagement: React.FC = () => {
             {/* Header Section */}
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                 <div>
-                    <h1 className="text-2xl font-black text-slate-900 flex items-center gap-3 uppercase tracking-tight">
+                    <h1 className="text-2xl font-black text-black flex items-center gap-3 uppercase tracking-tight">
                         <Building2 className="text-teal-600" /> Enterprise Architecture
                     </h1>
-                    <p className="text-sm text-slate-500 font-medium">Manage Mother Databases & Multi-Branch Ecosystems</p>
+                    <p className="text-sm text-black font-medium">Manage Mother Databases & Multi-Branch Ecosystems</p>
                 </div>
                 <div className="flex gap-3">
                     <button
@@ -113,8 +113,8 @@ const BranchManagement: React.FC = () => {
                 ].map((stat, i) => (
                     <div key={i} className="bg-white p-6 rounded-[2rem] border border-slate-100 shadow-sm flex items-center justify-between hover:shadow-md transition-all">
                         <div>
-                            <p className="text-xs font-black text-slate-400 uppercase tracking-widest mb-1">{stat.label}</p>
-                            <p className="text-3xl font-black text-slate-900 tracking-tighter">{stat.value}</p>
+                            <p className="text-xs font-black text-black uppercase tracking-widest mb-1">{stat.label}</p>
+                            <p className="text-3xl font-black text-black tracking-tighter">{stat.value}</p>
                         </div>
                         <div className={`w-12 h-12 rounded-2xl bg-${stat.color}-50 flex items-center justify-center text-${stat.color}-600`}>
                             <stat.icon size={24} />
@@ -130,7 +130,7 @@ const BranchManagement: React.FC = () => {
                         <button
                             key={tab}
                             onClick={() => setActiveTab(tab)}
-                            className={`px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all ${activeTab === tab ? 'bg-white text-slate-900 shadow-sm ring-1 ring-slate-200' : 'text-slate-400 hover:text-slate-600'
+                            className={`px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all ${activeTab === tab ? 'bg-white text-black shadow-sm ring-1 ring-slate-200' : 'text-black hover:text-black'
                                 }`}
                         >
                             {tab === 'companies' ? 'Mother Databases' : tab === 'branches' ? 'Branch Network' : 'Group Analytics'}
@@ -138,7 +138,7 @@ const BranchManagement: React.FC = () => {
                     ))}
                 </div>
                 <div className="relative w-full md:w-80 px-2">
-                    <Search className="absolute left-6 top-1/2 -translate-y-1/2 text-slate-400" size={16} />
+                    <Search className="absolute left-6 top-1/2 -translate-y-1/2 text-black" size={16} />
                     <input
                         type="text"
                         placeholder="Search entities..."
@@ -162,29 +162,29 @@ const BranchManagement: React.FC = () => {
                                         </div>
                                         <div>
                                             <div className="flex items-center gap-3 mb-1">
-                                                <h3 className="text-xl font-black text-slate-900 tracking-tight">{company.name}</h3>
+                                                <h3 className="text-xl font-black text-black tracking-tight">{company.name}</h3>
                                                 <span className="px-2 py-0.5 bg-emerald-50 text-emerald-600 text-[10px] font-black uppercase tracking-widest rounded-full border border-emerald-100">Live</span>
                                             </div>
-                                            <p className="text-xs text-slate-400 font-bold mb-4 flex items-center gap-4">
+                                            <p className="text-xs text-black font-bold mb-4 flex items-center gap-4">
                                                 <span className="flex items-center gap-1.5"><MapPin size={12} /> {company.address}</span>
                                                 <span className="flex items-center gap-1.5"><Building2 size={12} /> {branches.filter(b => b.companyId === company.id).length} Branches</span>
                                             </p>
                                         </div>
                                     </div>
                                     <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-all duration-300">
-                                        <button onClick={() => { setEditingCompany(company); setCompanyForm(company); setShowCompanyModal(true); }} className="p-3 bg-slate-50 text-slate-400 hover:text-teal-600 hover:bg-teal-50 rounded-2xl transition-all shadow-sm"><Edit size={16} /></button>
-                                        <button onClick={() => deleteCompany(company.id)} className="p-3 bg-slate-50 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-2xl transition-all shadow-sm"><Trash2 size={16} /></button>
+                                        <button onClick={() => { setEditingCompany(company); setCompanyForm(company); setShowCompanyModal(true); }} className="p-3 bg-slate-50 text-black hover:text-teal-600 hover:bg-teal-50 rounded-2xl transition-all shadow-sm"><Edit size={16} /></button>
+                                        <button onClick={() => deleteCompany(company.id)} className="p-3 bg-slate-50 text-black hover:text-rose-600 hover:bg-rose-50 rounded-2xl transition-all shadow-sm"><Trash2 size={16} /></button>
                                     </div>
                                 </div>
 
                                 <div className="px-8 pb-8 pt-0 grid grid-cols-2 gap-4">
                                     <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100/50">
-                                        <p className="text-xs font-black text-slate-400 uppercase tracking-widest mb-1.5 flex items-center gap-2"><Mail size={10} /> Corporate Email</p>
-                                        <p className="text-xs font-black text-slate-700">{company.email}</p>
+                                        <p className="text-xs font-black text-black uppercase tracking-widest mb-1.5 flex items-center gap-2"><Mail size={10} /> Corporate Email</p>
+                                        <p className="text-xs font-black text-black">{company.email}</p>
                                     </div>
                                     <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100/50">
-                                        <p className="text-xs font-black text-slate-400 uppercase tracking-widest mb-1.5 flex items-center gap-2"><Phone size={10} /> IT Support Contact</p>
-                                        <p className="text-xs font-black text-slate-700">{company.contact}</p>
+                                        <p className="text-xs font-black text-black uppercase tracking-widest mb-1.5 flex items-center gap-2"><Phone size={10} /> IT Support Contact</p>
+                                        <p className="text-xs font-black text-black">{company.contact}</p>
                                     </div>
                                 </div>
 
@@ -210,27 +210,27 @@ const BranchManagement: React.FC = () => {
                                             <Landmark size={22} />
                                         </div>
                                         <div className="text-right">
-                                            <span className="text-xs font-black text-slate-400 uppercase tracking-widest block mb-1">Entity Code</span>
+                                            <span className="text-xs font-black text-black uppercase tracking-widest block mb-1">Entity Code</span>
                                             <span className="px-3 py-1 bg-slate-900 text-white rounded-lg text-xs font-black tracking-tight">{branch.code}</span>
                                         </div>
                                     </div>
 
-                                    <h3 className="text-lg font-black text-slate-900 mb-2 truncate group-hover:text-teal-600 transition-colors">{branch.name}</h3>
-                                    <p className="text-xs text-slate-500 font-medium mb-6 flex items-center gap-2">
+                                    <h3 className="text-lg font-black text-black mb-2 truncate group-hover:text-teal-600 transition-colors">{branch.name}</h3>
+                                    <p className="text-xs text-black font-medium mb-6 flex items-center gap-2">
                                         <MapPin size={12} className="text-teal-500" /> {branch.location}
                                     </p>
 
                                     <div className="space-y-3 mb-8">
                                         <div className="flex justify-between items-center text-xs py-2 border-b border-slate-50">
-                                            <span className="font-bold text-slate-400 uppercase tracking-widest">Parent Group</span>
-                                            <span className="font-black text-slate-900">{companies.find(c => c.id === branch.companyId)?.name || 'N/A'}</span>
+                                            <span className="font-bold text-black uppercase tracking-widest">Parent Group</span>
+                                            <span className="font-black text-black">{companies.find(c => c.id === branch.companyId)?.name || 'N/A'}</span>
                                         </div>
                                         <div className="flex justify-between items-center text-xs py-2 border-b border-slate-50">
-                                            <span className="font-bold text-slate-400 uppercase tracking-widest">Phone Link</span>
-                                            <span className="font-black text-slate-900">{branch.contact}</span>
+                                            <span className="font-bold text-black uppercase tracking-widest">Phone Link</span>
+                                            <span className="font-black text-black">{branch.contact}</span>
                                         </div>
                                         <div className="flex justify-between items-center text-xs py-2">
-                                            <span className="font-bold text-slate-400 uppercase tracking-widest">Data Isolation</span>
+                                            <span className="font-bold text-black uppercase tracking-widest">Data Isolation</span>
                                             <span className="flex items-center gap-1.5 font-black text-emerald-600"><ShieldCheck size={12} /> ACTIVE</span>
                                         </div>
                                     </div>
@@ -238,7 +238,7 @@ const BranchManagement: React.FC = () => {
                                     <div className="flex gap-2">
                                         <button
                                             onClick={() => { setEditingBranch(branch); setBranchForm(branch); setSelectedCompanyId(branch.companyId); setShowBranchModal(true); }}
-                                            className="flex-1 py-3 bg-slate-50 text-slate-600 hover:bg-slate-900 hover:text-white rounded-2xl text-xs font-black uppercase tracking-widest transition-all duration-300"
+                                            className="flex-1 py-3 bg-slate-50 text-black hover:bg-slate-900 hover:text-white rounded-2xl text-xs font-black uppercase tracking-widest transition-all duration-300"
                                         >
                                             Config
                                         </button>
@@ -263,14 +263,14 @@ const BranchManagement: React.FC = () => {
                                 <div className="flex items-center gap-4 mb-8">
                                     <div className="p-3 bg-teal-500 text-white rounded-2xl shadow-xl shadow-teal-500/20"><TrendingUp size={24} /></div>
                                     <div>
-                                        <h3 className="text-xl font-black text-slate-900 tracking-tight">Consolidated Group Performance</h3>
-                                        <p className="text-xs font-black text-slate-400 uppercase tracking-widest">Real-time aggregate data across all mother databases</p>
+                                        <h3 className="text-xl font-black text-black tracking-tight">Consolidated Group Performance</h3>
+                                        <p className="text-xs font-black text-black uppercase tracking-widest">Real-time aggregate data across all mother databases</p>
                                     </div>
                                 </div>
 
                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
                                     <div className="space-y-4">
-                                        <p className="text-xs font-black text-slate-400 uppercase tracking-widest border-l-2 border-teal-500 pl-4">Revenue Attribution</p>
+                                        <p className="text-xs font-black text-black uppercase tracking-widest border-l-2 border-teal-500 pl-4">Revenue Attribution</p>
                                         <div className="space-y-3">
                                             {branches.map((b, i) => (
                                                 <div key={b.id} className="flex flex-col gap-1.5">
@@ -290,9 +290,9 @@ const BranchManagement: React.FC = () => {
                                         </div>
                                     </div>
                                     <div className="md:col-span-2 bg-slate-50 rounded-3xl p-6 border border-slate-100 flex flex-col justify-center items-center text-center">
-                                        <BarChart3 size={48} className="text-slate-200 mb-4" />
-                                        <p className="text-sm font-black text-slate-900 uppercase tracking-tight mb-1">Predictive Resource Modeling</p>
-                                        <p className="text-xs text-slate-400 font-medium max-w-xs leading-relaxed">System is analyzing cross-branch patient load patterns to optimize doctor availability.</p>
+                                        <BarChart3 size={48} className="text-black mb-4" />
+                                        <p className="text-sm font-black text-black uppercase tracking-tight mb-1">Predictive Resource Modeling</p>
+                                        <p className="text-xs text-black font-medium max-w-xs leading-relaxed">System is analyzing cross-branch patient load patterns to optimize doctor availability.</p>
                                     </div>
                                 </div>
                             </div>
@@ -325,7 +325,7 @@ const BranchManagement: React.FC = () => {
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                                     <dir className="space-y-4 p-0">
                                         <div className="space-y-1.5">
-                                            <label className="text-xs font-black text-slate-400 uppercase tracking-widest ml-1">Entity Name</label>
+                                            <label className="text-xs font-black text-black uppercase tracking-widest ml-1">Entity Name</label>
                                             <input
                                                 required
                                                 className="w-full px-5 py-3.5 bg-slate-50 border border-slate-100 rounded-2xl font-bold text-sm focus:ring-4 focus:ring-teal-500/10 outline-none transition-all"
@@ -335,7 +335,7 @@ const BranchManagement: React.FC = () => {
                                             />
                                         </div>
                                         <div className="space-y-1.5">
-                                            <label className="text-xs font-black text-slate-400 uppercase tracking-widest ml-1">Headquarters</label>
+                                            <label className="text-xs font-black text-black uppercase tracking-widest ml-1">Headquarters</label>
                                             <input
                                                 required
                                                 className="w-full px-5 py-3.5 bg-slate-50 border border-slate-100 rounded-2xl font-bold text-sm focus:ring-4 focus:ring-teal-500/10 outline-none transition-all"
@@ -347,7 +347,7 @@ const BranchManagement: React.FC = () => {
                                     </dir>
                                     <dir className="space-y-4 p-0">
                                         <div className="space-y-1.5">
-                                            <label className="text-xs font-black text-slate-400 uppercase tracking-widest ml-1">Enterprise Email</label>
+                                            <label className="text-xs font-black text-black uppercase tracking-widest ml-1">Enterprise Email</label>
                                             <input
                                                 required
                                                 type="email"
@@ -358,7 +358,7 @@ const BranchManagement: React.FC = () => {
                                             />
                                         </div>
                                         <div className="space-y-1.5">
-                                            <label className="text-xs font-black text-slate-400 uppercase tracking-widest ml-1">Contact Backbone</label>
+                                            <label className="text-xs font-black text-black uppercase tracking-widest ml-1">Contact Backbone</label>
                                             <input
                                                 required
                                                 className="w-full px-5 py-3.5 bg-slate-50 border border-slate-100 rounded-2xl font-bold text-sm focus:ring-4 focus:ring-teal-500/10 outline-none transition-all"
@@ -371,21 +371,21 @@ const BranchManagement: React.FC = () => {
                                 </div>
 
                                 <div className="p-6 bg-slate-50 rounded-[2rem] border border-dashed border-slate-200">
-                                    <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest mb-4 flex items-center gap-2">
+                                    <h4 className="text-xs font-black text-black uppercase tracking-widest mb-4 flex items-center gap-2">
                                         <ShieldCheck size={14} className="text-teal-600" /> Security & Infrastructure
                                     </h4>
                                     <div className="grid grid-cols-3 gap-4">
                                         <div className="p-4 bg-white rounded-2xl border border-slate-100">
-                                            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Auth Mode</p>
-                                            <p className="text-xs font-black text-slate-900">RSA-4096 / SSL</p>
+                                            <p className="text-[10px] font-black text-black uppercase tracking-widest mb-1">Auth Mode</p>
+                                            <p className="text-xs font-black text-black">RSA-4096 / SSL</p>
                                         </div>
                                         <div className="p-4 bg-white rounded-2xl border border-slate-100">
-                                            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Isolation</p>
-                                            <p className="text-xs font-black text-slate-900">Physical Node</p>
+                                            <p className="text-[10px] font-black text-black uppercase tracking-widest mb-1">Isolation</p>
+                                            <p className="text-xs font-black text-black">Physical Node</p>
                                         </div>
                                         <div className="p-4 bg-white rounded-2xl border border-slate-100">
-                                            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Sync Frequency</p>
-                                            <p className="text-xs font-black text-slate-900">Real-time (0.2s)</p>
+                                            <p className="text-[10px] font-black text-black uppercase tracking-widest mb-1">Sync Frequency</p>
+                                            <p className="text-xs font-black text-black">Real-time (0.2s)</p>
                                         </div>
                                     </div>
                                 </div>
@@ -441,7 +441,7 @@ const BranchManagement: React.FC = () => {
                                 {/* Right Side: Detailed Form */}
                                 <div className="md:w-[65%] p-10 overflow-y-auto custom-scrollbar">
                                     <div className="flex justify-between items-center mb-10 pb-5 border-b border-slate-100">
-                                        <h4 className="text-xs font-black text-slate-400 uppercase tracking-[0.2em]">Entity Blueprint</h4>
+                                        <h4 className="text-xs font-black text-black uppercase tracking-[0.2em]">Entity Blueprint</h4>
                                         <div className="flex items-center gap-2 px-3 py-1 bg-emerald-50 text-emerald-600 rounded-full text-xs font-black uppercase tracking-widest">
                                             <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse"></div> DB Ready
                                         </div>
@@ -449,7 +449,7 @@ const BranchManagement: React.FC = () => {
 
                                     <form onSubmit={handleBranchSubmit} className="space-y-8">
                                         <div className="space-y-1.5">
-                                            <label className="text-xs font-black text-slate-400 uppercase tracking-widest ml-1">Parent Database / Company</label>
+                                            <label className="text-xs font-black text-black uppercase tracking-widest ml-1">Parent Database / Company</label>
                                             <select
                                                 className="w-full px-5 py-3.5 bg-slate-50 border border-slate-100 rounded-2xl font-bold text-sm focus:ring-4 focus:ring-teal-500/10 outline-none transition-all appearance-none"
                                                 value={selectedCompanyId}
@@ -461,7 +461,7 @@ const BranchManagement: React.FC = () => {
 
                                         <div className="grid grid-cols-2 gap-6">
                                             <div className="space-y-1.5">
-                                                <label className="text-xs font-black text-slate-400 uppercase tracking-widest ml-1">Branch Name</label>
+                                                <label className="text-xs font-black text-black uppercase tracking-widest ml-1">Branch Name</label>
                                                 <input
                                                     required
                                                     className="w-full px-5 py-3.5 bg-slate-50 border border-slate-100 rounded-2xl font-bold text-sm focus:ring-4 focus:ring-teal-500/10 outline-none transition-all"
@@ -471,7 +471,7 @@ const BranchManagement: React.FC = () => {
                                                 />
                                             </div>
                                             <div className="space-y-1.5">
-                                                <label className="text-xs font-black text-slate-400 uppercase tracking-widest ml-1">Unique Code</label>
+                                                <label className="text-xs font-black text-black uppercase tracking-widest ml-1">Unique Code</label>
                                                 <input
                                                     required
                                                     className="w-full px-5 py-3.5 bg-slate-50 border border-slate-100 rounded-2xl font-bold text-sm focus:ring-4 focus:ring-teal-500/10 outline-none transition-all"
@@ -484,7 +484,7 @@ const BranchManagement: React.FC = () => {
 
                                         <div className="grid grid-cols-2 gap-6">
                                             <div className="space-y-1.5">
-                                                <label className="text-xs font-black text-slate-400 uppercase tracking-widest ml-1">Location / Regional</label>
+                                                <label className="text-xs font-black text-black uppercase tracking-widest ml-1">Location / Regional</label>
                                                 <input
                                                     required
                                                     className="w-full px-5 py-3.5 bg-slate-50 border border-slate-100 rounded-2xl font-bold text-sm focus:ring-4 focus:ring-teal-500/10 outline-none transition-all"
@@ -494,7 +494,7 @@ const BranchManagement: React.FC = () => {
                                                 />
                                             </div>
                                             <div className="space-y-1.5">
-                                                <label className="text-xs font-black text-slate-400 uppercase tracking-widest ml-1">Contact Line</label>
+                                                <label className="text-xs font-black text-black uppercase tracking-widest ml-1">Contact Line</label>
                                                 <input
                                                     required
                                                     className="w-full px-5 py-3.5 bg-slate-50 border border-slate-100 rounded-2xl font-bold text-sm focus:ring-4 focus:ring-teal-500/10 outline-none transition-all"
@@ -506,7 +506,7 @@ const BranchManagement: React.FC = () => {
                                         </div>
 
                                         <div className="space-y-1.5">
-                                            <label className="text-xs font-black text-slate-400 uppercase tracking-widest ml-1">Physical Address</label>
+                                            <label className="text-xs font-black text-black uppercase tracking-widest ml-1">Physical Address</label>
                                             <textarea
                                                 required
                                                 rows={2}
@@ -518,7 +518,7 @@ const BranchManagement: React.FC = () => {
                                         </div>
 
                                         <div className="flex gap-4 pt-5">
-                                            <button type="button" onClick={() => setShowBranchModal(false)} className="flex-1 py-4 bg-slate-100 text-slate-500 rounded-2xl font-black uppercase text-xs tracking-widest hover:bg-slate-200 transition-all">Cancel</button>
+                                            <button type="button" onClick={() => setShowBranchModal(false)} className="flex-1 py-4 bg-slate-100 text-black rounded-2xl font-black uppercase text-xs tracking-widest hover:bg-slate-200 transition-all">Cancel</button>
                                             <button type="submit" className="flex-[2] py-4 bg-teal-600 text-white rounded-2xl font-black uppercase text-xs tracking-widest hover:bg-teal-700 shadow-xl shadow-teal-100 transition-all active:scale-[0.98]">Deploy Branch Node</button>
                                         </div>
                                     </form>

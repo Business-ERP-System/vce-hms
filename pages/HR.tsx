@@ -40,7 +40,7 @@ const HR = () => {
         <div className="space-y-4">
             <div className="flex justify-between items-center bg-white p-4 rounded-xl border border-slate-100 shadow-sm">
                 <div className="relative flex-1 max-w-md">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-black" size={18} />
                     <input
                         type="text"
                         placeholder="Search employees..."
@@ -62,12 +62,12 @@ const HR = () => {
                     <div key={emp.id} className="bg-white p-5 rounded-xl shadow-sm border border-slate-100 flex flex-col gap-4 group hover:border-teal-200 transition-all hover:shadow-md relative">
                         <div className="flex justify-between items-start">
                             <div className="flex items-center gap-3">
-                                <div className="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center text-slate-500 font-bold text-lg group-hover:bg-teal-50 group-hover:text-teal-600 transition-colors">
+                                <div className="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center text-black font-bold text-lg group-hover:bg-teal-50 group-hover:text-teal-600 transition-colors">
                                     {emp.name.charAt(0)}
                                 </div>
                                 <div>
-                                    <h3 className="font-bold text-slate-900">{emp.name}</h3>
-                                    <p className="text-xs text-slate-400 uppercase font-black tracking-widest">{emp.id}</p>
+                                    <h3 className="font-bold text-black">{emp.name}</h3>
+                                    <p className="text-xs text-black uppercase font-black tracking-widest">{emp.id}</p>
                                 </div>
                             </div>
                             <span className={`text-xs uppercase font-black px-2 py-1 rounded-lg border ${emp.status === 'Active' ? 'bg-green-50 text-green-700 border-green-100' :
@@ -79,25 +79,25 @@ const HR = () => {
                         </div>
 
                         <div className="space-y-3">
-                            <div className="flex items-center gap-3 text-sm text-slate-600">
-                                <div className="p-1.5 bg-slate-50 rounded-lg text-slate-400 group-hover:text-teal-500 transition-colors"><Briefcase size={14} /></div>
+                            <div className="flex items-center gap-3 text-sm text-black">
+                                <div className="p-1.5 bg-slate-50 rounded-lg text-black group-hover:text-teal-500 transition-colors"><Briefcase size={14} /></div>
                                 <div>
-                                    <p className="text-xs text-slate-400 font-bold uppercase tracking-widest leading-none mb-1">Position</p>
-                                    <p className="font-bold text-slate-700 text-xs">{emp.role}</p>
+                                    <p className="text-xs text-black font-bold uppercase tracking-widest leading-none mb-1">Position</p>
+                                    <p className="font-bold text-black text-xs">{emp.role}</p>
                                 </div>
                             </div>
-                            <div className="flex items-center gap-3 text-sm text-slate-600">
-                                <div className="p-1.5 bg-slate-50 rounded-lg text-slate-400 group-hover:text-teal-500 transition-colors"><Shield size={14} /></div>
+                            <div className="flex items-center gap-3 text-sm text-black">
+                                <div className="p-1.5 bg-slate-50 rounded-lg text-black group-hover:text-teal-500 transition-colors"><Shield size={14} /></div>
                                 <div>
-                                    <p className="text-xs text-slate-400 font-bold uppercase tracking-widest leading-none mb-1">Department</p>
-                                    <p className="font-bold text-slate-700 text-xs">{emp.department}</p>
+                                    <p className="text-xs text-black font-bold uppercase tracking-widest leading-none mb-1">Department</p>
+                                    <p className="font-bold text-black text-xs">{emp.department}</p>
                                 </div>
                             </div>
-                            <div className="flex items-center gap-3 text-sm text-slate-600">
-                                <div className="p-1.5 bg-slate-50 rounded-lg text-slate-400 group-hover:text-teal-500 transition-colors"><Clock size={14} /></div>
+                            <div className="flex items-center gap-3 text-sm text-black">
+                                <div className="p-1.5 bg-slate-50 rounded-lg text-black group-hover:text-teal-500 transition-colors"><Clock size={14} /></div>
                                 <div>
-                                    <p className="text-xs text-slate-400 font-bold uppercase tracking-widest leading-none mb-1">Default Shift</p>
-                                    <p className="font-bold text-slate-700 text-xs">{emp.shift}</p>
+                                    <p className="text-xs text-black font-bold uppercase tracking-widest leading-none mb-1">Default Shift</p>
+                                    <p className="font-bold text-black text-xs">{emp.shift}</p>
                                 </div>
                             </div>
                         </div>
@@ -105,7 +105,7 @@ const HR = () => {
                         <div className="pt-4 border-t border-slate-50 flex gap-2 overflow-hidden">
                             <button
                                 onClick={() => setViewingItem(emp)}
-                                className="flex-1 py-2 text-xs font-black uppercase tracking-widest bg-slate-50 rounded-lg hover:bg-slate-100 text-slate-500 transition-colors"
+                                className="flex-1 py-2 text-xs font-black uppercase tracking-widest bg-slate-50 rounded-lg hover:bg-slate-100 text-black transition-colors"
                             >
                                 Profile
                             </button>
@@ -139,8 +139,8 @@ const HR = () => {
                     <div className="flex justify-between items-start mb-4">
                         <div className="p-3 bg-blue-50 text-blue-600 rounded-xl"><Users size={20} /></div>
                         <div className="text-right">
-                            <p className="text-xs text-slate-400 font-black uppercase tracking-widest">Expected Today</p>
-                            <h3 className="text-2xl font-black text-slate-900">{employees.filter(e => e.shift !== 'Off').length}</h3>
+                            <p className="text-xs text-black font-black uppercase tracking-widest">Expected Today</p>
+                            <h3 className="text-2xl font-black text-black">{employees.filter(e => e.shift !== 'Off').length}</h3>
                         </div>
                     </div>
                     <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
@@ -151,8 +151,8 @@ const HR = () => {
                     <div className="flex justify-between items-start mb-4">
                         <div className="p-3 bg-green-50 text-green-600 rounded-xl"><Briefcase size={20} /></div>
                         <div className="text-right">
-                            <p className="text-xs text-slate-400 font-black uppercase tracking-widest">Present</p>
-                            <h3 className="text-2xl font-black text-slate-900">{attendance.filter(a => a.date === new Date().toISOString().split('T')[0]).length}</h3>
+                            <p className="text-xs text-black font-black uppercase tracking-widest">Present</p>
+                            <h3 className="text-2xl font-black text-black">{attendance.filter(a => a.date === new Date().toISOString().split('T')[0]).length}</h3>
                         </div>
                     </div>
                     <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
@@ -163,8 +163,8 @@ const HR = () => {
                     <div className="flex justify-between items-start mb-4">
                         <div className="p-3 bg-red-50 text-red-600 rounded-xl"><LogOut size={20} /></div>
                         <div className="text-right">
-                            <p className="text-xs text-slate-400 font-black uppercase tracking-widest">Absent</p>
-                            <h3 className="text-2xl font-black text-slate-900">2</h3>
+                            <p className="text-xs text-black font-black uppercase tracking-widest">Absent</p>
+                            <h3 className="text-2xl font-black text-black">2</h3>
                         </div>
                     </div>
                     <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
@@ -175,8 +175,8 @@ const HR = () => {
                     <div className="flex justify-between items-start mb-4">
                         <div className="p-3 bg-amber-50 text-amber-600 rounded-xl"><Clock size={20} /></div>
                         <div className="text-right">
-                            <p className="text-xs text-slate-400 font-black uppercase tracking-widest">Late Arrival</p>
-                            <h3 className="text-2xl font-black text-slate-900">{attendance.filter(a => a.status === 'Late').length}</h3>
+                            <p className="text-xs text-black font-black uppercase tracking-widest">Late Arrival</p>
+                            <h3 className="text-2xl font-black text-black">{attendance.filter(a => a.status === 'Late').length}</h3>
                         </div>
                     </div>
                     <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
@@ -187,15 +187,15 @@ const HR = () => {
 
             <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
                 <div className="p-6 border-b border-slate-100 flex justify-between items-center">
-                    <h3 className="font-black text-slate-900 uppercase tracking-tighter">Live Biometric Logs</h3>
+                    <h3 className="font-black text-black uppercase tracking-tighter">Live Biometric Logs</h3>
                     <div className="flex gap-2">
-                        <button className="p-2 hover:bg-slate-50 rounded-lg text-slate-400 transition-colors"><Printer size={18} /></button>
-                        <button className="p-2 hover:bg-slate-50 rounded-lg text-slate-400 transition-colors"><Download size={18} /></button>
+                        <button className="p-2 hover:bg-slate-50 rounded-lg text-black transition-colors"><Printer size={18} /></button>
+                        <button className="p-2 hover:bg-slate-50 rounded-lg text-black transition-colors"><Download size={18} /></button>
                     </div>
                 </div>
                 <div className="overflow-x-auto">
                     <table className="w-full text-sm text-left">
-                        <thead className="bg-slate-50 text-xs font-black uppercase tracking-widest text-slate-500">
+                        <thead className="bg-slate-50 text-xs font-black uppercase tracking-widest text-black">
                             <tr>
                                 <th className="px-6 py-4">Employee</th>
                                 <th className="px-6 py-4">Date</th>
@@ -208,11 +208,11 @@ const HR = () => {
                         <tbody className="divide-y divide-slate-50">
                             {attendance.map((record) => (
                                 <tr key={record.id} className="hover:bg-slate-50 transition-colors">
-                                    <td className="px-6 py-4 font-bold text-slate-700">{record.employeeName}</td>
-                                    <td className="px-6 py-4 text-slate-500 font-medium">{record.date}</td>
+                                    <td className="px-6 py-4 font-bold text-black">{record.employeeName}</td>
+                                    <td className="px-6 py-4 text-black font-medium">{record.date}</td>
                                     <td className="px-6 py-4 font-bold text-teal-600">{record.checkIn}</td>
                                     <td className="px-6 py-4 font-bold text-rose-600">{record.checkOut || '--:--'}</td>
-                                    <td className="px-6 py-4 text-slate-500">
+                                    <td className="px-6 py-4 text-black">
                                         <div className="flex items-center gap-2">
                                             <Fingerprint size={12} className="text-teal-500" />
                                             <span className="text-xs font-bold">{record.machineId}</span>
@@ -240,23 +240,23 @@ const HR = () => {
                     <div className="bg-slate-900 rounded-3xl p-6 text-white shadow-xl relative overflow-hidden">
                         <div className="absolute top-0 right-0 p-4 opacity-10"><Coffee size={100} /></div>
                         <h3 className="font-black text-lg tracking-tighter mb-1 relative z-10">Leave Policy</h3>
-                        <p className="text-xs text-slate-400 mb-6 font-bold uppercase tracking-widest relative z-10">Bangladesh Labor Law 2006</p>
+                        <p className="text-xs text-black mb-6 font-bold uppercase tracking-widest relative z-10">Bangladesh Labor Law 2006</p>
 
                         <div className="space-y-4 relative z-10">
                             <div className="flex justify-between items-center bg-white/5 p-3 rounded-2xl border border-white/5">
-                                <span className="text-xs font-bold text-slate-300">Casual Leave</span>
+                                <span className="text-xs font-bold text-black">Casual Leave</span>
                                 <span className="text-sm font-black text-teal-400">10 Days</span>
                             </div>
                             <div className="flex justify-between items-center bg-white/5 p-3 rounded-2xl border border-white/5">
-                                <span className="text-xs font-bold text-slate-300">Sick Leave</span>
+                                <span className="text-xs font-bold text-black">Sick Leave</span>
                                 <span className="text-sm font-black text-rose-400">14 Days</span>
                             </div>
                             <div className="flex justify-between items-center bg-white/5 p-3 rounded-2xl border border-white/5">
-                                <span className="text-xs font-bold text-slate-300">Annual Leave</span>
+                                <span className="text-xs font-bold text-black">Annual Leave</span>
                                 <span className="text-sm font-black text-blue-400">1/11 Days</span>
                             </div>
                             <div className="flex justify-between items-center bg-white/5 p-3 rounded-2xl border border-white/5">
-                                <span className="text-xs font-bold text-slate-300">Festival Leave</span>
+                                <span className="text-xs font-bold text-black">Festival Leave</span>
                                 <span className="text-sm font-black text-amber-400">11 Days</span>
                             </div>
                         </div>
@@ -270,9 +270,9 @@ const HR = () => {
                 <div className="lg:col-span-3">
                     <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
                         <div className="p-6 border-b border-slate-100 flex justify-between items-center">
-                            <h3 className="font-black text-slate-900 uppercase tracking-tighter">Recent Leave Requests</h3>
+                            <h3 className="font-black text-black uppercase tracking-tighter">Recent Leave Requests</h3>
                             <div className="flex gap-2">
-                                <select className="bg-slate-50 border border-slate-200 text-slate-500 py-2 px-3 rounded-lg text-xs font-bold focus:outline-none">
+                                <select className="bg-slate-50 border border-slate-200 text-black py-2 px-3 rounded-lg text-xs font-bold focus:outline-none">
                                     <option>All Requests</option>
                                     <option>Pending</option>
                                     <option>Approved</option>
@@ -281,7 +281,7 @@ const HR = () => {
                         </div>
                         <div className="overflow-x-auto">
                             <table className="w-full text-sm text-left">
-                                <thead className="bg-slate-50 text-xs font-black uppercase tracking-widest text-slate-500">
+                                <thead className="bg-slate-50 text-xs font-black uppercase tracking-widest text-black">
                                     <tr>
                                         <th className="px-6 py-4">Employee</th>
                                         <th className="px-6 py-4">Type</th>
@@ -294,7 +294,7 @@ const HR = () => {
                                 <tbody className="divide-y divide-slate-50">
                                     {leaves.map((leave) => (
                                         <tr key={leave.id} className="hover:bg-slate-50 transition-colors">
-                                            <td className="px-6 py-4 font-bold text-slate-700">{leave.employeeName}</td>
+                                            <td className="px-6 py-4 font-bold text-black">{leave.employeeName}</td>
                                             <td className="px-6 py-4">
                                                 <span className={`text-xs font-black uppercase px-2 py-1 rounded-lg border ${leave.type === 'Casual' ? 'bg-teal-50 text-teal-700 border-teal-100' :
                                                     leave.type === 'Sick' ? 'bg-rose-50 text-rose-700 border-rose-100' :
@@ -303,13 +303,13 @@ const HR = () => {
                                                     {leave.type}
                                                 </span>
                                             </td>
-                                            <td className="px-6 py-4 text-xs font-bold text-slate-500">
+                                            <td className="px-6 py-4 text-xs font-bold text-black">
                                                 <div className="flex flex-col">
                                                     <span>{leave.startDate}</span>
-                                                    <span className="text-xs text-slate-300">to {leave.endDate}</span>
+                                                    <span className="text-xs text-black">to {leave.endDate}</span>
                                                 </div>
                                             </td>
-                                            <td className="px-6 py-4 text-xs font-medium text-slate-500 max-w-xs truncate">{leave.reason}</td>
+                                            <td className="px-6 py-4 text-xs font-medium text-black max-w-xs truncate">{leave.reason}</td>
                                             <td className="px-6 py-4">
                                                 <span className={`flex items-center gap-1.5 text-xs font-black uppercase ${leave.status === 'Approved' ? 'text-green-600' :
                                                     leave.status === 'Rejected' ? 'text-rose-600' : 'text-amber-600'
@@ -327,7 +327,7 @@ const HR = () => {
                                                         <button className="p-2 bg-rose-50 text-rose-600 rounded-lg hover:bg-rose-100 transition-colors"><X size={14} /></button>
                                                     </>
                                                 )}
-                                                <button className="p-2 bg-slate-50 text-slate-400 rounded-lg hover:bg-slate-100 transition-colors"><Eye size={14} /></button>
+                                                <button className="p-2 bg-slate-50 text-black rounded-lg hover:bg-slate-100 transition-colors"><Eye size={14} /></button>
                                             </td>
                                         </tr>
                                     ))}
@@ -346,15 +346,15 @@ const HR = () => {
                 <div className="flex items-center gap-4">
                     <div className="p-4 bg-teal-50 text-teal-600 rounded-2xl"><DollarSign size={24} /></div>
                     <div>
-                        <h3 className="font-black text-xl tracking-tighter text-slate-900 border-b-2 border-teal-500 w-fit">Payroll Management</h3>
-                        <p className="text-xs text-slate-400 font-black uppercase tracking-widest mt-1">Cycle: Monthly (Current Feb 2026)</p>
+                        <h3 className="font-black text-xl tracking-tighter text-black border-b-2 border-teal-500 w-fit">Payroll Management</h3>
+                        <p className="text-xs text-black font-black uppercase tracking-widest mt-1">Cycle: Monthly (Current Feb 2026)</p>
                     </div>
                 </div>
                 <div className="flex gap-3">
                     <button className="px-5 py-3 bg-slate-900 text-white rounded-2xl text-xs font-black uppercase tracking-widest hover:bg-slate-800 transition-all shadow-xl shadow-slate-200">
                         Generate All Slips
                     </button>
-                    <button className="px-5 py-3 bg-white border border-slate-200 text-slate-700 rounded-2xl text-xs font-black uppercase tracking-widest hover:bg-slate-50 transition-all">
+                    <button className="px-5 py-3 bg-white border border-slate-200 text-black rounded-2xl text-xs font-black uppercase tracking-widest hover:bg-slate-50 transition-all">
                         Custom Payment
                     </button>
                 </div>
@@ -365,8 +365,8 @@ const HR = () => {
                     <div key={pay.id} className="bg-white p-6 rounded-[2rem] border border-slate-100 shadow-sm hover:shadow-xl hover:border-teal-200 transition-all group">
                         <div className="flex justify-between items-start mb-6">
                             <div>
-                                <h4 className="font-black text-slate-900 leading-tight">{pay.employeeName}</h4>
-                                <p className="text-xs text-slate-400 font-black uppercase tracking-widest mt-1">{pay.month} {pay.year}</p>
+                                <h4 className="font-black text-black leading-tight">{pay.employeeName}</h4>
+                                <p className="text-xs text-black font-black uppercase tracking-widest mt-1">{pay.month} {pay.year}</p>
                             </div>
                             <span className={`text-xs font-black uppercase px-2 py-1 rounded-lg ${pay.paymentStatus === 'Paid' ? 'bg-green-50 text-green-700' : 'bg-rose-50 text-rose-700'
                                 }`}>
@@ -376,28 +376,28 @@ const HR = () => {
 
                         <div className="space-y-3 mb-6">
                             <div className="flex justify-between items-center text-xs">
-                                <span className="text-slate-400 font-bold">Basic Salary</span>
-                                <span className="font-black text-slate-900">{formatCurrency(pay.basicPaid)}</span>
+                                <span className="text-black font-bold">Basic Salary</span>
+                                <span className="font-black text-black">{formatCurrency(pay.basicPaid)}</span>
                             </div>
                             <div className="flex justify-between items-center text-xs">
-                                <span className="text-slate-400 font-bold">Allowances</span>
+                                <span className="text-black font-bold">Allowances</span>
                                 <span className="font-black text-teal-600">+{formatCurrency(pay.allowancesPaid)}</span>
                             </div>
                             <div className="flex justify-between items-center text-xs">
-                                <span className="text-slate-400 font-bold">Deductions</span>
+                                <span className="text-black font-bold">Deductions</span>
                                 <span className="font-black text-rose-600">-{formatCurrency(pay.deductionsTotal)}</span>
                             </div>
                             <div className="pt-3 border-t border-dashed border-slate-100 flex justify-between items-center">
-                                <span className="text-sm font-black text-slate-900 uppercase tracking-tighter">Net Payable</span>
-                                <span className="text-lg font-black text-slate-900 underline decoration-teal-400 decoration-2">{formatCurrency(pay.netSalary)}</span>
+                                <span className="text-sm font-black text-black uppercase tracking-tighter">Net Payable</span>
+                                <span className="text-lg font-black text-black underline decoration-teal-400 decoration-2">{formatCurrency(pay.netSalary)}</span>
                             </div>
                         </div>
 
                         <div className="grid grid-cols-2 gap-2">
-                            <button className="py-2.5 bg-slate-50 rounded-xl text-xs font-black text-slate-500 uppercase tracking-widest hover:bg-slate-100 transition-colors flex items-center justify-center gap-2">
+                            <button className="py-2.5 bg-slate-50 rounded-xl text-xs font-black text-black uppercase tracking-widest hover:bg-slate-100 transition-colors flex items-center justify-center gap-2">
                                 <FileText size={14} /> Payslip
                             </button>
-                            <button className="py-2.5 bg-slate-50 rounded-xl text-xs font-black text-slate-500 uppercase tracking-widest hover:bg-slate-100 transition-colors flex items-center justify-center gap-2">
+                            <button className="py-2.5 bg-slate-50 rounded-xl text-xs font-black text-black uppercase tracking-widest hover:bg-slate-100 transition-colors flex items-center justify-center gap-2">
                                 <LogOut size={14} /> Details
                             </button>
                         </div>
@@ -411,8 +411,8 @@ const HR = () => {
         <div className="space-y-6">
             <div className="flex justify-between items-center">
                 <div>
-                    <h3 className="font-black text-slate-900 uppercase tracking-tighter text-xl">Access Control Machines</h3>
-                    <p className="text-xs text-slate-400 font-black uppercase tracking-widest mt-1">Multi-machine biometric network status</p>
+                    <h3 className="font-black text-black uppercase tracking-tighter text-xl">Access Control Machines</h3>
+                    <p className="text-xs text-black font-black uppercase tracking-widest mt-1">Multi-machine biometric network status</p>
                 </div>
                 <button className="flex items-center gap-2 px-5 py-2.5 bg-slate-900 text-white rounded-xl text-xs font-black uppercase tracking-widest hover:bg-slate-800 transition-all">
                     <Plus size={16} /> Register Device
@@ -436,8 +436,8 @@ const HR = () => {
                         </div>
 
                         <div className="space-y-1 mb-8 relative z-10">
-                            <h4 className="font-black text-slate-900 text-lg tracking-tight uppercase">{machine.name}</h4>
-                            <div className="flex items-center gap-2 text-slate-400">
+                            <h4 className="font-black text-black text-lg tracking-tight uppercase">{machine.name}</h4>
+                            <div className="flex items-center gap-2 text-black">
                                 <MapPin size={12} />
                                 <span className="text-xs font-black uppercase tracking-widest">{machine.location}</span>
                             </div>
@@ -445,23 +445,23 @@ const HR = () => {
 
                         <div className="bg-slate-50 p-4 rounded-2xl mb-6 relative z-10">
                             <div className="flex justify-between items-center mb-2">
-                                <span className="text-xs font-black text-slate-400 uppercase">IP Address</span>
-                                <span className="text-xs font-bold text-slate-700">{machine.ip}</span>
+                                <span className="text-xs font-black text-black uppercase">IP Address</span>
+                                <span className="text-xs font-bold text-black">{machine.ip}</span>
                             </div>
                             <div className="flex justify-between items-center">
-                                <span className="text-xs font-black text-slate-400 uppercase">Serial ID</span>
-                                <span className="text-xs font-bold text-slate-700">{machine.id}</span>
+                                <span className="text-xs font-black text-black uppercase">Serial ID</span>
+                                <span className="text-xs font-bold text-black">{machine.id}</span>
                             </div>
                         </div>
 
                         <div className="grid grid-cols-2 gap-3 relative z-10">
                             <button
                                 onClick={() => testBiometricMachine(machine.id)}
-                                className="py-3 bg-white border border-slate-200 rounded-2xl text-xs font-black text-slate-500 uppercase tracking-widest hover:border-teal-500 hover:text-teal-600 transition-all flex items-center justify-center gap-2"
+                                className="py-3 bg-white border border-slate-200 rounded-2xl text-xs font-black text-black uppercase tracking-widest hover:border-teal-500 hover:text-teal-600 transition-all flex items-center justify-center gap-2"
                             >
                                 <Activity size={12} /> Test Link
                             </button>
-                            <button className="py-3 bg-white border border-slate-200 rounded-2xl text-xs font-black text-slate-500 uppercase tracking-widest hover:border-slate-900 hover:text-slate-900 transition-all flex items-center justify-center gap-2">
+                            <button className="py-3 bg-white border border-slate-200 rounded-2xl text-xs font-black text-black uppercase tracking-widest hover:border-slate-900 hover:text-black transition-all flex items-center justify-center gap-2">
                                 <Settings size={12} /> Configure
                             </button>
                         </div>
@@ -476,8 +476,8 @@ const HR = () => {
             {/* Dynamic Header */}
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
                 <div>
-                    <h1 className="text-3xl font-black text-slate-900 uppercase tracking-tighter">Human Resources</h1>
-                    <p className="text-sm text-slate-500 font-medium">Manage workforce, attendance, and payroll operations.</p>
+                    <h1 className="text-3xl font-black text-black uppercase tracking-tighter">Human Resources</h1>
+                    <p className="text-sm text-black font-medium">Manage workforce, attendance, and payroll operations.</p>
                 </div>
                 <div className="flex gap-2 items-center bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
                     <button
@@ -486,7 +486,7 @@ const HR = () => {
                     >
                         <TrendingUp size={16} /> Advanced Analytics
                     </button>
-                    <button className="p-2.5 hover:bg-slate-100 rounded-xl text-slate-400 transition-colors"><Settings size={20} /></button>
+                    <button className="p-2.5 hover:bg-slate-100 rounded-xl text-black transition-colors"><Settings size={20} /></button>
                 </div>
             </div>
 
@@ -504,7 +504,7 @@ const HR = () => {
                         onClick={() => setActiveTab(tab.id as any)}
                         className={`flex items-center gap-2 px-6 py-3.5 rounded-2xl text-xs font-black uppercase tracking-widest whitespace-nowrap transition-all ${activeTab === tab.id
                             ? 'bg-teal-600 text-white shadow-xl shadow-teal-100'
-                            : 'bg-white text-slate-400 hover:bg-slate-50 border border-slate-100'
+                            : 'bg-white text-black hover:bg-slate-50 border border-slate-100'
                             }`}
                     >
                         <tab.icon size={18} />
@@ -534,29 +534,29 @@ const HR = () => {
                                     <h2 className="text-3xl font-black tracking-tighter uppercase">{viewingItem.name}</h2>
                                     <p className="text-teal-400 font-black uppercase tracking-widest text-xs mt-1">{viewingItem.role} • {viewingItem.department}</p>
                                     <div className="flex gap-4 mt-6">
-                                        <div className="flex items-center gap-2 text-slate-300 text-xs font-bold"><Phone size={14} className="text-teal-500" /> {viewingItem.contact}</div>
-                                        <div className="flex items-center gap-2 text-slate-300 text-xs font-bold"><Mail size={14} className="text-teal-500" /> {viewingItem.name.toLowerCase().replace(' ', '.')}@visionary.com</div>
+                                        <div className="flex items-center gap-2 text-black text-xs font-bold"><Phone size={14} className="text-teal-500" /> {viewingItem.contact}</div>
+                                        <div className="flex items-center gap-2 text-black text-xs font-bold"><Mail size={14} className="text-teal-500" /> {viewingItem.name.toLowerCase().replace(' ', '.')}@visionary.com</div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                         <div className="p-10 grid grid-cols-2 gap-8">
                             <div className="space-y-6">
-                                <h3 className="font-black text-slate-900 uppercase tracking-tighter border-b-2 border-slate-100 pb-2">Professional Info</h3>
+                                <h3 className="font-black text-black uppercase tracking-tighter border-b-2 border-slate-100 pb-2">Professional Info</h3>
                                 <div className="grid grid-cols-2 gap-4">
-                                    <div><p className="text-xs text-slate-400 font-black uppercase tracking-widest">Employee ID</p><p className="font-bold text-slate-700">{viewingItem.id}</p></div>
-                                    <div><p className="text-xs text-slate-400 font-black uppercase tracking-widest">Joined On</p><p className="font-bold text-slate-700">{viewingItem.joiningDate}</p></div>
-                                    <div><p className="text-xs text-slate-400 font-black uppercase tracking-widest">Shift</p><p className="font-bold text-slate-700">{viewingItem.shift}</p></div>
-                                    <div><p className="text-xs text-slate-400 font-black uppercase tracking-widest">Status</p><p className="font-bold text-teal-600">{viewingItem.status}</p></div>
+                                    <div><p className="text-xs text-black font-black uppercase tracking-widest">Employee ID</p><p className="font-bold text-black">{viewingItem.id}</p></div>
+                                    <div><p className="text-xs text-black font-black uppercase tracking-widest">Joined On</p><p className="font-bold text-black">{viewingItem.joiningDate}</p></div>
+                                    <div><p className="text-xs text-black font-black uppercase tracking-widest">Shift</p><p className="font-bold text-black">{viewingItem.shift}</p></div>
+                                    <div><p className="text-xs text-black font-black uppercase tracking-widest">Status</p><p className="font-bold text-teal-600">{viewingItem.status}</p></div>
                                 </div>
                             </div>
                             <div className="space-y-6">
-                                <h3 className="font-black text-slate-900 uppercase tracking-tighter border-b-2 border-slate-100 pb-2">Salary Structure</h3>
+                                <h3 className="font-black text-black uppercase tracking-tighter border-b-2 border-slate-100 pb-2">Salary Structure</h3>
                                 <div className="bg-slate-50 p-6 rounded-3xl space-y-3">
-                                    <div className="flex justify-between text-xs font-bold text-slate-500"><span>Basic Salary</span><span className="text-slate-900 font-black">{formatCurrency(viewingItem.salaryStructure.basic)}</span></div>
-                                    <div className="flex justify-between text-xs font-bold text-slate-500"><span>House Rent</span><span className="text-slate-900 font-black">{formatCurrency(viewingItem.salaryStructure.houseRent)}</span></div>
-                                    <div className="flex justify-between text-xs font-bold text-slate-500"><span>Allowances</span><span className="text-slate-900 font-black">{formatCurrency(viewingItem.salaryStructure.medical + viewingItem.salaryStructure.transport)}</span></div>
-                                    <div className="pt-3 border-t border-slate-200 flex justify-between font-black text-slate-900"><span>Monthly Gross</span><span className="underline decoration-teal-400 underline-offset-4 decoration-2">{formatCurrency(viewingItem.salaryStructure.basic + viewingItem.salaryStructure.houseRent + viewingItem.salaryStructure.medical + viewingItem.salaryStructure.transport)}</span></div>
+                                    <div className="flex justify-between text-xs font-bold text-black"><span>Basic Salary</span><span className="text-black font-black">{formatCurrency(viewingItem.salaryStructure.basic)}</span></div>
+                                    <div className="flex justify-between text-xs font-bold text-black"><span>House Rent</span><span className="text-black font-black">{formatCurrency(viewingItem.salaryStructure.houseRent)}</span></div>
+                                    <div className="flex justify-between text-xs font-bold text-black"><span>Allowances</span><span className="text-black font-black">{formatCurrency(viewingItem.salaryStructure.medical + viewingItem.salaryStructure.transport)}</span></div>
+                                    <div className="pt-3 border-t border-slate-200 flex justify-between font-black text-black"><span>Monthly Gross</span><span className="underline decoration-teal-400 underline-offset-4 decoration-2">{formatCurrency(viewingItem.salaryStructure.basic + viewingItem.salaryStructure.houseRent + viewingItem.salaryStructure.medical + viewingItem.salaryStructure.transport)}</span></div>
                                 </div>
                             </div>
                         </div>
@@ -573,7 +573,7 @@ const HR = () => {
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
                     <div className="bg-white rounded-3xl shadow-2xl w-full max-w-xl p-8 border border-slate-100 animate-in zoom-in duration-300">
                         <div className="flex justify-between items-center mb-8">
-                            <h3 className="text-2xl font-black text-slate-900 tracking-tighter uppercase">{editingItem ? 'Edit Staff Details' : 'Onboard New Staff'}</h3>
+                            <h3 className="text-2xl font-black text-black tracking-tighter uppercase">{editingItem ? 'Edit Staff Details' : 'Onboard New Staff'}</h3>
                             <button onClick={() => setShowAddModal(false)} className="p-2 hover:bg-slate-50 rounded-xl transition-colors"><X size={24} /></button>
                         </div>
 
@@ -606,19 +606,19 @@ const HR = () => {
                         }}>
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="space-y-1.5">
-                                    <label className="text-xs font-black uppercase tracking-widest text-slate-400 ml-1">Full Name</label>
+                                    <label className="text-xs font-black uppercase tracking-widest text-black ml-1">Full Name</label>
                                     <input name="fullName" type="text" required className="w-full bg-slate-50 border border-slate-200 p-3 rounded-xl text-sm font-bold focus:outline-none focus:ring-2 focus:ring-teal-500" placeholder="e.g. Dr. Salim Ahmed" defaultValue={editingItem?.name} />
                                 </div>
                                 <div className="space-y-1.5">
-                                    <label className="text-xs font-black uppercase tracking-widest text-slate-400 ml-1">Employee ID</label>
+                                    <label className="text-xs font-black uppercase tracking-widest text-black ml-1">Employee ID</label>
                                     <input name="empId" type="text" className="w-full bg-slate-50 border border-slate-200 p-3 rounded-xl text-sm font-bold focus:outline-none focus:ring-2 focus:ring-teal-500" placeholder="e.g. EMP-101" defaultValue={editingItem?.id} />
                                 </div>
                                 <div className="space-y-1.5">
-                                    <label className="text-xs font-black uppercase tracking-widest text-slate-400 ml-1">Role / Designation</label>
+                                    <label className="text-xs font-black uppercase tracking-widest text-black ml-1">Role / Designation</label>
                                     <input name="role" type="text" required className="w-full bg-slate-50 border border-slate-200 p-3 rounded-xl text-sm font-bold focus:outline-none focus:ring-2 focus:ring-teal-500" placeholder="e.g. Surgeon" defaultValue={editingItem?.role} />
                                 </div>
                                 <div className="space-y-1.5">
-                                    <label className="text-xs font-black uppercase tracking-widest text-slate-400 ml-1">Department</label>
+                                    <label className="text-xs font-black uppercase tracking-widest text-black ml-1">Department</label>
                                     <select name="dept" className="w-full bg-slate-50 border border-slate-200 p-3 rounded-xl text-sm font-bold focus:outline-none focus:ring-2 focus:ring-teal-500" defaultValue={editingItem?.department}>
                                         <option>Clinical</option>
                                         <option>Pharmacy</option>
@@ -629,25 +629,25 @@ const HR = () => {
                             </div>
 
                             <div className="space-y-4 pt-4 border-t border-slate-100">
-                                <h4 className="text-xs font-black uppercase tracking-widest text-slate-900">Salary Configuration</h4>
+                                <h4 className="text-xs font-black uppercase tracking-widest text-black">Salary Configuration</h4>
                                 <div className="grid grid-cols-3 gap-4">
                                     <div className="space-y-1.5">
-                                        <label className="text-xs font-black uppercase text-slate-400">Basic</label>
+                                        <label className="text-xs font-black uppercase text-black">Basic</label>
                                         <input name="basic" type="number" className="w-full bg-slate-50 border border-slate-200 p-3 rounded-xl text-sm font-bold focus:outline-none focus:ring-2 focus:ring-teal-500" placeholder="0.00" defaultValue={editingItem?.salaryStructure?.basic} />
                                     </div>
                                     <div className="space-y-1.5">
-                                        <label className="text-xs font-black uppercase text-slate-400">House Rent</label>
+                                        <label className="text-xs font-black uppercase text-black">House Rent</label>
                                         <input name="houseRent" type="number" className="w-full bg-slate-50 border border-slate-200 p-3 rounded-xl text-sm font-bold focus:outline-none focus:ring-2 focus:ring-teal-500" placeholder="0.00" defaultValue={editingItem?.salaryStructure?.houseRent} />
                                     </div>
                                     <div className="space-y-1.5">
-                                        <label className="text-xs font-black uppercase text-slate-400">Medical</label>
+                                        <label className="text-xs font-black uppercase text-black">Medical</label>
                                         <input name="medical" type="number" className="w-full bg-slate-50 border border-slate-200 p-3 rounded-xl text-sm font-bold focus:outline-none focus:ring-2 focus:ring-teal-500" placeholder="0.00" defaultValue={editingItem?.salaryStructure?.medical} />
                                     </div>
                                 </div>
                             </div>
 
                             <div className="flex gap-4 pt-6">
-                                <button type="button" onClick={() => setShowAddModal(false)} className="flex-1 py-4 bg-slate-100 text-slate-500 rounded-2xl font-black uppercase text-xs tracking-widest hover:bg-slate-200 transition-all">Cancel</button>
+                                <button type="button" onClick={() => setShowAddModal(false)} className="flex-1 py-4 bg-slate-100 text-black rounded-2xl font-black uppercase text-xs tracking-widest hover:bg-slate-200 transition-all">Cancel</button>
                                 <button type="submit" className="flex-1 py-4 bg-teal-600 text-white rounded-2xl font-black uppercase text-xs tracking-widest hover:bg-teal-700 shadow-xl shadow-teal-100 transition-all active:scale-95">
                                     {editingItem ? 'Save Changes' : 'Confirm Onboarding'}
                                 </button>

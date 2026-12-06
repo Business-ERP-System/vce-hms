@@ -111,14 +111,14 @@ const DatabasePanel = () => {
     <div className="space-y-6 animate-in fade-in duration-500 pb-20">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-           <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-3">
+           <h1 className="text-2xl font-bold text-black flex items-center gap-3">
                <Database className="text-indigo-600" /> System Control Engine
            </h1>
-           <p className="text-sm text-slate-500">SuperAdmin T-SQL Lab & Dynamic UI Configuration</p>
+           <p className="text-sm text-black">SuperAdmin T-SQL Lab & Dynamic UI Configuration</p>
         </div>
         <div className="flex gap-2">
             {activeTab === 'lab' && (
-                <button onClick={() => setShowSaveModal(true)} className="bg-white border border-slate-200 text-slate-600 px-4 py-2.5 rounded-xl flex items-center gap-2 text-sm font-bold hover:bg-slate-50 shadow-sm transition-all">
+                <button onClick={() => setShowSaveModal(true)} className="bg-white border border-slate-200 text-black px-4 py-2.5 rounded-xl flex items-center gap-2 text-sm font-bold hover:bg-slate-50 shadow-sm transition-all">
                     <Save size={18} /> Save Logic
                 </button>
             )}
@@ -129,10 +129,10 @@ const DatabasePanel = () => {
       </div>
 
       <div className="flex bg-white p-1 rounded-2xl border border-slate-200 w-fit shadow-sm overflow-x-auto max-w-full">
-             <button onClick={() => setActiveTab('instances')} className={`px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all whitespace-nowrap ${activeTab === 'instances' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-500 hover:bg-slate-50'}`}>SQL Instances</button>
-             <button onClick={() => setActiveTab('lab')} className={`px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all whitespace-nowrap ${activeTab === 'lab' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-500 hover:bg-slate-50'}`}>SQL Query Lab</button>
-             <button onClick={() => setActiveTab('vault')} className={`px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all whitespace-nowrap ${activeTab === 'vault' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-500 hover:bg-slate-50'}`}>Logic Vault</button>
-             <button onClick={() => setActiveTab('schema')} className={`px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all whitespace-nowrap ${activeTab === 'schema' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-500 hover:bg-slate-50'}`}>Deployment Script</button>
+             <button onClick={() => setActiveTab('instances')} className={`px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all whitespace-nowrap ${activeTab === 'instances' ? 'bg-indigo-600 text-white shadow-md' : 'text-black hover:bg-slate-50'}`}>SQL Instances</button>
+             <button onClick={() => setActiveTab('lab')} className={`px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all whitespace-nowrap ${activeTab === 'lab' ? 'bg-indigo-600 text-white shadow-md' : 'text-black hover:bg-slate-50'}`}>SQL Query Lab</button>
+             <button onClick={() => setActiveTab('vault')} className={`px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all whitespace-nowrap ${activeTab === 'vault' ? 'bg-indigo-600 text-white shadow-md' : 'text-black hover:bg-slate-50'}`}>Logic Vault</button>
+             <button onClick={() => setActiveTab('schema')} className={`px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all whitespace-nowrap ${activeTab === 'schema' ? 'bg-indigo-600 text-white shadow-md' : 'text-black hover:bg-slate-50'}`}>Deployment Script</button>
       </div>
 
       {activeTab === 'instances' && (
@@ -150,10 +150,10 @@ const DatabasePanel = () => {
                     </div>
                     <div className="p-6 space-y-4 text-xs">
                         <div className="grid grid-cols-2 gap-4">
-                            <div><p className="text-slate-400 font-bold uppercase mb-0.5 tracking-tighter">Host</p><p className="font-mono text-slate-800 font-bold">{db.host}</p></div>
-                            <div><p className="text-slate-400 font-bold uppercase mb-0.5 tracking-tighter">Port</p><p className="font-mono text-slate-800 font-bold">{db.port}</p></div>
+                            <div><p className="text-black font-bold uppercase mb-0.5 tracking-tighter">Host</p><p className="font-mono text-black font-bold">{db.host}</p></div>
+                            <div><p className="text-black font-bold uppercase mb-0.5 tracking-tighter">Port</p><p className="font-mono text-black font-bold">{db.port}</p></div>
                         </div>
-                        <div className="pt-4 border-t border-slate-50 flex items-center justify-between text-xs text-slate-400 font-bold">
+                        <div className="pt-4 border-t border-slate-50 flex items-center justify-between text-xs text-black font-bold">
                             <span className="flex items-center gap-1"><Activity size={10}/> Last Sync: {new Date(db.lastSync).toLocaleTimeString()}</span>
                             <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
                                 <button onClick={() => { setEditingDb(db); setShowDbModal(true); }} className="p-1.5 bg-slate-100 rounded-lg text-indigo-600 hover:bg-indigo-600 hover:text-white transition-all"><Edit size={14}/></button>
@@ -163,7 +163,7 @@ const DatabasePanel = () => {
                     </div>
                 </div>
             ))}
-            <div onClick={() => setShowDbModal(true)} className="border-2 border-dashed border-slate-200 rounded-3xl flex flex-col items-center justify-center p-8 text-slate-400 hover:border-indigo-400 hover:text-indigo-500 transition-all cursor-pointer group h-full min-h-[180px]">
+            <div onClick={() => setShowDbModal(true)} className="border-2 border-dashed border-slate-200 rounded-3xl flex flex-col items-center justify-center p-8 text-black hover:border-indigo-400 hover:text-indigo-500 transition-all cursor-pointer group h-full min-h-[180px]">
                 <Plus size={32} className="mb-2 group-hover:scale-110 transition-transform"/>
                 <p className="font-black text-xs uppercase tracking-widest text-center leading-relaxed px-4">Link New SQL Engine Instance</p>
             </div>
@@ -190,11 +190,11 @@ const DatabasePanel = () => {
                           </button>
                       </div>
                       <div className="flex-1 relative font-mono text-sm leading-relaxed p-4 flex gap-4">
-                          <div className="w-8 text-right text-slate-600 select-none border-r border-white/5 pr-4 flex flex-col pt-1">
+                          <div className="w-8 text-right text-black select-none border-r border-white/5 pr-4 flex flex-col pt-1">
                               {[...Array(20)].map((_, i) => <div key={i}>{i+1}</div>)}
                           </div>
                           <textarea 
-                            className="flex-1 bg-transparent border-none outline-none text-indigo-300 resize-none custom-scrollbar placeholder:text-slate-700"
+                            className="flex-1 bg-transparent border-none outline-none text-indigo-300 resize-none custom-scrollbar placeholder:text-black"
                             spellCheck={false}
                             value={sqlInput}
                             onChange={(e) => setSqlInput(e.target.value)}
@@ -203,19 +203,19 @@ const DatabasePanel = () => {
                       </div>
                       {/* Console Output */}
                       <div className="h-40 border-t border-white/10 bg-black/50 p-4 overflow-y-auto custom-scrollbar">
-                           <div className="flex items-center gap-2 mb-2 text-xs font-black text-slate-500 uppercase tracking-widest"><Terminal size={12}/> Console Output</div>
+                           <div className="flex items-center gap-2 mb-2 text-xs font-black text-black uppercase tracking-widest"><Terminal size={12}/> Console Output</div>
                            {executionLog.map((log, i) => (
-                               <div key={i} className={`text-xs font-mono mb-1 ${log.includes('ERROR') ? 'text-rose-400' : log.includes('SUCCESS') ? 'text-emerald-400' : 'text-slate-400'}`}>
+                               <div key={i} className={`text-xs font-mono mb-1 ${log.includes('ERROR') ? 'text-rose-400' : log.includes('SUCCESS') ? 'text-emerald-400' : 'text-black'}`}>
                                    {log}
                                </div>
                            ))}
-                           {executionLog.length === 0 && <div className="text-xs font-mono text-slate-700">Ready to execute. Select objects from right-pane schema for quick input.</div>}
+                           {executionLog.length === 0 && <div className="text-xs font-mono text-black">Ready to execute. Select objects from right-pane schema for quick input.</div>}
                       </div>
                   </div>
 
                   {/* Schema Browser Side */}
                   <div className="lg:col-span-1 bg-white rounded-3xl shadow-sm border border-slate-100 p-6 overflow-y-auto custom-scrollbar flex flex-col">
-                      <h3 className="font-bold text-slate-800 mb-6 flex items-center gap-2 uppercase tracking-tighter">
+                      <h3 className="font-bold text-black mb-6 flex items-center gap-2 uppercase tracking-tighter">
                           <Layout size={18} className="text-teal-600" /> Object Browser
                       </h3>
                       <div className="space-y-6">
@@ -225,7 +225,7 @@ const DatabasePanel = () => {
                                { group: 'Views', icon: Eye, items: ['v_ActiveOPD', 'v_PendingLabs', 'v_FinanceSummary'] }
                            ].map((obj, idx) => (
                                <div key={idx}>
-                                   <div className="flex items-center gap-2 mb-2 text-xs font-black text-slate-400 uppercase tracking-widest">
+                                   <div className="flex items-center gap-2 mb-2 text-xs font-black text-black uppercase tracking-widest">
                                        <obj.icon size={12}/> {obj.group}
                                    </div>
                                    <div className="space-y-1">
@@ -233,10 +233,10 @@ const DatabasePanel = () => {
                                            <button 
                                                 key={item}
                                                 onClick={() => setSqlInput(`SELECT * FROM ${item}`)}
-                                                className="w-full text-left px-3 py-2 text-xs text-slate-600 hover:bg-indigo-50 hover:text-indigo-700 rounded-lg transition-colors flex items-center justify-between group"
+                                                className="w-full text-left px-3 py-2 text-xs text-black hover:bg-indigo-50 hover:text-indigo-700 rounded-lg transition-colors flex items-center justify-between group"
                                            >
                                                {item}
-                                               <ChevronRight size={14} className="text-slate-300 group-hover:translate-x-1 transition-transform" />
+                                               <ChevronRight size={14} className="text-black group-hover:translate-x-1 transition-transform" />
                                            </button>
                                        ))}
                                    </div>
@@ -252,14 +252,14 @@ const DatabasePanel = () => {
                       <div className="flex items-center gap-3">
                           <div className="p-2 bg-indigo-100 text-indigo-600 rounded-xl"><Wand2 size={20}/></div>
                           <div>
-                            <h3 className="font-bold text-slate-900 leading-tight">Crystal View™ Result Engine</h3>
-                            <p className="text-xs text-slate-400 font-black uppercase tracking-widest">Virtualized Dynamic Column Grid</p>
+                            <h3 className="font-bold text-black leading-tight">Crystal View™ Result Engine</h3>
+                            <p className="text-xs text-black font-black uppercase tracking-widest">Virtualized Dynamic Column Grid</p>
                           </div>
                       </div>
                       {queryResult && (
                           <div className="flex gap-2">
-                              <button className="p-2 bg-white border border-slate-200 rounded-lg text-slate-600 hover:bg-slate-50 shadow-sm" title="Export Result"><Download size={16}/></button>
-                              <button className="p-2 bg-white border border-slate-200 rounded-lg text-slate-600 hover:bg-slate-50 shadow-sm" title="Print Grid"><Download size={16}/></button>
+                              <button className="p-2 bg-white border border-slate-200 rounded-lg text-black hover:bg-slate-50 shadow-sm" title="Export Result"><Download size={16}/></button>
+                              <button className="p-2 bg-white border border-slate-200 rounded-lg text-black hover:bg-slate-50 shadow-sm" title="Print Grid"><Download size={16}/></button>
                           </div>
                       )}
                   </div>
@@ -277,12 +277,12 @@ const DatabasePanel = () => {
                               <tbody className="divide-y divide-slate-100">
                                   {queryResult.map((row, i) => (
                                       <tr key={i} className="hover:bg-indigo-50/30 transition-colors group">
-                                          <td className="px-4 py-3 text-center text-slate-400 bg-slate-50 font-bold">{i + 1}</td>
+                                          <td className="px-4 py-3 text-center text-black bg-slate-50 font-bold">{i + 1}</td>
                                           {resultColumns.map(col => {
                                               const val = row[col];
                                               const isCurrency = typeof val === 'number' && (col.toLowerCase().includes('price') || col.toLowerCase().includes('amount'));
                                               return (
-                                                  <td key={col} className={`px-6 py-4 font-medium border-r border-slate-50 ${isCurrency ? 'text-emerald-700 font-bold' : 'text-slate-700'}`}>
+                                                  <td key={col} className={`px-6 py-4 font-medium border-r border-slate-50 ${isCurrency ? 'text-emerald-700 font-bold' : 'text-black'}`}>
                                                       {isCurrency ? formatCurrency(val) : String(val)}
                                                   </td>
                                               );
@@ -292,7 +292,7 @@ const DatabasePanel = () => {
                               </tbody>
                           </table>
                       ) : (
-                          <div className="h-full flex flex-col items-center justify-center text-slate-300 gap-4 opacity-50">
+                          <div className="h-full flex flex-col items-center justify-center text-black gap-4 opacity-50">
                               <Terminal size={48} />
                               <p className="font-bold text-sm uppercase tracking-widest">Execute a query to see crystal grid results</p>
                           </div>
@@ -312,15 +312,15 @@ const DatabasePanel = () => {
                                 {q.isLocked ? <Lock size={20}/> : <Unlock size={20}/>}
                             </div>
                             <div>
-                                <h3 className="font-bold text-slate-900 group-hover:text-indigo-700 transition-colors">{q.title}</h3>
+                                <h3 className="font-bold text-black group-hover:text-indigo-700 transition-colors">{q.title}</h3>
                                 <div className="flex items-center gap-2 mt-1">
-                                    <span className="text-xs font-black uppercase text-slate-400 tracking-widest">{q.category}</span>
+                                    <span className="text-xs font-black uppercase text-black tracking-widest">{q.category}</span>
                                     <div className="w-1 h-1 rounded-full bg-slate-300"></div>
-                                    <span className="text-xs font-mono text-slate-400">Deployed {new Date(q.createdAt).toLocaleDateString()}</span>
+                                    <span className="text-xs font-mono text-black">Deployed {new Date(q.createdAt).toLocaleDateString()}</span>
                                 </div>
                             </div>
                           </div>
-                          <button onClick={() => deleteSqlQuery(q.id)} className="text-slate-300 hover:text-rose-500 transition-colors opacity-0 group-hover:opacity-100"><Trash2 size={16}/></button>
+                          <button onClick={() => deleteSqlQuery(q.id)} className="text-black hover:text-rose-500 transition-colors opacity-0 group-hover:opacity-100"><Trash2 size={16}/></button>
                       </div>
                       <div className="p-6 flex-1 bg-slate-50/30">
                           <div className="bg-slate-900 rounded-2xl p-4 h-24 overflow-hidden relative border border-white/5">
@@ -349,7 +349,7 @@ const DatabasePanel = () => {
                       <div className="p-2 bg-indigo-500/20 text-indigo-400 rounded-lg border border-indigo-500/30"><Code size={20}/></div>
                       <div>
                           <h3 className="text-white font-bold">SQL Server Deployment Script</h3>
-                          <p className="text-xs text-slate-400 font-black uppercase tracking-widest mt-0.5">Automated T-SQL Schema Provisioning</p>
+                          <p className="text-xs text-black font-black uppercase tracking-widest mt-0.5">Automated T-SQL Schema Provisioning</p>
                       </div>
                   </div>
                   <button onClick={() => { navigator.clipboard.writeText(FULL_SQL_SCHEMA); alert("Copied to SSMS clipboard."); }} className="bg-indigo-600 text-white px-6 py-2 rounded-xl text-xs font-bold flex items-center gap-2 shadow-lg shadow-indigo-900/40 transition-all"><Copy size={16}/> Copy Script</button>
@@ -372,28 +372,28 @@ const DatabasePanel = () => {
                   </div>
                   <form onSubmit={handleSaveQuery} className="p-8 space-y-6">
                       <div>
-                          <label className="text-xs font-black text-slate-400 uppercase tracking-widest block mb-2">Query Title / Purpose</label>
+                          <label className="text-xs font-black text-black uppercase tracking-widest block mb-2">Query Title / Purpose</label>
                           <input required className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl font-bold outline-none" value={queryToSave.title} onChange={e=>setQueryToSave({...queryToSave, title: e.target.value})} placeholder="e.g. Monthly Cataract Revenue" />
                       </div>
                       <div className="grid grid-cols-2 gap-4">
                           <div>
-                            <label className="text-xs font-black text-slate-400 uppercase tracking-widest block mb-2">Category</label>
+                            <label className="text-xs font-black text-black uppercase tracking-widest block mb-2">Category</label>
                             <select className="w-full p-3 bg-white border border-slate-200 rounded-xl font-bold text-sm" value={queryToSave.category} onChange={e=>setQueryToSave({...queryToSave, category: e.target.value as any})}>
                                 <option>Report</option><option>Utility</option><option>Module-Logic</option>
                             </select>
                           </div>
                           <div className="flex flex-col">
-                            <label className="text-xs font-black text-slate-400 uppercase tracking-widest block mb-3">Security</label>
-                            <button type="button" onClick={()=>setQueryToSave({...queryToSave, isLocked: !queryToSave.isLocked})} className={`w-full p-3 rounded-xl border flex items-center justify-center gap-2 font-bold text-xs transition-all ${queryToSave.isLocked ? 'bg-amber-50 border-amber-200 text-amber-700 shadow-inner' : 'bg-white border-slate-200 text-slate-500'}`}>
+                            <label className="text-xs font-black text-black uppercase tracking-widest block mb-3">Security</label>
+                            <button type="button" onClick={()=>setQueryToSave({...queryToSave, isLocked: !queryToSave.isLocked})} className={`w-full p-3 rounded-xl border flex items-center justify-center gap-2 font-bold text-xs transition-all ${queryToSave.isLocked ? 'bg-amber-50 border-amber-200 text-amber-700 shadow-inner' : 'bg-white border-slate-200 text-black'}`}>
                                 {queryToSave.isLocked ? <Lock size={14}/> : <Unlock size={14}/>} {queryToSave.isLocked ? 'PASSWORD PROTECT' : 'UNSECURED'}
                             </button>
                           </div>
                       </div>
                       {queryToSave.isLocked && (
                           <div className="animate-in slide-in-from-top-2">
-                             <label className="text-xs font-black text-slate-400 uppercase tracking-widest block mb-2">Set Security Key</label>
+                             <label className="text-xs font-black text-black uppercase tracking-widest block mb-2">Set Security Key</label>
                              <div className="relative">
-                                <Key className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={16}/>
+                                <Key className="absolute left-3 top-1/2 -translate-y-1/2 text-black" size={16}/>
                                 <input required type="password" className="w-full pl-10 pr-4 py-3 border border-slate-200 rounded-xl font-mono text-sm outline-none" value={queryToSave.password} onChange={e=>setQueryToSave({...queryToSave, password: e.target.value})} placeholder="••••••••" />
                              </div>
                           </div>
@@ -409,11 +409,11 @@ const DatabasePanel = () => {
           <div className="fixed inset-0 z-[120] flex items-center justify-center bg-slate-900/60 backdrop-blur-md p-4 animate-in fade-in">
               <div className="bg-white rounded-3xl shadow-2xl w-full max-sm p-8 text-center flex flex-col items-center">
                   <div className="p-4 bg-amber-50 text-amber-600 rounded-full mb-4 animate-bounce"><Lock size={32}/></div>
-                  <h3 className="font-bold text-xl text-slate-900 mb-2">Vault Security Access</h3>
-                  <p className="text-sm text-slate-500 mb-6">Enter the Security Key assigned to this logic block to reveal and execute.</p>
+                  <h3 className="font-bold text-xl text-black mb-2">Vault Security Access</h3>
+                  <p className="text-sm text-black mb-6">Enter the Security Key assigned to this logic block to reveal and execute.</p>
                   <input autoFocus type="password" className="w-full p-4 border border-slate-200 rounded-2xl text-center font-black tracking-[0.5em] text-lg focus:ring-2 focus:ring-amber-500 outline-none mb-4" value={passwordInput} onChange={e=>setPasswordInput(e.target.value)} onKeyDown={e=>e.key === 'Enter' && verifyPassword()} placeholder="••••" />
                   <div className="flex gap-2 w-full">
-                      <button onClick={() => setUnlockId(null)} className="flex-1 py-3 border border-slate-200 rounded-xl font-bold text-slate-500">Cancel</button>
+                      <button onClick={() => setUnlockId(null)} className="flex-1 py-3 border border-slate-200 rounded-xl font-bold text-black">Cancel</button>
                       <button onClick={verifyPassword} className="flex-1 py-3 bg-amber-500 text-white rounded-xl font-bold hover:bg-amber-600 transition-all">Unlock</button>
                   </div>
               </div>
@@ -433,16 +433,16 @@ const DatabasePanel = () => {
                   </div>
                   <form className="p-8 space-y-6">
                       <div className="space-y-2">
-                          <label className="text-xs font-black text-slate-400 uppercase tracking-widest">Instance Label</label>
+                          <label className="text-xs font-black text-black uppercase tracking-widest">Instance Label</label>
                           <input required className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl font-bold outline-none" placeholder="e.g. CLINICAL_RECORDS_SERVER" />
                       </div>
                       <div className="grid grid-cols-2 gap-4">
                          <div className="space-y-2">
-                             <label className="text-xs font-black text-slate-400 uppercase tracking-widest">IP / Host</label>
+                             <label className="text-xs font-black text-black uppercase tracking-widest">IP / Host</label>
                              <input required className="w-full p-3 border border-slate-200 rounded-xl font-mono text-sm" placeholder="127.0.0.1" />
                          </div>
                          <div className="space-y-2">
-                             <label className="text-xs font-black text-slate-400 uppercase tracking-widest">TCP Port</label>
+                             <label className="text-xs font-black text-black uppercase tracking-widest">TCP Port</label>
                              <input required className="w-full p-3 border border-slate-200 rounded-xl font-mono text-sm" placeholder="1433" />
                          </div>
                       </div>

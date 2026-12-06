@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight, Calendar as CalendarIcon } from 'lucide-react';
 
 interface CustomDatePickerProps {
@@ -10,6 +11,9 @@ interface CustomDatePickerProps {
     className?: string;
     onKeyDown?: (e: React.KeyboardEvent<HTMLInputElement>) => void;
     id?: string;
+    displayFormat?: 'DD-MM-YYYY' | 'DD/MM/YYYY';
+    portal?: boolean;
+    strictValidation?: boolean;
 }
 
 const MONTH_NAMES = [
@@ -20,24 +24,30 @@ const MONTH_NAMES = [
 const WEEKDAY_NAMES = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
 
 // Convert YYYY-MM-DD to DD-MM-YYYY for display
-const toDisplayDate = (isoStr: string): string => {
+const toDisplayDate = (isoStr: string, displayFormat: 'DD-MM-YYYY' | 'DD/MM/YYYY'): string => {
     if (!isoStr) return '';
     const parts = isoStr.split('-');
     if (parts.length === 3) {
-        return `${parts[2]}-${parts[1]}-${parts[0]}`;
+        const separator = displayFormat === 'DD/MM/YYYY' ? '/' : '-';
+        return `${parts[2]}${separator}${parts[1]}${separator}${parts[0]}`;
     }
     return isoStr;
 };
 
 // Convert DD-MM-YYYY or YYYY-MM-DD to standard YYYY-MM-DD
-const toIsoDate = (input: string): string => {
+const toIsoDate = (input: string, strictValidation = false): string => {
     if (!input) return '';
     const clean = input.trim();
     // Match DD-MM-YYYY or DD/MM/YYYY
     const dmy = clean.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/);
     if (dmy) {
-        const dd = dmy[1].padStart(2, '0');
-        const mm = dmy[2].padStart(2, '0');
+        const day = Number(dmy[1]);
+        const month = Number(dmy[2]);
+        const year = Number(dmy[3]);
+        const parsed = new Date(year, month - 1, day);
+        if (strictValidation && (month < 1 || month > 12 || day < 1 || parsed.getFullYear() !== year || parsed.getMonth() !== month - 1 || parsed.getDate() !== day)) return '';
+        const dd = String(day).padStart(2, '0');
+        const mm = String(month).padStart(2, '0');
         const yyyy = dmy[3];
         return `${yyyy}-${mm}-${dd}`;
     }
@@ -47,6 +57,8 @@ const toIsoDate = (input: string): string => {
         const yyyy = ymd[1];
         const mm = ymd[2].padStart(2, '0');
         const dd = ymd[3].padStart(2, '0');
+        const parsed = new Date(Number(yyyy), Number(mm) - 1, Number(dd));
+        if (strictValidation && (Number(mm) < 1 || Number(mm) > 12 || Number(dd) < 1 || parsed.getFullYear() !== Number(yyyy) || parsed.getMonth() !== Number(mm) - 1 || parsed.getDate() !== Number(dd))) return '';
         return `${yyyy}-${mm}-${dd}`;
     }
     return '';
@@ -60,20 +72,26 @@ export const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
     required = false,
     className = '',
     onKeyDown,
-    id
+    id,
+    displayFormat = 'DD-MM-YYYY',
+    portal = false,
+    strictValidation = false
 }) => {
     const [isOpen, setIsOpen] = useState(false);
     const [viewMode, setViewMode] = useState<'calendar' | 'yearMonth'>('calendar');
     const containerRef = useRef<HTMLDivElement>(null);
     const inputRef = useRef<HTMLInputElement>(null);
+    const popupRef = useRef<HTMLDivElement>(null);
+    const [popupPosition, setPopupPosition] = useState<React.CSSProperties>({});
 
     // Initial display value in DD-MM-YYYY
-    const [displayText, setDisplayText] = useState(() => toDisplayDate(value));
+    const [displayText, setDisplayText] = useState(() => toDisplayDate(value, displayFormat));
 
     // Keep displayText in sync when value changes externally (e.g., age calculation)
     useEffect(() => {
-        setDisplayText(toDisplayDate(value));
-    }, [value]);
+        setDisplayText(toDisplayDate(value, displayFormat));
+        inputRef.current?.setCustomValidity('');
+    }, [value, displayFormat]);
 
     // View state for current calendar month/year
     const parseInitialDate = () => {
@@ -111,7 +129,8 @@ export const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
     // Close when clicking outside
     useEffect(() => {
         const handleClickOutside = (e: MouseEvent) => {
-            if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+            const target = e.target as Node;
+            if (containerRef.current && !containerRef.current.contains(target) && !popupRef.current?.contains(target)) {
                 setIsOpen(false);
                 setViewMode('calendar');
             }
@@ -119,6 +138,33 @@ export const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
         document.addEventListener('mousedown', handleClickOutside);
         return () => document.removeEventListener('mousedown', handleClickOutside);
     }, []);
+
+    useEffect(() => {
+        if (!isOpen || !portal) return;
+        const updatePosition = () => {
+            const anchor = containerRef.current?.getBoundingClientRect();
+            if (!anchor) return;
+            const width = Math.min(300, window.innerWidth - 24);
+            const requestedHeight = viewMode === 'calendar' ? 360 : 420;
+            const maxHeight = Math.max(180, Math.min(requestedHeight, window.innerHeight - 24));
+            const below = window.innerHeight - anchor.bottom - 8;
+            const above = anchor.top - 8;
+            const placeAbove = below < maxHeight && above > below;
+            const top = placeAbove
+                ? Math.max(12, anchor.top - Math.min(maxHeight, above) - 8)
+                : Math.min(anchor.bottom + 8, Math.max(12, window.innerHeight - maxHeight - 12));
+            const left = Math.max(12, Math.min(anchor.left, window.innerWidth - width - 12));
+            setPopupPosition({ position: 'fixed', top, left, width, maxHeight });
+        };
+        const frame = window.requestAnimationFrame(updatePosition);
+        window.addEventListener('resize', updatePosition);
+        window.addEventListener('scroll', updatePosition, true);
+        return () => {
+            window.cancelAnimationFrame(frame);
+            window.removeEventListener('resize', updatePosition);
+            window.removeEventListener('scroll', updatePosition, true);
+        };
+    }, [isOpen, portal, viewMode]);
 
     const viewYear = viewDate.getFullYear();
     const viewMonth = viewDate.getMonth();
@@ -137,7 +183,8 @@ export const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
         const mm = String(viewMonth + 1).padStart(2, '0');
         const dd = String(day).padStart(2, '0');
         const iso = `${viewYear}-${mm}-${dd}`;
-        setDisplayText(`${dd}-${mm}-${viewYear}`);
+        setDisplayText(toDisplayDate(iso, displayFormat));
+        inputRef.current?.setCustomValidity('');
         onChange({ target: { name, value: iso } });
         setIsOpen(false);
         setViewMode('calendar');
@@ -148,15 +195,53 @@ export const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
         }
     };
 
+    const handleSelectDate = (date: Date) => {
+        const mm = String(date.getMonth() + 1).padStart(2, '0');
+        const dd = String(date.getDate()).padStart(2, '0');
+        const iso = `${date.getFullYear()}-${mm}-${dd}`;
+        setViewDate(date);
+        setDisplayText(toDisplayDate(iso, displayFormat));
+        inputRef.current?.setCustomValidity('');
+        onChange({ target: { name, value: iso } });
+        setIsOpen(false);
+        setViewMode('calendar');
+        inputRef.current?.focus();
+    };
+
     // User types into input box directly
     const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const text = e.target.value;
         setDisplayText(text);
-        const iso = toIsoDate(text);
+        const iso = toIsoDate(text, strictValidation);
         if (iso) {
+            e.target.setCustomValidity('');
             onChange({ target: { name, value: iso } });
+            if (strictValidation) setDisplayText(toDisplayDate(iso, displayFormat));
         } else if (text.trim() === '') {
+            e.target.setCustomValidity('');
             onChange({ target: { name, value: '' } });
+        } else if (strictValidation) {
+            e.target.setCustomValidity(`Enter a valid date as ${displayFormat}.`);
+        }
+    };
+
+    const focusCalendarDay = (date: Date) => {
+        setViewDate(new Date(date.getFullYear(), date.getMonth(), 1));
+        window.requestAnimationFrame(() => {
+            document.getElementById(`date-picker-day-${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`)?.focus();
+        });
+    };
+
+    const handleCalendarDayKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, day: number) => {
+        const offsets: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
+        const offset = offsets[event.key];
+        if (offset !== undefined) {
+            event.preventDefault();
+            focusCalendarDay(new Date(viewYear, viewMonth, day + offset));
+        } else if (event.key === 'Escape') {
+            event.preventDefault();
+            setIsOpen(false);
+            inputRef.current?.focus();
         }
     };
 
@@ -193,51 +278,16 @@ export const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
         yearsList.push(y);
     }
 
-    return (
-        <div ref={containerRef} className="relative w-full">
-            <div className="relative flex items-center">
-                <input
-                    ref={inputRef}
-                    id={id}
-                    type="text"
-                    name={name}
-                    required={required}
-                    value={displayText}
-                    onChange={handleInputChange}
-                    onFocus={() => setIsOpen(true)}
-                    onKeyDown={(e) => {
-                        if (e.key === 'Enter') {
-                            setIsOpen(false);
-                        }
-                        if (onKeyDown) onKeyDown(e);
-                    }}
-                    placeholder={placeholder}
-                    className={`w-full px-2.5 py-1 pr-8 border border-slate-200 rounded-md text-[16px] font-medium text-slate-900 bg-white focus:ring-1 focus:ring-teal-500 outline-none ${className}`}
-                />
-                <button
-                    type="button"
-                    tabIndex={-1}
-                    onClick={() => {
-                        setIsOpen(prev => !prev);
-                        setViewMode('calendar');
-                    }}
-                    className="absolute right-2.5 text-slate-400 hover:text-slate-700 cursor-pointer p-0.5"
-                    title="Open calendar"
-                >
-                    <CalendarIcon size={16} />
-                </button>
-            </div>
-
-            {/* Dropdown Calendar Popup */}
-            {isOpen && (
-                <div
-                    className="absolute top-full left-0 mt-1 z-50 bg-white rounded-lg shadow-2xl border border-slate-200 w-[280px] sm:w-[300px] max-w-[calc(100vw-2rem)] overflow-hidden select-none animate-in fade-in zoom-in-95 duration-150"
-                >
+    const calendarPopup = isOpen && (
+        <div
+            ref={popupRef}
+            style={portal ? popupPosition : undefined}
+            className={`${portal ? 'fixed overflow-y-auto' : 'absolute top-full left-0 mt-1 overflow-hidden'} z-[1000] bg-white rounded-lg shadow-2xl border border-slate-200 w-[280px] sm:w-[300px] max-w-[calc(100vw-1.5rem)] select-none animate-in fade-in zoom-in-95 duration-150`}
+        >
                     {/* Header Banner - Matches Image with #009647 Vibrant Green */}
                     <div className="bg-[#009647] text-white px-3 py-2.5 flex items-center justify-between">
                         <button
                             type="button"
-                            tabIndex={-1}
                             onClick={handlePrevMonth}
                             className="w-6 h-6 rounded-full bg-white/20 hover:bg-white/30 active:scale-95 flex items-center justify-center text-white transition-all cursor-pointer"
                             title="Previous Month"
@@ -247,7 +297,6 @@ export const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
 
                         <button
                             type="button"
-                            tabIndex={-1}
                             onClick={() => setViewMode(prev => prev === 'calendar' ? 'yearMonth' : 'calendar')}
                             className="font-bold text-[17px] text-white hover:bg-white/15 px-2 py-0.5 rounded transition-all cursor-pointer flex items-center gap-1"
                             title="Click to jump year or month"
@@ -257,7 +306,6 @@ export const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
 
                         <button
                             type="button"
-                            tabIndex={-1}
                             onClick={handleNextMonth}
                             className="w-6 h-6 rounded-full bg-white/20 hover:bg-white/30 active:scale-95 flex items-center justify-center text-white transition-all cursor-pointer"
                             title="Next Month"
@@ -270,7 +318,7 @@ export const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
                     {viewMode === 'yearMonth' ? (
                         <div className="p-3 bg-slate-50 space-y-2.5">
                             <div className="flex items-center justify-between border-b pb-1.5">
-                                <span className="text-[13px] font-bold text-slate-700">Quick Select Year & Month</span>
+                                <span className="text-[13px] font-bold text-black">Quick Select Year & Month</span>
                                 <button
                                     type="button"
                                     onClick={() => setViewMode('calendar')}
@@ -281,11 +329,11 @@ export const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
                             </div>
                             <div className="grid grid-cols-2 gap-2">
                                 <div className="space-y-1">
-                                    <label className="text-[11px] font-bold text-slate-500 uppercase">Year</label>
+                                    <label className="text-[11px] font-bold text-black uppercase">Year</label>
                                     <select
                                         value={viewYear}
                                         onChange={(e) => setViewDate(new Date(parseInt(e.target.value, 10), viewMonth, 1))}
-                                        className="w-full p-1.5 bg-white border border-slate-200 rounded text-[14px] font-bold text-slate-900 outline-none"
+                                        className="w-full p-1.5 bg-white border border-slate-200 rounded text-[14px] font-bold text-black outline-none"
                                         size={6}
                                     >
                                         {yearsList.map(y => (
@@ -294,11 +342,11 @@ export const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
                                     </select>
                                 </div>
                                 <div className="space-y-1">
-                                    <label className="text-[11px] font-bold text-slate-500 uppercase">Month</label>
+                                    <label className="text-[11px] font-bold text-black uppercase">Month</label>
                                     <select
                                         value={viewMonth}
                                         onChange={(e) => setViewDate(new Date(viewYear, parseInt(e.target.value, 10), 1))}
-                                        className="w-full p-1.5 bg-white border border-slate-200 rounded text-[14px] font-bold text-slate-900 outline-none"
+                                        className="w-full p-1.5 bg-white border border-slate-200 rounded text-[14px] font-bold text-black outline-none"
                                         size={6}
                                     >
                                         {MONTH_NAMES.map((m, idx) => (
@@ -323,7 +371,7 @@ export const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
                                 {WEEKDAY_NAMES.map(d => (
                                     <div
                                         key={d}
-                                        className="text-center font-bold text-slate-800 text-[14px] py-0.5"
+                                        className="text-center font-bold text-black text-[14px] py-0.5"
                                     >
                                         {d}
                                     </div>
@@ -338,7 +386,7 @@ export const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
                                     return (
                                         <div
                                             key={`prev-${i}`}
-                                            className="h-8 flex items-center justify-center text-[14px] font-medium text-slate-300 pointer-events-none"
+                                            className="h-8 flex items-center justify-center text-[14px] font-medium text-black pointer-events-none"
                                         >
                                             {prevDayNum}
                                         </div>
@@ -354,14 +402,16 @@ export const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
                                     return (
                                         <button
                                             key={dayNum}
+                                            id={`date-picker-day-${viewYear}-${viewMonth}-${dayNum}`}
                                             type="button"
-                                            tabIndex={-1}
+                                            tabIndex={sel || (!value && dayNum === 1) ? 0 : -1}
                                             onClick={() => handleSelectDay(dayNum)}
+                                            onKeyDown={event => handleCalendarDayKeyDown(event, dayNum)}
                                             className={`h-8 w-full flex items-center justify-center text-[14px] rounded transition-all cursor-pointer ${sel
                                                 ? 'bg-[#009647] text-white font-bold shadow-sm'
                                                 : tod
                                                     ? 'text-[#009647] font-bold border border-[#009647] hover:bg-emerald-50'
-                                                    : 'text-slate-800 font-medium hover:bg-slate-100 hover:text-slate-900'
+                                                    : 'text-black font-medium hover:bg-slate-100 hover:text-black'
                                                 }`}
                                         >
                                             {dayNum}
@@ -374,11 +424,9 @@ export const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
                             <div className="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[12px]">
                                 <button
                                     type="button"
-                                    tabIndex={-1}
                                     onClick={() => {
                                         const now = new Date();
-                                        setViewDate(now);
-                                        handleSelectDay(now.getDate());
+                                        handleSelectDate(now);
                                     }}
                                     className="font-bold text-[#009647] hover:underline cursor-pointer"
                                 >
@@ -386,21 +434,66 @@ export const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
                                 </button>
                                 <button
                                     type="button"
-                                    tabIndex={-1}
                                     onClick={() => {
                                         setDisplayText('');
                                         onChange({ target: { name, value: '' } });
                                         setIsOpen(false);
                                     }}
-                                    className="text-slate-500 hover:text-rose-600 font-semibold cursor-pointer"
+                                    className="text-black hover:text-rose-600 font-semibold cursor-pointer"
                                 >
                                     Clear
                                 </button>
                             </div>
                         </div>
                     )}
-                </div>
-            )}
+        </div>
+    );
+
+    return (
+        <div ref={containerRef} className="relative w-full">
+            <div className="relative flex items-center">
+                <input
+                    ref={inputRef}
+                    id={id}
+                    type="text"
+                    name={name}
+                    required={required}
+                    value={displayText}
+                    onChange={handleInputChange}
+                    onFocus={() => setIsOpen(true)}
+                    onKeyDown={(e) => {
+                        if (e.key === 'ArrowDown' && isOpen) {
+                            e.preventDefault();
+                            const selectedParts = value.split('-').map(Number);
+                            const focusDate = selectedParts.length === 3
+                                ? new Date(selectedParts[0], selectedParts[1] - 1, selectedParts[2])
+                                : new Date(viewYear, viewMonth, new Date().getDate());
+                            focusCalendarDay(focusDate);
+                        } else if (e.key === 'Escape' && isOpen) {
+                            e.preventDefault();
+                            setIsOpen(false);
+                        } else if (e.key === 'Enter') {
+                            setIsOpen(false);
+                        }
+                        if (onKeyDown) onKeyDown(e);
+                    }}
+                    placeholder={placeholder}
+                    className={`w-full px-2.5 py-1 pr-8 border border-slate-200 rounded-md text-[16px] font-medium text-black bg-white focus:ring-1 focus:ring-teal-500 outline-none ${className}`}
+                />
+                <button
+                    type="button"
+                    tabIndex={-1}
+                    onClick={() => {
+                        setIsOpen(prev => !prev);
+                        setViewMode('calendar');
+                    }}
+                    className="absolute right-2.5 text-black hover:text-black cursor-pointer p-0.5"
+                    title="Open calendar"
+                >
+                    <CalendarIcon size={16} />
+                </button>
+            </div>
+            {portal ? (calendarPopup && createPortal(calendarPopup, document.body)) : calendarPopup}
         </div>
     );
 };
