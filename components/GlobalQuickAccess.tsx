@@ -354,16 +354,16 @@ export const GlobalQuickAccess: React.FC = () => {
             <div className="px-4 py-3 border-b border-slate-100 flex items-center justify-between bg-white select-none">
               <div className="flex items-center gap-2">
                 <PlusCircle size={18} className="text-teal-700" />
-                <h3 className="text-sm font-bold text-slate-800 tracking-tight">Quick Access</h3>
+                <h3 className="text-sm font-bold text-black tracking-tight">Quick Access</h3>
               </div>
               <div className="flex items-center gap-2">
-                <kbd className="px-2 py-0.5 text-[10px] sm:text-xs font-semibold text-slate-500 bg-slate-100 border border-slate-200 rounded-md shadow-2xs">
+                <kbd className="px-2 py-0.5 text-[10px] sm:text-xs font-semibold text-black bg-slate-100 border border-slate-200 rounded-md shadow-2xs">
                   Alt + Q
                 </kbd>
                 <button
                   type="button"
                   onClick={() => setIsOpen(false)}
-                  className="p-1 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition-colors sm:hidden"
+                  className="p-1 text-black hover:text-black rounded-lg hover:bg-slate-100 transition-colors sm:hidden"
                   title="Close"
                 >
                   <X size={16} />
@@ -383,7 +383,7 @@ export const GlobalQuickAccess: React.FC = () => {
                     setSearchQuery(e.target.value);
                     setSelectedIndex(0);
                   }}
-                  className="w-full px-3.5 py-2 text-xs sm:text-sm bg-slate-50/80 border border-slate-200 rounded-xl text-slate-800 placeholder-slate-400 focus:outline-none focus:border-teal-600 focus:bg-white focus:ring-2 focus:ring-teal-500/10 transition-all font-medium"
+                  className="w-full px-3.5 py-2 text-xs sm:text-sm bg-slate-50/80 border border-slate-200 rounded-xl text-black placeholder-slate-400 focus:outline-none focus:border-teal-600 focus:bg-white focus:ring-2 focus:ring-teal-500/10 transition-all font-medium"
                 />
               </div>
             </div>
@@ -405,7 +405,7 @@ export const GlobalQuickAccess: React.FC = () => {
                     className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-left transition-all cursor-pointer group ${
                       isSelected
                         ? 'bg-teal-50/90 border border-teal-200/90 text-teal-950 shadow-2xs'
-                        : 'hover:bg-slate-50 border border-transparent text-slate-700'
+                        : 'hover:bg-slate-50 border border-transparent text-black'
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0 pr-2">
@@ -418,14 +418,14 @@ export const GlobalQuickAccess: React.FC = () => {
                       </div>
                       <span
                         className={`text-xs sm:text-sm font-bold truncate ${
-                          isSelected ? 'text-teal-950' : 'text-slate-800'
+                          isSelected ? 'text-teal-950' : 'text-black'
                         }`}
                       >
                         {item.name}
                       </span>
                     </div>
 
-                    <span className="text-[10px] sm:text-[11px] font-medium text-slate-500 bg-slate-100 border border-slate-200/70 px-2.5 py-0.5 rounded-full flex-shrink-0">
+                    <span className="text-[10px] sm:text-[11px] font-medium text-black bg-slate-100 border border-slate-200/70 px-2.5 py-0.5 rounded-full flex-shrink-0">
                       {item.module}
                     </span>
                   </button>
@@ -433,22 +433,22 @@ export const GlobalQuickAccess: React.FC = () => {
               })}
 
               {filteredShortcuts.length === 0 && (
-                <div className="py-8 text-center text-xs text-slate-400 font-medium italic">
+                <div className="py-8 text-center text-xs text-black font-medium italic">
                   No quick actions found matching "{searchQuery}"
                 </div>
               )}
             </div>
 
             {/* Footer */}
-            <div className="px-4 py-2.5 bg-slate-50 border-t border-slate-100 flex items-center gap-4 text-[11px] text-slate-500 font-medium select-none">
+            <div className="px-4 py-2.5 bg-slate-50 border-t border-slate-100 flex items-center gap-4 text-[11px] text-black font-medium select-none">
               <span className="flex items-center gap-1">
-                <span className="text-slate-700 font-bold">↑ ↓</span> Navigate
+                <span className="text-black font-bold">↑ ↓</span> Navigate
               </span>
               <span className="flex items-center gap-1">
-                <span className="text-slate-700 font-bold">Enter</span> Open
+                <span className="text-black font-bold">Enter</span> Open
               </span>
               <span className="flex items-center gap-1">
-                <span className="text-slate-700 font-bold">Esc</span> Close
+                <span className="text-black font-bold">Esc</span> Close
               </span>
             </div>
           </motion.div>

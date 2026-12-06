@@ -26,7 +26,7 @@ export const SystemSettingsDemo: React.FC = () => {
         availableRoles, addRole, deleteRole,
         rooms, updateRoom, toggleRoomActive, setCategoryRoomsActive, flowConfig, updateFlowConfig,
         billingItems, updateBillingItem, addBillingItem,
-        patients, invoices, appointments, currency, formatCurrency
+        patients, invoices, appointments, currency, formatCurrency, dateFormat, setDateFormat
     } = useData();
 
     // Active Navigation Tab
@@ -350,7 +350,7 @@ export const SystemSettingsDemo: React.FC = () => {
     };
 
     const calculatePasswordStrength = (pass: string) => {
-        if (!pass) return { score: 0, label: 'None', color: 'bg-slate-200', text: 'text-slate-400' };
+        if (!pass) return { score: 0, label: 'None', color: 'bg-slate-200', text: 'text-black' };
         let score = 0;
         if (pass.length >= 8) score += 1;
         if (pass.length >= 12) score += 1;
@@ -624,7 +624,7 @@ export const SystemSettingsDemo: React.FC = () => {
                             <div>
                                 <div className="flex items-center gap-2.5">
                                     <h1 className="text-2xl font-black tracking-tight text-white">System Settings & Control Panel</h1>
-                                    <span className="bg-amber-400 text-slate-950 text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full tracking-wider shadow-sm">
+                                    <span className="bg-amber-400 text-black text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full tracking-wider shadow-sm">
                                         Enterprise Redesign Demo
                                     </span>
                                 </div>
@@ -658,7 +658,7 @@ export const SystemSettingsDemo: React.FC = () => {
 
                         <button
                             onClick={() => setShowPublishModal(true)}
-                            className="px-5 py-2 bg-teal-500 hover:bg-teal-600 text-slate-950 font-black rounded-xl text-xs uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer shadow-lg shadow-teal-500/20"
+                            className="px-5 py-2 bg-teal-500 hover:bg-teal-600 text-black font-black rounded-xl text-xs uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer shadow-lg shadow-teal-500/20"
                         >
                             <CheckCircle size={15} />
                             <span>Publish & Deploy</span>
@@ -697,7 +697,7 @@ export const SystemSettingsDemo: React.FC = () => {
                         <CheckCircle size={16} className={notification.type === 'success' ? 'text-teal-600' : 'text-amber-400'} />
                         <span>{notification.message}</span>
                     </div>
-                    <button onClick={() => setNotification(null)} className="text-slate-400 hover:text-slate-600 p-1">
+                    <button onClick={() => setNotification(null)} className="text-black hover:text-black p-1">
                         <X size={14} />
                     </button>
                 </div>
@@ -708,7 +708,7 @@ export const SystemSettingsDemo: React.FC = () => {
                 {/* Categorized Left Navigation Panel */}
                 <div className="lg:col-span-3 bg-white rounded-3xl p-4 border border-slate-200 shadow-sm space-y-6 sticky top-20">
                     <div className="relative">
-                        <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                        <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-black" />
                         <input
                             type="text"
                             placeholder="Search configuration..."
@@ -721,7 +721,7 @@ export const SystemSettingsDemo: React.FC = () => {
                     <div className="space-y-5 max-h-[calc(100vh-220px)] overflow-y-auto custom-scrollbar pr-1">
                         {NAV_CATEGORIES.map((cat, cIdx) => (
                             <div key={cIdx} className="space-y-1.5">
-                                <h3 className="text-[10px] font-black uppercase tracking-widest text-slate-400 px-3">
+                                <h3 className="text-[10px] font-black uppercase tracking-widest text-black px-3">
                                     {cat.category}
                                 </h3>
                                 <div className="space-y-1">
@@ -737,16 +737,16 @@ export const SystemSettingsDemo: React.FC = () => {
                                                     className={`w-full px-3 py-2.5 rounded-2xl text-left text-xs font-bold flex items-center justify-between transition-all cursor-pointer ${
                                                         isActive
                                                             ? 'bg-slate-900 text-white shadow-md'
-                                                            : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                                                            : 'text-black hover:bg-slate-100 hover:text-black'
                                                     }`}
                                                 >
                                                     <div className="flex items-center gap-2.5 truncate">
-                                                        <Icon size={16} className={isActive ? 'text-teal-400' : 'text-slate-400'} />
+                                                        <Icon size={16} className={isActive ? 'text-teal-400' : 'text-black'} />
                                                         <span className="truncate">{item.label}</span>
                                                     </div>
                                                     {item.badge && (
                                                         <span className={`text-[9px] font-black uppercase px-2 py-0.5 rounded-full shrink-0 ${
-                                                            isActive ? 'bg-teal-400/20 text-teal-300' : 'bg-slate-100 text-slate-500'
+                                                            isActive ? 'bg-teal-400/20 text-teal-300' : 'bg-slate-100 text-black'
                                                         }`}>
                                                             {item.badge}
                                                         </span>
@@ -768,43 +768,43 @@ export const SystemSettingsDemo: React.FC = () => {
                             {/* Executive Metric Cards */}
                             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                                 <div className="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm space-y-2">
-                                    <div className="flex justify-between items-center text-slate-400">
+                                    <div className="flex justify-between items-center text-black">
                                         <span className="text-xs font-bold uppercase tracking-wider">Total Staff</span>
                                         <Users size={18} className="text-teal-600" />
                                     </div>
-                                    <div className="text-2xl font-black text-slate-900">{systemStats.totalEmployees}</div>
+                                    <div className="text-2xl font-black text-black">{systemStats.totalEmployees}</div>
                                     <div className="text-[11px] text-emerald-600 font-bold flex items-center gap-1">
                                         <CheckCircle size={12} /> {systemStats.activeEmployees} Active Accounts
                                     </div>
                                 </div>
 
                                 <div className="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm space-y-2">
-                                    <div className="flex justify-between items-center text-slate-400">
+                                    <div className="flex justify-between items-center text-black">
                                         <span className="text-xs font-bold uppercase tracking-wider">Active Rooms</span>
                                         <Building size={18} className="text-indigo-600" />
                                     </div>
-                                    <div className="text-2xl font-black text-slate-900">{systemStats.activeRooms} <span className="text-xs font-medium text-slate-400">/ {systemStats.totalRooms}</span></div>
+                                    <div className="text-2xl font-black text-black">{systemStats.activeRooms} <span className="text-xs font-medium text-black">/ {systemStats.totalRooms}</span></div>
                                     <div className="text-[11px] text-indigo-600 font-bold">
                                         {systemStats.consultRooms} Doctors • {systemStats.billingCounters} Billing
                                     </div>
                                 </div>
 
                                 <div className="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm space-y-2">
-                                    <div className="flex justify-between items-center text-slate-400">
+                                    <div className="flex justify-between items-center text-black">
                                         <span className="text-xs font-bold uppercase tracking-wider">Configured Roles</span>
                                         <ShieldCheck size={18} className="text-purple-600" />
                                     </div>
-                                    <div className="text-2xl font-black text-slate-900">{systemStats.totalRoles}</div>
+                                    <div className="text-2xl font-black text-black">{systemStats.totalRoles}</div>
                                     <div className="text-[11px] text-purple-600 font-bold">Granular RBAC Enforced</div>
                                 </div>
 
                                 <div className="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm space-y-2">
-                                    <div className="flex justify-between items-center text-slate-400">
+                                    <div className="flex justify-between items-center text-black">
                                         <span className="text-xs font-bold uppercase tracking-wider">System Health</span>
                                         <Activity size={18} className="text-emerald-500" />
                                     </div>
                                     <div className="text-2xl font-black text-emerald-600">99.98%</div>
-                                    <div className="text-[11px] text-slate-500 font-bold">Backup: 3h ago (Verified)</div>
+                                    <div className="text-[11px] text-black font-bold">Backup: 3h ago (Verified)</div>
                                 </div>
                             </div>
 
@@ -812,12 +812,12 @@ export const SystemSettingsDemo: React.FC = () => {
                             <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
                                 <div className="flex justify-between items-center">
                                     <div>
-                                        <h2 className="text-base font-black text-slate-900">Hospital Microservice & Component Telemetry</h2>
-                                        <p className="text-xs text-slate-500">Live operational availability status across eye hospital clusters</p>
+                                        <h2 className="text-base font-black text-black">Hospital Microservice & Component Telemetry</h2>
+                                        <p className="text-xs text-black">Live operational availability status across eye hospital clusters</p>
                                     </div>
                                     <button 
                                         onClick={() => showNotice("All subsystem heartbeats polled and verified healthy.", "success")}
-                                        className="p-2 text-slate-400 hover:text-teal-600 hover:bg-slate-50 rounded-xl"
+                                        className="p-2 text-black hover:text-teal-600 hover:bg-slate-50 rounded-xl"
                                         title="Poll Services"
                                     >
                                         <RefreshCw size={15} />
@@ -835,8 +835,8 @@ export const SystemSettingsDemo: React.FC = () => {
                                     ].map((srv, idx) => (
                                         <div key={idx} className="p-3.5 bg-slate-50 rounded-2xl border border-slate-200/80 flex items-center justify-between">
                                             <div>
-                                                <div className="font-bold text-xs text-slate-800">{srv.name}</div>
-                                                <div className="text-[10px] text-slate-500 font-mono">Ping: {srv.latency} • Load: {srv.load}</div>
+                                                <div className="font-bold text-xs text-black">{srv.name}</div>
+                                                <div className="text-[10px] text-black font-mono">Ping: {srv.latency} • Load: {srv.load}</div>
                                             </div>
                                             <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase bg-emerald-100 text-emerald-800">
                                                 {srv.status}
@@ -850,8 +850,8 @@ export const SystemSettingsDemo: React.FC = () => {
                             <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
                                 <div className="flex justify-between items-center">
                                     <div>
-                                        <h2 className="text-base font-black text-slate-900">Recent Administrative Audit Events</h2>
-                                        <p className="text-xs text-slate-500">Live tamper-resistant trace of system configuration modifications</p>
+                                        <h2 className="text-base font-black text-black">Recent Administrative Audit Events</h2>
+                                        <p className="text-xs text-black">Live tamper-resistant trace of system configuration modifications</p>
                                     </div>
                                     <button
                                         onClick={() => setActiveSection('audit_compliance')}
@@ -866,14 +866,14 @@ export const SystemSettingsDemo: React.FC = () => {
                                         <div key={log.id} className="py-3 flex items-start justify-between gap-4">
                                             <div className="space-y-0.5">
                                                 <div className="flex items-center gap-2">
-                                                    <span className="font-mono text-[10px] bg-slate-100 px-1.5 py-0.5 rounded text-slate-600 font-bold">{log.id}</span>
-                                                    <span className="font-bold text-xs text-slate-900">{log.action}</span>
-                                                    <span className="text-[10px] text-slate-400 font-medium">({log.module})</span>
+                                                    <span className="font-mono text-[10px] bg-slate-100 px-1.5 py-0.5 rounded text-black font-bold">{log.id}</span>
+                                                    <span className="font-bold text-xs text-black">{log.action}</span>
+                                                    <span className="text-[10px] text-black font-medium">({log.module})</span>
                                                 </div>
-                                                <p className="text-xs text-slate-600">{log.details}</p>
-                                                <div className="text-[10px] text-slate-400 font-mono">Operator: {log.user} • IP: {log.ip}</div>
+                                                <p className="text-xs text-black">{log.details}</p>
+                                                <div className="text-[10px] text-black font-mono">Operator: {log.user} • IP: {log.ip}</div>
                                             </div>
-                                            <span className="text-[11px] font-mono text-slate-400 shrink-0">{log.timestamp}</span>
+                                            <span className="text-[11px] font-mono text-black shrink-0">{log.timestamp}</span>
                                         </div>
                                     ))}
                                 </div>
@@ -886,8 +886,8 @@ export const SystemSettingsDemo: React.FC = () => {
                         <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-6">
                             <div className="flex justify-between items-center">
                                 <div>
-                                    <h2 className="text-lg font-black text-slate-900">Organization & Multi-Branch Architecture</h2>
-                                    <p className="text-xs text-slate-500">Configure hospital entities, campus locations, clinical divisions & operating schedules</p>
+                                    <h2 className="text-lg font-black text-black">Organization & Multi-Branch Architecture</h2>
+                                    <p className="text-xs text-black">Configure hospital entities, campus locations, clinical divisions & operating schedules</p>
                                 </div>
                                 <button
                                     onClick={() => showNotice("Add New Branch modal opened.", "info")}
@@ -907,14 +907,14 @@ export const SystemSettingsDemo: React.FC = () => {
                                         <div className="flex justify-between items-start">
                                             <div>
                                                 <span className="font-mono text-[10px] bg-teal-100 text-teal-800 font-bold px-2 py-0.5 rounded-full">{branch.code}</span>
-                                                <h3 className="font-black text-sm text-slate-900 mt-1">{branch.name}</h3>
-                                                <p className="text-xs text-slate-500">{branch.address}</p>
+                                                <h3 className="font-black text-sm text-black mt-1">{branch.name}</h3>
+                                                <p className="text-xs text-black">{branch.address}</p>
                                             </div>
                                             <span className="text-[10px] font-black uppercase tracking-wider bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">
                                                 Active Node
                                             </span>
                                         </div>
-                                        <div className="pt-2 border-t border-slate-200/80 flex items-center justify-between text-xs text-slate-600">
+                                        <div className="pt-2 border-t border-slate-200/80 flex items-center justify-between text-xs text-black">
                                             <span>{branch.depts} Departments • {branch.doctors} Clinical Staff</span>
                                             <button className="text-teal-600 font-bold hover:underline">Configure Schedules</button>
                                         </div>
@@ -924,19 +924,19 @@ export const SystemSettingsDemo: React.FC = () => {
 
                             {/* Working Hours & Operating Schedules */}
                             <div className="p-5 bg-slate-50 rounded-2xl border border-slate-200 space-y-3">
-                                <h3 className="text-xs font-black uppercase tracking-wider text-slate-700">Hospital Operating Hours & Public Holidays</h3>
+                                <h3 className="text-xs font-black uppercase tracking-wider text-black">Hospital Operating Hours & Public Holidays</h3>
                                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                                     <div className="p-3 bg-white rounded-xl border border-slate-200">
-                                        <span className="font-bold block text-slate-800">OPD Consultation Shift</span>
-                                        <span className="text-slate-500">08:00 AM – 02:00 PM / 03:00 PM – 09:00 PM</span>
+                                        <span className="font-bold block text-black">OPD Consultation Shift</span>
+                                        <span className="text-black">08:00 AM – 02:00 PM / 03:00 PM – 09:00 PM</span>
                                     </div>
                                     <div className="p-3 bg-white rounded-xl border border-slate-200">
-                                        <span className="font-bold block text-slate-800">Emergency & VAT Trauma</span>
+                                        <span className="font-bold block text-black">Emergency & VAT Trauma</span>
                                         <span className="text-emerald-600 font-bold">24 Hours / 7 Days Continuous</span>
                                     </div>
                                     <div className="p-3 bg-white rounded-xl border border-slate-200">
-                                        <span className="font-bold block text-slate-800">Operation Theatre Schedule</span>
-                                        <span className="text-slate-500">Saturday – Thursday (07:30 AM – 04:30 PM)</span>
+                                        <span className="font-bold block text-black">Operation Theatre Schedule</span>
+                                        <span className="text-black">Saturday – Thursday (07:30 AM – 04:30 PM)</span>
                                     </div>
                                 </div>
                             </div>
@@ -948,8 +948,8 @@ export const SystemSettingsDemo: React.FC = () => {
                         <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-6">
                             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                                 <div>
-                                    <h2 className="text-lg font-black text-slate-900">Granular Role-Based Access Control (RBAC) Matrix</h2>
-                                    <p className="text-xs text-slate-500">Enterprise 3-way permission management (Role-Based, Module-Based, and User Override Views)</p>
+                                    <h2 className="text-lg font-black text-black">Granular Role-Based Access Control (RBAC) Matrix</h2>
+                                    <p className="text-xs text-black">Enterprise 3-way permission management (Role-Based, Module-Based, and User Override Views)</p>
                                 </div>
 
                                 {/* View Switcher */}
@@ -957,7 +957,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                     <button
                                         onClick={() => setPermissionViewMode('role_view')}
                                         className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
-                                            permissionViewMode === 'role_view' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-900'
+                                            permissionViewMode === 'role_view' ? 'bg-white text-black shadow-sm' : 'text-black hover:text-black'
                                         }`}
                                     >
                                         Role-Based View
@@ -965,7 +965,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                     <button
                                         onClick={() => setPermissionViewMode('module_view')}
                                         className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
-                                            permissionViewMode === 'module_view' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-900'
+                                            permissionViewMode === 'module_view' ? 'bg-white text-black shadow-sm' : 'text-black hover:text-black'
                                         }`}
                                     >
                                         Module Comparison
@@ -973,7 +973,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                     <button
                                         onClick={() => setPermissionViewMode('user_view')}
                                         className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
-                                            permissionViewMode === 'user_view' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-900'
+                                            permissionViewMode === 'user_view' ? 'bg-white text-black shadow-sm' : 'text-black hover:text-black'
                                         }`}
                                     >
                                         User Overrides
@@ -986,7 +986,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                 <div className="space-y-4">
                                     <div className="flex flex-wrap items-center justify-between gap-3 p-4 bg-slate-50 rounded-2xl border border-slate-200">
                                         <div className="flex items-center gap-3">
-                                            <label className="text-xs font-black uppercase text-slate-500">Selected Role:</label>
+                                            <label className="text-xs font-black uppercase text-black">Selected Role:</label>
                                             <select
                                                 value={selectedRole}
                                                 onChange={(e) => setSelectedRole(e.target.value)}
@@ -1006,7 +1006,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                                         handleCopyPermissions(selectedRole, source);
                                                     }
                                                 }}
-                                                className="px-3 py-1.5 bg-white border border-slate-200 text-slate-700 rounded-xl text-xs font-bold hover:bg-slate-100 flex items-center gap-1.5"
+                                                className="px-3 py-1.5 bg-white border border-slate-200 text-black rounded-xl text-xs font-bold hover:bg-slate-100 flex items-center gap-1.5"
                                             >
                                                 <Copy size={13} /> Copy from Role
                                             </button>
@@ -1033,7 +1033,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                     <div className="border border-slate-200 rounded-2xl overflow-hidden shadow-xs">
                                         <div className="p-3 bg-slate-100/60 border-b border-slate-200 flex justify-between items-center">
                                             <div className="relative w-64">
-                                                <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                                                <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-black" />
                                                 <input
                                                     type="text"
                                                     placeholder="Filter modules..."
@@ -1042,14 +1042,14 @@ export const SystemSettingsDemo: React.FC = () => {
                                                     className="w-full pl-8 pr-2.5 py-1 bg-white border border-slate-200 rounded-lg text-xs font-medium outline-none"
                                                 />
                                             </div>
-                                            <div className="text-[11px] text-slate-500 font-bold">
+                                            <div className="text-[11px] text-black font-bold">
                                                 Legend: <span className="font-mono text-teal-700 font-bold">L</span>-List • <span className="font-mono text-teal-700 font-bold">V</span>-View • <span className="font-mono text-teal-700 font-bold">A</span>-Add • <span className="font-mono text-teal-700 font-bold">E</span>-Edit • <span className="font-mono text-teal-700 font-bold">D</span>-Delete • <span className="font-mono text-teal-700 font-bold">X</span>-Export • <span className="font-mono text-teal-700 font-bold">P</span>-Print
                                             </div>
                                         </div>
 
                                         <div className="max-h-[450px] overflow-y-auto custom-scrollbar">
                                             <table className="w-full text-xs text-left">
-                                                <thead className="bg-slate-50 text-slate-500 font-bold border-b border-slate-200 sticky top-0 z-10">
+                                                <thead className="bg-slate-50 text-black font-bold border-b border-slate-200 sticky top-0 z-10">
                                                     <tr>
                                                         <th className="px-4 py-3">Module / Subsystem</th>
                                                         <th className="px-2 py-3 text-center">List (L)</th>
@@ -1071,7 +1071,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                                             };
                                                             return (
                                                                 <tr key={entity.name} className="hover:bg-slate-50/80 transition-colors">
-                                                                    <td className="px-4 py-2.5 font-bold text-slate-800 flex items-center gap-2">
+                                                                    <td className="px-4 py-2.5 font-bold text-black flex items-center gap-2">
                                                                         <span>{entity.name}</span>
                                                                     </td>
                                                                     {(['list', 'view', 'add', 'edit', 'delete', 'export', 'print'] as (keyof ActionPermission)[]).map(act => (
@@ -1106,7 +1106,7 @@ export const SystemSettingsDemo: React.FC = () => {
                             {permissionViewMode === 'module_view' && (
                                 <div className="space-y-4">
                                     <div className="flex items-center gap-3 p-4 bg-slate-50 rounded-2xl border border-slate-200">
-                                        <label className="text-xs font-black uppercase text-slate-500">Compare Roles on Module:</label>
+                                        <label className="text-xs font-black uppercase text-black">Compare Roles on Module:</label>
                                         <select
                                             value={selectedModule}
                                             onChange={(e) => setSelectedModule(e.target.value)}
@@ -1120,7 +1120,7 @@ export const SystemSettingsDemo: React.FC = () => {
 
                                     <div className="border border-slate-200 rounded-2xl overflow-hidden shadow-xs">
                                         <table className="w-full text-xs text-left">
-                                            <thead className="bg-slate-50 text-slate-500 font-bold border-b border-slate-200">
+                                            <thead className="bg-slate-50 text-black font-bold border-b border-slate-200">
                                                 <tr>
                                                     <th className="px-4 py-3">Role</th>
                                                     <th className="px-2 py-3 text-center">List</th>
@@ -1137,7 +1137,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                                     const perms = rolesPermissions[r]?.[selectedModule] || { list: false, view: false, add: false, edit: false, delete: false, export: false, print: false };
                                                     return (
                                                         <tr key={r} className="hover:bg-slate-50/80">
-                                                            <td className="px-4 py-2.5 font-bold text-slate-800">{r}</td>
+                                                            <td className="px-4 py-2.5 font-bold text-black">{r}</td>
                                                             {(['list', 'view', 'add', 'edit', 'delete', 'export', 'print'] as (keyof ActionPermission)[]).map(act => (
                                                                 <td key={act} className="px-2 py-2.5 text-center">
                                                                     <input
@@ -1162,7 +1162,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                 <div className="space-y-4">
                                     <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 flex flex-wrap items-center justify-between gap-3">
                                         <div className="flex items-center gap-3">
-                                            <label className="text-xs font-black uppercase text-slate-500">Employee User:</label>
+                                            <label className="text-xs font-black uppercase text-black">Employee User:</label>
                                             <select
                                                 value={selectedUserId}
                                                 onChange={(e) => setSelectedUserId(e.target.value)}
@@ -1178,7 +1178,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                                 updateEmployeeCustomPermissions(selectedUserId, undefined);
                                                 showNotice("User overrides cleared. Reverted to base role permissions.", "info");
                                             }}
-                                            className="px-3 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl text-xs font-bold"
+                                            className="px-3 py-1.5 bg-slate-200 hover:bg-slate-300 text-black rounded-xl text-xs font-bold"
                                         >
                                             Reset to Base Role
                                         </button>
@@ -1198,13 +1198,13 @@ export const SystemSettingsDemo: React.FC = () => {
                             {/* Section Header */}
                             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                                 <div>
-                                    <h2 className="text-lg font-black text-slate-900">Staff Account Administration</h2>
-                                    <p className="text-xs text-slate-500">Manage employee accounts, credentials, status, assigned counters, and active sessions</p>
+                                    <h2 className="text-lg font-black text-black">Staff Account Administration</h2>
+                                    <p className="text-xs text-black">Manage employee accounts, credentials, status, assigned counters, and active sessions</p>
                                 </div>
                                 <div className="flex items-center gap-2">
                                     <button
                                         onClick={() => setShowSelfPasswordChangeModal(true)}
-                                        className="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors"
+                                        className="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-black rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors"
                                         title="Self-service password update for logged-in user"
                                     >
                                         <Key size={14} className="text-teal-600" /> Change My Password
@@ -1264,18 +1264,18 @@ export const SystemSettingsDemo: React.FC = () => {
                             <div className="p-4 bg-slate-50 border border-slate-200 rounded-2xl space-y-3">
                                 <div className="flex flex-col md:flex-row gap-3">
                                     <div className="relative flex-1">
-                                        <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                                        <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-black" />
                                         <input
                                             type="text"
                                             placeholder="Search by name, username, employee ID, or designation..."
                                             value={staffSearch}
                                             onChange={e => setStaffSearch(e.target.value)}
-                                            className="w-full pl-9 pr-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-semibold placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500"
+                                            className="w-full pl-9 pr-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-semibold placeholder:text-black focus:outline-none focus:ring-2 focus:ring-teal-500"
                                         />
                                         {staffSearch && (
                                             <button
                                                 onClick={() => setStaffSearch('')}
-                                                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                                                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-black hover:text-black"
                                             >
                                                 <X size={12} />
                                             </button>
@@ -1286,7 +1286,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                         <select
                                             value={staffDeptFilter}
                                             onChange={e => setStaffDeptFilter(e.target.value)}
-                                            className="px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-teal-500"
+                                            className="px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-black outline-none focus:ring-2 focus:ring-teal-500"
                                         >
                                             <option value="All">All Departments</option>
                                             <option value="Clinical">Clinical</option>
@@ -1302,7 +1302,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                         <select
                                             value={staffRoleFilter}
                                             onChange={e => setStaffRoleFilter(e.target.value)}
-                                            className="px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-teal-500"
+                                            className="px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-black outline-none focus:ring-2 focus:ring-teal-500"
                                         >
                                             <option value="All">All Roles</option>
                                             {availableRoles.map(r => (
@@ -1313,7 +1313,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                         <select
                                             value={staffStatusFilter}
                                             onChange={e => setStaffStatusFilter(e.target.value)}
-                                            className="px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-teal-500"
+                                            className="px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-black outline-none focus:ring-2 focus:ring-teal-500"
                                         >
                                             <option value="All">All Statuses</option>
                                             <option value="Active">Active</option>
@@ -1329,7 +1329,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                                     setStaffRoleFilter('All');
                                                     setStaffStatusFilter('All');
                                                 }}
-                                                className="px-3 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl text-xs font-bold transition-colors"
+                                                className="px-3 py-2 bg-slate-200 hover:bg-slate-300 text-black rounded-xl text-xs font-bold transition-colors"
                                             >
                                                 Reset Filters
                                             </button>
@@ -1337,7 +1337,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                     </div>
                                 </div>
 
-                                <div className="flex justify-between items-center text-[11px] text-slate-500 font-medium px-1">
+                                <div className="flex justify-between items-center text-[11px] text-black font-medium px-1">
                                     <span>Showing <strong>{filteredStaff.length}</strong> of <strong>{employees.length}</strong> staff accounts</span>
                                     <span>Tip: Click the three-dot (<MoreVertical size={11} className="inline" />) menu on any user for actions like Password Reset, Role Assignment, or Session Termination.</span>
                                 </div>
@@ -1346,7 +1346,7 @@ export const SystemSettingsDemo: React.FC = () => {
                             {/* Staff Accounts Table */}
                             <div className="border border-slate-200 rounded-2xl overflow-x-auto min-h-[360px] pb-12">
                                 <table className="w-full text-xs text-left">
-                                    <thead className="bg-slate-50 text-slate-500 font-bold border-b border-slate-200 uppercase tracking-wider text-[10px]">
+                                    <thead className="bg-slate-50 text-black font-bold border-b border-slate-200 uppercase tracking-wider text-[10px]">
                                         <tr>
                                             <th className="px-4 py-3">Employee ID</th>
                                             <th className="px-4 py-3">Full Name & Username</th>
@@ -1362,8 +1362,8 @@ export const SystemSettingsDemo: React.FC = () => {
                                     <tbody className="divide-y divide-slate-100">
                                         {filteredStaff.length === 0 ? (
                                             <tr>
-                                                <td colSpan={9} className="px-4 py-12 text-center text-slate-400">
-                                                    <Users size={32} className="mx-auto text-slate-300 mb-2" />
+                                                <td colSpan={9} className="px-4 py-12 text-center text-black">
+                                                    <Users size={32} className="mx-auto text-black mb-2" />
                                                     No user accounts match the selected filters or search keyword.
                                                 </td>
                                             </tr>
@@ -1372,11 +1372,11 @@ export const SystemSettingsDemo: React.FC = () => {
                                                 const isSuperAdmin = emp.role === 'SuperAdmin' || emp.username === 'admin01';
                                                 return (
                                                     <tr key={emp.id} className="hover:bg-slate-50/80 transition-colors">
-                                                        <td className="px-4 py-3 font-mono font-bold text-slate-800 whitespace-nowrap">
+                                                        <td className="px-4 py-3 font-mono font-bold text-black whitespace-nowrap">
                                                             {emp.id}
                                                         </td>
                                                         <td className="px-4 py-3">
-                                                            <div className="font-bold text-slate-900 flex items-center gap-1.5">
+                                                            <div className="font-bold text-black flex items-center gap-1.5">
                                                                 {emp.name}
                                                                 {isSuperAdmin && (
                                                                     <span className="px-1.5 py-0.2 bg-amber-100 text-amber-800 text-[9px] font-black rounded uppercase">Admin</span>
@@ -1385,19 +1385,19 @@ export const SystemSettingsDemo: React.FC = () => {
                                                             <div className="text-[11px] text-teal-700 font-mono font-semibold">
                                                                 @{emp.username || emp.id.toLowerCase()}
                                                             </div>
-                                                            <div className="text-[10px] text-slate-400">
+                                                            <div className="text-[10px] text-black">
                                                                 {emp.email || `${emp.username || 'staff'}@vce-eye.org`}
                                                             </div>
                                                         </td>
-                                                        <td className="px-4 py-3 font-semibold text-slate-700 whitespace-nowrap">
+                                                        <td className="px-4 py-3 font-semibold text-black whitespace-nowrap">
                                                             {emp.designation || emp.role}
                                                         </td>
                                                         <td className="px-4 py-3 whitespace-nowrap">
-                                                            <div className="font-semibold text-slate-800">{emp.department}</div>
-                                                            <div className="text-[10px] text-slate-400 font-mono">Branch: {emp.branchId || 'BR001'}</div>
+                                                            <div className="font-semibold text-black">{emp.department}</div>
+                                                            <div className="text-[10px] text-black font-mono">Branch: {emp.branchId || 'BR001'}</div>
                                                         </td>
                                                         <td className="px-4 py-3 whitespace-nowrap">
-                                                            <span className="px-2 py-0.5 bg-slate-100 text-slate-800 rounded font-mono font-bold text-[10px]">
+                                                            <span className="px-2 py-0.5 bg-slate-100 text-black rounded font-mono font-bold text-[10px]">
                                                                 {emp.role}
                                                             </span>
                                                             {emp.additionalRole && (
@@ -1406,11 +1406,11 @@ export const SystemSettingsDemo: React.FC = () => {
                                                                 </span>
                                                             )}
                                                         </td>
-                                                        <td className="px-4 py-3 text-slate-700 font-mono text-[11px] whitespace-nowrap">
-                                                            {emp.assignedRoom || <span className="text-slate-400 italic">Unassigned</span>}
+                                                        <td className="px-4 py-3 text-black font-mono text-[11px] whitespace-nowrap">
+                                                            {emp.assignedRoom || <span className="text-black italic">Unassigned</span>}
                                                         </td>
                                                         <td className="px-4 py-3 whitespace-nowrap">
-                                                            <div className="text-slate-700 font-mono text-[11px]">{emp.lastLogin || 'Never'}</div>
+                                                            <div className="text-black font-mono text-[11px]">{emp.lastLogin || 'Never'}</div>
                                                             {typeof emp.activeSessions === 'number' && emp.activeSessions > 0 && (
                                                                 <div className="text-[10px] text-emerald-600 font-semibold">
                                                                     ● {emp.activeSessions} active session{emp.activeSessions > 1 ? 's' : ''}
@@ -1428,7 +1428,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                                                     <Lock size={10} /> Locked
                                                                 </span>
                                                             ) : (
-                                                                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase bg-slate-100 text-slate-600">
+                                                                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase bg-slate-100 text-black">
                                                                     Inactive
                                                                 </span>
                                                             )}
@@ -1440,7 +1440,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                                                         e.stopPropagation();
                                                                         setActiveActionMenuId(activeActionMenuId === emp.id ? null : emp.id);
                                                                     }}
-                                                                    className="p-1.5 hover:bg-slate-200 text-slate-600 rounded-lg transition-colors"
+                                                                    className="p-1.5 hover:bg-slate-200 text-black rounded-lg transition-colors"
                                                                     title="Open Account Actions Menu"
                                                                 >
                                                                     <MoreVertical size={15} />
@@ -1454,7 +1454,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                                                             onClick={() => setActiveActionMenuId(null)} 
                                                                         />
                                                                         <div className="absolute right-0 top-8 z-30 w-56 bg-white rounded-2xl shadow-xl border border-slate-200 py-1.5 text-xs animate-in fade-in zoom-in-95">
-                                                                            <div className="px-3 py-1.5 border-b border-slate-100 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                                                                            <div className="px-3 py-1.5 border-b border-slate-100 text-[10px] font-bold text-black uppercase tracking-wider">
                                                                                 Actions: @{emp.username || emp.id}
                                                                             </div>
 
@@ -1465,7 +1465,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                                                                     setShowUserDetailsModal(true);
                                                                                     setActiveActionMenuId(null);
                                                                                 }}
-                                                                                className="w-full px-3 py-2 text-left hover:bg-slate-50 flex items-center gap-2 text-slate-700 font-semibold"
+                                                                                className="w-full px-3 py-2 text-left hover:bg-slate-50 flex items-center gap-2 text-black font-semibold"
                                                                             >
                                                                                 <Eye size={13} className="text-teal-600" /> View User Details
                                                                             </button>
@@ -1473,7 +1473,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                                                             {/* 2. Edit User Account */}
                                                                             <button
                                                                                 onClick={() => openEditUserModal(emp)}
-                                                                                className="w-full px-3 py-2 text-left hover:bg-slate-50 flex items-center gap-2 text-slate-700 font-semibold"
+                                                                                className="w-full px-3 py-2 text-left hover:bg-slate-50 flex items-center gap-2 text-black font-semibold"
                                                                             >
                                                                                 <Edit size={13} className="text-blue-600" /> Edit User Account
                                                                             </button>
@@ -1487,7 +1487,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                                                                     setActiveActionMenuId(null);
                                                                                     showNotice(`Jumped to RBAC Matrix for ${emp.name}`, 'info');
                                                                                 }}
-                                                                                className="w-full px-3 py-2 text-left hover:bg-slate-50 flex items-center gap-2 text-slate-700 font-semibold"
+                                                                                className="w-full px-3 py-2 text-left hover:bg-slate-50 flex items-center gap-2 text-black font-semibold"
                                                                             >
                                                                                 <Shield size={13} className="text-indigo-600" /> Manage Roles & Permissions
                                                                             </button>
@@ -1508,7 +1508,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                                                                     setShowResetPasswordModal(true);
                                                                                     setActiveActionMenuId(null);
                                                                                 }}
-                                                                                className="w-full px-3 py-2 text-left hover:bg-slate-50 flex items-center gap-2 text-slate-700 font-semibold"
+                                                                                className="w-full px-3 py-2 text-left hover:bg-slate-50 flex items-center gap-2 text-black font-semibold"
                                                                             >
                                                                                 <Key size={13} className="text-amber-600" /> Reset Password
                                                                             </button>
@@ -1518,7 +1518,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                                                                 onClick={() => handleToggleLockAccount(emp)}
                                                                                 disabled={isSuperAdmin}
                                                                                 className={`w-full px-3 py-2 text-left hover:bg-slate-50 flex items-center gap-2 font-semibold ${
-                                                                                    isSuperAdmin ? 'text-slate-300 cursor-not-allowed' : emp.status === 'Locked' ? 'text-emerald-700' : 'text-amber-700'
+                                                                                    isSuperAdmin ? 'text-black cursor-not-allowed' : emp.status === 'Locked' ? 'text-emerald-700' : 'text-amber-700'
                                                                                 }`}
                                                                             >
                                                                                 <Lock size={13} /> {emp.status === 'Locked' ? 'Unlock Account' : 'Lock Account'}
@@ -1529,7 +1529,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                                                                 onClick={() => handleToggleActiveAccount(emp)}
                                                                                 disabled={isSuperAdmin}
                                                                                 className={`w-full px-3 py-2 text-left hover:bg-slate-50 flex items-center gap-2 font-semibold ${
-                                                                                    isSuperAdmin ? 'text-slate-300 cursor-not-allowed' : emp.status === 'Active' ? 'text-rose-700' : 'text-emerald-700'
+                                                                                    isSuperAdmin ? 'text-black cursor-not-allowed' : emp.status === 'Active' ? 'text-rose-700' : 'text-emerald-700'
                                                                                 }`}
                                                                             >
                                                                                 <Power size={13} /> {emp.status === 'Active' ? 'Deactivate Account' : 'Activate Account'}
@@ -1544,9 +1544,9 @@ export const SystemSettingsDemo: React.FC = () => {
                                                                                     setShowLoginHistoryModal(true);
                                                                                     setActiveActionMenuId(null);
                                                                                 }}
-                                                                                className="w-full px-3 py-2 text-left hover:bg-slate-50 flex items-center gap-2 text-slate-700 font-semibold"
+                                                                                className="w-full px-3 py-2 text-left hover:bg-slate-50 flex items-center gap-2 text-black font-semibold"
                                                                             >
-                                                                                <History size={13} className="text-slate-600" /> View Login History
+                                                                                <History size={13} className="text-black" /> View Login History
                                                                             </button>
 
                                                                             {/* 8. Terminate Active Sessions */}
@@ -1577,8 +1577,8 @@ export const SystemSettingsDemo: React.FC = () => {
                             {/* Section Header */}
                             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                                 <div>
-                                    <h2 className="text-lg font-black text-slate-900">Room Configuration – Category-Wise Room Management</h2>
-                                    <p className="text-xs text-slate-500">Grouped room hierarchy, category-level controls, individual enable/disable toggles & queue routing integration</p>
+                                    <h2 className="text-lg font-black text-black">Room Configuration – Category-Wise Room Management</h2>
+                                    <p className="text-xs text-black">Grouped room hierarchy, category-level controls, individual enable/disable toggles & queue routing integration</p>
                                 </div>
                                 <div className="flex items-center gap-2.5 flex-wrap">
                                     {/* View Mode Switcher: List View vs Tile View */}
@@ -1589,7 +1589,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                             className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
                                                 roomViewMode === 'list'
                                                     ? 'bg-white text-teal-700 shadow-xs'
-                                                    : 'text-slate-600 hover:text-slate-900'
+                                                    : 'text-black hover:text-black'
                                             }`}
                                             title="Switch to Category-wise List View"
                                         >
@@ -1602,7 +1602,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                             className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
                                                 roomViewMode === 'tile'
                                                     ? 'bg-white text-teal-700 shadow-xs'
-                                                    : 'text-slate-600 hover:text-slate-900'
+                                                    : 'text-black hover:text-black'
                                             }`}
                                             title="Switch to Responsive Tile / Grid View"
                                         >
@@ -1616,7 +1616,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                         <button
                                             type="button"
                                             onClick={expandAllCategories}
-                                            className="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition-colors cursor-pointer"
+                                            className="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-black rounded-xl text-xs font-bold transition-colors cursor-pointer"
                                             title="Expand all room categories"
                                         >
                                             Expand All
@@ -1624,7 +1624,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                         <button
                                             type="button"
                                             onClick={collapseAllCategories}
-                                            className="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition-colors cursor-pointer"
+                                            className="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-black rounded-xl text-xs font-bold transition-colors cursor-pointer"
                                             title="Collapse all room categories"
                                         >
                                             Collapse All
@@ -1636,9 +1636,9 @@ export const SystemSettingsDemo: React.FC = () => {
                             {/* Top Summary KPI Cards */}
                             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                                 <div className="p-4 bg-gradient-to-br from-slate-50 to-slate-100/60 rounded-2xl border border-slate-200">
-                                    <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Total Rooms</div>
-                                    <div className="text-2xl font-black text-slate-900 mt-1">{rooms.length}</div>
-                                    <div className="text-[10px] text-slate-400 mt-0.5">Across all departments</div>
+                                    <div className="text-[10px] font-bold text-black uppercase tracking-wider">Total Rooms</div>
+                                    <div className="text-2xl font-black text-black mt-1">{rooms.length}</div>
+                                    <div className="text-[10px] text-black mt-0.5">Across all departments</div>
                                 </div>
 
                                 <div className="p-4 bg-gradient-to-br from-emerald-50 to-emerald-100/40 rounded-2xl border border-emerald-200">
@@ -1670,18 +1670,18 @@ export const SystemSettingsDemo: React.FC = () => {
                             <div className="p-4 bg-slate-50 border border-slate-200 rounded-2xl space-y-3">
                                 <div className="flex flex-col md:flex-row gap-3">
                                     <div className="relative flex-1">
-                                        <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                                        <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-black" />
                                         <input
                                             type="text"
                                             placeholder="Search by room number (e.g. 40, 9-A), name (e.g. Cataract Clinic), or specialty..."
                                             value={roomSearch}
                                             onChange={e => setRoomSearch(e.target.value)}
-                                            className="w-full pl-9 pr-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-semibold placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500"
+                                            className="w-full pl-9 pr-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-semibold placeholder:text-black focus:outline-none focus:ring-2 focus:ring-teal-500"
                                         />
                                         {roomSearch && (
                                             <button
                                                 onClick={() => setRoomSearch('')}
-                                                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                                                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-black hover:text-black"
                                             >
                                                 <X size={12} />
                                             </button>
@@ -1692,7 +1692,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                         <select
                                             value={roomCategoryFilter}
                                             onChange={e => setRoomCategoryFilter(e.target.value)}
-                                            className="px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-teal-500"
+                                            className="px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-black outline-none focus:ring-2 focus:ring-teal-500"
                                         >
                                             <option value="All">All Categories ({OFFICIAL_ROOM_CATEGORIES.length})</option>
                                             {OFFICIAL_ROOM_CATEGORIES.map(c => (
@@ -1703,7 +1703,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                         <select
                                             value={roomStatusFilter}
                                             onChange={e => setRoomStatusFilter(e.target.value as any)}
-                                            className="px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 outline-none focus:ring-2 focus:ring-teal-500"
+                                            className="px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-black outline-none focus:ring-2 focus:ring-teal-500"
                                         >
                                             <option value="All">All Statuses</option>
                                             <option value="Enabled">Enabled Only</option>
@@ -1717,7 +1717,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                                     setRoomCategoryFilter('All');
                                                     setRoomStatusFilter('All');
                                                 }}
-                                                className="px-3 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl text-xs font-bold transition-colors"
+                                                className="px-3 py-2 bg-slate-200 hover:bg-slate-300 text-black rounded-xl text-xs font-bold transition-colors"
                                             >
                                                 Reset Filters
                                             </button>
@@ -1725,7 +1725,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                     </div>
                                 </div>
 
-                                <div className="flex justify-between items-center text-[11px] text-slate-500 font-medium px-1">
+                                <div className="flex justify-between items-center text-[11px] text-black font-medium px-1">
                                     <span>Hierarchical View: Grouped into 7 designated eye hospital clinical & administrative categories</span>
                                     <span>Changes are saved permanently in database and automatically sync to patient registration and queue allocation</span>
                                 </div>
@@ -1783,7 +1783,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                                     <div className="flex items-center gap-3">
                                                         <button
                                                             type="button"
-                                                            className="p-1 hover:bg-slate-200/60 rounded-lg text-slate-500 transition-colors"
+                                                            className="p-1 hover:bg-slate-200/60 rounded-lg text-black transition-colors"
                                                             title={isCollapsed ? "Expand Category" : "Collapse Category"}
                                                         >
                                                             {isCollapsed ? <ChevronRight size={18} /> : <ChevronDown size={18} />}
@@ -1795,14 +1795,14 @@ export const SystemSettingsDemo: React.FC = () => {
 
                                                         <div>
                                                             <div className="flex items-center gap-2 flex-wrap">
-                                                                <h3 className="text-sm font-black text-slate-900 tracking-tight">
+                                                                <h3 className="text-sm font-black text-black tracking-tight">
                                                                     {cat.name}
                                                                 </h3>
                                                                 <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${cat.badgeBg}`}>
                                                                     {totalCount} {totalCount === 1 ? 'Room' : 'Rooms'} ({enabledCount} Enabled)
                                                                 </span>
                                                             </div>
-                                                            <p className="text-[11px] text-slate-500 mt-0.5">{cat.description}</p>
+                                                            <p className="text-[11px] text-black mt-0.5">{cat.description}</p>
                                                         </div>
                                                     </div>
 
@@ -1811,7 +1811,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                                         className="flex items-center gap-2.5 sm:self-center self-end pl-8 sm:pl-0"
                                                         onClick={(e) => e.stopPropagation()}
                                                     >
-                                                        <span className="text-[11px] font-bold text-slate-500">
+                                                        <span className="text-[11px] font-bold text-black">
                                                             Category Control:
                                                         </span>
                                                         <button
@@ -1842,7 +1842,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                                 {!isCollapsed && (
                                                     <div className="p-4 sm:p-5">
                                                         {filteredCategoryRooms.length === 0 ? (
-                                                            <div className="py-6 text-center text-xs text-slate-400 italic">
+                                                            <div className="py-6 text-center text-xs text-black italic">
                                                                 No rooms in this category match your search criteria.
                                                             </div>
                                                         ) : roomViewMode === 'tile' ? (
@@ -1867,7 +1867,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                                                                         <span className={`w-8 h-8 rounded-xl flex items-center justify-center font-mono font-black text-xs shadow-xs shrink-0 ${
                                                                                             isEnabled
                                                                                                 ? 'bg-slate-900 text-teal-300'
-                                                                                                : 'bg-slate-200 text-slate-500'
+                                                                                                : 'bg-slate-200 text-black'
                                                                                         }`}>
                                                                                             {roomDisplayNumber}
                                                                                         </span>
@@ -1877,12 +1877,12 @@ export const SystemSettingsDemo: React.FC = () => {
                                                                                                     <CatIcon size={12} />
                                                                                                 </div>
                                                                                                 <h4 className={`font-bold text-xs leading-tight truncate ${
-                                                                                                    isEnabled ? 'text-slate-900' : 'text-slate-500 line-through decoration-slate-300'
+                                                                                                    isEnabled ? 'text-black' : 'text-black line-through decoration-slate-300'
                                                                                                 }`}>
                                                                                                     {room.name || `Room ${roomDisplayNumber}`}
                                                                                                 </h4>
                                                                                             </div>
-                                                                                            <span className="text-[10px] text-slate-400 font-mono mt-0.5 block">
+                                                                                            <span className="text-[10px] text-black font-mono mt-0.5 block">
                                                                                                 ID: {room.id}
                                                                                             </span>
                                                                                         </div>
@@ -1895,7 +1895,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                                                                             Enabled
                                                                                         </span>
                                                                                     ) : (
-                                                                                        <span className="shrink-0 px-2 py-0.5 rounded-full text-[9px] font-black uppercase bg-slate-200 text-slate-600">
+                                                                                        <span className="shrink-0 px-2 py-0.5 rounded-full text-[9px] font-black uppercase bg-slate-200 text-black">
                                                                                             Disabled
                                                                                         </span>
                                                                                     )}
@@ -1923,13 +1923,13 @@ export const SystemSettingsDemo: React.FC = () => {
 
                                                                             {/* Card Footer: Location info & Enable/Disable Toggle */}
                                                                             <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px]">
-                                                                                <span className="text-slate-400 text-[10px]">
+                                                                                <span className="text-black text-[10px]">
                                                                                     {room.floor || '1st Floor'} • Cap: {room.capacity || 20}
                                                                                 </span>
 
                                                                                 {/* Enable / Disable Toggle Switch */}
                                                                                 <div className="flex items-center gap-1.5">
-                                                                                    <span className={`text-[10px] font-bold ${isEnabled ? 'text-teal-700' : 'text-slate-400'}`}>
+                                                                                    <span className={`text-[10px] font-bold ${isEnabled ? 'text-teal-700' : 'text-black'}`}>
                                                                                         {isEnabled ? 'Active' : 'Off'}
                                                                                     </span>
                                                                                     <button
@@ -1960,7 +1960,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                                             /* 2. LIST VIEW (STRUCTURED TABLE / ROWS VIEW) */
                                                             <div className="border border-slate-200 rounded-xl overflow-x-auto shadow-2xs">
                                                                 <table className="w-full text-xs text-left">
-                                                                    <thead className="bg-slate-50 text-slate-500 font-bold border-b border-slate-200 text-[10px] uppercase tracking-wider">
+                                                                    <thead className="bg-slate-50 text-black font-bold border-b border-slate-200 text-[10px] uppercase tracking-wider">
                                                                         <tr>
                                                                             <th className="px-4 py-2.5 w-16">Room #</th>
                                                                             <th className="px-4 py-2.5">Room Name</th>
@@ -1985,11 +1985,11 @@ export const SystemSettingsDemo: React.FC = () => {
                                                                                             : 'bg-slate-50/50 opacity-75'
                                                                                     }`}
                                                                                 >
-                                                                                    <td className="px-4 py-3 font-mono font-black text-slate-800 whitespace-nowrap">
+                                                                                    <td className="px-4 py-3 font-mono font-black text-black whitespace-nowrap">
                                                                                         <span className={`inline-flex items-center justify-center w-8 h-8 rounded-lg font-mono font-black text-xs shadow-2xs ${
                                                                                             isEnabled
                                                                                                 ? 'bg-slate-900 text-teal-300'
-                                                                                                : 'bg-slate-200 text-slate-500'
+                                                                                                : 'bg-slate-200 text-black'
                                                                                         }`}>
                                                                                             {roomDisplayNumber}
                                                                                         </span>
@@ -2001,24 +2001,24 @@ export const SystemSettingsDemo: React.FC = () => {
                                                                                             </div>
                                                                                             <div>
                                                                                                 <div className={`font-bold text-xs ${
-                                                                                                    isEnabled ? 'text-slate-900' : 'text-slate-500 line-through decoration-slate-300'
+                                                                                                    isEnabled ? 'text-black' : 'text-black line-through decoration-slate-300'
                                                                                                 }`}>
                                                                                                     {room.name || `Room ${roomDisplayNumber}`}
                                                                                                 </div>
-                                                                                                <div className="text-[10px] text-slate-400 font-mono">
+                                                                                                <div className="text-[10px] text-black font-mono">
                                                                                                     ID: {room.id}
                                                                                                 </div>
                                                                                             </div>
                                                                                         </div>
                                                                                     </td>
-                                                                                    <td className="px-4 py-3 font-semibold text-slate-700 whitespace-nowrap">
-                                                                                        <span className="px-2 py-0.5 bg-slate-100 text-slate-700 rounded text-[10px] font-bold">
+                                                                                    <td className="px-4 py-3 font-semibold text-black whitespace-nowrap">
+                                                                                        <span className="px-2 py-0.5 bg-slate-100 text-black rounded text-[10px] font-bold">
                                                                                             {room.type || 'OPD'}
                                                                                         </span>
                                                                                     </td>
-                                                                                    <td className="px-4 py-3 text-slate-600 whitespace-nowrap text-[11px]">
+                                                                                    <td className="px-4 py-3 text-black whitespace-nowrap text-[11px]">
                                                                                         <div>{room.floor || '1st Floor'}</div>
-                                                                                        <div className="text-[10px] text-slate-400">Cap: {room.capacity || 20} Patients</div>
+                                                                                        <div className="text-[10px] text-black">Cap: {room.capacity || 20} Patients</div>
                                                                                     </td>
                                                                                     <td className="px-4 py-3">
                                                                                         <div className="flex flex-wrap gap-1">
@@ -2038,7 +2038,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                                                                                 </span>
                                                                                             )}
                                                                                             {!room.genderSpecific && !room.specialty && (!room.testCodes || room.testCodes.length === 0) && (
-                                                                                                <span className="text-slate-400 italic text-[10px]">Standard Queue</span>
+                                                                                                <span className="text-black italic text-[10px]">Standard Queue</span>
                                                                                             )}
                                                                                         </div>
                                                                                     </td>
@@ -2049,14 +2049,14 @@ export const SystemSettingsDemo: React.FC = () => {
                                                                                                 Enabled
                                                                                             </span>
                                                                                         ) : (
-                                                                                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase bg-slate-200 text-slate-600">
+                                                                                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase bg-slate-200 text-black">
                                                                                                 Disabled
                                                                                             </span>
                                                                                         )}
                                                                                     </td>
                                                                                     <td className="px-4 py-3 text-right whitespace-nowrap">
                                                                                         <div className="inline-flex items-center justify-end gap-2">
-                                                                                            <span className={`text-[10px] font-bold ${isEnabled ? 'text-teal-700' : 'text-slate-400'}`}>
+                                                                                            <span className={`text-[10px] font-bold ${isEnabled ? 'text-teal-700' : 'text-black'}`}>
                                                                                                 {isEnabled ? 'Active' : 'Off'}
                                                                                             </span>
                                                                                             <button
@@ -2099,8 +2099,8 @@ export const SystemSettingsDemo: React.FC = () => {
                     {activeSection === 'patient_flow' && (
                         <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-6">
                             <div>
-                                <h2 className="text-lg font-black text-slate-900">Patient Flow & Queue Management Engine</h2>
-                                <p className="text-xs text-slate-500">Configure automatic patient routing, round-robin rotation, gender VAT rules & clinic mappings</p>
+                                <h2 className="text-lg font-black text-black">Patient Flow & Queue Management Engine</h2>
+                                <p className="text-xs text-black">Configure automatic patient routing, round-robin rotation, gender VAT rules & clinic mappings</p>
                             </div>
 
                             {/* Section 6.1: Round-Robin Refraction */}
@@ -2126,19 +2126,19 @@ export const SystemSettingsDemo: React.FC = () => {
 
                             {/* Section 6.2: Gender-Wise VAT Allocation */}
                             <div className="p-5 bg-slate-50 rounded-2xl border border-slate-200 space-y-3">
-                                <h3 className="font-black text-xs uppercase tracking-wider text-slate-800">2. Gender-Wise VAT (Visual Acuity Test) Allocation</h3>
+                                <h3 className="font-black text-xs uppercase tracking-wider text-black">2. Gender-Wise VAT (Visual Acuity Test) Allocation</h3>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                     <div className="p-4 bg-white rounded-xl border border-slate-200 flex justify-between items-center">
                                         <div>
-                                            <span className="text-xs font-bold text-slate-700">Male Patients VAT Room</span>
-                                            <p className="text-[11px] text-slate-400">Default entry point for male registrations</p>
+                                            <span className="text-xs font-bold text-black">Male Patients VAT Room</span>
+                                            <p className="text-[11px] text-black">Default entry point for male registrations</p>
                                         </div>
                                         <span className="font-mono font-black text-sm bg-slate-900 text-white px-3 py-1 rounded-lg">Room 40</span>
                                     </div>
                                     <div className="p-4 bg-white rounded-xl border border-slate-200 flex justify-between items-center">
                                         <div>
-                                            <span className="text-xs font-bold text-slate-700">Female Patients VAT Room</span>
-                                            <p className="text-[11px] text-slate-400">Default entry point for female registrations</p>
+                                            <span className="text-xs font-bold text-black">Female Patients VAT Room</span>
+                                            <p className="text-[11px] text-black">Default entry point for female registrations</p>
                                         </div>
                                         <span className="font-mono font-black text-sm bg-slate-900 text-white px-3 py-1 rounded-lg">Room 41</span>
                                     </div>
@@ -2147,7 +2147,7 @@ export const SystemSettingsDemo: React.FC = () => {
 
                             {/* Section 6.3: Specialized Clinic & Post-Op Mapping */}
                             <div className="p-5 bg-slate-50 rounded-2xl border border-slate-200 space-y-3">
-                                <h3 className="font-black text-xs uppercase tracking-wider text-slate-800">3. Sub-Specialty Clinic & Post-Operative Follow-Up Mappings</h3>
+                                <h3 className="font-black text-xs uppercase tracking-wider text-black">3. Sub-Specialty Clinic & Post-Operative Follow-Up Mappings</h3>
                                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
                                     {[
                                         { clinic: 'Cataract Clinic', room: '22', postOp: 'Room 14' },
@@ -2156,9 +2156,9 @@ export const SystemSettingsDemo: React.FC = () => {
                                         { clinic: 'Cornea Clinic', room: '15', postOp: 'Room 15' },
                                     ].map((m, i) => (
                                         <div key={i} className="p-3 bg-white rounded-xl border border-slate-200 space-y-1">
-                                            <span className="font-bold text-slate-800 block truncate">{m.clinic}</span>
-                                            <div className="text-[11px] text-slate-500">Clinic: <strong className="text-slate-900">Room {m.room}</strong></div>
-                                            <div className="text-[11px] text-slate-500">Post-Op: <strong className="text-slate-900">{m.postOp}</strong></div>
+                                            <span className="font-bold text-black block truncate">{m.clinic}</span>
+                                            <div className="text-[11px] text-black">Clinic: <strong className="text-black">Room {m.room}</strong></div>
+                                            <div className="text-[11px] text-black">Post-Op: <strong className="text-black">{m.postOp}</strong></div>
                                         </div>
                                     ))}
                                 </div>
@@ -2170,37 +2170,37 @@ export const SystemSettingsDemo: React.FC = () => {
                     {activeSection === 'ophthalmology_clinical' && (
                         <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-6">
                             <div>
-                                <h2 className="text-lg font-black text-slate-900">Ophthalmic Clinical Master & Examination Templates</h2>
-                                <p className="text-xs text-slate-500">Configure visual acuity standards, OD/OS parameters, slit-lamp templates, IOP scales & ICD-10 diagnosis</p>
+                                <h2 className="text-lg font-black text-black">Ophthalmic Clinical Master & Examination Templates</h2>
+                                <p className="text-xs text-black">Configure visual acuity standards, OD/OS parameters, slit-lamp templates, IOP scales & ICD-10 diagnosis</p>
                             </div>
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div className="p-5 bg-slate-50 rounded-2xl border border-slate-200 space-y-3">
-                                    <h3 className="text-xs font-black uppercase text-slate-700">Refraction Parameters Matrix</h3>
-                                    <p className="text-[11px] text-slate-500">Standardized clinical scale for sphere, cylinder, axis, addition, and visual acuity</p>
+                                    <h3 className="text-xs font-black uppercase text-black">Refraction Parameters Matrix</h3>
+                                    <p className="text-[11px] text-black">Standardized clinical scale for sphere, cylinder, axis, addition, and visual acuity</p>
                                     <div className="space-y-2 text-xs">
                                         <div className="flex justify-between py-1 border-b">
-                                            <span className="font-medium text-slate-600">Sphere Range:</span>
+                                            <span className="font-medium text-black">Sphere Range:</span>
                                             <span className="font-mono font-bold">-20.00 D to +20.00 D (0.25 steps)</span>
                                         </div>
                                         <div className="flex justify-between py-1 border-b">
-                                            <span className="font-medium text-slate-600">Cylinder Range:</span>
+                                            <span className="font-medium text-black">Cylinder Range:</span>
                                             <span className="font-mono font-bold">-6.00 D to +6.00 D (0.25 steps)</span>
                                         </div>
                                         <div className="flex justify-between py-1 border-b">
-                                            <span className="font-medium text-slate-600">Axis Angle:</span>
+                                            <span className="font-medium text-black">Axis Angle:</span>
                                             <span className="font-mono font-bold">1° to 180°</span>
                                         </div>
                                         <div className="flex justify-between py-1">
-                                            <span className="font-medium text-slate-600">Distance VA Scale:</span>
+                                            <span className="font-medium text-black">Distance VA Scale:</span>
                                             <span className="font-mono font-bold">6/60, 6/36, 6/24, 6/18, 6/12, 6/9, 6/6</span>
                                         </div>
                                     </div>
                                 </div>
 
                                 <div className="p-5 bg-slate-50 rounded-2xl border border-slate-200 space-y-3">
-                                    <h3 className="text-xs font-black uppercase text-slate-700">Ophthalmic Diagnostic Master (ICD-10)</h3>
-                                    <p className="text-[11px] text-slate-500">Eye-specific diagnosis presets linked with EMR records</p>
+                                    <h3 className="text-xs font-black uppercase text-black">Ophthalmic Diagnostic Master (ICD-10)</h3>
+                                    <p className="text-[11px] text-black">Eye-specific diagnosis presets linked with EMR records</p>
                                     <div className="space-y-1.5 text-xs">
                                         {[
                                             { code: 'H25.9', name: 'Senile Cataract, Unspecified' },
@@ -2210,7 +2210,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                             { code: 'H16.0', name: 'Corneal Ulcer (Keratitis)' },
                                         ].map((diag, i) => (
                                             <div key={i} className="flex items-center justify-between p-2 bg-white rounded-lg border border-slate-200/80">
-                                                <span className="font-bold text-slate-800">{diag.name}</span>
+                                                <span className="font-bold text-black">{diag.name}</span>
                                                 <span className="font-mono font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded">{diag.code}</span>
                                             </div>
                                         ))}
@@ -2225,8 +2225,8 @@ export const SystemSettingsDemo: React.FC = () => {
                         <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-6">
                             <div className="flex justify-between items-center">
                                 <div>
-                                    <h2 className="text-lg font-black text-slate-900">Ophthalmic Diagnostic Investigation Master</h2>
-                                    <p className="text-xs text-slate-500">Configure diagnostic test codes, room allocations, service pricing, and equipment requirements</p>
+                                    <h2 className="text-lg font-black text-black">Ophthalmic Diagnostic Investigation Master</h2>
+                                    <p className="text-xs text-black">Configure diagnostic test codes, room allocations, service pricing, and equipment requirements</p>
                                 </div>
                                 <button
                                     onClick={() => showNotice("Add New Investigation modal triggered.", "info")}
@@ -2238,7 +2238,7 @@ export const SystemSettingsDemo: React.FC = () => {
 
                             <div className="border border-slate-200 rounded-2xl overflow-hidden">
                                 <table className="w-full text-xs text-left">
-                                    <thead className="bg-slate-50 text-slate-500 font-bold border-b border-slate-200">
+                                    <thead className="bg-slate-50 text-black font-bold border-b border-slate-200">
                                         <tr>
                                             <th className="px-4 py-3">Investigation Name</th>
                                             <th className="px-4 py-3">Assigned Room</th>
@@ -2259,14 +2259,14 @@ export const SystemSettingsDemo: React.FC = () => {
                                             { name: 'YAG Laser Capsulotomy', room: '35', equip: 'Q-Switched Nd:YAG Laser', fee: 2800 },
                                         ].map((inv, i) => (
                                             <tr key={i} className="hover:bg-slate-50">
-                                                <td className="px-4 py-3 font-bold text-slate-900">{inv.name}</td>
+                                                <td className="px-4 py-3 font-bold text-black">{inv.name}</td>
                                                 <td className="px-4 py-3">
                                                     <span className="font-mono bg-teal-50 text-teal-800 font-black px-2 py-0.5 rounded border border-teal-200">
                                                         Room {inv.room}
                                                     </span>
                                                 </td>
-                                                <td className="px-4 py-3 text-slate-600">{inv.equip}</td>
-                                                <td className="px-4 py-3 text-right font-black font-mono text-slate-900">{formatCurrency(inv.fee)}</td>
+                                                <td className="px-4 py-3 text-black">{inv.equip}</td>
+                                                <td className="px-4 py-3 text-right font-black font-mono text-black">{formatCurrency(inv.fee)}</td>
                                                 <td className="px-4 py-3 text-center">
                                                     <span className="text-[10px] font-black uppercase text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
                                                         Active
@@ -2284,13 +2284,13 @@ export const SystemSettingsDemo: React.FC = () => {
                     {activeSection === 'surgery_ot' && (
                         <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-6">
                             <div>
-                                <h2 className="text-lg font-black text-slate-900">Surgery & Operation Theatre Master</h2>
-                                <p className="text-xs text-slate-500">Configure ophthalmic OT suites, surgical packages (Phaco, Vitrectomy, Trabeculectomy), checklists & IOL implants</p>
+                                <h2 className="text-lg font-black text-black">Surgery & Operation Theatre Master</h2>
+                                <p className="text-xs text-black">Configure ophthalmic OT suites, surgical packages (Phaco, Vitrectomy, Trabeculectomy), checklists & IOL implants</p>
                             </div>
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div className="p-5 bg-slate-50 rounded-2xl border border-slate-200 space-y-3">
-                                    <h3 className="text-xs font-black uppercase text-slate-800">Ophthalmic Surgery Packages</h3>
+                                    <h3 className="text-xs font-black uppercase text-black">Ophthalmic Surgery Packages</h3>
                                     <div className="space-y-2 text-xs">
                                         {[
                                             { name: 'Phacoemulsification with Foldable Hydrophobic IOL', ot: 'OT-1', packageFee: 25000 },
@@ -2300,8 +2300,8 @@ export const SystemSettingsDemo: React.FC = () => {
                                         ].map((pkg, i) => (
                                             <div key={i} className="p-3 bg-white rounded-xl border border-slate-200 flex justify-between items-center">
                                                 <div>
-                                                    <div className="font-bold text-slate-900">{pkg.name}</div>
-                                                    <div className="text-[10px] text-slate-400">Suite: {pkg.ot}</div>
+                                                    <div className="font-bold text-black">{pkg.name}</div>
+                                                    <div className="text-[10px] text-black">Suite: {pkg.ot}</div>
                                                 </div>
                                                 <span className="font-mono font-bold text-teal-800">{formatCurrency(pkg.packageFee)}</span>
                                             </div>
@@ -2310,7 +2310,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                 </div>
 
                                 <div className="p-5 bg-slate-50 rounded-2xl border border-slate-200 space-y-3">
-                                    <h3 className="text-xs font-black uppercase text-slate-800">WHO Surgical Safety Checklist Enforcements</h3>
+                                    <h3 className="text-xs font-black uppercase text-black">WHO Surgical Safety Checklist Enforcements</h3>
                                     <div className="space-y-2 text-xs">
                                         <label className="flex items-center gap-2 p-2 bg-white rounded-lg border border-slate-200">
                                             <input type="checkbox" defaultChecked className="accent-teal-600 w-4 h-4" />
@@ -2335,8 +2335,8 @@ export const SystemSettingsDemo: React.FC = () => {
                         <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-6">
                             <div className="flex justify-between items-center">
                                 <div>
-                                    <h2 className="text-lg font-black text-slate-900">Billing & Financial Tariff Configuration</h2>
-                                    <p className="text-xs text-slate-500">Service master pricing, registration fees, discount ceilings & cashier counter mapping</p>
+                                    <h2 className="text-lg font-black text-black">Billing & Financial Tariff Configuration</h2>
+                                    <p className="text-xs text-black">Service master pricing, registration fees, discount ceilings & cashier counter mapping</p>
                                 </div>
                                 <button
                                     onClick={() => showNotice("Add New Service Item modal opened.", "info")}
@@ -2348,19 +2348,19 @@ export const SystemSettingsDemo: React.FC = () => {
 
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
                                 <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-1">
-                                    <span className="font-bold text-slate-700">General Registration Fee</span>
-                                    <div className="text-xl font-black text-slate-900">{formatCurrency(100)}</div>
-                                    <span className="text-[10px] text-slate-400">Fixed Entry Tariff</span>
+                                    <span className="font-bold text-black">General Registration Fee</span>
+                                    <div className="text-xl font-black text-black">{formatCurrency(100)}</div>
+                                    <span className="text-[10px] text-black">Fixed Entry Tariff</span>
                                 </div>
                                 <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-1">
-                                    <span className="font-bold text-slate-700">Refraction Service Fee</span>
-                                    <div className="text-xl font-black text-slate-900">{formatCurrency(300)}</div>
+                                    <span className="font-bold text-black">Refraction Service Fee</span>
+                                    <div className="text-xl font-black text-black">{formatCurrency(300)}</div>
                                     <span className="text-[10px] text-teal-600 font-bold">Auto-routes to Rooms 36/37/21-1/21-2</span>
                                 </div>
                                 <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-1">
-                                    <span className="font-bold text-slate-700">Designated Billing Counters</span>
-                                    <div className="text-xl font-black text-slate-900">Room 08 & Room 26</div>
-                                    <span className="text-[10px] text-slate-400">Cash & Card Dual POS</span>
+                                    <span className="font-bold text-black">Designated Billing Counters</span>
+                                    <div className="text-xl font-black text-black">Room 08 & Room 26</div>
+                                    <span className="text-[10px] text-black">Cash & Card Dual POS</span>
                                 </div>
                             </div>
 
@@ -2377,22 +2377,22 @@ export const SystemSettingsDemo: React.FC = () => {
                     {activeSection === 'pharmacy_optical' && (
                         <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-6">
                             <div>
-                                <h2 className="text-lg font-black text-slate-900">Pharmacy & Optical Store Configuration</h2>
-                                <p className="text-xs text-slate-500">Configure ophthalmic pharmaceutical formulas, optical lens types, frame inventories & IOL implants</p>
+                                <h2 className="text-lg font-black text-black">Pharmacy & Optical Store Configuration</h2>
+                                <p className="text-xs text-black">Configure ophthalmic pharmaceutical formulas, optical lens types, frame inventories & IOL implants</p>
                             </div>
 
                             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                                 <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
-                                    <span className="text-xs font-bold text-slate-600 uppercase">Optical Lens Catalog</span>
-                                    <div className="text-sm font-black text-slate-900">Single Vision, Bifocal, Progressive, Blue-Cut, Photochromic</div>
+                                    <span className="text-xs font-bold text-black uppercase">Optical Lens Catalog</span>
+                                    <div className="text-sm font-black text-black">Single Vision, Bifocal, Progressive, Blue-Cut, Photochromic</div>
                                 </div>
                                 <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
-                                    <span className="text-xs font-bold text-slate-600 uppercase">IOL Surgical Implants</span>
-                                    <div className="text-sm font-black text-slate-900">Alcon AcrySof, Johnson&Johnson Tecnis, Rayner, Hydrophobic Acrylic</div>
+                                    <span className="text-xs font-bold text-black uppercase">IOL Surgical Implants</span>
+                                    <div className="text-sm font-black text-black">Alcon AcrySof, Johnson&Johnson Tecnis, Rayner, Hydrophobic Acrylic</div>
                                 </div>
                                 <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
-                                    <span className="text-xs font-bold text-slate-600 uppercase">Ophthalmic Drops Catalog</span>
-                                    <div className="text-sm font-black text-slate-900">Moxifloxacin, Prednisolone, Latanoprost, Timolol, Carboxymethylcellulose</div>
+                                    <span className="text-xs font-bold text-black uppercase">Ophthalmic Drops Catalog</span>
+                                    <div className="text-sm font-black text-black">Moxifloxacin, Prednisolone, Latanoprost, Timolol, Carboxymethylcellulose</div>
                                 </div>
                             </div>
                         </div>
@@ -2402,8 +2402,8 @@ export const SystemSettingsDemo: React.FC = () => {
                     {activeSection === 'documents_printing' && (
                         <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-6">
                             <div>
-                                <h2 className="text-lg font-black text-slate-900">Documents, Printing & Report Templates</h2>
-                                <p className="text-xs text-slate-500">Manage patient slips, prescriptions, thermal receipts, surgery consents & A4/A5 layouts</p>
+                                <h2 className="text-lg font-black text-black">Documents, Printing & Report Templates</h2>
+                                <p className="text-xs text-black">Manage patient slips, prescriptions, thermal receipts, surgery consents & A4/A5 layouts</p>
                             </div>
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -2415,8 +2415,8 @@ export const SystemSettingsDemo: React.FC = () => {
                                 ].map((tmpl, idx) => (
                                     <div key={idx} className="p-4 bg-slate-50 rounded-2xl border border-slate-200 flex justify-between items-center">
                                         <div>
-                                            <h4 className="font-bold text-xs text-slate-900">{tmpl.name}</h4>
-                                            <p className="text-[10px] text-slate-500 font-mono">Format: {tmpl.size}</p>
+                                            <h4 className="font-bold text-xs text-black">{tmpl.name}</h4>
+                                            <p className="text-[10px] text-black font-mono">Format: {tmpl.size}</p>
                                         </div>
                                         <button className="px-3 py-1.5 bg-white border border-slate-200 rounded-xl text-xs font-bold hover:bg-slate-100">
                                             Edit Layout
@@ -2431,8 +2431,8 @@ export const SystemSettingsDemo: React.FC = () => {
                     {activeSection === 'communications' && (
                         <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-6">
                             <div>
-                                <h2 className="text-lg font-black text-slate-900">Automated Patient Communications & Messaging</h2>
-                                <p className="text-xs text-slate-500">Configure automated SMS, WhatsApp, and Email triggers for appointments, surgeries, and report deliveries</p>
+                                <h2 className="text-lg font-black text-black">Automated Patient Communications & Messaging</h2>
+                                <p className="text-xs text-black">Configure automated SMS, WhatsApp, and Email triggers for appointments, surgeries, and report deliveries</p>
                             </div>
 
                             <div className="space-y-3">
@@ -2443,10 +2443,10 @@ export const SystemSettingsDemo: React.FC = () => {
                                 ].map((com, idx) => (
                                     <div key={idx} className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
                                         <div className="flex justify-between items-center">
-                                            <span className="font-bold text-xs text-slate-900">{com.trigger}</span>
+                                            <span className="font-bold text-xs text-black">{com.trigger}</span>
                                             <span className="font-mono text-[10px] font-bold bg-teal-100 text-teal-800 px-2 py-0.5 rounded-full">{com.channel}</span>
                                         </div>
-                                        <div className="p-2.5 bg-white rounded-xl border border-slate-200 text-xs text-slate-700 font-mono">
+                                        <div className="p-2.5 bg-white rounded-xl border border-slate-200 text-xs text-black font-mono">
                                             {com.template}
                                         </div>
                                     </div>
@@ -2459,23 +2459,23 @@ export const SystemSettingsDemo: React.FC = () => {
                     {activeSection === 'security_policy' && (
                         <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-6">
                             <div>
-                                <h2 className="text-lg font-black text-slate-900">Security & Privacy Governance Policy</h2>
-                                <p className="text-xs text-slate-500">Enforce enterprise password rules, session timeouts, multi-factor authentication & data privacy masking</p>
+                                <h2 className="text-lg font-black text-black">Security & Privacy Governance Policy</h2>
+                                <p className="text-xs text-black">Enforce enterprise password rules, session timeouts, multi-factor authentication & data privacy masking</p>
                             </div>
 
                             <div className="space-y-4">
                                 <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 flex items-center justify-between">
                                     <div>
-                                        <span className="font-bold text-xs text-slate-800 block">Enforce Strong Password Complexity</span>
-                                        <span className="text-[11px] text-slate-500">Requires 10+ characters, numbers, uppercase, and special symbols</span>
+                                        <span className="font-bold text-xs text-black block">Enforce Strong Password Complexity</span>
+                                        <span className="text-[11px] text-black">Requires 10+ characters, numbers, uppercase, and special symbols</span>
                                     </div>
                                     <input type="checkbox" defaultChecked className="accent-teal-600 w-5 h-5 rounded cursor-pointer" />
                                 </div>
 
                                 <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 flex items-center justify-between">
                                     <div>
-                                        <span className="font-bold text-xs text-slate-800 block">Session Inactivity Auto-Timeout</span>
-                                        <span className="text-[11px] text-slate-500">Automatically terminates idle clinical sessions after 15 minutes</span>
+                                        <span className="font-bold text-xs text-black block">Session Inactivity Auto-Timeout</span>
+                                        <span className="text-[11px] text-black">Automatically terminates idle clinical sessions after 15 minutes</span>
                                     </div>
                                     <select className="px-3 py-1.5 bg-white border border-slate-200 rounded-xl text-xs font-bold">
                                         <option value="15">15 Minutes</option>
@@ -2486,8 +2486,8 @@ export const SystemSettingsDemo: React.FC = () => {
 
                                 <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 flex items-center justify-between">
                                     <div>
-                                        <span className="font-bold text-xs text-slate-800 block">Account Lockout after 5 Failed Attempts</span>
-                                        <span className="text-[11px] text-slate-500">Temporarily locks credentials to safeguard against brute-force intrusion</span>
+                                        <span className="font-bold text-xs text-black block">Account Lockout after 5 Failed Attempts</span>
+                                        <span className="text-[11px] text-black">Temporarily locks credentials to safeguard against brute-force intrusion</span>
                                     </div>
                                     <input type="checkbox" defaultChecked className="accent-teal-600 w-5 h-5 rounded cursor-pointer" />
                                 </div>
@@ -2500,11 +2500,11 @@ export const SystemSettingsDemo: React.FC = () => {
                         <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-6">
                             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                                 <div>
-                                    <h2 className="text-lg font-black text-slate-900">Tamper-Resistant Audit Trail & Regulatory Compliance</h2>
-                                    <p className="text-xs text-slate-500">Complete immutable record of all administrative, clinical, and financial operations</p>
+                                    <h2 className="text-lg font-black text-black">Tamper-Resistant Audit Trail & Regulatory Compliance</h2>
+                                    <p className="text-xs text-black">Complete immutable record of all administrative, clinical, and financial operations</p>
                                 </div>
                                 <div className="relative">
-                                    <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                                    <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-black" />
                                     <input
                                         type="text"
                                         placeholder="Filter audit logs..."
@@ -2517,7 +2517,7 @@ export const SystemSettingsDemo: React.FC = () => {
 
                             <div className="border border-slate-200 rounded-2xl overflow-hidden">
                                 <table className="w-full text-xs text-left">
-                                    <thead className="bg-slate-50 text-slate-500 font-bold border-b border-slate-200">
+                                    <thead className="bg-slate-50 text-black font-bold border-b border-slate-200">
                                         <tr>
                                             <th className="px-4 py-3">Audit ID</th>
                                             <th className="px-4 py-3">Time</th>
@@ -2532,12 +2532,12 @@ export const SystemSettingsDemo: React.FC = () => {
                                             .filter(log => !auditSearch || log.details.toLowerCase().includes(auditSearch.toLowerCase()) || log.action.toLowerCase().includes(auditSearch.toLowerCase()))
                                             .map((log) => (
                                                 <tr key={log.id} className="hover:bg-slate-50">
-                                                    <td className="px-4 py-3 font-mono font-bold text-slate-600">{log.id}</td>
-                                                    <td className="px-4 py-3 font-mono text-slate-500">{log.timestamp}</td>
-                                                    <td className="px-4 py-3 font-bold text-slate-800">{log.user}</td>
-                                                    <td className="px-4 py-3 font-mono text-[10px] bg-slate-100 rounded px-2 py-0.5 font-black text-slate-700">{log.action}</td>
-                                                    <td className="px-4 py-3 text-slate-700 max-w-xs truncate">{log.details}</td>
-                                                    <td className="px-4 py-3 font-mono text-slate-400">{log.ip}</td>
+                                                    <td className="px-4 py-3 font-mono font-bold text-black">{log.id}</td>
+                                                    <td className="px-4 py-3 font-mono text-black">{log.timestamp}</td>
+                                                    <td className="px-4 py-3 font-bold text-black">{log.user}</td>
+                                                    <td className="px-4 py-3 font-mono text-[10px] bg-slate-100 rounded px-2 py-0.5 font-black text-black">{log.action}</td>
+                                                    <td className="px-4 py-3 text-black max-w-xs truncate">{log.details}</td>
+                                                    <td className="px-4 py-3 font-mono text-black">{log.ip}</td>
                                                 </tr>
                                             ))}
                                     </tbody>
@@ -2551,8 +2551,8 @@ export const SystemSettingsDemo: React.FC = () => {
                         <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-6">
                             <div className="flex justify-between items-center">
                                 <div>
-                                    <h2 className="text-lg font-black text-slate-900">Database Health & Disaster Recovery</h2>
-                                    <p className="text-xs text-slate-500">Automated snapshot backups, point-in-time recovery & encryption verification</p>
+                                    <h2 className="text-lg font-black text-black">Database Health & Disaster Recovery</h2>
+                                    <p className="text-xs text-black">Automated snapshot backups, point-in-time recovery & encryption verification</p>
                                 </div>
                                 <button
                                     onClick={() => showNotice("Manual snapshot backup initiated. File: vce_manual_snapshot_20261128.sql", "success")}
@@ -2564,18 +2564,18 @@ export const SystemSettingsDemo: React.FC = () => {
 
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                                 <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-1">
-                                    <span className="text-xs font-bold text-slate-500 uppercase">Database Size</span>
-                                    <div className="text-xl font-black text-slate-900">142.8 MB</div>
+                                    <span className="text-xs font-bold text-black uppercase">Database Size</span>
+                                    <div className="text-xl font-black text-black">142.8 MB</div>
                                     <span className="text-[10px] text-emerald-600 font-bold">Storage Health: Optimal</span>
                                 </div>
                                 <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-1">
-                                    <span className="text-xs font-bold text-slate-500 uppercase">Auto Backup Schedule</span>
-                                    <div className="text-xl font-black text-slate-900">Every 6 Hours</div>
-                                    <span className="text-[10px] text-slate-400">AES-256 GCM Encrypted</span>
+                                    <span className="text-xs font-bold text-black uppercase">Auto Backup Schedule</span>
+                                    <div className="text-xl font-black text-black">Every 6 Hours</div>
+                                    <span className="text-[10px] text-black">AES-256 GCM Encrypted</span>
                                 </div>
                                 <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-1">
-                                    <span className="text-xs font-bold text-slate-500 uppercase">Disaster Recovery RTO</span>
-                                    <div className="text-xl font-black text-slate-900">&lt; 15 Minutes</div>
+                                    <span className="text-xs font-bold text-black uppercase">Disaster Recovery RTO</span>
+                                    <div className="text-xl font-black text-black">&lt; 15 Minutes</div>
                                     <span className="text-[10px] text-indigo-600 font-bold">Standby Failover Ready</span>
                                 </div>
                             </div>
@@ -2586,8 +2586,8 @@ export const SystemSettingsDemo: React.FC = () => {
                     {activeSection === 'integrations' && (
                         <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-6">
                             <div>
-                                <h2 className="text-lg font-black text-slate-900">Medical Equipment & External API Integrations</h2>
-                                <p className="text-xs text-slate-500">Configure ophthalmic device communication, DICOM/PACS, HL7 endpoints, and payment bridges</p>
+                                <h2 className="text-lg font-black text-black">Medical Equipment & External API Integrations</h2>
+                                <p className="text-xs text-black">Configure ophthalmic device communication, DICOM/PACS, HL7 endpoints, and payment bridges</p>
                             </div>
 
                             <div className="space-y-3">
@@ -2600,8 +2600,8 @@ export const SystemSettingsDemo: React.FC = () => {
                                 ].map((integ, i) => (
                                     <div key={i} className="p-4 bg-slate-50 rounded-2xl border border-slate-200 flex items-center justify-between">
                                         <div>
-                                            <h4 className="font-bold text-xs text-slate-900">{integ.name}</h4>
-                                            <p className="text-[10px] text-slate-500 font-mono">Protocol: {integ.type} • Endpoint: {integ.ip}</p>
+                                            <h4 className="font-bold text-xs text-black">{integ.name}</h4>
+                                            <p className="text-[10px] text-black font-mono">Protocol: {integ.type} • Endpoint: {integ.ip}</p>
                                         </div>
                                         <div className="flex items-center gap-2">
                                             <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase bg-emerald-100 text-emerald-800">
@@ -2624,34 +2624,33 @@ export const SystemSettingsDemo: React.FC = () => {
                     {activeSection === 'general_settings' && (
                         <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-6">
                             <div>
-                                <h2 className="text-lg font-black text-slate-900">General System Settings</h2>
-                                <p className="text-xs text-slate-500">Configure hospital branding, language localization, currency symbols, and numbering sequences</p>
+                                <h2 className="text-lg font-black text-black">General System Settings</h2>
+                                <p className="text-xs text-black">Configure hospital branding, language localization, currency symbols, and numbering sequences</p>
                             </div>
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                                 <div className="space-y-2">
-                                    <label className="font-bold text-slate-700">Hospital Legal Name</label>
+                                    <label className="font-bold text-black">Hospital Legal Name</label>
                                     <input type="text" defaultValue="Visionary Care Specialist Eye Hospital Ltd." className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold" />
                                 </div>
                                 <div className="space-y-2">
-                                    <label className="font-bold text-slate-700">Default Currency</label>
+                                    <label className="font-bold text-black">Default Currency</label>
                                     <select defaultValue={currency} className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold">
                                         <option value="BDT">BDT (৳) - Bangladeshi Taka</option>
-                                        <option value="USD">USD ($) - US Dollar</option>
                                     </select>
                                 </div>
                                 <div className="space-y-2">
-                                    <label className="font-bold text-slate-700">Primary System Language</label>
+                                    <label className="font-bold text-black">Primary System Language</label>
                                     <select defaultValue="en" className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold">
                                         <option value="en">English (Clinical Standard)</option>
                                         <option value="bn">বাংলা (Bengali)</option>
                                     </select>
                                 </div>
                                 <div className="space-y-2">
-                                    <label className="font-bold text-slate-700">Date & Time Format</label>
-                                    <select defaultValue="YYYY-MM-DD" className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold">
-                                        <option value="YYYY-MM-DD">YYYY-MM-DD (e.g. 2026-11-28)</option>
-                                        <option value="DD-MM-YYYY">DD-MM-YYYY (e.g. 28-11-2026)</option>
+                                    <label className="font-bold text-black">Date & Time Format</label>
+                                    <select value={dateFormat} onChange={e => setDateFormat(e.target.value as 'DD/MM/YYYY' | 'YYYY-MM-DD')} className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold">
+                                        <option value="DD/MM/YYYY">DD/MM/YYYY (e.g. 06/12/2026)</option>
+                                        <option value="YYYY-MM-DD">YYYY-MM-DD (e.g. 2026-12-06)</option>
                                     </select>
                                 </div>
                             </div>
@@ -2662,8 +2661,8 @@ export const SystemSettingsDemo: React.FC = () => {
                     {activeSection === 'change_management' && (
                         <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-6">
                             <div>
-                                <h2 className="text-lg font-black text-slate-900">Configuration Change Management & Version Publishing</h2>
-                                <p className="text-xs text-slate-500">Track staged draft changes, inspect previous vs new diffs, and deploy authorized releases</p>
+                                <h2 className="text-lg font-black text-black">Configuration Change Management & Version Publishing</h2>
+                                <p className="text-xs text-black">Track staged draft changes, inspect previous vs new diffs, and deploy authorized releases</p>
                             </div>
 
                             <div className="p-5 bg-teal-50 rounded-2xl border border-teal-200 flex items-center justify-between">
@@ -2688,7 +2687,7 @@ export const SystemSettingsDemo: React.FC = () => {
                             </div>
 
                             <div className="space-y-2">
-                                <h3 className="text-xs font-black uppercase text-slate-400">Configuration Deployment History</h3>
+                                <h3 className="text-xs font-black uppercase text-black">Configuration Deployment History</h3>
                                 {[
                                     { ver: 'v2.4.1', date: '2026-11-28 17:45', author: 'Dr. Shafiqul Alam', notes: 'Integrated Round-Robin Refraction and Diagnostic Room test mapping.' },
                                     { ver: 'v2.4.0', date: '2026-11-28 10:20', author: 'Dr. Shafiqul Alam', notes: 'Automated VAT Room gender routing (40 Male, 41 Female).' },
@@ -2697,12 +2696,12 @@ export const SystemSettingsDemo: React.FC = () => {
                                     <div key={i} className="p-4 bg-slate-50 rounded-2xl border border-slate-200 flex justify-between items-center text-xs">
                                         <div>
                                             <span className="font-mono font-black text-teal-700 mr-2">{rel.ver}</span>
-                                            <span className="text-slate-800 font-bold">{rel.notes}</span>
-                                            <div className="text-[10px] text-slate-400 mt-0.5">Deployed: {rel.date} by {rel.author}</div>
+                                            <span className="text-black font-bold">{rel.notes}</span>
+                                            <div className="text-[10px] text-black mt-0.5">Deployed: {rel.date} by {rel.author}</div>
                                         </div>
                                         <button
                                             onClick={() => showNotice(`Rollback to ${rel.ver} requires SuperAdmin two-step approval.`, 'warning')}
-                                            className="text-xs font-bold text-slate-500 hover:text-rose-600 flex items-center gap-1"
+                                            className="text-xs font-bold text-black hover:text-rose-600 flex items-center gap-1"
                                         >
                                             <RotateCcw size={12} /> Rollback
                                         </button>
@@ -2721,11 +2720,11 @@ export const SystemSettingsDemo: React.FC = () => {
                         <div className="flex justify-between items-center">
                             <div className="flex items-center gap-2">
                                 <ShieldCheck className="text-teal-600" size={22} />
-                                <h3 className="text-base font-black text-slate-900">Publish Configuration Release</h3>
+                                <h3 className="text-base font-black text-black">Publish Configuration Release</h3>
                             </div>
-                            <button onClick={() => setShowPublishModal(false)}><X size={18} className="text-slate-400" /></button>
+                            <button onClick={() => setShowPublishModal(false)}><X size={18} className="text-black" /></button>
                         </div>
-                        <p className="text-xs text-slate-600">
+                        <p className="text-xs text-black">
                             You are about to publish configuration changes to the live hospital database. This update will take effect immediately across all client terminals.
                         </p>
                         <div className="p-3 bg-slate-50 rounded-xl text-xs space-y-1">
@@ -2757,16 +2756,16 @@ export const SystemSettingsDemo: React.FC = () => {
                         <div className="flex justify-between items-center">
                             <div className="flex items-center gap-2">
                                 <History className="text-indigo-600" size={22} />
-                                <h3 className="text-base font-black text-slate-900">Configuration Diff (Staged vs Production)</h3>
+                                <h3 className="text-base font-black text-black">Configuration Diff (Staged vs Production)</h3>
                             </div>
-                            <button onClick={() => setShowDiffModal(false)}><X size={18} className="text-slate-400" /></button>
+                            <button onClick={() => setShowDiffModal(false)}><X size={18} className="text-black" /></button>
                         </div>
                         <div className="p-4 bg-slate-900 text-emerald-400 font-mono text-xs rounded-2xl max-h-72 overflow-y-auto space-y-1 custom-scrollbar">
                             <div>--- production/roles_permissions.json</div>
                             <div>+++ staging/roles_permissions.json</div>
-                            <div className="text-slate-500">@@ -14,6 +14,8 @@ Consultant Ophthalmologist</div>
+                            <div className="text-black">@@ -14,6 +14,8 @@ Consultant Ophthalmologist</div>
                             <div className="text-emerald-300">+   "E-Prescription": &#123; "finalize": true, "sign": true &#125;</div>
-                            <div className="text-slate-500">@@ -42,3 +44,4 @@ Patient Flow Config</div>
+                            <div className="text-black">@@ -42,3 +44,4 @@ Patient Flow Config</div>
                             <div className="text-emerald-300">+   "refraction_rotation": ["36", "37", "21-1", "21-2"]</div>
                             <div className="text-emerald-300">+   "vat_male": "40", "vat_female": "41"</div>
                         </div>
@@ -2789,18 +2788,18 @@ export const SystemSettingsDemo: React.FC = () => {
                                     <UserPlus size={20} />
                                 </div>
                                 <div>
-                                    <h3 className="text-base font-black text-slate-900">Create New User Account</h3>
-                                    <p className="text-xs text-slate-500">Provision credentials, assign clinical/administrative roles, and configure security policies</p>
+                                    <h3 className="text-base font-black text-black">Create New User Account</h3>
+                                    <p className="text-xs text-black">Provision credentials, assign clinical/administrative roles, and configure security policies</p>
                                 </div>
                             </div>
                             <button onClick={() => setShowCreateUserModal(false)} className="p-1 hover:bg-slate-100 rounded-lg">
-                                <X size={18} className="text-slate-400" />
+                                <X size={18} className="text-black" />
                             </button>
                         </div>
 
                         {/* Optional: Link to Existing Employee */}
                         <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-2xl space-y-2">
-                            <label className="flex items-center gap-2 cursor-pointer text-xs font-bold text-slate-700">
+                            <label className="flex items-center gap-2 cursor-pointer text-xs font-bold text-black">
                                 <input
                                     type="checkbox"
                                     checked={newUserForm.linkExisting}
@@ -2839,7 +2838,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                                 }));
                                             }
                                         }}
-                                        className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 outline-none focus:ring-2 focus:ring-teal-500"
+                                        className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-semibold text-black outline-none focus:ring-2 focus:ring-teal-500"
                                     >
                                         <option value="">-- Choose Existing Employee Record --</option>
                                         {employees.map(emp => (
@@ -2855,7 +2854,7 @@ export const SystemSettingsDemo: React.FC = () => {
                         <form onSubmit={handleCreateUserSubmit} className="space-y-4">
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                                 <div>
-                                    <label className="font-bold text-slate-700 block mb-1">Full Legal Name *</label>
+                                    <label className="font-bold text-black block mb-1">Full Legal Name *</label>
                                     <input
                                         type="text"
                                         required
@@ -2867,7 +2866,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                 </div>
 
                                 <div>
-                                    <label className="font-bold text-slate-700 block mb-1">Employee ID *</label>
+                                    <label className="font-bold text-black block mb-1">Employee ID *</label>
                                     <input
                                         type="text"
                                         required
@@ -2879,7 +2878,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                 </div>
 
                                 <div>
-                                    <label className="font-bold text-slate-700 block mb-1">Username (Login ID) *</label>
+                                    <label className="font-bold text-black block mb-1">Username (Login ID) *</label>
                                     <input
                                         type="text"
                                         required
@@ -2891,7 +2890,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                 </div>
 
                                 <div>
-                                    <label className="font-bold text-slate-700 block mb-1">Email Address *</label>
+                                    <label className="font-bold text-black block mb-1">Email Address *</label>
                                     <input
                                         type="email"
                                         required
@@ -2903,7 +2902,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                 </div>
 
                                 <div>
-                                    <label className="font-bold text-slate-700 block mb-1">Mobile Contact Number</label>
+                                    <label className="font-bold text-black block mb-1">Mobile Contact Number</label>
                                     <input
                                         type="text"
                                         placeholder="e.g. 01711-987654"
@@ -2914,7 +2913,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                 </div>
 
                                 <div>
-                                    <label className="font-bold text-slate-700 block mb-1">Designation</label>
+                                    <label className="font-bold text-black block mb-1">Designation</label>
                                     <input
                                         type="text"
                                         placeholder="e.g. Consultant Ophthalmologist"
@@ -2925,11 +2924,11 @@ export const SystemSettingsDemo: React.FC = () => {
                                 </div>
 
                                 <div>
-                                    <label className="font-bold text-slate-700 block mb-1">Department</label>
+                                    <label className="font-bold text-black block mb-1">Department</label>
                                     <select
                                         value={newUserForm.department}
                                         onChange={e => setNewUserForm(prev => ({ ...prev, department: e.target.value }))}
-                                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:bg-white focus:ring-2 focus:ring-teal-500 outline-none"
+                                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-black focus:bg-white focus:ring-2 focus:ring-teal-500 outline-none"
                                     >
                                         <option value="Clinical">Clinical</option>
                                         <option value="Front Office">Front Office</option>
@@ -2943,11 +2942,11 @@ export const SystemSettingsDemo: React.FC = () => {
                                 </div>
 
                                 <div>
-                                    <label className="font-bold text-slate-700 block mb-1">Assigned Branch</label>
+                                    <label className="font-bold text-black block mb-1">Assigned Branch</label>
                                     <select
                                         value={newUserForm.branchId}
                                         onChange={e => setNewUserForm(prev => ({ ...prev, branchId: e.target.value }))}
-                                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:bg-white focus:ring-2 focus:ring-teal-500 outline-none"
+                                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-black focus:bg-white focus:ring-2 focus:ring-teal-500 outline-none"
                                     >
                                         <option value="BR001">BR001 - Cumilla HQ Main Campus</option>
                                         <option value="BR002">BR002 - Dhaka Diagnostic Clinic</option>
@@ -2956,11 +2955,11 @@ export const SystemSettingsDemo: React.FC = () => {
                                 </div>
 
                                 <div>
-                                    <label className="font-bold text-slate-700 block mb-1">Assigned Room / Counter</label>
+                                    <label className="font-bold text-black block mb-1">Assigned Room / Counter</label>
                                     <select
                                         value={newUserForm.assignedRoom}
                                         onChange={e => setNewUserForm(prev => ({ ...prev, assignedRoom: e.target.value }))}
-                                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:bg-white focus:ring-2 focus:ring-teal-500 outline-none"
+                                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-black focus:bg-white focus:ring-2 focus:ring-teal-500 outline-none"
                                     >
                                         <option value="Room 10 (Consultation)">Room 10 (General Consultation)</option>
                                         <option value="Room 12 (Consultation)">Room 12 (General Consultation)</option>
@@ -2986,11 +2985,11 @@ export const SystemSettingsDemo: React.FC = () => {
                                 </div>
 
                                 <div>
-                                    <label className="font-bold text-slate-700 block mb-1">Assigned Role *</label>
+                                    <label className="font-bold text-black block mb-1">Assigned Role *</label>
                                     <select
                                         value={newUserForm.role}
                                         onChange={e => setNewUserForm(prev => ({ ...prev, role: e.target.value }))}
-                                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:bg-white focus:ring-2 focus:ring-teal-500 outline-none"
+                                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-black focus:bg-white focus:ring-2 focus:ring-teal-500 outline-none"
                                     >
                                         {availableRoles.map(r => (
                                             <option key={r.id} value={r.name}>{r.name}</option>
@@ -2999,7 +2998,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                 </div>
 
                                 <div>
-                                    <label className="font-bold text-slate-700 block mb-1">Additional Role (Optional)</label>
+                                    <label className="font-bold text-black block mb-1">Additional Role (Optional)</label>
                                     <input
                                         type="text"
                                         placeholder="e.g. Clinical In-Charge / Audit Officer"
@@ -3010,11 +3009,11 @@ export const SystemSettingsDemo: React.FC = () => {
                                 </div>
 
                                 <div>
-                                    <label className="font-bold text-slate-700 block mb-1">Account Status</label>
+                                    <label className="font-bold text-black block mb-1">Account Status</label>
                                     <select
                                         value={newUserForm.status}
                                         onChange={e => setNewUserForm(prev => ({ ...prev, status: e.target.value as any }))}
-                                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:bg-white focus:ring-2 focus:ring-teal-500 outline-none"
+                                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-black focus:bg-white focus:ring-2 focus:ring-teal-500 outline-none"
                                     >
                                         <option value="Active">Active (Permit Login)</option>
                                         <option value="Inactive">Inactive (Provisional)</option>
@@ -3047,7 +3046,7 @@ export const SystemSettingsDemo: React.FC = () => {
 
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                                     <div className="relative">
-                                        <label className="font-bold text-slate-700 block mb-1 text-xs">Password *</label>
+                                        <label className="font-bold text-black block mb-1 text-xs">Password *</label>
                                         <input
                                             type={showNewPassword ? "text" : "password"}
                                             required
@@ -3059,14 +3058,14 @@ export const SystemSettingsDemo: React.FC = () => {
                                         <button
                                             type="button"
                                             onClick={() => setShowNewPassword(!showNewPassword)}
-                                            className="absolute right-2.5 top-7 text-slate-400 hover:text-slate-600"
+                                            className="absolute right-2.5 top-7 text-black hover:text-black"
                                         >
                                             {showNewPassword ? <EyeOff size={13} /> : <Eye size={13} />}
                                         </button>
                                     </div>
 
                                     <div className="relative">
-                                        <label className="font-bold text-slate-700 block mb-1 text-xs">Confirm Password *</label>
+                                        <label className="font-bold text-black block mb-1 text-xs">Confirm Password *</label>
                                         <input
                                             type={showConfirmPassword ? "text" : "password"}
                                             required
@@ -3078,7 +3077,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                         <button
                                             type="button"
                                             onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                                            className="absolute right-2.5 top-7 text-slate-400 hover:text-slate-600"
+                                            className="absolute right-2.5 top-7 text-black hover:text-black"
                                         >
                                             {showConfirmPassword ? <EyeOff size={13} /> : <Eye size={13} />}
                                         </button>
@@ -3089,7 +3088,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                 {newUserForm.password && (
                                     <div className="space-y-1">
                                         <div className="flex justify-between items-center text-[10px] font-bold">
-                                            <span className="text-slate-500">Password Strength:</span>
+                                            <span className="text-black">Password Strength:</span>
                                             <span className={calculatePasswordStrength(newUserForm.password).text}>
                                                 {calculatePasswordStrength(newUserForm.password).label}
                                             </span>
@@ -3104,7 +3103,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                 )}
 
                                 <div className="pt-1">
-                                    <label className="flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-700">
+                                    <label className="flex items-center gap-2 cursor-pointer text-xs font-semibold text-black">
                                         <input
                                             type="checkbox"
                                             checked={newUserForm.forcePasswordChange}
@@ -3120,7 +3119,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                 <button
                                     type="button"
                                     onClick={() => setShowCreateUserModal(false)}
-                                    className="px-4 py-2 border border-slate-200 text-slate-700 rounded-xl text-xs font-bold hover:bg-slate-50"
+                                    className="px-4 py-2 border border-slate-200 text-black rounded-xl text-xs font-bold hover:bg-slate-50"
                                 >
                                     Cancel
                                 </button>
@@ -3146,25 +3145,25 @@ export const SystemSettingsDemo: React.FC = () => {
                                     <Key size={18} />
                                 </div>
                                 <div>
-                                    <h3 className="text-base font-black text-slate-900">Reset User Password</h3>
-                                    <p className="text-xs text-slate-500">Administrator-initiated secure password override</p>
+                                    <h3 className="text-base font-black text-black">Reset User Password</h3>
+                                    <p className="text-xs text-black">Administrator-initiated secure password override</p>
                                 </div>
                             </div>
                             <button onClick={() => setShowResetPasswordModal(false)} className="p-1 hover:bg-slate-100 rounded-lg">
-                                <X size={18} className="text-slate-400" />
+                                <X size={18} className="text-black" />
                             </button>
                         </div>
 
                         {/* Target Account Summary */}
                         <div className="p-3 bg-slate-50 rounded-2xl border border-slate-200 flex items-center justify-between">
                             <div>
-                                <div className="font-bold text-slate-900 text-xs">{selectedEmployeeForAction.name}</div>
+                                <div className="font-bold text-black text-xs">{selectedEmployeeForAction.name}</div>
                                 <div className="text-[11px] text-teal-700 font-mono font-semibold">
                                     @{selectedEmployeeForAction.username || selectedEmployeeForAction.id} • {selectedEmployeeForAction.id}
                                 </div>
-                                <div className="text-[10px] text-slate-500">{selectedEmployeeForAction.department} - {selectedEmployeeForAction.role}</div>
+                                <div className="text-[10px] text-black">{selectedEmployeeForAction.department} - {selectedEmployeeForAction.role}</div>
                             </div>
-                            <span className="px-2 py-0.5 bg-slate-200 text-slate-700 text-[10px] font-mono font-bold rounded">
+                            <span className="px-2 py-0.5 bg-slate-200 text-black text-[10px] font-mono font-bold rounded">
                                 {selectedEmployeeForAction.status}
                             </span>
                         </div>
@@ -3176,7 +3175,7 @@ export const SystemSettingsDemo: React.FC = () => {
                         <form onSubmit={handleResetPasswordSubmit} className="space-y-4 text-xs">
                             <div className="space-y-3">
                                 <div className="flex justify-between items-center">
-                                    <span className="font-bold text-slate-700">Temporary Password Setup</span>
+                                    <span className="font-bold text-black">Temporary Password Setup</span>
                                     <button
                                         type="button"
                                         onClick={() => {
@@ -3195,7 +3194,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                 </div>
 
                                 <div className="relative">
-                                    <label className="font-semibold text-slate-600 block mb-1">New Temporary Password *</label>
+                                    <label className="font-semibold text-black block mb-1">New Temporary Password *</label>
                                     <input
                                         type={showResetTempPassword ? "text" : "password"}
                                         required
@@ -3207,14 +3206,14 @@ export const SystemSettingsDemo: React.FC = () => {
                                     <button
                                         type="button"
                                         onClick={() => setShowResetTempPassword(!showResetTempPassword)}
-                                        className="absolute right-2.5 top-7 text-slate-400 hover:text-slate-600"
+                                        className="absolute right-2.5 top-7 text-black hover:text-black"
                                     >
                                         {showResetTempPassword ? <EyeOff size={13} /> : <Eye size={13} />}
                                     </button>
                                 </div>
 
                                 <div>
-                                    <label className="font-semibold text-slate-600 block mb-1">Confirm Temporary Password *</label>
+                                    <label className="font-semibold text-black block mb-1">Confirm Temporary Password *</label>
                                     <input
                                         type={showResetTempPassword ? "text" : "password"}
                                         required
@@ -3226,11 +3225,11 @@ export const SystemSettingsDemo: React.FC = () => {
                                 </div>
 
                                 <div>
-                                    <label className="font-semibold text-slate-600 block mb-1">Reason for Password Reset *</label>
+                                    <label className="font-semibold text-black block mb-1">Reason for Password Reset *</label>
                                     <select
                                         value={resetPasswordForm.reason}
                                         onChange={e => setResetPasswordForm(prev => ({ ...prev, reason: e.target.value }))}
-                                        className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 focus:ring-2 focus:ring-amber-500 outline-none"
+                                        className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-semibold text-black focus:ring-2 focus:ring-amber-500 outline-none"
                                     >
                                         <option value="User Forgotten Password">User Forgotten Password</option>
                                         <option value="Routine Security Rotation">Routine Security Rotation</option>
@@ -3241,7 +3240,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                 </div>
 
                                 <div className="space-y-1.5 pt-1">
-                                    <label className="flex items-center gap-2 cursor-pointer font-semibold text-slate-700">
+                                    <label className="flex items-center gap-2 cursor-pointer font-semibold text-black">
                                         <input
                                             type="checkbox"
                                             checked={resetPasswordForm.forcePasswordChange}
@@ -3251,7 +3250,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                         <span>Force Password Change on Next Login (User will be prompted upon login)</span>
                                     </label>
 
-                                    <label className="flex items-center gap-2 cursor-pointer font-semibold text-slate-700">
+                                    <label className="flex items-center gap-2 cursor-pointer font-semibold text-black">
                                         <input
                                             type="checkbox"
                                             checked={resetPasswordForm.terminateSessions}
@@ -3267,7 +3266,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                 <button
                                     type="button"
                                     onClick={() => setShowResetPasswordModal(false)}
-                                    className="px-4 py-2 border border-slate-200 text-slate-700 rounded-xl text-xs font-bold hover:bg-slate-50"
+                                    className="px-4 py-2 border border-slate-200 text-black rounded-xl text-xs font-bold hover:bg-slate-50"
                                 >
                                     Cancel
                                 </button>
@@ -3293,55 +3292,55 @@ export const SystemSettingsDemo: React.FC = () => {
                                     {selectedEmployeeForAction.name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase()}
                                 </div>
                                 <div>
-                                    <h3 className="text-base font-black text-slate-900">{selectedEmployeeForAction.name}</h3>
+                                    <h3 className="text-base font-black text-black">{selectedEmployeeForAction.name}</h3>
                                     <p className="text-xs text-teal-700 font-mono">@{selectedEmployeeForAction.username || selectedEmployeeForAction.id} • {selectedEmployeeForAction.id}</p>
                                 </div>
                             </div>
                             <button onClick={() => setShowUserDetailsModal(false)} className="p-1 hover:bg-slate-100 rounded-lg">
-                                <X size={18} className="text-slate-400" />
+                                <X size={18} className="text-black" />
                             </button>
                         </div>
 
                         <div className="grid grid-cols-2 gap-3 text-xs">
                             <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
-                                <div className="text-[10px] font-bold text-slate-400 uppercase">Designation</div>
-                                <div className="font-bold text-slate-800 mt-0.5">{selectedEmployeeForAction.designation || selectedEmployeeForAction.role}</div>
+                                <div className="text-[10px] font-bold text-black uppercase">Designation</div>
+                                <div className="font-bold text-black mt-0.5">{selectedEmployeeForAction.designation || selectedEmployeeForAction.role}</div>
                             </div>
                             <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
-                                <div className="text-[10px] font-bold text-slate-400 uppercase">Department</div>
-                                <div className="font-bold text-slate-800 mt-0.5">{selectedEmployeeForAction.department}</div>
+                                <div className="text-[10px] font-bold text-black uppercase">Department</div>
+                                <div className="font-bold text-black mt-0.5">{selectedEmployeeForAction.department}</div>
                             </div>
                             <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
-                                <div className="text-[10px] font-bold text-slate-400 uppercase">Assigned Role</div>
+                                <div className="text-[10px] font-bold text-black uppercase">Assigned Role</div>
                                 <div className="font-bold text-teal-700 font-mono mt-0.5">{selectedEmployeeForAction.role}</div>
                             </div>
                             <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
-                                <div className="text-[10px] font-bold text-slate-400 uppercase">Assigned Room / Counter</div>
-                                <div className="font-bold text-slate-800 mt-0.5">{selectedEmployeeForAction.assignedRoom || 'Unassigned'}</div>
+                                <div className="text-[10px] font-bold text-black uppercase">Assigned Room / Counter</div>
+                                <div className="font-bold text-black mt-0.5">{selectedEmployeeForAction.assignedRoom || 'Unassigned'}</div>
                             </div>
                             <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
-                                <div className="text-[10px] font-bold text-slate-400 uppercase">Branch Code</div>
-                                <div className="font-bold text-slate-800 mt-0.5">{selectedEmployeeForAction.branchId || 'BR001'}</div>
+                                <div className="text-[10px] font-bold text-black uppercase">Branch Code</div>
+                                <div className="font-bold text-black mt-0.5">{selectedEmployeeForAction.branchId || 'BR001'}</div>
                             </div>
                             <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
-                                <div className="text-[10px] font-bold text-slate-400 uppercase">Account Status</div>
+                                <div className="text-[10px] font-bold text-black uppercase">Account Status</div>
                                 <div className="font-bold text-emerald-700 mt-0.5">{selectedEmployeeForAction.status}</div>
                             </div>
                             <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
-                                <div className="text-[10px] font-bold text-slate-400 uppercase">Email Address</div>
-                                <div className="font-semibold text-slate-800 mt-0.5 truncate">{selectedEmployeeForAction.email || 'N/A'}</div>
+                                <div className="text-[10px] font-bold text-black uppercase">Email Address</div>
+                                <div className="font-semibold text-black mt-0.5 truncate">{selectedEmployeeForAction.email || 'N/A'}</div>
                             </div>
                             <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
-                                <div className="text-[10px] font-bold text-slate-400 uppercase">Contact Number</div>
-                                <div className="font-semibold text-slate-800 mt-0.5">{selectedEmployeeForAction.contact || 'N/A'}</div>
+                                <div className="text-[10px] font-bold text-black uppercase">Contact Number</div>
+                                <div className="font-semibold text-black mt-0.5">{selectedEmployeeForAction.contact || 'N/A'}</div>
                             </div>
                             <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
-                                <div className="text-[10px] font-bold text-slate-400 uppercase">Last Login Activity</div>
-                                <div className="font-semibold text-slate-800 font-mono mt-0.5">{selectedEmployeeForAction.lastLogin || 'Never'}</div>
+                                <div className="text-[10px] font-bold text-black uppercase">Last Login Activity</div>
+                                <div className="font-semibold text-black font-mono mt-0.5">{selectedEmployeeForAction.lastLogin || 'Never'}</div>
                             </div>
                             <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
-                                <div className="text-[10px] font-bold text-slate-400 uppercase">Active Sessions</div>
-                                <div className="font-semibold text-slate-800 mt-0.5">{selectedEmployeeForAction.activeSessions || 0} active connection(s)</div>
+                                <div className="text-[10px] font-bold text-black uppercase">Active Sessions</div>
+                                <div className="font-semibold text-black mt-0.5">{selectedEmployeeForAction.activeSessions || 0} active connection(s)</div>
                             </div>
                         </div>
 
@@ -3351,7 +3350,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                     setShowUserDetailsModal(false);
                                     openEditUserModal(selectedEmployeeForAction);
                                 }}
-                                className="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold flex items-center gap-1.5"
+                                className="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-black rounded-xl text-xs font-bold flex items-center gap-1.5"
                             >
                                 <Edit size={13} /> Edit Account
                             </button>
@@ -3387,19 +3386,19 @@ export const SystemSettingsDemo: React.FC = () => {
                                     <Edit size={18} />
                                 </div>
                                 <div>
-                                    <h3 className="text-base font-black text-slate-900">Edit User Account</h3>
-                                    <p className="text-xs text-slate-500">Update staff profile, room allocation, shift, and account state</p>
+                                    <h3 className="text-base font-black text-black">Edit User Account</h3>
+                                    <p className="text-xs text-black">Update staff profile, room allocation, shift, and account state</p>
                                 </div>
                             </div>
                             <button onClick={() => setShowEditUserModal(false)} className="p-1 hover:bg-slate-100 rounded-lg">
-                                <X size={18} className="text-slate-400" />
+                                <X size={18} className="text-black" />
                             </button>
                         </div>
 
                         <form onSubmit={handleEditUserSubmit} className="space-y-4 text-xs">
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                                 <div>
-                                    <label className="font-bold text-slate-700 block mb-1">Full Name *</label>
+                                    <label className="font-bold text-black block mb-1">Full Name *</label>
                                     <input
                                         type="text"
                                         required
@@ -3410,7 +3409,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                 </div>
 
                                 <div>
-                                    <label className="font-bold text-slate-700 block mb-1">Username (Login ID) *</label>
+                                    <label className="font-bold text-black block mb-1">Username (Login ID) *</label>
                                     <input
                                         type="text"
                                         required
@@ -3421,7 +3420,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                 </div>
 
                                 <div>
-                                    <label className="font-bold text-slate-700 block mb-1">Email Address *</label>
+                                    <label className="font-bold text-black block mb-1">Email Address *</label>
                                     <input
                                         type="email"
                                         required
@@ -3432,7 +3431,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                 </div>
 
                                 <div>
-                                    <label className="font-bold text-slate-700 block mb-1">Contact Phone</label>
+                                    <label className="font-bold text-black block mb-1">Contact Phone</label>
                                     <input
                                         type="text"
                                         value={editUserForm.contact}
@@ -3442,7 +3441,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                 </div>
 
                                 <div>
-                                    <label className="font-bold text-slate-700 block mb-1">Designation</label>
+                                    <label className="font-bold text-black block mb-1">Designation</label>
                                     <input
                                         type="text"
                                         value={editUserForm.designation}
@@ -3452,11 +3451,11 @@ export const SystemSettingsDemo: React.FC = () => {
                                 </div>
 
                                 <div>
-                                    <label className="font-bold text-slate-700 block mb-1">Department</label>
+                                    <label className="font-bold text-black block mb-1">Department</label>
                                     <select
                                         value={editUserForm.department}
                                         onChange={e => setEditUserForm(prev => ({ ...prev, department: e.target.value }))}
-                                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-700 focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none"
+                                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-black focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none"
                                     >
                                         <option value="Clinical">Clinical</option>
                                         <option value="Front Office">Front Office</option>
@@ -3470,7 +3469,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                 </div>
 
                                 <div>
-                                    <label className="font-bold text-slate-700 block mb-1">Assigned Room / Counter</label>
+                                    <label className="font-bold text-black block mb-1">Assigned Room / Counter</label>
                                     <input
                                         type="text"
                                         value={editUserForm.assignedRoom}
@@ -3480,11 +3479,11 @@ export const SystemSettingsDemo: React.FC = () => {
                                 </div>
 
                                 <div>
-                                    <label className="font-bold text-slate-700 block mb-1">Assigned Role</label>
+                                    <label className="font-bold text-black block mb-1">Assigned Role</label>
                                     <select
                                         value={editUserForm.role}
                                         onChange={e => setEditUserForm(prev => ({ ...prev, role: e.target.value }))}
-                                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-700 focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none"
+                                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-black focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none"
                                     >
                                         {availableRoles.map(r => (
                                             <option key={r.id} value={r.name}>{r.name}</option>
@@ -3493,7 +3492,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                 </div>
 
                                 <div>
-                                    <label className="font-bold text-slate-700 block mb-1">Additional Role</label>
+                                    <label className="font-bold text-black block mb-1">Additional Role</label>
                                     <input
                                         type="text"
                                         placeholder="Optional tag"
@@ -3504,11 +3503,11 @@ export const SystemSettingsDemo: React.FC = () => {
                                 </div>
 
                                 <div>
-                                    <label className="font-bold text-slate-700 block mb-1">Account Status</label>
+                                    <label className="font-bold text-black block mb-1">Account Status</label>
                                     <select
                                         value={editUserForm.status}
                                         onChange={e => setEditUserForm(prev => ({ ...prev, status: e.target.value as any }))}
-                                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-700 focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none"
+                                        className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-black focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none"
                                     >
                                         <option value="Active">Active</option>
                                         <option value="Inactive">Inactive</option>
@@ -3521,7 +3520,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                 <button
                                     type="button"
                                     onClick={() => setShowEditUserModal(false)}
-                                    className="px-4 py-2 border border-slate-200 text-slate-700 rounded-xl text-xs font-bold hover:bg-slate-50"
+                                    className="px-4 py-2 border border-slate-200 text-black rounded-xl text-xs font-bold hover:bg-slate-50"
                                 >
                                     Cancel
                                 </button>
@@ -3543,16 +3542,16 @@ export const SystemSettingsDemo: React.FC = () => {
                     <div className="bg-white rounded-3xl max-w-xl w-full p-6 space-y-4 border border-slate-100 shadow-2xl">
                         <div className="flex justify-between items-center border-b border-slate-100 pb-3">
                             <div className="flex items-center gap-2">
-                                <div className="p-2 bg-slate-100 text-slate-700 rounded-xl">
+                                <div className="p-2 bg-slate-100 text-black rounded-xl">
                                     <History size={18} />
                                 </div>
                                 <div>
-                                    <h3 className="text-base font-black text-slate-900">Login History & Session Audit</h3>
-                                    <p className="text-xs text-slate-500">Security event log for @{selectedEmployeeForAction.username || selectedEmployeeForAction.id}</p>
+                                    <h3 className="text-base font-black text-black">Login History & Session Audit</h3>
+                                    <p className="text-xs text-black">Security event log for @{selectedEmployeeForAction.username || selectedEmployeeForAction.id}</p>
                                 </div>
                             </div>
                             <button onClick={() => setShowLoginHistoryModal(false)} className="p-1 hover:bg-slate-100 rounded-lg">
-                                <X size={18} className="text-slate-400" />
+                                <X size={18} className="text-black" />
                             </button>
                         </div>
 
@@ -3565,14 +3564,14 @@ export const SystemSettingsDemo: React.FC = () => {
                             ].map((session, idx) => (
                                 <div key={idx} className="p-3 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between text-xs">
                                     <div className="space-y-0.5">
-                                        <div className="font-bold text-slate-800 flex items-center gap-1.5">
+                                        <div className="font-bold text-black flex items-center gap-1.5">
                                             <span>{session.date}</span>
                                             {idx === 0 && <span className="px-1.5 py-0.2 bg-emerald-100 text-emerald-800 text-[9px] font-black rounded uppercase">Current</span>}
                                         </div>
-                                        <div className="text-[11px] text-slate-500">{session.device}</div>
-                                        <div className="text-[10px] text-slate-400 font-mono">IP: {session.ip}</div>
+                                        <div className="text-[11px] text-black">{session.device}</div>
+                                        <div className="text-[10px] text-black font-mono">IP: {session.ip}</div>
                                     </div>
-                                    <span className="text-[10px] font-bold text-slate-600 bg-white px-2 py-1 rounded-lg border border-slate-200">
+                                    <span className="text-[10px] font-bold text-black bg-white px-2 py-1 rounded-lg border border-slate-200">
                                         {session.status}
                                     </span>
                                 </div>
@@ -3607,18 +3606,18 @@ export const SystemSettingsDemo: React.FC = () => {
                                     <Key size={18} />
                                 </div>
                                 <div>
-                                    <h3 className="text-base font-black text-slate-900">Change My Password</h3>
-                                    <p className="text-xs text-slate-500">Update your personal account login credentials</p>
+                                    <h3 className="text-base font-black text-black">Change My Password</h3>
+                                    <p className="text-xs text-black">Update your personal account login credentials</p>
                                 </div>
                             </div>
                             <button onClick={() => setShowSelfPasswordChangeModal(false)} className="p-1 hover:bg-slate-100 rounded-lg">
-                                <X size={18} className="text-slate-400" />
+                                <X size={18} className="text-black" />
                             </button>
                         </div>
 
                         <form onSubmit={handleSelfPasswordChangeSubmit} className="space-y-3 text-xs">
                             <div>
-                                <label className="font-bold text-slate-700 block mb-1">Current Password *</label>
+                                <label className="font-bold text-black block mb-1">Current Password *</label>
                                 <input
                                     type="password"
                                     required
@@ -3630,7 +3629,7 @@ export const SystemSettingsDemo: React.FC = () => {
                             </div>
 
                             <div>
-                                <label className="font-bold text-slate-700 block mb-1">New Password * (Min 8 characters)</label>
+                                <label className="font-bold text-black block mb-1">New Password * (Min 8 characters)</label>
                                 <input
                                     type="password"
                                     required
@@ -3642,7 +3641,7 @@ export const SystemSettingsDemo: React.FC = () => {
                             </div>
 
                             <div>
-                                <label className="font-bold text-slate-700 block mb-1">Confirm New Password *</label>
+                                <label className="font-bold text-black block mb-1">Confirm New Password *</label>
                                 <input
                                     type="password"
                                     required
@@ -3657,7 +3656,7 @@ export const SystemSettingsDemo: React.FC = () => {
                                 <button
                                     type="button"
                                     onClick={() => setShowSelfPasswordChangeModal(false)}
-                                    className="px-4 py-2 border border-slate-200 text-slate-700 rounded-xl text-xs font-bold hover:bg-slate-50"
+                                    className="px-4 py-2 border border-slate-200 text-black rounded-xl text-xs font-bold hover:bg-slate-50"
                                 >
                                     Cancel
                                 </button>

@@ -74,11 +74,11 @@ const Appointments = () => {
     <div className="space-y-6 animate-in fade-in duration-300">
       <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
         <div>
-            <h1 className="text-2xl font-bold text-slate-900">Appointment Scheduling</h1>
-            <p className="text-sm text-slate-500">Manage doctor schedules and patient visits.</p>
+            <h1 className="text-2xl font-bold text-black">Appointment Scheduling</h1>
+            <p className="text-sm text-black">Manage doctor schedules and patient visits.</p>
         </div>
         <div className="flex gap-2">
-            <button onClick={handleExport} className="bg-white border border-slate-200 text-slate-600 px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-50 flex items-center gap-2">
+            <button onClick={handleExport} className="bg-white border border-slate-200 text-black px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-50 flex items-center gap-2">
                 <Download size={16} /> Export
             </button>
             <button onClick={() => setShowModal(true)} className="bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 rounded-lg flex items-center gap-2 text-sm font-medium shadow-sm transition-colors">
@@ -90,15 +90,15 @@ const Appointments = () => {
       {/* View Switcher */}
       <div className="flex justify-between items-center bg-white p-2 rounded-xl border border-slate-100 shadow-sm">
           <div className="flex gap-1">
-              <button onClick={() => setViewMode('calendar')} className={`p-2 rounded-lg transition-colors ${viewMode === 'calendar' ? 'bg-slate-100 text-teal-700' : 'text-slate-400 hover:text-slate-600'}`} title="Calendar View"><Calendar size={18} /></button>
-              <button onClick={() => setViewMode('list')} className={`p-2 rounded-lg transition-colors ${viewMode === 'list' ? 'bg-slate-100 text-teal-700' : 'text-slate-400 hover:text-slate-600'}`} title="List View"><List size={18} /></button>
-              <button onClick={() => setViewMode('tiles')} className={`p-2 rounded-lg transition-colors ${viewMode === 'tiles' ? 'bg-slate-100 text-teal-700' : 'text-slate-400 hover:text-slate-600'}`} title="Tiles View"><Grid size={18} /></button>
+              <button onClick={() => setViewMode('calendar')} className={`p-2 rounded-lg transition-colors ${viewMode === 'calendar' ? 'bg-slate-100 text-teal-700' : 'text-black hover:text-black'}`} title="Calendar View"><Calendar size={18} /></button>
+              <button onClick={() => setViewMode('list')} className={`p-2 rounded-lg transition-colors ${viewMode === 'list' ? 'bg-slate-100 text-teal-700' : 'text-black hover:text-black'}`} title="List View"><List size={18} /></button>
+              <button onClick={() => setViewMode('tiles')} className={`p-2 rounded-lg transition-colors ${viewMode === 'tiles' ? 'bg-slate-100 text-teal-700' : 'text-black hover:text-black'}`} title="Tiles View"><Grid size={18} /></button>
           </div>
           {viewMode === 'calendar' && (
               <div className="flex bg-slate-100 rounded-lg p-1 text-xs font-bold">
-                  <button onClick={() => setCalendarView('day')} className={`px-3 py-1 rounded ${calendarView === 'day' ? 'bg-white shadow-sm text-slate-900' : 'text-slate-500'}`}>Day</button>
-                  <button onClick={() => setCalendarView('week')} className={`px-3 py-1 rounded ${calendarView === 'week' ? 'bg-white shadow-sm text-slate-900' : 'text-slate-500'}`}>Week</button>
-                  <button onClick={() => setCalendarView('month')} className={`px-3 py-1 rounded ${calendarView === 'month' ? 'bg-white shadow-sm text-slate-900' : 'text-slate-500'}`}>Month</button>
+                  <button onClick={() => setCalendarView('day')} className={`px-3 py-1 rounded ${calendarView === 'day' ? 'bg-white shadow-sm text-black' : 'text-black'}`}>Day</button>
+                  <button onClick={() => setCalendarView('week')} className={`px-3 py-1 rounded ${calendarView === 'week' ? 'bg-white shadow-sm text-black' : 'text-black'}`}>Week</button>
+                  <button onClick={() => setCalendarView('month')} className={`px-3 py-1 rounded ${calendarView === 'month' ? 'bg-white shadow-sm text-black' : 'text-black'}`}>Month</button>
               </div>
           )}
       </div>
@@ -111,7 +111,7 @@ const Appointments = () => {
                  <div className="flex flex-col h-full">
                     <div className="p-4 border-b border-slate-100 flex justify-between items-center bg-slate-50">
                         <div className="flex items-center gap-4">
-                            <h3 className="font-bold text-slate-800 flex items-center gap-2">
+                            <h3 className="font-bold text-black flex items-center gap-2">
                                 {new Date().toLocaleString('default', { month: 'long', year: 'numeric' })}
                             </h3>
                             <div className="flex gap-1">
@@ -126,7 +126,7 @@ const Appointments = () => {
                         <div className="grid grid-cols-8 border-b border-slate-100">
                             <div className="p-4 border-r border-slate-50 bg-slate-50"></div>
                             {weekDays.map(day => (
-                                <div key={day} className="p-4 text-center font-medium text-slate-500 text-sm border-r border-slate-50 bg-slate-50">
+                                <div key={day} className="p-4 text-center font-medium text-black text-sm border-r border-slate-50 bg-slate-50">
                                     {day}
                                 </div>
                             ))}
@@ -135,7 +135,7 @@ const Appointments = () => {
                             {/* Time Column */}
                             <div className="flex flex-col">
                                 {timeSlots.map(time => (
-                                    <div key={time} className="h-24 border-b border-r border-slate-100 p-2 text-xs text-slate-400 text-center bg-slate-50/30">
+                                    <div key={time} className="h-24 border-b border-r border-slate-100 p-2 text-xs text-black text-center bg-slate-50/30">
                                         {time}
                                     </div>
                                 ))}
@@ -169,7 +169,7 @@ const Appointments = () => {
              {viewMode === 'list' && (
                  <div className="p-4 overflow-x-auto">
                      <table className="w-full text-sm text-left">
-                         <thead className="bg-slate-50 text-slate-500 font-medium">
+                         <thead className="bg-slate-50 text-black font-medium">
                              <tr>
                                  <th className="px-4 py-3">Date & Time</th>
                                  <th className="px-4 py-3">Patient</th>
@@ -183,11 +183,11 @@ const Appointments = () => {
                              {appointments.map(apt => (
                                  <tr key={apt.id} className="hover:bg-slate-50 group">
                                      <td className="px-4 py-3">
-                                         <div className="font-medium text-slate-900">{apt.date}</div>
-                                         <div className="text-xs text-slate-500">{apt.time}</div>
+                                         <div className="font-medium text-black">{apt.date}</div>
+                                         <div className="text-xs text-black">{apt.time}</div>
                                      </td>
-                                     <td className="px-4 py-3 font-medium text-slate-800">{apt.patientName}</td>
-                                     <td className="px-4 py-3 text-slate-600">{apt.doctorName}</td>
+                                     <td className="px-4 py-3 font-medium text-black">{apt.patientName}</td>
+                                     <td className="px-4 py-3 text-black">{apt.doctorName}</td>
                                      <td className="px-4 py-3"><span className="bg-blue-50 text-blue-700 px-2 py-1 rounded text-xs font-bold">{apt.type}</span></td>
                                      <td className="px-4 py-3">
                                          <span className={`px-2 py-1 rounded text-xs font-bold ${
@@ -218,7 +218,7 @@ const Appointments = () => {
                                                 </button>
                                              </>
                                            )}
-                                           <button className="p-1.5 text-slate-400 hover:text-teal-600 hover:bg-teal-50 rounded-lg">
+                                           <button className="p-1.5 text-black hover:text-teal-600 hover:bg-teal-50 rounded-lg">
                                              <MoreVertical size={14} />
                                            </button>
                                          </div>
@@ -239,11 +239,11 @@ const Appointments = () => {
                                apt.status === 'Completed' ? 'bg-green-400' : 'bg-red-400'
                              }`}></div>
                              <div className="flex justify-between items-start mb-2">
-                                 <span className="text-xs font-bold bg-slate-100 text-slate-600 px-2 py-1 rounded">{apt.time}</span>
-                                 <span className="text-xs text-slate-400">{apt.date}</span>
+                                 <span className="text-xs font-bold bg-slate-100 text-black px-2 py-1 rounded">{apt.time}</span>
+                                 <span className="text-xs text-black">{apt.date}</span>
                              </div>
-                             <h4 className="font-bold text-slate-900 text-lg mb-1">{apt.patientName}</h4>
-                             <p className="text-sm text-slate-500 mb-3 flex items-center gap-1"><User size={12}/> {apt.doctorName}</p>
+                             <h4 className="font-bold text-black text-lg mb-1">{apt.patientName}</h4>
+                             <p className="text-sm text-black mb-3 flex items-center gap-1"><User size={12}/> {apt.doctorName}</p>
                              <div className="flex items-center justify-between pt-3 border-t border-slate-50">
                                  <span className="text-xs font-medium text-teal-600">{apt.type}</span>
                                  <div className="flex gap-2">
@@ -267,22 +267,22 @@ const Appointments = () => {
         {/* Sidebar: Doctor Status & Upcoming */}
         <div className="xl:col-span-1 space-y-6">
             <div className="bg-white p-5 rounded-xl shadow-sm border border-slate-100">
-                <h3 className="font-bold text-slate-800 mb-4">Doctor Availability</h3>
+                <h3 className="font-bold text-black mb-4">Doctor Availability</h3>
                 <div className="space-y-3">
                     {doctors.map(doc => (
                         <div key={doc.id} className="flex items-center justify-between p-2 rounded-lg border border-slate-50 hover:border-slate-100 transition-colors">
                             <div className="flex items-center gap-3">
-                                <div className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 text-xs font-bold">
+                                <div className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-black text-xs font-bold">
                                     {doc.name.charAt(0)}
                                 </div>
                                 <div>
-                                    <div className="text-sm font-medium text-slate-900">{doc.name}</div>
-                                    <div className="text-xs text-slate-500">{doc.department}</div>
+                                    <div className="text-sm font-medium text-black">{doc.name}</div>
+                                    <div className="text-xs text-black">{doc.department}</div>
                                 </div>
                             </div>
                             <div className="flex items-center gap-1">
                                 <div className={`w-2 h-2 rounded-full ${doc.status === 'Active' ? 'bg-green-500 animate-pulse' : 'bg-red-500'}`}></div>
-                                <span className="text-xs text-slate-400">{doc.status === 'Active' ? 'In OPD' : 'Off'}</span>
+                                <span className="text-xs text-black">{doc.status === 'Active' ? 'In OPD' : 'Off'}</span>
                             </div>
                         </div>
                     ))}
@@ -296,12 +296,12 @@ const Appointments = () => {
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4 animate-in fade-in">
               <div className="bg-white rounded-xl shadow-2xl w-full max-w-md p-6">
                   <div className="flex justify-between items-center mb-4 border-b border-slate-100 pb-2">
-                      <h3 className="font-bold text-lg text-slate-900">Schedule Appointment</h3>
-                      <button onClick={() => setShowModal(false)}><X size={20} className="text-slate-400" /></button>
+                      <h3 className="font-bold text-lg text-black">Schedule Appointment</h3>
+                      <button onClick={() => setShowModal(false)}><X size={20} className="text-black" /></button>
                   </div>
                   <form onSubmit={handleCreate} className="space-y-4">
                       <div>
-                          <label className="block text-sm font-medium text-slate-700 mb-1">Select Patient</label>
+                          <label className="block text-sm font-medium text-black mb-1">Select Patient</label>
                           <select 
                             className="w-full p-2 border border-slate-200 rounded-lg text-sm"
                             value={newAppt.patientId}
@@ -313,7 +313,7 @@ const Appointments = () => {
                           </select>
                       </div>
                       <div>
-                          <label className="block text-sm font-medium text-slate-700 mb-1">Doctor</label>
+                          <label className="block text-sm font-medium text-black mb-1">Doctor</label>
                           <select 
                             className="w-full p-2 border border-slate-200 rounded-lg text-sm"
                             value={newAppt.doctorName}
@@ -326,7 +326,7 @@ const Appointments = () => {
                       </div>
                       <div className="grid grid-cols-2 gap-4">
                           <div>
-                              <label className="block text-sm font-medium text-slate-700 mb-1">Date</label>
+                              <label className="block text-sm font-medium text-black mb-1">Date</label>
                               <CustomDatePicker
                                   value={newAppt.date}
                                   onChange={(e) => setNewAppt({...newAppt, date: e.target.value})}
@@ -334,12 +334,12 @@ const Appointments = () => {
                               />
                           </div>
                           <div>
-                              <label className="block text-sm font-medium text-slate-700 mb-1">Time</label>
+                              <label className="block text-sm font-medium text-black mb-1">Time</label>
                               <input type="time" className="w-full p-2 border border-slate-200 rounded-lg text-sm" value={newAppt.time} onChange={(e) => setNewAppt({...newAppt, time: e.target.value})} required />
                           </div>
                       </div>
                       <div>
-                          <label className="block text-sm font-medium text-slate-700 mb-1">Type</label>
+                          <label className="block text-sm font-medium text-black mb-1">Type</label>
                           <select className="w-full p-2 border border-slate-200 rounded-lg text-sm" value={newAppt.type} onChange={(e) => setNewAppt({...newAppt, type: e.target.value})}>
                               <option>Consultation</option>
                               <option>Surgery</option>
@@ -348,7 +348,7 @@ const Appointments = () => {
                           </select>
                       </div>
                       <div className="pt-4 flex gap-3">
-                          <button type="button" onClick={() => setShowModal(false)} className="flex-1 py-2 border border-slate-200 rounded-lg text-slate-600">Cancel</button>
+                          <button type="button" onClick={() => setShowModal(false)} className="flex-1 py-2 border border-slate-200 rounded-lg text-black">Cancel</button>
                           <button type="submit" className="flex-1 py-2 bg-teal-600 text-white rounded-lg hover:bg-teal-700 flex items-center justify-center gap-2"><Save size={16} /> Schedule</button>
                       </div>
                   </form>

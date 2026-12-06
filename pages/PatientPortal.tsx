@@ -181,7 +181,7 @@ const PatientPortal = () => {
         : [];
 
     return (
-        <div className="min-h-screen bg-[#f4f6f9] font-sans text-slate-800">
+        <div className="min-h-screen bg-[#f4f6f9] font-sans text-black">
             {/* If NOT logged in -> Display Login Form matching user's design */}
             {!loggedInPatient ? (
                 <div className="min-h-screen bg-[#f3f7fa] flex flex-col items-center justify-center p-3 sm:p-6">
@@ -191,10 +191,10 @@ const PatientPortal = () => {
                             <div className="inline-flex p-3 bg-white text-[#2b89b2] rounded-2xl shadow-sm border border-slate-200 mb-3">
                                 <ShieldCheck size={36} />
                             </div>
-                            <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+                            <h1 className="text-xl sm:text-2xl font-black text-black tracking-tight">
                                 {hospitalInfo.name}
                             </h1>
-                            <p className="text-xs font-bold text-slate-500 uppercase tracking-widest mt-1">
+                            <p className="text-xs font-bold text-black uppercase tracking-widest mt-1">
                                 {hospitalInfo.address ? `${hospitalInfo.address} • ` : ''}Patient Medical & Diagnostic Portal
                             </p>
                         </div>
@@ -210,9 +210,9 @@ const PatientPortal = () => {
                                         value={loginUhid}
                                         onChange={(e) => setLoginUhid(e.target.value)}
                                         placeholder="Username UHID No."
-                                        className="w-full pl-3.5 pr-11 py-3 bg-white border border-slate-300 rounded text-slate-800 placeholder-slate-400 text-[14px] sm:text-[15px] focus:outline-none focus:border-[#2b89b2] focus:ring-1 focus:ring-[#2b89b2] transition-colors"
+                                        className="w-full pl-3.5 pr-11 py-3 bg-white border border-slate-300 rounded text-black placeholder-slate-400 text-[14px] sm:text-[15px] focus:outline-none focus:border-[#2b89b2] focus:ring-1 focus:ring-[#2b89b2] transition-colors"
                                     />
-                                    <div className="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400">
+                                    <div className="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-black">
                                         <Mail size={18} />
                                     </div>
                                 </div>
@@ -225,12 +225,12 @@ const PatientPortal = () => {
                                         value={loginPassword}
                                         onChange={(e) => setLoginPassword(e.target.value)}
                                         placeholder="Enter Your Registered Mobile No/ Password"
-                                        className="w-full pl-3.5 pr-11 py-3 bg-white border border-slate-300 rounded text-slate-800 placeholder-slate-400 text-[14px] sm:text-[15px] focus:outline-none focus:border-[#2b89b2] focus:ring-1 focus:ring-[#2b89b2] transition-colors"
+                                        className="w-full pl-3.5 pr-11 py-3 bg-white border border-slate-300 rounded text-black placeholder-slate-400 text-[14px] sm:text-[15px] focus:outline-none focus:border-[#2b89b2] focus:ring-1 focus:ring-[#2b89b2] transition-colors"
                                     />
                                     <button
                                         type="button"
                                         onClick={() => setShowPassword(!showPassword)}
-                                        className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors cursor-pointer"
+                                        className="absolute right-3.5 top-1/2 -translate-y-1/2 text-black hover:text-black transition-colors cursor-pointer"
                                         title={showPassword ? 'Hide password' : 'Show password'}
                                     >
                                         <Lock size={18} />
@@ -273,7 +273,7 @@ const PatientPortal = () => {
                             </form>
 
                             {/* Quick Demo Fill Helper */}
-                            <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                            <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-black">
                                 <span className="font-medium">Quick Demo Testing:</span>
                                 <button
                                     type="button"
@@ -299,7 +299,7 @@ const PatientPortal = () => {
                             <button
                                 type="button"
                                 onClick={() => navigate('/login')}
-                                className="text-xs font-bold text-slate-500 hover:text-[#2b89b2] transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+                                className="text-xs font-bold text-black hover:text-[#2b89b2] transition-colors inline-flex items-center gap-1.5 cursor-pointer"
                             >
                                 <ArrowLeft size={13} /> Return to Hospital Staff Portal
                             </button>
@@ -366,14 +366,14 @@ const PatientPortal = () => {
                                     <p className="font-bold text-white text-xs sm:text-sm truncate leading-tight">
                                         {loggedInPatient.name}
                                     </p>
-                                    <p className="text-[11px] font-mono text-slate-300 truncate mt-0.5">
+                                    <p className="text-[11px] font-mono text-black truncate mt-0.5">
                                         {loggedInPatient.id || loggedInPatient.contact || '600073997'}
                                     </p>
                                 </div>
                             </div>
 
                             {/* Menu Header */}
-                            <div className="px-4 py-2 text-[11px] font-bold text-slate-400 uppercase tracking-wider bg-[#1f282c]">
+                            <div className="px-4 py-2 text-[11px] font-bold text-black uppercase tracking-wider bg-[#1f282c]">
                                 Menu
                             </div>
 
@@ -385,10 +385,10 @@ const PatientPortal = () => {
                                     className={`w-full px-4 py-3 flex items-center gap-2 text-xs sm:text-[13px] font-semibold text-left transition-colors cursor-pointer ${
                                         activeNav === 'diagnostics'
                                             ? 'bg-[#1e282c] text-white border-l-4 border-[#00a65a]'
-                                            : 'text-slate-300 hover:bg-[#1e282c] hover:text-white border-l-4 border-transparent'
+                                            : 'text-black hover:bg-[#1e282c] hover:text-white border-l-4 border-transparent'
                                     }`}
                                 >
-                                    <ChevronRight size={14} className="text-slate-400 shrink-0" />
+                                    <ChevronRight size={14} className="text-black shrink-0" />
                                     <span>Diagnostics History</span>
                                 </button>
 
@@ -398,10 +398,10 @@ const PatientPortal = () => {
                                     className={`w-full px-4 py-3 flex items-center gap-2 text-xs sm:text-[13px] font-semibold text-left transition-colors cursor-pointer ${
                                         activeNav === 'payment'
                                             ? 'bg-[#1e282c] text-white border-l-4 border-[#00a65a]'
-                                            : 'text-slate-300 hover:bg-[#1e282c] hover:text-white border-l-4 border-transparent'
+                                            : 'text-black hover:bg-[#1e282c] hover:text-white border-l-4 border-transparent'
                                     }`}
                                 >
-                                    <ChevronRight size={14} className="text-slate-400 shrink-0" />
+                                    <ChevronRight size={14} className="text-black shrink-0" />
                                     <span>Payment</span>
                                 </button>
 
@@ -411,10 +411,10 @@ const PatientPortal = () => {
                                     className={`w-full px-4 py-3 flex items-center gap-2 text-xs sm:text-[13px] font-semibold text-left transition-colors cursor-pointer ${
                                         activeNav === 'write_us'
                                             ? 'bg-[#1e282c] text-white border-l-4 border-[#00a65a]'
-                                            : 'text-slate-300 hover:bg-[#1e282c] hover:text-white border-l-4 border-transparent'
+                                            : 'text-black hover:bg-[#1e282c] hover:text-white border-l-4 border-transparent'
                                     }`}
                                 >
-                                    <ChevronRight size={14} className="text-slate-400 shrink-0" />
+                                    <ChevronRight size={14} className="text-black shrink-0" />
                                     <span>Write us</span>
                                 </button>
 
@@ -424,10 +424,10 @@ const PatientPortal = () => {
                                     className={`w-full px-4 py-3 flex items-center gap-2 text-xs sm:text-[13px] font-semibold text-left transition-colors cursor-pointer ${
                                         activeNav === 'change_password'
                                             ? 'bg-[#1e282c] text-white border-l-4 border-[#00a65a]'
-                                            : 'text-slate-300 hover:bg-[#1e282c] hover:text-white border-l-4 border-transparent'
+                                            : 'text-black hover:bg-[#1e282c] hover:text-white border-l-4 border-transparent'
                                     }`}
                                 >
-                                    <ChevronRight size={14} className="text-slate-400 shrink-0" />
+                                    <ChevronRight size={14} className="text-black shrink-0" />
                                     <span>Change Password</span>
                                 </button>
                             </nav>
@@ -474,10 +474,10 @@ const PatientPortal = () => {
                                                 <FlaskConical size={34} />
                                             </div>
                                             <div className="flex-1 p-3 flex flex-col justify-center">
-                                                <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                                <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-black">
                                                     DIAGNOSTICS
                                                 </span>
-                                                <span className="text-base sm:text-lg font-black text-slate-900 leading-tight">
+                                                <span className="text-base sm:text-lg font-black text-black leading-tight">
                                                     History
                                                 </span>
                                             </div>
@@ -493,10 +493,10 @@ const PatientPortal = () => {
                                                 <CreditCard size={34} />
                                             </div>
                                             <div className="flex-1 p-3 flex flex-col justify-center">
-                                                <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                                <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-black">
                                                     PAYMENT
                                                 </span>
-                                                <span className="text-base sm:text-lg font-black text-slate-900 leading-tight">
+                                                <span className="text-base sm:text-lg font-black text-black leading-tight">
                                                     Billing
                                                 </span>
                                             </div>
@@ -512,10 +512,10 @@ const PatientPortal = () => {
                                                 <Edit3 size={34} />
                                             </div>
                                             <div className="flex-1 p-3 flex flex-col justify-center">
-                                                <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                                <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-black">
                                                     WRITE
                                                 </span>
-                                                <span className="text-base sm:text-lg font-black text-slate-900 leading-tight">
+                                                <span className="text-base sm:text-lg font-black text-black leading-tight">
                                                     us
                                                 </span>
                                             </div>
@@ -531,10 +531,10 @@ const PatientPortal = () => {
                                                 <Umbrella size={34} />
                                             </div>
                                             <div className="flex-1 p-3 flex flex-col justify-center">
-                                                <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                                <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-black">
                                                     CHANGE
                                                 </span>
-                                                <span className="text-base sm:text-lg font-black text-slate-900 leading-tight">
+                                                <span className="text-base sm:text-lg font-black text-black leading-tight">
                                                     Password
                                                 </span>
                                             </div>
@@ -544,10 +544,10 @@ const PatientPortal = () => {
                                     {/* Patient Summary Card */}
                                     <div className="bg-white rounded-xl p-4 sm:p-5 border border-slate-200 shadow-xs flex flex-wrap justify-between items-center gap-3">
                                         <div>
-                                            <h3 className="text-base font-bold text-slate-900">
+                                            <h3 className="text-base font-bold text-black">
                                                 Welcome back, {loggedInPatient.name}
                                             </h3>
-                                            <p className="text-xs text-slate-500 mt-0.5">
+                                            <p className="text-xs text-black mt-0.5">
                                                 UHID: <span className="font-mono font-bold text-teal-700">{loggedInPatient.id}</span> • Age: {loggedInPatient.age} Yrs • Gender: {loggedInPatient.gender} • Phone: {loggedInPatient.contact || 'N/A'}
                                             </p>
                                         </div>
@@ -561,7 +561,7 @@ const PatientPortal = () => {
                                     {/* Quick Diagnostic History Table Preview */}
                                     <div className="bg-white rounded-xl p-4 sm:p-5 border border-slate-200 shadow-xs space-y-3">
                                         <div className="flex justify-between items-center border-b border-slate-100 pb-2.5">
-                                            <h4 className="font-bold text-slate-900 text-sm flex items-center gap-2">
+                                            <h4 className="font-bold text-black text-sm flex items-center gap-2">
                                                 <FlaskConical size={16} className="text-[#00a65a]" />
                                                 <span>Recent Diagnostic Reports</span>
                                             </h4>
@@ -574,7 +574,7 @@ const PatientPortal = () => {
                                             </button>
                                         </div>
 
-                                        <p className="text-xs text-slate-500">
+                                        <p className="text-xs text-black">
                                             Click on <span className="font-bold text-[#00a65a]">Diagnostics History</span> above or in the menu to browse all finalized laboratory and radiology investigation records.
                                         </p>
                                     </div>
@@ -593,7 +593,7 @@ const PatientPortal = () => {
                                                 <div className="w-8 h-8 rounded bg-[#00a65a] flex items-center justify-center text-white shrink-0 shadow-xs">
                                                     <FlaskConical size={18} />
                                                 </div>
-                                                <h2 className="text-base sm:text-lg font-bold text-slate-800 tracking-tight">
+                                                <h2 className="text-base sm:text-lg font-bold text-black tracking-tight">
                                                     Diagnostic History
                                                 </h2>
                                             </div>
@@ -601,28 +601,28 @@ const PatientPortal = () => {
                                             {/* Right: From / To Date Filter Controls & Search Button */}
                                             <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-[13px]">
                                                 <div className="flex items-center gap-1.5">
-                                                    <span className="text-slate-600 font-normal">From</span>
+                                                    <span className="text-black font-normal">From</span>
                                                     <div className="relative flex items-center">
                                                         <input
                                                             type="text"
                                                             value={diagFromDate}
                                                             onChange={(e) => setDiagFromDate(e.target.value)}
-                                                            className="w-26 sm:w-30 px-2 py-1 text-xs border border-slate-300 rounded focus:outline-none focus:border-[#337ab7] text-slate-800 pr-6"
+                                                            className="w-26 sm:w-30 px-2 py-1 text-xs border border-slate-300 rounded focus:outline-none focus:border-[#337ab7] text-black pr-6"
                                                         />
-                                                        <Calendar size={13} className="text-slate-400 absolute right-2 pointer-events-none" />
+                                                        <Calendar size={13} className="text-black absolute right-2 pointer-events-none" />
                                                     </div>
                                                 </div>
 
                                                 <div className="flex items-center gap-1.5">
-                                                    <span className="text-slate-600 font-normal">To</span>
+                                                    <span className="text-black font-normal">To</span>
                                                     <div className="relative flex items-center">
                                                         <input
                                                             type="text"
                                                             value={diagToDate}
                                                             onChange={(e) => setDiagToDate(e.target.value)}
-                                                            className="w-26 sm:w-30 px-2 py-1 text-xs border border-slate-300 rounded focus:outline-none focus:border-[#337ab7] text-slate-800 pr-6"
+                                                            className="w-26 sm:w-30 px-2 py-1 text-xs border border-slate-300 rounded focus:outline-none focus:border-[#337ab7] text-black pr-6"
                                                         />
-                                                        <Calendar size={13} className="text-slate-400 absolute right-2 pointer-events-none" />
+                                                        <Calendar size={13} className="text-black absolute right-2 pointer-events-none" />
                                                     </div>
                                                 </div>
 
@@ -644,7 +644,7 @@ const PatientPortal = () => {
                                                 className={`text-xs sm:text-sm font-semibold pb-1.5 transition-colors cursor-pointer ${
                                                     diagSubTab === 'laboratory'
                                                         ? 'text-[#337ab7] border-b-2 border-[#337ab7]'
-                                                        : 'text-slate-500 hover:text-[#337ab7]'
+                                                        : 'text-black hover:text-[#337ab7]'
                                                 }`}
                                             >
                                                 Laboratory
@@ -655,7 +655,7 @@ const PatientPortal = () => {
                                                 className={`text-xs sm:text-sm font-semibold pb-1.5 transition-colors cursor-pointer ${
                                                     diagSubTab === 'radiology'
                                                         ? 'text-[#337ab7] border-b-2 border-[#337ab7]'
-                                                        : 'text-slate-500 hover:text-[#337ab7]'
+                                                        : 'text-black hover:text-[#337ab7]'
                                                 }`}
                                             >
                                                 Radiology
@@ -666,7 +666,7 @@ const PatientPortal = () => {
                                         <div className="overflow-x-auto">
                                             <table className="w-full text-left border-collapse text-xs sm:text-[13px]">
                                                 <thead>
-                                                    <tr className="border-b border-slate-200 text-slate-800 font-bold bg-white">
+                                                    <tr className="border-b border-slate-200 text-black font-bold bg-white">
                                                         <th className="py-2.5 px-4 font-bold w-16">Sl.No</th>
                                                         <th className="py-2.5 px-4 font-bold w-36">Invoice No.</th>
                                                         <th className="py-2.5 px-4 font-bold">Service Name</th>
@@ -700,10 +700,10 @@ const PatientPortal = () => {
                                                         { id: 'rad-3', invoiceNo: 'OPJB26/47077', serviceName: 'OCT Macula (Both Eyes)', date: '23/10/2025 01:45PM', status: 'Result Finalized', result: 'Foveal dip preserved. Normal central macular thickness (245 µm). No macular edema.', ref: 'Normal Study', unit: '' }
                                                     ]).map((item, index) => (
                                                         <tr key={item.id} className="hover:bg-slate-50/70 transition-colors">
-                                                            <td className="py-3 px-4 text-slate-700">{index + 1}</td>
-                                                            <td className="py-3 px-4 font-mono text-slate-700 text-xs sm:text-[13px]">{item.invoiceNo}</td>
-                                                            <td className="py-3 px-4 font-medium text-slate-800">{item.serviceName}</td>
-                                                            <td className="py-3 px-4 text-slate-600">{item.date}</td>
+                                                            <td className="py-3 px-4 text-black">{index + 1}</td>
+                                                            <td className="py-3 px-4 font-mono text-black text-xs sm:text-[13px]">{item.invoiceNo}</td>
+                                                            <td className="py-3 px-4 font-medium text-black">{item.serviceName}</td>
+                                                            <td className="py-3 px-4 text-black">{item.date}</td>
                                                             <td className="py-3 px-4">
                                                                 <span className="inline-block bg-[#0e3c48] text-[#38bdf8] font-bold text-[11px] px-2.5 py-0.5 rounded shadow-xs tracking-wide border border-[#164e63]">
                                                                     {item.status}
@@ -734,7 +734,7 @@ const PatientPortal = () => {
                                                     1
                                                 </button>
                                             </div>
-                                            <p className="text-[11px] text-slate-400">
+                                            <p className="text-[11px] text-black">
                                                 Showing {diagSubTab === 'laboratory' ? 'Laboratory' : 'Radiology'} reports
                                             </p>
                                         </div>
@@ -754,39 +754,39 @@ const PatientPortal = () => {
                                             { id: 'rad-2', invoiceNo: 'OPJB26/47077', serviceName: 'B-Scan Ophthalmic Ultrasonography', date: '23/10/2025 01:25PM', status: 'Result Finalized', result: 'Acoustic pattern unremarkable. Vitreous cavity clear.', ref: 'Normal Study', unit: '' },
                                             { id: 'rad-3', invoiceNo: 'OPJB26/47077', serviceName: 'OCT Macula (Both Eyes)', date: '23/10/2025 01:45PM', status: 'Result Finalized', result: 'Foveal contour preserved. Central thickness: 245 µm.', ref: 'Normal Study', unit: '' }
                                         ].map(item => (
-                                            <div key={item.id} id={`pdf-diag-${item.id}`} className="p-8 bg-white text-slate-800 w-[780px] font-sans border border-slate-300">
+                                            <div key={item.id} id={`pdf-diag-${item.id}`} className="p-8 bg-white text-black w-[780px] font-sans border border-slate-300">
                                                 <div className="border-b-2 border-slate-800 pb-3 mb-4 flex justify-between items-start">
                                                     <div>
-                                                        <h1 className="text-xl font-black text-slate-900 tracking-tight">{hospitalInfo.name}</h1>
-                                                        <p className="text-xs text-slate-600 font-semibold">{hospitalInfo.address} • Hotline: {hospitalInfo.hotline}</p>
+                                                        <h1 className="text-xl font-black text-black tracking-tight">{hospitalInfo.name}</h1>
+                                                        <p className="text-xs text-black font-semibold">{hospitalInfo.address} • Hotline: {hospitalInfo.hotline}</p>
                                                         <p className="text-[11px] text-[#00a65a] font-bold uppercase tracking-wider mt-0.5">Department of Laboratory Medicine & Diagnostics</p>
                                                     </div>
                                                     <div className="text-right">
                                                         <span className="px-2.5 py-1 bg-emerald-100 text-emerald-800 text-xs font-bold rounded">
                                                             {item.status}
                                                         </span>
-                                                        <p className="text-[11px] font-mono text-slate-500 mt-1">Invoice: {item.invoiceNo}</p>
+                                                        <p className="text-[11px] font-mono text-black mt-1">Invoice: {item.invoiceNo}</p>
                                                     </div>
                                                 </div>
 
                                                 <div className="grid grid-cols-2 gap-3 text-xs bg-slate-50 p-3 rounded border border-slate-200 mb-5">
                                                     <div>
-                                                        <p><span className="font-bold text-slate-600">Patient Name:</span> <span className="font-bold text-slate-900">{loggedInPatient.name}</span></p>
-                                                        <p><span className="font-bold text-slate-600">UHID / Patient ID:</span> <span className="font-mono font-bold text-slate-900">{loggedInPatient.id}</span></p>
+                                                        <p><span className="font-bold text-black">Patient Name:</span> <span className="font-bold text-black">{loggedInPatient.name}</span></p>
+                                                        <p><span className="font-bold text-black">UHID / Patient ID:</span> <span className="font-mono font-bold text-black">{loggedInPatient.id}</span></p>
                                                     </div>
                                                     <div>
-                                                        <p><span className="font-bold text-slate-600">Age / Gender:</span> {loggedInPatient.age} Yrs / {loggedInPatient.gender}</p>
-                                                        <p><span className="font-bold text-slate-600">Date & Time:</span> {item.date}</p>
+                                                        <p><span className="font-bold text-black">Age / Gender:</span> {loggedInPatient.age} Yrs / {loggedInPatient.gender}</p>
+                                                        <p><span className="font-bold text-black">Date & Time:</span> {item.date}</p>
                                                     </div>
                                                 </div>
 
                                                 <div className="border border-slate-300 rounded overflow-hidden mb-6">
-                                                    <div className="bg-slate-100 p-2 font-bold text-xs border-b border-slate-300 text-slate-800">
+                                                    <div className="bg-slate-100 p-2 font-bold text-xs border-b border-slate-300 text-black">
                                                         INVESTIGATION: {item.serviceName.toUpperCase()}
                                                     </div>
                                                     <table className="w-full text-xs">
                                                         <thead>
-                                                            <tr className="border-b border-slate-200 bg-slate-50 font-bold text-slate-700">
+                                                            <tr className="border-b border-slate-200 bg-slate-50 font-bold text-black">
                                                                 <th className="p-2 text-left">Parameter / Test</th>
                                                                 <th className="p-2 text-left">Observed Value</th>
                                                                 <th className="p-2 text-left">Reference Interval</th>
@@ -796,22 +796,22 @@ const PatientPortal = () => {
                                                         <tbody>
                                                             <tr>
                                                                 <td className="p-2.5 font-medium">{item.serviceName}</td>
-                                                                <td className="p-2.5 font-bold text-slate-900">{item.result}</td>
-                                                                <td className="p-2.5 text-slate-600">{item.ref}</td>
-                                                                <td className="p-2.5 text-slate-500">{item.unit || '-'}</td>
+                                                                <td className="p-2.5 font-bold text-black">{item.result}</td>
+                                                                <td className="p-2.5 text-black">{item.ref}</td>
+                                                                <td className="p-2.5 text-black">{item.unit || '-'}</td>
                                                             </tr>
                                                         </tbody>
                                                     </table>
                                                 </div>
 
-                                                <div className="mt-8 pt-6 border-t border-slate-300 flex justify-between items-end text-xs text-slate-600">
+                                                <div className="mt-8 pt-6 border-t border-slate-300 flex justify-between items-end text-xs text-black">
                                                     <div>
-                                                        <p className="font-semibold text-slate-700">Verified By:</p>
-                                                        <p className="text-[11px] text-slate-500">Medical Technologist (Lab)</p>
+                                                        <p className="font-semibold text-black">Verified By:</p>
+                                                        <p className="text-[11px] text-black">Medical Technologist (Lab)</p>
                                                     </div>
                                                     <div className="text-right">
-                                                        <div className="font-bold text-slate-900">Dr. M. A. Rahman, MBBS, FCPS</div>
-                                                        <p className="text-[11px] text-slate-500">Consultant Pathologist & Lab Director</p>
+                                                        <div className="font-bold text-black">Dr. M. A. Rahman, MBBS, FCPS</div>
+                                                        <p className="text-[11px] text-black">Consultant Pathologist & Lab Director</p>
                                                     </div>
                                                 </div>
                                             </div>
@@ -828,8 +828,8 @@ const PatientPortal = () => {
                                                 <CreditCard size={18} />
                                             </div>
                                             <div>
-                                                <h3 className="font-bold text-slate-900 text-base">Payment & Billing History</h3>
-                                                <p className="text-xs text-slate-500">Invoices, paid receipts, and billing statements</p>
+                                                <h3 className="font-bold text-black text-base">Payment & Billing History</h3>
+                                                <p className="text-xs text-black">Invoices, paid receipts, and billing statements</p>
                                             </div>
                                         </div>
                                     </div>
@@ -840,7 +840,7 @@ const PatientPortal = () => {
                                                 <div key={inv.id} className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 flex flex-wrap justify-between items-center gap-3">
                                                     <div>
                                                         <div className="flex items-center gap-2">
-                                                            <p className="font-bold text-slate-900 text-sm sm:text-base">Invoice #{inv.id}</p>
+                                                            <p className="font-bold text-black text-sm sm:text-base">Invoice #{inv.id}</p>
                                                             <span className={`px-2 py-0.5 rounded text-[11px] font-bold ${
                                                                 inv.paymentStatus === 'Paid'
                                                                     ? 'bg-emerald-100 text-emerald-800'
@@ -849,17 +849,17 @@ const PatientPortal = () => {
                                                                 {inv.paymentStatus}
                                                             </span>
                                                         </div>
-                                                        <p className="text-xs text-slate-500 mt-0.5">Date: {inv.date} • Branch: {inv.branchId || 'Main Campus'}</p>
+                                                        <p className="text-xs text-black mt-0.5">Date: {inv.date} • Branch: {inv.branchId || 'Main Campus'}</p>
                                                     </div>
                                                     <div className="text-right">
-                                                        <p className="text-base sm:text-lg font-black text-slate-900">{currency} {inv.totalAmount}</p>
-                                                        <span className="text-[11px] text-slate-400 font-medium">Receipt Generated</span>
+                                                        <p className="text-base sm:text-lg font-black text-black">{currency} {inv.totalAmount}</p>
+                                                        <span className="text-[11px] text-black font-medium">Receipt Generated</span>
                                                     </div>
                                                 </div>
                                             ))}
                                         </div>
                                     ) : (
-                                        <div className="text-center py-12 text-slate-400">
+                                        <div className="text-center py-12 text-black">
                                             <CreditCard size={36} className="mx-auto mb-2 opacity-30" />
                                             <p className="text-sm font-semibold">No billing transactions or invoices found.</p>
                                         </div>
@@ -875,8 +875,8 @@ const PatientPortal = () => {
                                                 <Edit3 size={18} />
                                             </div>
                                             <div>
-                                                <h3 className="font-bold text-slate-900 text-base">Write Us / Patient Inquiries</h3>
-                                                <p className="text-xs text-slate-500">Send inquiries, feedback, or appointment requests to hospital care team</p>
+                                                <h3 className="font-bold text-black text-base">Write Us / Patient Inquiries</h3>
+                                                <p className="text-xs text-black">Send inquiries, feedback, or appointment requests to hospital care team</p>
                                             </div>
                                         </div>
                                     </div>
@@ -890,26 +890,26 @@ const PatientPortal = () => {
 
                                     <form onSubmit={handleSendFeedback} className="space-y-4 max-w-xl">
                                         <div className="space-y-1">
-                                            <label className="text-xs font-bold text-slate-700">Subject / Category</label>
+                                            <label className="text-xs font-bold text-black">Subject / Category</label>
                                             <input
                                                 type="text"
                                                 required
                                                 value={feedbackSubject}
                                                 onChange={(e) => setFeedbackSubject(e.target.value)}
                                                 placeholder="e.g. Diagnostic Report Inquiry, Doctor Appointment, Billing Question"
-                                                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-medium text-slate-800 focus:outline-none focus:ring-1 focus:ring-[#00a65a] focus:border-[#00a65a]"
+                                                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-medium text-black focus:outline-none focus:ring-1 focus:ring-[#00a65a] focus:border-[#00a65a]"
                                             />
                                         </div>
 
                                         <div className="space-y-1">
-                                            <label className="text-xs font-bold text-slate-700">Your Message / Query</label>
+                                            <label className="text-xs font-bold text-black">Your Message / Query</label>
                                             <textarea
                                                 required
                                                 rows={4}
                                                 value={feedbackMessage}
                                                 onChange={(e) => setFeedbackMessage(e.target.value)}
                                                 placeholder="Write your details here..."
-                                                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-medium text-slate-800 focus:outline-none focus:ring-1 focus:ring-[#00a65a] focus:border-[#00a65a]"
+                                                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-medium text-black focus:outline-none focus:ring-1 focus:ring-[#00a65a] focus:border-[#00a65a]"
                                             />
                                         </div>
 
@@ -921,9 +921,9 @@ const PatientPortal = () => {
                                         </button>
                                     </form>
 
-                                    <div className="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs text-slate-500">
+                                    <div className="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs text-black">
                                         <Phone size={14} className="text-[#00a65a]" />
-                                        <span>For immediate urgent assistance, contact hospital hotline: <strong className="text-slate-800">{hospitalInfo.hotline}</strong></span>
+                                        <span>For immediate urgent assistance, contact hospital hotline: <strong className="text-black">{hospitalInfo.hotline}</strong></span>
                                     </div>
                                 </div>
                             )}
@@ -936,8 +936,8 @@ const PatientPortal = () => {
                                                 <Umbrella size={18} />
                                             </div>
                                             <div>
-                                                <h3 className="font-bold text-slate-900 text-base">Change Portal Access Password</h3>
-                                                <p className="text-xs text-slate-500">Update your patient login password for enhanced security</p>
+                                                <h3 className="font-bold text-black text-base">Change Portal Access Password</h3>
+                                                <p className="text-xs text-black">Update your patient login password for enhanced security</p>
                                             </div>
                                         </div>
                                     </div>
@@ -958,38 +958,38 @@ const PatientPortal = () => {
 
                                     <form onSubmit={handleChangePasswordSubmit} className="space-y-4 max-w-md">
                                         <div className="space-y-1">
-                                            <label className="text-xs font-bold text-slate-700">Current Password</label>
+                                            <label className="text-xs font-bold text-black">Current Password</label>
                                             <input
                                                 type="password"
                                                 required
                                                 value={currentPass}
                                                 onChange={(e) => setCurrentPass(e.target.value)}
                                                 placeholder="Enter current password or mobile"
-                                                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-medium text-slate-800 focus:outline-none focus:ring-1 focus:ring-[#00a65a] focus:border-[#00a65a]"
+                                                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-medium text-black focus:outline-none focus:ring-1 focus:ring-[#00a65a] focus:border-[#00a65a]"
                                             />
                                         </div>
 
                                         <div className="space-y-1">
-                                            <label className="text-xs font-bold text-slate-700">New Password</label>
+                                            <label className="text-xs font-bold text-black">New Password</label>
                                             <input
                                                 type="password"
                                                 required
                                                 value={newPass}
                                                 onChange={(e) => setNewPass(e.target.value)}
                                                 placeholder="Enter new password"
-                                                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-medium text-slate-800 focus:outline-none focus:ring-1 focus:ring-[#00a65a] focus:border-[#00a65a]"
+                                                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-medium text-black focus:outline-none focus:ring-1 focus:ring-[#00a65a] focus:border-[#00a65a]"
                                             />
                                         </div>
 
                                         <div className="space-y-1">
-                                            <label className="text-xs font-bold text-slate-700">Confirm New Password</label>
+                                            <label className="text-xs font-bold text-black">Confirm New Password</label>
                                             <input
                                                 type="password"
                                                 required
                                                 value={confirmPass}
                                                 onChange={(e) => setConfirmPass(e.target.value)}
                                                 placeholder="Confirm new password"
-                                                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-medium text-slate-800 focus:outline-none focus:ring-1 focus:ring-[#00a65a] focus:border-[#00a65a]"
+                                                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-medium text-black focus:outline-none focus:ring-1 focus:ring-[#00a65a] focus:border-[#00a65a]"
                                             />
                                         </div>
 
@@ -1012,26 +1012,26 @@ const PatientPortal = () => {
                 <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in">
                     <div className="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden p-6 space-y-4">
                         <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                            <div className="flex items-center gap-2 text-slate-900 font-bold text-base">
+                            <div className="flex items-center gap-2 text-black font-bold text-base">
                                 <HelpCircle size={20} className="text-[#2b89b2]" />
                                 <span>Forgot Patient Password</span>
                             </div>
                             <button
                                 type="button"
                                 onClick={() => setShowForgotPassword(false)}
-                                className="text-slate-400 hover:text-slate-600 p-1 rounded-lg cursor-pointer"
+                                className="text-black hover:text-black p-1 rounded-lg cursor-pointer"
                             >
                                 <X size={18} />
                             </button>
                         </div>
 
-                        <div className="text-xs text-slate-600 space-y-3">
+                        <div className="text-xs text-black space-y-3">
                             <p className="leading-relaxed">
                                 By default, your portal login password is the <strong>registered mobile number</strong> you provided during hospital registration.
                             </p>
                             <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1.5">
-                                <p className="font-bold text-slate-800">Need to update your mobile or reset access?</p>
-                                <p className="text-slate-500">
+                                <p className="font-bold text-black">Need to update your mobile or reset access?</p>
+                                <p className="text-black">
                                     Please call our 24/7 Helpline or visit the hospital registration desk with your UHID number:
                                 </p>
                                 <p className="font-bold text-[#2b89b2] text-sm pt-1">

@@ -1410,16 +1410,16 @@ const Registration = () => {
 
     const renderResidentialAddress = (isInsideColumn: boolean) => (
         <div className="bg-white rounded-lg shadow-xs border border-slate-200/90 p-2.5 md:p-3 space-y-2 animate-in fade-in duration-200">
-            <h3 className="font-bold text-slate-900 text-[16px] flex items-center gap-1.5 border-b border-slate-100 pb-1.5 mb-0.5">
+            <h3 className="font-bold text-black text-[16px] flex items-center gap-1.5 border-b border-slate-100 pb-1.5 mb-0.5">
                 <Home size={18} className="text-emerald-600" /> {isForeign ? 'Present Address Details' : 'Residential Address Details'}
             </h3>
             <div className={`grid grid-cols-1 ${isInsideColumn ? 'sm:grid-cols-2' : 'md:grid-cols-3'} gap-2`}>
                 <div className="space-y-0.5">
-                    <label className="text-[15px] font-semibold text-slate-600">Street / Village / Area <span className="text-red-500">*</span></label>
-                    <input required name="village" className="w-full px-2.5 py-1 border border-slate-200 rounded-md text-[16px] font-medium text-slate-900 focus:ring-1 focus:ring-teal-500 outline-none" value={formData.village} onChange={handleInputChange} placeholder="Street / Village / Area" />
+                    <label className="text-[15px] font-semibold text-black">Street / Village / Area <span className="text-red-500">*</span></label>
+                    <input required name="village" className="w-full px-2.5 py-1 border border-slate-200 rounded-md text-[16px] font-medium text-black focus:ring-1 focus:ring-teal-500 outline-none" value={formData.village} onChange={handleInputChange} placeholder="Street / Village / Area" />
                 </div>
                 <div className="space-y-0.5">
-                    <label className="text-[15px] font-semibold text-slate-600">Upazilla/Thana <span className="text-red-500">*</span></label>
+                    <label className="text-[15px] font-semibold text-black">Upazilla/Thana <span className="text-red-500">*</span></label>
                     <SearchableSelect
                         name="upazilla"
                         required
@@ -1430,7 +1430,7 @@ const Registration = () => {
                     />
                 </div>
                 <div className="space-y-0.5">
-                    <label className="text-[15px] font-semibold text-slate-600">District</label>
+                    <label className="text-[15px] font-semibold text-black">District</label>
                     <SearchableSelect
                         name="district"
                         value={formData.district}
@@ -1440,11 +1440,11 @@ const Registration = () => {
                     />
                 </div>
                 <div className="space-y-0.5">
-                    <label className="text-[15px] font-semibold text-slate-600">Postal Code</label>
-                    <input name="postCode" className="w-full px-2.5 py-1 border border-slate-200 rounded-md text-[16px] font-medium text-slate-900 focus:ring-1 focus:ring-teal-500 outline-none" value={formData.postCode} onChange={handleInputChange} placeholder="Postal Code" />
+                    <label className="text-[15px] font-semibold text-black">Postal Code</label>
+                    <input name="postCode" className="w-full px-2.5 py-1 border border-slate-200 rounded-md text-[16px] font-medium text-black focus:ring-1 focus:ring-teal-500 outline-none" value={formData.postCode} onChange={handleInputChange} placeholder="Postal Code" />
                 </div>
                 <div className="space-y-0.5">
-                    <label className="text-[15px] font-semibold text-slate-600">Division</label>
+                    <label className="text-[15px] font-semibold text-black">Division</label>
                     <SearchableSelect
                         name="state"
                         value={formData.state}
@@ -1454,7 +1454,7 @@ const Registration = () => {
                     />
                 </div>
                 <div className="space-y-0.5">
-                    <label className="text-[15px] font-semibold text-slate-600">
+                    <label className="text-[15px] font-semibold text-black">
                         Country {isForeign && <span className="text-red-500">*</span>}
                     </label>
                     <input
@@ -1462,8 +1462,8 @@ const Registration = () => {
                         required={isForeign}
                         name="country"
                         className={`w-full px-2.5 py-1 border rounded-md text-[16px] font-medium transition-all ${isForeign
-                            ? 'border-teal-400 bg-teal-50/40 ring-1 ring-teal-200 text-slate-900 focus:ring-1 focus:ring-teal-500 outline-none'
-                            : 'border-slate-200 bg-slate-100 text-slate-500 cursor-not-allowed select-none'
+                            ? 'border-teal-400 bg-teal-50/40 ring-1 ring-teal-200 text-black focus:ring-1 focus:ring-teal-500 outline-none'
+                            : 'border-slate-200 bg-slate-100 text-black cursor-not-allowed select-none'
                             }`}
                         value={formData.country}
                         onChange={handleInputChange}
@@ -1506,7 +1506,7 @@ const Registration = () => {
         );
 
         return (
-            <div className="bg-white text-slate-900 p-4 sm:p-6">
+            <div className="bg-white text-black p-4 sm:p-6">
                 {/* 1. Header */}
                 <div className="border-b-2 border-slate-900 pb-2.5 mb-3">
                     <div className="flex justify-between items-start">
@@ -1515,13 +1515,13 @@ const Registration = () => {
                                 <Eye size={24} />
                             </div>
                             <div>
-                                <h1 className="text-lg font-black uppercase tracking-tight text-slate-900 leading-none">
+                                <h1 className="text-lg font-black uppercase tracking-tight text-black leading-none">
                                     {hospitalInfo.name}
                                 </h1>
                                 <p className="text-[11px] font-bold text-teal-800 tracking-wide mt-0.5 uppercase">
                                     {hospitalInfo.tagline}
                                 </p>
-                                <p className="text-[10px] text-slate-500 mt-0.5">
+                                <p className="text-[10px] text-black mt-0.5">
                                     {hospitalInfo.address} • Hotline: {hospitalInfo.hotline}
                                 </p>
                             </div>
@@ -1530,7 +1530,7 @@ const Registration = () => {
                             <div className="inline-block bg-slate-900 text-white text-[10px] font-black uppercase px-2.5 py-0.5 rounded tracking-wider">
                                 PATIENT RECORD
                             </div>
-                            <div className="text-[11px] font-bold text-slate-700 mt-1">
+                            <div className="text-[11px] font-bold text-black mt-1">
                                 {timestamp || new Date().toLocaleString('en-US', {
                                     month: 'short',
                                     day: 'numeric',
@@ -1540,7 +1540,7 @@ const Registration = () => {
                                     hour12: true
                                 })}
                             </div>
-                            <div className="text-[10px] font-mono text-slate-500">
+                            <div className="text-[10px] font-mono text-black">
                                 Receipt: TXN-{patient.id ? (patient.id.replace(/\D/g, '').slice(-6) || '000001') : '000001'}{hasValue(patient.mrLocation) ? ` • File: ${patient.mrLocation}` : ''}
                             </div>
                         </div>
@@ -1555,7 +1555,7 @@ const Registration = () => {
                     </div>
                     <div className="border-r border-slate-200 pr-2">
                         <p className="text-[10px] font-bold uppercase tracking-wider text-teal-800">Assigned Room</p>
-                        <p className="text-[14px] font-extrabold text-slate-900 mt-0.5 flex items-center gap-1.5 flex-wrap">
+                        <p className="text-[14px] font-extrabold text-black mt-0.5 flex items-center gap-1.5 flex-wrap">
                             <span>{room?.roomNumber || patient.assignedRoom || '101'}</span>
                             {(patient.vatRoom || selectedVatRoom) && (
                                 <span className="text-[11px] font-bold text-teal-800 bg-teal-100/80 px-1.5 py-0.5 rounded border border-teal-300">
@@ -1563,12 +1563,12 @@ const Registration = () => {
                                 </span>
                             )}
                         </p>
-                        <p className="text-[10px] text-slate-600 truncate">{room?.name || patient.allocation || 'Room 101 (OPD Room 1)'}</p>
+                        <p className="text-[10px] text-black truncate">{room?.name || patient.allocation || 'Room 101 (OPD Room 1)'}</p>
                     </div>
                     <div className="border-r border-slate-200 pr-2">
                         <p className="text-[10px] font-bold uppercase tracking-wider text-teal-800">Department</p>
-                        <p className="text-[13px] font-bold text-slate-900 mt-0.5">{serviceType} Service</p>
-                        <p className="text-[10px] text-slate-600 truncate">{patient.speciality || 'OPHTHALMOLOGY'}</p>
+                        <p className="text-[13px] font-bold text-black mt-0.5">{serviceType} Service</p>
+                        <p className="text-[10px] text-black truncate">{patient.speciality || 'OPHTHALMOLOGY'}</p>
                     </div>
                     <div>
                         <p className="text-[10px] font-bold uppercase tracking-wider text-teal-800">Fee Status</p>
@@ -1582,7 +1582,7 @@ const Registration = () => {
                 {/* 3. Patient Demographics & Profile */}
                 <div className="border border-slate-300 rounded-lg p-2.5 mb-2 bg-white text-xs">
                     <div className="flex justify-between items-center border-b border-slate-200 pb-1.5 mb-2">
-                        <h3 className="font-bold text-slate-900 text-[11px] flex items-center gap-1.5 uppercase tracking-wide">
+                        <h3 className="font-bold text-black text-[11px] flex items-center gap-1.5 uppercase tracking-wide">
                             <User size={13} className="text-teal-700" /> Patient Demographics & Identification
                         </h3>
                         <span className="font-mono text-[11px] font-bold text-teal-900 bg-teal-50 px-2 py-0.5 rounded border border-teal-200">
@@ -1592,25 +1592,25 @@ const Registration = () => {
 
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-y-2 gap-x-3 text-[11px]">
                         <div>
-                            <span className="text-[9px] font-bold uppercase text-slate-400 block">Full Legal Name</span>
-                            <span className="font-bold text-slate-900 text-[13px]">{patient.name}</span>
+                            <span className="text-[9px] font-bold uppercase text-black block">Full Legal Name</span>
+                            <span className="font-bold text-black text-[13px]">{patient.name}</span>
                         </div>
                         <div>
-                            <span className="text-[9px] font-bold uppercase text-slate-400 block">Age & Gender</span>
-                            <span className="font-semibold text-slate-800">
+                            <span className="text-[9px] font-bold uppercase text-black block">Age & Gender</span>
+                            <span className="font-semibold text-black">
                                 {patient.age} Yrs {patient.ageMonths ? `${patient.ageMonths} Mos ` : ''}{patient.ageDays ? `${patient.ageDays} Days ` : ''}/ {patient.gender}
                             </span>
                         </div>
                         {hasValue(patient.dob) && (
                             <div>
-                                <span className="text-[9px] font-bold uppercase text-slate-400 block">Date of Birth</span>
-                                <span className="font-medium text-slate-800">{patient.dob}</span>
+                                <span className="text-[9px] font-bold uppercase text-black block">Date of Birth</span>
+                                <span className="font-medium text-black">{patient.dob}</span>
                             </div>
                         )}
                         {hasValue(patient.patientType) && (
                             <div>
-                                <span className="text-[9px] font-bold uppercase text-slate-400 block">Patient Category</span>
-                                <span className="font-semibold text-slate-800">
+                                <span className="text-[9px] font-bold uppercase text-black block">Patient Category</span>
+                                <span className="font-semibold text-black">
                                     {patient.patientType}
                                     {patient.patientType === 'Referral' && patient.referredBy ? ` (${patient.referredBy})` : ''}
                                     {patient.patientType === 'Corporate Account' && patient.corporateName ? ` (${patient.corporateName})` : ''}
@@ -1619,32 +1619,32 @@ const Registration = () => {
                         )}
                         {hasValue(patient.contact) && (
                             <div>
-                                <span className="text-[9px] font-bold uppercase text-slate-400 block">Primary Contact</span>
-                                <span className="font-bold text-slate-900">{patient.contact}</span>
+                                <span className="text-[9px] font-bold uppercase text-black block">Primary Contact</span>
+                                <span className="font-bold text-black">{patient.contact}</span>
                             </div>
                         )}
                         {hasValue(patient.altContact) && (
                             <div>
-                                <span className="text-[9px] font-bold uppercase text-slate-400 block">Alt Contact</span>
-                                <span className="font-medium text-slate-700">{patient.altContact}</span>
+                                <span className="text-[9px] font-bold uppercase text-black block">Alt Contact</span>
+                                <span className="font-medium text-black">{patient.altContact}</span>
                             </div>
                         )}
                         {hasValue(patient.email) && (
                             <div>
-                                <span className="text-[9px] font-bold uppercase text-slate-400 block">Email Address</span>
-                                <span className="font-medium text-slate-700 truncate block">{patient.email}</span>
+                                <span className="text-[9px] font-bold uppercase text-black block">Email Address</span>
+                                <span className="font-medium text-black truncate block">{patient.email}</span>
                             </div>
                         )}
                         {hasValue(patient.bloodGroup) && (
                             <div>
-                                <span className="text-[9px] font-bold uppercase text-slate-400 block">Blood Group</span>
+                                <span className="text-[9px] font-bold uppercase text-black block">Blood Group</span>
                                 <span className="font-semibold text-rose-700">{patient.bloodGroup}</span>
                             </div>
                         )}
                         {hasValue(patient.maritalStatus) && (
                             <div>
-                                <span className="text-[9px] font-bold uppercase text-slate-400 block">Marital Status</span>
-                                <span className="font-medium text-slate-800">{patient.maritalStatus}</span>
+                                <span className="text-[9px] font-bold uppercase text-black block">Marital Status</span>
+                                <span className="font-medium text-black">{patient.maritalStatus}</span>
                             </div>
                         )}
                     </div>
@@ -1654,49 +1654,49 @@ const Registration = () => {
                 {(hasValue(addressParts) || hasValue(emergencyContactText) || hasValue(patient.upazilla) || hasValue(patient.district) || hasValue(patient.postOffice) || hasValue(patient.country)) && (
                     <div className="border border-slate-300 rounded-lg p-2.5 mb-2 bg-white text-xs">
                         <div className="border-b border-slate-200 pb-1.5 mb-2">
-                            <h3 className="font-bold text-slate-900 text-[11px] flex items-center gap-1.5 uppercase tracking-wide">
+                            <h3 className="font-bold text-black text-[11px] flex items-center gap-1.5 uppercase tracking-wide">
                                 <MapPin size={13} className="text-teal-700" /> Address & Emergency Contact
                             </h3>
                         </div>
                         <div className="grid grid-cols-2 sm:grid-cols-4 gap-y-2 gap-x-3 text-[11px]">
                             {hasValue(addressParts) && (
                                 <div className="col-span-2">
-                                    <span className="text-[9px] font-bold uppercase text-slate-400 block">Full Residential Address</span>
-                                    <span className="font-medium text-slate-800">{addressParts}</span>
+                                    <span className="text-[9px] font-bold uppercase text-black block">Full Residential Address</span>
+                                    <span className="font-medium text-black">{addressParts}</span>
                                 </div>
                             )}
                             {hasValue(patient.upazilla) && (
                                 <div>
-                                    <span className="text-[9px] font-bold uppercase text-slate-400 block">Sub-District / Upazilla</span>
-                                    <span className="font-medium text-slate-800">{patient.upazilla}</span>
+                                    <span className="text-[9px] font-bold uppercase text-black block">Sub-District / Upazilla</span>
+                                    <span className="font-medium text-black">{patient.upazilla}</span>
                                 </div>
                             )}
                             {(hasValue(patient.district) || hasValue(patient.state)) && (
                                 <div>
-                                    <span className="text-[9px] font-bold uppercase text-slate-400 block">District / State</span>
-                                    <span className="font-medium text-slate-800">
+                                    <span className="text-[9px] font-bold uppercase text-black block">District / State</span>
+                                    <span className="font-medium text-black">
                                         {[patient.district, patient.state].filter(hasValue).join(', ')}
                                     </span>
                                 </div>
                             )}
                             {hasValue(emergencyContactText) && (
                                 <div className="col-span-2">
-                                    <span className="text-[9px] font-bold uppercase text-slate-400 block">Emergency Contact / Next of Kin</span>
-                                    <span className="font-medium text-slate-800">{emergencyContactText}</span>
+                                    <span className="text-[9px] font-bold uppercase text-black block">Emergency Contact / Next of Kin</span>
+                                    <span className="font-medium text-black">{emergencyContactText}</span>
                                 </div>
                             )}
                             {(hasValue(patient.postOffice) || hasValue(patient.postCode)) && (
                                 <div>
-                                    <span className="text-[9px] font-bold uppercase text-slate-400 block">Post Office / Postal Code</span>
-                                    <span className="font-medium text-slate-800">
+                                    <span className="text-[9px] font-bold uppercase text-black block">Post Office / Postal Code</span>
+                                    <span className="font-medium text-black">
                                         {[patient.postOffice, patient.postCode ? `(${patient.postCode})` : ''].filter(hasValue).join(' ')}
                                     </span>
                                 </div>
                             )}
                             {hasValue(patient.country) && (
                                 <div>
-                                    <span className="text-[9px] font-bold uppercase text-slate-400 block">Country</span>
-                                    <span className="font-medium text-slate-800">{patient.country}</span>
+                                    <span className="text-[9px] font-bold uppercase text-black block">Country</span>
+                                    <span className="font-medium text-black">{patient.country}</span>
                                 </div>
                             )}
                         </div>
@@ -1707,31 +1707,31 @@ const Registration = () => {
                 {(hasValue(patient.mrLocation) || hasValue(patient.paymentCategory) || hasValue(patient.status) || hasValue(patient.assignedDoctor)) && (
                     <div className="border border-slate-300 rounded-lg p-2.5 mb-2 bg-white text-xs">
                         <div className="border-b border-slate-200 pb-1.5 mb-2">
-                            <h3 className="font-bold text-slate-900 text-[11px] flex items-center gap-1.5 uppercase tracking-wide">
+                            <h3 className="font-bold text-black text-[11px] flex items-center gap-1.5 uppercase tracking-wide">
                                 <Archive size={13} className="text-teal-700" /> Hospital Administration & Records
                             </h3>
                         </div>
                         <div className="grid grid-cols-2 sm:grid-cols-4 gap-y-2 gap-x-3 text-[11px]">
                             {hasValue(patient.mrLocation) && (
                                 <div>
-                                    <span className="text-[9px] font-bold uppercase text-slate-400 block">Physical File Location</span>
-                                    <span className="font-bold text-slate-800">{patient.mrLocation}</span>
+                                    <span className="text-[9px] font-bold uppercase text-black block">Physical File Location</span>
+                                    <span className="font-bold text-black">{patient.mrLocation}</span>
                                 </div>
                             )}
                             {hasValue(patient.paymentCategory) && (
                                 <div>
-                                    <span className="text-[9px] font-bold uppercase text-slate-400 block">Financial Category</span>
-                                    <span className="font-medium text-slate-800">{patient.paymentCategory} Account</span>
+                                    <span className="text-[9px] font-bold uppercase text-black block">Financial Category</span>
+                                    <span className="font-medium text-black">{patient.paymentCategory} Account</span>
                                 </div>
                             )}
                             <div>
-                                <span className="text-[9px] font-bold uppercase text-slate-400 block">Clinical Status</span>
+                                <span className="text-[9px] font-bold uppercase text-black block">Clinical Status</span>
                                 <span className="font-semibold text-emerald-700">Active Out-Patient (OPD)</span>
                             </div>
                             {hasValue(patient.assignedDoctor) && (
                                 <div>
-                                    <span className="text-[9px] font-bold uppercase text-slate-400 block">Assigned Doctor</span>
-                                    <span className="font-semibold text-slate-800">{patient.assignedDoctor}</span>
+                                    <span className="text-[9px] font-bold uppercase text-black block">Assigned Doctor</span>
+                                    <span className="font-semibold text-black">{patient.assignedDoctor}</span>
                                 </div>
                             )}
                         </div>
@@ -1742,21 +1742,21 @@ const Registration = () => {
                 {(hasValue(patient.diagnosis) || hasValue(patient.speciality) || hasValue(patient.remarks)) && (
                     <div className="border border-slate-300 rounded-lg p-2.5 mb-2 bg-white text-xs">
                         <div className="border-b border-slate-200 pb-1.5 mb-2">
-                            <h3 className="font-bold text-slate-900 text-[11px] flex items-center gap-1.5 uppercase tracking-wide">
+                            <h3 className="font-bold text-black text-[11px] flex items-center gap-1.5 uppercase tracking-wide">
                                 <Stethoscope size={13} className="text-teal-700" /> Clinical Case & Routing
                             </h3>
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
                             {hasValue(patient.diagnosis) && (
                                 <div>
-                                    <span className="text-[9px] font-bold uppercase text-slate-400 block">Primary Clinical Diagnosis / Concern</span>
-                                    <span className="font-semibold text-slate-900">{patient.diagnosis}</span>
+                                    <span className="text-[9px] font-bold uppercase text-black block">Primary Clinical Diagnosis / Concern</span>
+                                    <span className="font-semibold text-black">{patient.diagnosis}</span>
                                 </div>
                             )}
                             {hasValue(patient.speciality) && (
                                 <div>
-                                    <span className="text-[9px] font-bold uppercase text-slate-400 block">Medical Specialty</span>
-                                    <span className="font-medium text-slate-800">{patient.speciality}</span>
+                                    <span className="text-[9px] font-bold uppercase text-black block">Medical Specialty</span>
+                                    <span className="font-medium text-black">{patient.speciality}</span>
                                 </div>
                             )}
                         </div>
@@ -1772,26 +1772,26 @@ const Registration = () => {
                         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
                             {hasValue(patient.passportNumber) && (
                                 <div>
-                                    <span className="text-[9px] font-bold uppercase text-slate-500 block">Passport Number</span>
-                                    <span className="font-mono font-bold text-slate-900">{patient.passportNumber}</span>
+                                    <span className="text-[9px] font-bold uppercase text-black block">Passport Number</span>
+                                    <span className="font-mono font-bold text-black">{patient.passportNumber}</span>
                                 </div>
                             )}
                             {(hasValue(patient.passportCountry) || hasValue(patient.country)) && (
                                 <div>
-                                    <span className="text-[9px] font-bold uppercase text-slate-500 block">Country / Nationality</span>
-                                    <span className="font-bold text-slate-800">{patient.passportCountry || patient.country}</span>
+                                    <span className="text-[9px] font-bold uppercase text-black block">Country / Nationality</span>
+                                    <span className="font-bold text-black">{patient.passportCountry || patient.country}</span>
                                 </div>
                             )}
                             {hasValue(patient.passportExpiryDate) && (
                                 <div>
-                                    <span className="text-[9px] font-bold uppercase text-slate-500 block">Passport Expiry</span>
-                                    <span className="font-medium text-slate-700">{patient.passportExpiryDate}</span>
+                                    <span className="text-[9px] font-bold uppercase text-black block">Passport Expiry</span>
+                                    <span className="font-medium text-black">{patient.passportExpiryDate}</span>
                                 </div>
                             )}
                             {hasValue(patient.visaType) && (
                                 <div>
-                                    <span className="text-[9px] font-bold uppercase text-slate-500 block">Visa Type / Valid Until</span>
-                                    <span className="font-medium text-slate-700">
+                                    <span className="text-[9px] font-bold uppercase text-black block">Visa Type / Valid Until</span>
+                                    <span className="font-medium text-black">
                                         {patient.visaType} {hasValue(patient.visaExpiryDate) ? `(${patient.visaExpiryDate})` : ''}
                                     </span>
                                 </div>
@@ -1809,18 +1809,18 @@ const Registration = () => {
                                     <div key={i} className="bg-slate-900 h-full" style={{ width: `${w}px` }} />
                                 ))}
                             </div>
-                            <span className="font-mono text-[10px] font-bold text-slate-800 tracking-wider">
+                            <span className="font-mono text-[10px] font-bold text-black tracking-wider">
                                 *{patient.id}*
                             </span>
                         </div>
 
-                        <div className="text-[10px] text-slate-600 max-w-sm text-center sm:text-left space-y-0.5">
-                            <p className="font-bold text-slate-800">Notice for Patient & Medical Staff:</p>
-                            <p className="text-[9.5px] leading-tight text-slate-500">• Please wait in the waiting lounge near your assigned room.</p>
-                            <p className="text-[9.5px] leading-tight text-slate-500">• Keep this document preserved for follow-up ophthalmology visits and billing verification.</p>
+                        <div className="text-[10px] text-black max-w-sm text-center sm:text-left space-y-0.5">
+                            <p className="font-bold text-black">Notice for Patient & Medical Staff:</p>
+                            <p className="text-[9.5px] leading-tight text-black">• Please wait in the waiting lounge near your assigned room.</p>
+                            <p className="text-[9.5px] leading-tight text-black">• Keep this document preserved for follow-up ophthalmology visits and billing verification.</p>
                         </div>
 
-                        <div className="flex gap-6 text-center text-[9px] text-slate-500 shrink-0">
+                        <div className="flex gap-6 text-center text-[9px] text-black shrink-0">
                             <div>
                                 <div className="w-20 border-b border-slate-400 mb-1 mt-4"></div>
                                 <span className="font-medium">Receptionist</span>
@@ -1832,7 +1832,7 @@ const Registration = () => {
                         </div>
                     </div>
 
-                    <div className="mt-2 text-center border-t border-slate-100 pt-1 text-[9px] text-slate-400 font-medium">
+                    <div className="mt-2 text-center border-t border-slate-100 pt-1 text-[9px] text-black font-medium">
                         {hospitalInfo.name} • Official Comprehensive Clinical Record & Patient Dossier • Valid Across All Departments
                     </div>
                 </div>
@@ -1851,11 +1851,11 @@ const Registration = () => {
                         </div>
                         <div>
                             <div className="flex items-center gap-2">
-                                <h2 className="text-[16px] font-bold text-slate-900 leading-tight">Registration Completed</h2>
+                                <h2 className="text-[16px] font-bold text-black leading-tight">Registration Completed</h2>
                                 <span className="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2 py-0.5 rounded-full">Active</span>
                             </div>
-                            <p className="text-[12px] text-slate-500 font-medium">
-                                Print Preview & Patient Token • UHID: <span className="font-mono font-bold text-slate-700">{registeredPatient.id}</span>
+                            <p className="text-[12px] text-black font-medium">
+                                Print Preview & Patient Token • UHID: <span className="font-mono font-bold text-black">{registeredPatient.id}</span>
                             </p>
                         </div>
                     </div>
@@ -1874,12 +1874,12 @@ const Registration = () => {
                         <button
                             type="button"
                             onClick={handleResetForNewPatient}
-                            className="px-3 py-2 bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-800 font-bold text-[13px] rounded-xl flex items-center gap-1.5 transition-all cursor-pointer"
+                            className="px-3 py-2 bg-slate-100 hover:bg-slate-200 border border-slate-200 text-black font-bold text-[13px] rounded-xl flex items-center gap-1.5 transition-all cursor-pointer"
                             title="Register another patient (F2)"
                         >
                             <UserPlus size={16} className="text-teal-600" />
                             <span>Register Another</span>
-                            <kbd className="text-[10px] font-mono bg-slate-200 px-1 py-0.5 rounded text-slate-600 font-bold">F2</kbd>
+                            <kbd className="text-[10px] font-mono bg-slate-200 px-1 py-0.5 rounded text-black font-bold">F2</kbd>
                         </button>
                         <button
                             type="button"
@@ -1897,7 +1897,7 @@ const Registration = () => {
                 {/* Printable Token / Slip Card */}
                 <div
                     id="printable-slip"
-                    className="bg-white rounded-2xl border border-slate-200 shadow-xl p-4 sm:p-6 text-slate-900 print:shadow-none print:border-none print:p-0 print:m-0"
+                    className="bg-white rounded-2xl border border-slate-200 shadow-xl p-4 sm:p-6 text-black print:shadow-none print:border-none print:p-0 print:m-0"
                 >
                     {renderRegistrationSlipContent(registeredPatient, registeredRoom, registeredToken, registrationTimestamp)}
                 </div>
@@ -1922,8 +1922,8 @@ const Registration = () => {
                     <div className="flex items-center gap-2.5">
                         <div className="p-1.5 bg-teal-50 text-teal-600 rounded-lg shadow-xs"><UserPlus size={20} /></div>
                         <div className="flex items-baseline gap-2">
-                            <h1 className="text-[18px] md:text-[20px] font-bold text-slate-900 tracking-tight">Patient Registration</h1>
-                            <span className="hidden sm:inline text-[15px] text-slate-400 font-medium">| Electronic Medical Record</span>
+                            <h1 className="text-[18px] md:text-[20px] font-bold text-black tracking-tight">Patient Registration</h1>
+                            <span className="hidden sm:inline text-[15px] text-black font-medium">| Electronic Medical Record</span>
                         </div>
                     </div>
                     <div className="flex items-center gap-2">
@@ -1931,7 +1931,7 @@ const Registration = () => {
                             type="button"
                             tabIndex={-1}
                             onClick={handleOpenReprintModal}
-                            className="px-3 py-1 rounded-lg font-bold flex items-center gap-1.5 transition-all text-[15px] border bg-white border-slate-200 text-slate-700 hover:bg-slate-50 hover:text-teal-700 hover:border-teal-300 shadow-xs cursor-pointer"
+                            className="px-3 py-1 rounded-lg font-bold flex items-center gap-1.5 transition-all text-[15px] border bg-white border-slate-200 text-black hover:bg-slate-50 hover:text-teal-700 hover:border-teal-300 shadow-xs cursor-pointer"
                             title="Re-Print Patient Registration Slip"
                         >
                             <Printer size={16} className="text-teal-600" />
@@ -1941,7 +1941,7 @@ const Registration = () => {
                             type="button"
                             tabIndex={-1}
                             onClick={handleOpenSettings}
-                            className="px-3 py-1 rounded-lg font-bold flex items-center gap-1.5 transition-all text-[15px] border bg-white border-slate-200 text-slate-700 hover:bg-slate-50 hover:text-teal-700 hover:border-teal-300 shadow-xs cursor-pointer"
+                            className="px-3 py-1 rounded-lg font-bold flex items-center gap-1.5 transition-all text-[15px] border bg-white border-slate-200 text-black hover:bg-slate-50 hover:text-teal-700 hover:border-teal-300 shadow-xs cursor-pointer"
                             title="Registration Settings (Authorized Users Only)"
                         >
                             <Settings size={16} className="text-teal-600" />
@@ -1953,7 +1953,7 @@ const Registration = () => {
                             onClick={handleToggleForeign}
                             className={`px-3 py-1 rounded-lg font-bold flex items-center gap-1.5 transition-all text-[16px] border ${isForeignPatient
                                 ? 'bg-teal-600 text-white border-teal-600 shadow-xs ring-1 ring-teal-200'
-                                : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50 shadow-xs'
+                                : 'bg-white border-slate-200 text-black hover:bg-slate-50 shadow-xs'
                                 }`}
                         >
                             <Globe size={16} className={isForeignPatient ? 'text-white' : 'text-teal-600'} />
@@ -2053,7 +2053,7 @@ const Registration = () => {
                         {/* Left Column: Personal Profile (+ Residential Address when Foreign Patient) */}
                         <div className="space-y-2.5">
                             <div className="bg-white rounded-lg shadow-xs border border-slate-200/90 p-2.5 md:p-3 space-y-2">
-                                <h3 className="font-bold text-slate-900 text-[16px] flex flex-wrap items-center gap-1.5 border-b border-slate-100 pb-1.5 mb-0.5">
+                                <h3 className="font-bold text-black text-[16px] flex flex-wrap items-center gap-1.5 border-b border-slate-100 pb-1.5 mb-0.5">
                                     <span className="flex items-center gap-1.5">
                                         <UserCheck size={18} className="text-teal-600" /> Patient Information
                                     </span>
@@ -2062,7 +2062,7 @@ const Registration = () => {
                                             ({currentUhid})
                                         </span>
                                     ) : (
-                                        <span className="text-slate-400 font-normal text-[13px]">
+                                        <span className="text-black font-normal text-[13px]">
                                             (Pending UHID)
                                         </span>
                                     )}
@@ -2073,12 +2073,12 @@ const Registration = () => {
                                             {/* Row 1: Patient Category (1st) and UHID / Patient ID (2nd, after Patient Category on same row, NOT below) */}
                                             <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
                                                 <div className="space-y-0.5">
-                                                    <label className="text-[15px] font-semibold text-slate-600">Patient Category <span className="text-red-500">*</span></label>
+                                                    <label className="text-[15px] font-semibold text-black">Patient Category <span className="text-red-500">*</span></label>
                                                     <select
                                                         ref={patientCategoryRef}
                                                         required
                                                         name="patientType"
-                                                        className="w-full px-2.5 py-1 border border-slate-200 rounded-md text-[16px] font-medium text-slate-900 bg-white focus:ring-1 focus:ring-teal-500 outline-none"
+                                                        className="w-full px-2.5 py-1 border border-slate-200 rounded-md text-[16px] font-medium text-black bg-white focus:ring-1 focus:ring-teal-500 outline-none"
                                                         value={formData.patientType === 'Foreign Patient' ? 'New Patient' : formData.patientType}
                                                         onChange={handleInputChange}
                                                     >
@@ -2100,7 +2100,7 @@ const Registration = () => {
                                                                 <CheckCircle size={11} className="text-emerald-600" /> Patient Found: {matchedPatient.name}
                                                             </span>
                                                         ) : (
-                                                            <span className="text-[11px] text-slate-500 truncate">
+                                                            <span className="text-[11px] text-black truncate">
                                                                 Enter UHID to auto-fill
                                                             </span>
                                                         )}
@@ -2111,7 +2111,7 @@ const Registration = () => {
                                                             autoFocus
                                                             name="uhid"
                                                             placeholder="Enter UHID (e.g. PID-000001)"
-                                                            className="w-full pl-8 pr-16 py-1 bg-white border border-teal-300 focus:border-teal-600 rounded-md text-[16px] font-bold text-slate-900 focus:ring-1 focus:ring-teal-500 outline-none uppercase placeholder:normal-case placeholder:font-normal"
+                                                            className="w-full pl-8 pr-16 py-1 bg-white border border-teal-300 focus:border-teal-600 rounded-md text-[16px] font-bold text-black focus:ring-1 focus:ring-teal-500 outline-none uppercase placeholder:normal-case placeholder:font-normal"
                                                             value={formData.uhid || ''}
                                                             onChange={handleUhidChange}
                                                             onKeyDown={handleUhidKeyDown}
@@ -2130,7 +2130,7 @@ const Registration = () => {
                                                                     setSelectedUhidIndex(-1);
                                                                     setFormData(prev => ({ ...prev, uhid: '' }));
                                                                 }}
-                                                                className="absolute right-2 top-1/2 -translate-y-1/2 text-[12px] text-slate-400 hover:text-slate-700 bg-slate-100 px-2 py-0.5 rounded cursor-pointer"
+                                                                className="absolute right-2 top-1/2 -translate-y-1/2 text-[12px] text-black hover:text-black bg-slate-100 px-2 py-0.5 rounded cursor-pointer"
                                                             >
                                                                 Clear
                                                             </button>
@@ -2159,11 +2159,11 @@ const Registration = () => {
                                                                                 }`}
                                                                         >
                                                                             <div>
-                                                                                <div className="text-[14px] font-bold text-slate-900 flex items-center gap-2">
+                                                                                <div className="text-[14px] font-bold text-black flex items-center gap-2">
                                                                                     <span className="text-teal-700 font-mono">{p.id}</span>
                                                                                     <span>{p.name}</span>
                                                                                 </div>
-                                                                                <div className="text-[12px] text-slate-500">
+                                                                                <div className="text-[12px] text-black">
                                                                                     {p.age} Yrs / {p.gender} • Phone: {p.contact || 'N/A'} • {p.village || ''}
                                                                                 </div>
                                                                             </div>
@@ -2184,11 +2184,11 @@ const Registration = () => {
 
                                             {/* Row 2: Full Legal Name Below Row 1 */}
                                             <div className="space-y-0.5">
-                                                <label className="text-[15px] font-semibold text-slate-600">Full Legal Name <span className="text-red-500">*</span></label>
+                                                <label className="text-[15px] font-semibold text-black">Full Legal Name <span className="text-red-500">*</span></label>
                                                 <input
                                                     required
                                                     name="name"
-                                                    className="w-full px-2.5 py-1 bg-slate-50 border border-slate-200 rounded-md text-[16px] font-medium text-slate-900 focus:ring-1 focus:ring-teal-500 outline-none transition-all"
+                                                    className="w-full px-2.5 py-1 bg-slate-50 border border-slate-200 rounded-md text-[16px] font-medium text-black focus:ring-1 focus:ring-teal-500 outline-none transition-all"
                                                     value={formData.name}
                                                     onChange={handleInputChange}
                                                     placeholder="Enter full name as per ID"
@@ -2198,13 +2198,13 @@ const Registration = () => {
                                     ) : (
                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
                                             <div className="space-y-0.5">
-                                                <label className="text-[15px] font-semibold text-slate-600">Patient Category <span className="text-red-500">*</span></label>
+                                                <label className="text-[15px] font-semibold text-black">Patient Category <span className="text-red-500">*</span></label>
                                                 <select
                                                     ref={patientCategoryRef}
                                                     autoFocus
                                                     required
                                                     name="patientType"
-                                                    className="w-full px-2.5 py-1 border border-slate-200 rounded-md text-[16px] font-medium text-slate-900 bg-white focus:ring-1 focus:ring-teal-500 outline-none"
+                                                    className="w-full px-2.5 py-1 border border-slate-200 rounded-md text-[16px] font-medium text-black bg-white focus:ring-1 focus:ring-teal-500 outline-none"
                                                     value={formData.patientType === 'Foreign Patient' ? 'New Patient' : formData.patientType}
                                                     onChange={handleInputChange}
                                                 >
@@ -2216,14 +2216,14 @@ const Registration = () => {
                                                 </select>
                                             </div>
                                             <div className="space-y-0.5">
-                                                <label className="text-[15px] font-semibold text-slate-600">Full Legal Name <span className="text-red-500">*</span></label>
-                                                <input required name="name" className="w-full px-2.5 py-1 bg-slate-50 border border-slate-200 rounded-md text-[16px] font-medium text-slate-900 focus:ring-1 focus:ring-teal-500 outline-none transition-all" value={formData.name} onChange={handleInputChange} placeholder="Enter full name as per ID" />
+                                                <label className="text-[15px] font-semibold text-black">Full Legal Name <span className="text-red-500">*</span></label>
+                                                <input required name="name" className="w-full px-2.5 py-1 bg-slate-50 border border-slate-200 rounded-md text-[16px] font-medium text-black focus:ring-1 focus:ring-teal-500 outline-none transition-all" value={formData.name} onChange={handleInputChange} placeholder="Enter full name as per ID" />
                                             </div>
                                         </div>
                                     )}
                                     {formData.patientType === 'Referral' && (
                                         <div className="space-y-0.5 animate-in slide-in-from-left-2 duration-200">
-                                            <label className="text-[15px] font-semibold text-slate-600 flex items-center justify-between">
+                                            <label className="text-[15px] font-semibold text-black flex items-center justify-between">
                                                 <span>Referral Source (Person / Organization) <span className="text-red-500">*</span></span>
                                                 <span className="text-[12px] text-teal-700 font-normal">Who referred this patient</span>
                                             </label>
@@ -2233,7 +2233,7 @@ const Registration = () => {
                                                     required
                                                     name="referredBy"
                                                     type="text"
-                                                    className="w-full pl-8 pr-2.5 py-1 bg-teal-50/50 border border-teal-200 rounded-md text-[16px] font-medium text-slate-900 focus:bg-white focus:ring-1 focus:ring-teal-500 outline-none transition-all placeholder:text-slate-400"
+                                                    className="w-full pl-8 pr-2.5 py-1 bg-teal-50/50 border border-teal-200 rounded-md text-[16px] font-medium text-black focus:bg-white focus:ring-1 focus:ring-teal-500 outline-none transition-all placeholder:text-black"
                                                     value={formData.referredBy}
                                                     onChange={handleInputChange}
                                                     placeholder="Enter name of referring person or organization"
@@ -2243,7 +2243,7 @@ const Registration = () => {
                                     )}
                                     {formData.patientType === 'Corporate Account' && (
                                         <div className="space-y-0.5 animate-in slide-in-from-left-2 duration-200">
-                                            <label className="text-[15px] font-semibold text-slate-600 flex items-center justify-between">
+                                            <label className="text-[15px] font-semibold text-black flex items-center justify-between">
                                                 <span>Corporate Organization / Company Name <span className="text-red-500">*</span></span>
                                                 <span className="text-[12px] text-teal-700 font-normal">Company or institutional account</span>
                                             </label>
@@ -2253,7 +2253,7 @@ const Registration = () => {
                                                     required
                                                     name="corporateName"
                                                     type="text"
-                                                    className="w-full pl-8 pr-2.5 py-1 bg-teal-50/50 border border-teal-200 rounded-md text-[16px] font-medium text-slate-900 focus:bg-white focus:ring-1 focus:ring-teal-500 outline-none transition-all placeholder:text-slate-400"
+                                                    className="w-full pl-8 pr-2.5 py-1 bg-teal-50/50 border border-teal-200 rounded-md text-[16px] font-medium text-black focus:bg-white focus:ring-1 focus:ring-teal-500 outline-none transition-all placeholder:text-black"
                                                     value={formData.corporateName}
                                                     onChange={handleInputChange}
                                                     placeholder="Enter company, institution, or organization name"
@@ -2263,7 +2263,7 @@ const Registration = () => {
                                     )}
                                     {formData.patientType === 'Camp Referral' && (
                                         <div className="space-y-0.5 animate-in slide-in-from-left-2 duration-200">
-                                            <label className="text-[15px] font-semibold text-slate-600">Select Campaign / Camp <span className="text-red-500">*</span></label>
+                                            <label className="text-[15px] font-semibold text-black">Select Campaign / Camp <span className="text-red-500">*</span></label>
                                             <div className="relative">
                                                 <Tag className="absolute left-2.5 top-1/2 -translate-y-1/2 text-teal-500" size={14} />
                                                 <select required name="campaignId" className="w-full pl-7 pr-2.5 py-1 bg-teal-50 border border-teal-100 rounded-md text-[16px] font-bold text-teal-900 focus:ring-1 focus:ring-teal-500 outline-none transition-all appearance-none" value={formData.campaignId} onChange={handleInputChange}>
@@ -2278,20 +2278,20 @@ const Registration = () => {
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                         <div className="grid grid-cols-3 gap-1.5">
                                             <div className="space-y-0.5">
-                                                <label className="text-[15px] font-semibold text-slate-600">Years <span className="text-red-500">*</span></label>
-                                                <input required name="ageYrs" type="number" min="0" max="150" placeholder="Years" className="w-full px-2 py-1 border border-slate-200 rounded-md text-[16px] font-medium text-slate-900 bg-white focus:ring-1 focus:ring-teal-500 outline-none" value={formData.ageYrs} onChange={handleInputChange} />
+                                                <label className="text-[15px] font-semibold text-black">Years <span className="text-red-500">*</span></label>
+                                                <input required name="ageYrs" type="number" min="0" max="150" placeholder="Years" className="w-full px-2 py-1 border border-slate-200 rounded-md text-[16px] font-medium text-black bg-white focus:ring-1 focus:ring-teal-500 outline-none" value={formData.ageYrs} onChange={handleInputChange} />
                                             </div>
                                             <div className="space-y-0.5">
-                                                <label className="text-[15px] font-semibold text-slate-600">Months</label>
-                                                <input name="ageMns" type="number" min="0" max="11" placeholder="Months" className="w-full px-2 py-1 border border-slate-200 rounded-md text-[16px] font-medium text-slate-900 bg-white focus:ring-1 focus:ring-teal-500 outline-none" value={formData.ageMns} onChange={handleInputChange} />
+                                                <label className="text-[15px] font-semibold text-black">Months</label>
+                                                <input name="ageMns" type="number" min="0" max="11" placeholder="Months" className="w-full px-2 py-1 border border-slate-200 rounded-md text-[16px] font-medium text-black bg-white focus:ring-1 focus:ring-teal-500 outline-none" value={formData.ageMns} onChange={handleInputChange} />
                                             </div>
                                             <div className="space-y-0.5">
-                                                <label className="text-[15px] font-semibold text-slate-600">Day</label>
-                                                <input name="ageDays" type="number" min="0" max="31" placeholder="Day" className="w-full px-2 py-1 border border-slate-200 rounded-md text-[16px] font-medium text-slate-900 bg-white focus:ring-1 focus:ring-teal-500 outline-none" value={formData.ageDays} onChange={handleInputChange} />
+                                                <label className="text-[15px] font-semibold text-black">Day</label>
+                                                <input name="ageDays" type="number" min="0" max="31" placeholder="Day" className="w-full px-2 py-1 border border-slate-200 rounded-md text-[16px] font-medium text-black bg-white focus:ring-1 focus:ring-teal-500 outline-none" value={formData.ageDays} onChange={handleInputChange} />
                                             </div>
                                         </div>
                                         <div className="space-y-0.5">
-                                            <label className="text-[15px] font-semibold text-slate-600">Date of Birth</label>
+                                            <label className="text-[15px] font-semibold text-black">Date of Birth</label>
                                             <CustomDatePicker
                                                 name="dob"
                                                 value={formData.dob}
@@ -2302,8 +2302,8 @@ const Registration = () => {
                                     </div>
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                         <div className="space-y-0.5">
-                                            <label className="text-[15px] font-semibold text-slate-600 block">Gender <span className="text-red-500">*</span></label>
-                                            <select required name="gender" className="w-full px-2.5 py-1 border border-slate-200 rounded-md text-[16px] font-medium text-slate-900 bg-white focus:ring-1 focus:ring-teal-500 outline-none" value={formData.gender} onChange={handleInputChange}>
+                                            <label className="text-[15px] font-semibold text-black block">Gender <span className="text-red-500">*</span></label>
+                                            <select required name="gender" className="w-full px-2.5 py-1 border border-slate-200 rounded-md text-[16px] font-medium text-black bg-white focus:ring-1 focus:ring-teal-500 outline-none" value={formData.gender} onChange={handleInputChange}>
                                                 <option value="">Select Gender</option>
                                                 <option value="Male">Male</option>
                                                 <option value="Female">Female</option>
@@ -2311,8 +2311,8 @@ const Registration = () => {
                                             </select>
                                         </div>
                                         <div className="space-y-0.5">
-                                            <label className="text-[15px] font-semibold text-slate-600 block">Marital Status</label>
-                                            <select name="maritalStatus" className="w-full px-2.5 py-1 border border-slate-200 rounded-md text-[16px] font-medium text-slate-900 bg-white focus:ring-1 focus:ring-teal-500 outline-none" value={formData.maritalStatus} onChange={handleInputChange}>
+                                            <label className="text-[15px] font-semibold text-black block">Marital Status</label>
+                                            <select name="maritalStatus" className="w-full px-2.5 py-1 border border-slate-200 rounded-md text-[16px] font-medium text-black bg-white focus:ring-1 focus:ring-teal-500 outline-none" value={formData.maritalStatus} onChange={handleInputChange}>
                                                 <option value="">Select Marital Status</option>
                                                 <option value="Single">Single</option>
                                                 <option value="Married">Married</option>
@@ -2325,8 +2325,8 @@ const Registration = () => {
                                     </div>
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                         <div className="space-y-0.5">
-                                            <label className="text-[15px] font-semibold text-slate-600 block">Blood Group</label>
-                                            <select name="bloodGroup" className="w-full px-2.5 py-1 border border-slate-200 rounded-md text-[16px] font-medium text-slate-900 bg-white focus:ring-1 focus:ring-teal-500 outline-none" value={formData.bloodGroup} onChange={handleInputChange}>
+                                            <label className="text-[15px] font-semibold text-black block">Blood Group</label>
+                                            <select name="bloodGroup" className="w-full px-2.5 py-1 border border-slate-200 rounded-md text-[16px] font-medium text-black bg-white focus:ring-1 focus:ring-teal-500 outline-none" value={formData.bloodGroup} onChange={handleInputChange}>
                                                 <option value="">Select Blood Group</option>
                                                 <option value="A+">A+</option>
                                                 <option value="A-">A-</option>
@@ -2340,8 +2340,8 @@ const Registration = () => {
                                             </select>
                                         </div>
                                         <div className="space-y-0.5">
-                                            <label className="text-[15px] font-semibold text-slate-600 block">Payment Category <span className="text-red-500">*</span></label>
-                                            <select required name="paymentCategory" className="w-full px-2.5 py-1 border border-slate-200 rounded-md text-[16px] font-medium text-slate-900 bg-white focus:ring-1 focus:ring-teal-500 outline-none" value={formData.paymentCategory} onChange={handleInputChange}>
+                                            <label className="text-[15px] font-semibold text-black block">Payment Category <span className="text-red-500">*</span></label>
+                                            <select required name="paymentCategory" className="w-full px-2.5 py-1 border border-slate-200 rounded-md text-[16px] font-medium text-black bg-white focus:ring-1 focus:ring-teal-500 outline-none" value={formData.paymentCategory} onChange={handleInputChange}>
                                                 <option value="Pay">Regular Fee</option>
                                                 <option value="Free">Charity</option>
                                             </select>
@@ -2356,25 +2356,25 @@ const Registration = () => {
 
                         {/* Contact Details */}
                         <div className="bg-white rounded-lg shadow-xs border border-slate-200/90 p-2.5 md:p-3 space-y-2">
-                            <h3 className="font-bold text-slate-900 text-[16px] flex items-center gap-1.5 border-b border-slate-100 pb-1.5 mb-0.5">
+                            <h3 className="font-bold text-black text-[16px] flex items-center gap-1.5 border-b border-slate-100 pb-1.5 mb-0.5">
                                 <Phone size={18} className="text-indigo-600" /> Contact Information
                             </h3>
                             <div className="grid grid-cols-1 gap-2">
                                 <div className="grid grid-cols-2 gap-2">
                                     <div className="space-y-0.5">
-                                        <label className="text-[15px] font-semibold text-slate-600">Primary Phone Number <span className="text-red-500">*</span></label>
-                                        <input required name="contact" className="w-full px-2.5 py-1 border border-slate-200 rounded-md text-[16px] font-medium text-slate-900" value={formData.contact} onChange={handleInputChange} placeholder="01805567271" />
+                                        <label className="text-[15px] font-semibold text-black">Primary Phone Number <span className="text-red-500">*</span></label>
+                                        <input required name="contact" className="w-full px-2.5 py-1 border border-slate-200 rounded-md text-[16px] font-medium text-black" value={formData.contact} onChange={handleInputChange} placeholder="01805567271" />
                                     </div>
                                     <div className="space-y-0.5">
-                                        <label className="text-[15px] font-semibold text-slate-600">Secondary Phone Number</label>
-                                        <input name="altContact" className="w-full px-2.5 py-1 border border-slate-200 rounded-md text-[16px] font-medium text-slate-900" value={formData.altContact} onChange={handleInputChange} placeholder="01805567271" />
+                                        <label className="text-[15px] font-semibold text-black">Secondary Phone Number</label>
+                                        <input name="altContact" className="w-full px-2.5 py-1 border border-slate-200 rounded-md text-[16px] font-medium text-black" value={formData.altContact} onChange={handleInputChange} placeholder="01805567271" />
                                     </div>
                                 </div>
                                 <div className="space-y-0.5">
-                                    <label className="text-[15px] font-semibold text-slate-600">Email Address</label>
+                                    <label className="text-[15px] font-semibold text-black">Email Address</label>
                                     <div className="relative">
-                                        <Mail className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" size={14} />
-                                        <input name="email" type="email" className="w-full pl-7 pr-2.5 py-1 border border-slate-200 rounded-md text-[16px] font-medium text-slate-900" value={formData.email} onChange={handleInputChange} placeholder="patient@example.com" />
+                                        <Mail className="absolute left-2.5 top-1/2 -translate-y-1/2 text-black" size={14} />
+                                        <input name="email" type="email" className="w-full pl-7 pr-2.5 py-1 border border-slate-200 rounded-md text-[16px] font-medium text-black" value={formData.email} onChange={handleInputChange} placeholder="patient@example.com" />
                                     </div>
                                 </div>
 
@@ -2388,22 +2388,22 @@ const Registration = () => {
                                         </div>
                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
                                             <div className="space-y-0.5">
-                                                <label className="text-[15px] font-semibold text-slate-600">Passport Number <span className="text-red-500">*</span></label>
+                                                <label className="text-[15px] font-semibold text-black">Passport Number <span className="text-red-500">*</span></label>
                                                 <input
                                                     required={isForeign}
                                                     name="passportNumber"
-                                                    className="w-full px-2.5 py-1 border border-teal-200 bg-white rounded-md text-[16px] font-medium text-slate-900 focus:ring-1 focus:ring-teal-500 outline-none uppercase placeholder:normal-case"
+                                                    className="w-full px-2.5 py-1 border border-teal-200 bg-white rounded-md text-[16px] font-medium text-black focus:ring-1 focus:ring-teal-500 outline-none uppercase placeholder:normal-case"
                                                     value={formData.passportNumber}
                                                     onChange={handleInputChange}
                                                     placeholder="e.g. A12345678"
                                                 />
                                             </div>
                                             <div className="space-y-0.5">
-                                                <label className="text-[15px] font-semibold text-slate-600">Issuing Country / Nationality <span className="text-red-500">*</span></label>
+                                                <label className="text-[15px] font-semibold text-black">Issuing Country / Nationality <span className="text-red-500">*</span></label>
                                                 <input
                                                     required={isForeign}
                                                     name="passportCountry"
-                                                    className="w-full px-2.5 py-1 border border-teal-200 bg-white rounded-md text-[16px] font-medium text-slate-900 focus:ring-1 focus:ring-teal-500 outline-none"
+                                                    className="w-full px-2.5 py-1 border border-teal-200 bg-white rounded-md text-[16px] font-medium text-black focus:ring-1 focus:ring-teal-500 outline-none"
                                                     value={formData.passportCountry}
                                                     onChange={(e) => {
                                                         const val = e.target.value;
@@ -2417,7 +2417,7 @@ const Registration = () => {
                                                 />
                                             </div>
                                             <div className="space-y-0.5">
-                                                <label className="text-[15px] font-semibold text-slate-600">Passport Issue Date</label>
+                                                <label className="text-[15px] font-semibold text-black">Passport Issue Date</label>
                                                 <CustomDatePicker
                                                     name="passportIssueDate"
                                                     value={formData.passportIssueDate}
@@ -2426,7 +2426,7 @@ const Registration = () => {
                                                 />
                                             </div>
                                             <div className="space-y-0.5">
-                                                <label className="text-[15px] font-semibold text-slate-600">Passport Expiry Date <span className="text-red-500">*</span></label>
+                                                <label className="text-[15px] font-semibold text-black">Passport Expiry Date <span className="text-red-500">*</span></label>
                                                 <CustomDatePicker
                                                     required={isForeign}
                                                     name="passportExpiryDate"
@@ -2436,17 +2436,17 @@ const Registration = () => {
                                                 />
                                             </div>
                                             <div className="space-y-0.5">
-                                                <label className="text-[15px] font-semibold text-slate-600">Visa Type / Number</label>
+                                                <label className="text-[15px] font-semibold text-black">Visa Type / Number</label>
                                                 <input
                                                     name="visaNumber"
-                                                    className="w-full px-2.5 py-1 border border-slate-200 bg-white rounded-md text-[16px] font-medium text-slate-900 focus:ring-1 focus:ring-teal-500 outline-none"
+                                                    className="w-full px-2.5 py-1 border border-slate-200 bg-white rounded-md text-[16px] font-medium text-black focus:ring-1 focus:ring-teal-500 outline-none"
                                                     value={formData.visaNumber}
                                                     onChange={handleInputChange}
                                                     placeholder="e.g. Medical Visa / V-12345"
                                                 />
                                             </div>
                                             <div className="space-y-0.5">
-                                                <label className="text-[15px] font-semibold text-slate-600">Visa Valid Until</label>
+                                                <label className="text-[15px] font-semibold text-black">Visa Valid Until</label>
                                                 <CustomDatePicker
                                                     name="visaExpiryDate"
                                                     value={formData.visaExpiryDate}
@@ -2459,27 +2459,27 @@ const Registration = () => {
                                 )}
 
                                 <div className="pt-1.5 border-t border-slate-100">
-                                    <label className="text-[15px] font-bold text-slate-700 mb-1 block">
+                                    <label className="text-[15px] font-bold text-black mb-1 block">
                                         Emergency Contact Details <span className="text-red-500">*</span>
                                     </label>
                                     <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
                                         <div className="space-y-0.5">
-                                            <label className="text-[14px] font-semibold text-slate-600">Name</label>
+                                            <label className="text-[14px] font-semibold text-black">Name</label>
                                             <input
                                                 required
                                                 name="emergencyName"
-                                                className="w-full px-2.5 py-1 border border-slate-200 rounded-md text-[16px] font-medium text-slate-900 focus:ring-1 focus:ring-teal-500 outline-none"
+                                                className="w-full px-2.5 py-1 border border-slate-200 rounded-md text-[16px] font-medium text-black focus:ring-1 focus:ring-teal-500 outline-none"
                                                 value={formData.emergencyName}
                                                 onChange={handleInputChange}
                                                 placeholder="Contact name"
                                             />
                                         </div>
                                         <div className="space-y-0.5">
-                                            <label className="text-[14px] font-semibold text-slate-600">Relationship</label>
+                                            <label className="text-[14px] font-semibold text-black">Relationship</label>
                                             <select
                                                 required
                                                 name="emergencyRelation"
-                                                className="w-full px-2.5 py-1 border border-slate-200 rounded-md text-[16px] font-medium text-slate-900 bg-white focus:ring-1 focus:ring-teal-500 outline-none"
+                                                className="w-full px-2.5 py-1 border border-slate-200 rounded-md text-[16px] font-medium text-black bg-white focus:ring-1 focus:ring-teal-500 outline-none"
                                                 value={formData.emergencyRelation}
                                                 onChange={handleInputChange}
                                             >
@@ -2498,12 +2498,12 @@ const Registration = () => {
                                             </select>
                                         </div>
                                         <div className="space-y-0.5">
-                                            <label className="text-[14px] font-semibold text-slate-600">Phone Number</label>
+                                            <label className="text-[14px] font-semibold text-black">Phone Number</label>
                                             <input
                                                 required
                                                 name="emergencyPhone"
                                                 type="tel"
-                                                className="w-full px-2.5 py-1 border border-slate-200 rounded-md text-[16px] font-medium text-slate-900 focus:ring-1 focus:ring-teal-500 outline-none"
+                                                className="w-full px-2.5 py-1 border border-slate-200 rounded-md text-[16px] font-medium text-black focus:ring-1 focus:ring-teal-500 outline-none"
                                                 value={formData.emergencyPhone}
                                                 onChange={handleInputChange}
                                                 placeholder="01805567271"
@@ -2552,9 +2552,9 @@ const Registration = () => {
                                     value={selectedRoomId}
                                     onChange={(e) => setSelectedRoomId(e.target.value)}
                                 >
-                                    <option value="" className="text-slate-400 bg-white font-semibold py-1">{serviceType === 'Camp' ? 'Select Counter' : 'Select Room'}</option>
+                                    <option value="" className="text-black bg-white font-semibold py-1">{serviceType === 'Camp' ? 'Select Counter' : 'Select Room'}</option>
                                     {rooms.filter(r => r.type === serviceType && r.isActive !== false).map(r => (
-                                        <option key={r.id} value={r.id} className="text-slate-900 bg-white font-semibold py-1">
+                                        <option key={r.id} value={r.id} className="text-black bg-white font-semibold py-1">
                                             {serviceType === 'Camp' ? `Counter ${r.roomNumber}` : r.roomNumber} - {r.name}
                                         </option>
                                     ))}
@@ -2636,17 +2636,17 @@ const Registration = () => {
                                 </div>
                                 <div>
                                     <h3 className="text-xl font-black uppercase tracking-tighter text-white">Manage Counter Rooms</h3>
-                                    <p className="text-xs text-slate-400 font-bold uppercase tracking-wider mt-1">Configure counters for {serviceType} service</p>
+                                    <p className="text-xs text-black font-bold uppercase tracking-wider mt-1">Configure counters for {serviceType} service</p>
                                 </div>
                             </div>
-                            <button type="button" onClick={() => setShowRoomModal(false)} className="p-2 hover:bg-white/10 rounded-full transition-colors text-slate-400 hover:text-white">
+                            <button type="button" onClick={() => setShowRoomModal(false)} className="p-2 hover:bg-white/10 rounded-full transition-colors text-black hover:text-white">
                                 <X size={24} />
                             </button>
                         </div>
 
                         {/* Room List Container */}
                         <div className="p-8 space-y-6 max-h-[350px] overflow-y-auto custom-scrollbar">
-                            <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider">Active Counter List ({serviceType})</h4>
+                            <h4 className="text-xs font-bold text-black uppercase tracking-wider">Active Counter List ({serviceType})</h4>
                             <div className="space-y-3">
                                 {rooms.filter(r => r.type === serviceType).map(room => (
                                     <div key={room.id} className="flex items-center justify-between p-4 bg-slate-50 border border-slate-100 rounded-2xl group hover:border-slate-200 transition-all">
@@ -2656,21 +2656,21 @@ const Registration = () => {
                                                     type="text"
                                                     value={editingRoomNumber}
                                                     onChange={(e) => setEditingRoomNumber(e.target.value)}
-                                                    className="w-16 px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-bold text-slate-900 focus:ring-1 focus:ring-teal-500 outline-none"
+                                                    className="w-16 px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-bold text-black focus:ring-1 focus:ring-teal-500 outline-none"
                                                     placeholder="No."
                                                 />
                                                 <input
                                                     type="text"
                                                     value={editingRoomName}
                                                     onChange={(e) => setEditingRoomName(e.target.value)}
-                                                    className="flex-1 px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-bold text-slate-900 focus:ring-1 focus:ring-teal-500 outline-none"
+                                                    className="flex-1 px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-bold text-black focus:ring-1 focus:ring-teal-500 outline-none"
                                                     placeholder="Room Name"
                                                 />
                                             </div>
                                         ) : (
                                             <div className="flex-1 flex items-center gap-4">
                                                 <span className="w-12 h-8 bg-teal-50 border border-teal-100 text-teal-600 rounded-lg flex items-center justify-center font-bold text-xs">{room.roomNumber}</span>
-                                                <span className="text-xs font-black text-slate-700 uppercase tracking-tight">{room.name}</span>
+                                                <span className="text-xs font-black text-black uppercase tracking-tight">{room.name}</span>
                                             </div>
                                         )}
 
@@ -2680,7 +2680,7 @@ const Registration = () => {
                                                     <button type="button" onClick={() => handleSaveEditRoom(room.id)} className="p-2 bg-emerald-50 text-emerald-600 rounded-xl hover:bg-emerald-100 border border-emerald-100 transition-all">
                                                         <Check size={14} />
                                                     </button>
-                                                    <button type="button" onClick={() => setEditingRoomId(null)} className="p-2 bg-slate-100 text-slate-500 rounded-xl hover:bg-slate-200 border border-slate-200 transition-all">
+                                                    <button type="button" onClick={() => setEditingRoomId(null)} className="p-2 bg-slate-100 text-black rounded-xl hover:bg-slate-200 border border-slate-200 transition-all">
                                                         <X size={14} />
                                                     </button>
                                                 </>
@@ -2699,14 +2699,14 @@ const Registration = () => {
                                 ))}
 
                                 {rooms.filter(r => r.type === serviceType).length === 0 && (
-                                    <p className="text-xs text-slate-400 italic text-center py-6 font-medium">No counter rooms configured for this department yet.</p>
+                                    <p className="text-xs text-black italic text-center py-6 font-medium">No counter rooms configured for this department yet.</p>
                                 )}
                             </div>
                         </div>
 
                         {/* Add New Room Form */}
                         <form onSubmit={handleAddRoom} className="p-8 bg-slate-50 border-t border-slate-100 space-y-4">
-                            <h4 className="text-xs font-bold text-slate-500 uppercase tracking-wider">Add New Counter Room</h4>
+                            <h4 className="text-xs font-bold text-black uppercase tracking-wider">Add New Counter Room</h4>
                             <div className="flex gap-3">
                                 <input
                                     required
@@ -2714,7 +2714,7 @@ const Registration = () => {
                                     placeholder="No. (e.g. 104)"
                                     value={newRoomNumber}
                                     onChange={(e) => setNewRoomNumber(e.target.value)}
-                                    className="w-24 px-4 py-3 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+                                    className="w-24 px-4 py-3 bg-white border border-slate-200 rounded-xl text-xs font-bold text-black focus:ring-2 focus:ring-teal-500 outline-none"
                                 />
                                 <input
                                     required
@@ -2722,7 +2722,7 @@ const Registration = () => {
                                     placeholder="Counter Name (e.g. Consultation Booth 4)"
                                     value={newRoomName}
                                     onChange={(e) => setNewRoomName(e.target.value)}
-                                    className="flex-1 px-4 py-3 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none"
+                                    className="flex-1 px-4 py-3 bg-white border border-slate-200 rounded-xl text-xs font-bold text-black focus:ring-2 focus:ring-teal-500 outline-none"
                                 />
                                 <button type="submit" className="px-6 py-3 bg-teal-600 hover:bg-teal-500 text-white rounded-xl font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-1.5 shadow-md active:scale-95">
                                     <Plus size={14} /> Add
@@ -2741,21 +2741,21 @@ const Registration = () => {
                             <ShieldAlert size={30} />
                         </div>
                         <div>
-                            <h3 className="text-lg font-bold text-slate-900">Access Restricted</h3>
-                            <p className="text-xs text-slate-500 mt-1">
+                            <h3 className="text-lg font-bold text-black">Access Restricted</h3>
+                            <p className="text-xs text-black mt-1">
                                 Administrator authorization required to configure registration settings.
                             </p>
                         </div>
-                        <div className="bg-slate-50 rounded-xl p-3 text-xs text-slate-600 border border-slate-200/80 text-left space-y-1.5">
+                        <div className="bg-slate-50 rounded-xl p-3 text-xs text-black border border-slate-200/80 text-left space-y-1.5">
                             <div className="flex justify-between items-center">
-                                <span className="font-semibold text-slate-500">Your Current Role:</span>
-                                <span className="font-bold text-slate-800 bg-white px-2 py-0.5 rounded border border-slate-200">{role || 'User'}</span>
+                                <span className="font-semibold text-black">Your Current Role:</span>
+                                <span className="font-bold text-black bg-white px-2 py-0.5 rounded border border-slate-200">{role || 'User'}</span>
                             </div>
                             <div className="flex justify-between items-center">
-                                <span className="font-semibold text-slate-500">Required Role:</span>
+                                <span className="font-semibold text-black">Required Role:</span>
                                 <span className="font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded border border-teal-200">Admin / SuperAdmin</span>
                             </div>
-                            <p className="text-[11px] text-slate-400 pt-1">
+                            <p className="text-[11px] text-black pt-1">
                                 Contact your system administrator to adjust registration fees, PID counter sequences, routing counters, or slip headers.
                             </p>
                         </div>
@@ -2782,18 +2782,18 @@ const Registration = () => {
                                 </div>
                                 <div>
                                     <div className="flex items-center gap-2">
-                                        <h3 className="font-bold text-slate-900 text-[16px] sm:text-[18px]">Registration Configuration & Settings</h3>
+                                        <h3 className="font-bold text-black text-[16px] sm:text-[18px]">Registration Configuration & Settings</h3>
                                         <span className="bg-teal-100 text-teal-800 text-[11px] font-extrabold px-2 py-0.5 rounded-full border border-teal-200">
                                             {role}
                                         </span>
                                     </div>
-                                    <p className="text-xs text-slate-500 font-medium">Manage default registration fees, PID sequence, counter routing & slip headers</p>
+                                    <p className="text-xs text-black font-medium">Manage default registration fees, PID sequence, counter routing & slip headers</p>
                                 </div>
                             </div>
                             <button
                                 type="button"
                                 onClick={() => setShowSettingsModal(false)}
-                                className="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition-all cursor-pointer"
+                                className="p-1.5 text-black hover:text-black rounded-lg hover:bg-slate-100 transition-all cursor-pointer"
                             >
                                 <X size={20} />
                             </button>
@@ -2814,7 +2814,7 @@ const Registration = () => {
                                 onClick={() => setSettingsTab('general')}
                                 className={`pb-2.5 px-3 font-bold text-xs sm:text-sm flex items-center gap-1.5 border-b-2 transition-all cursor-pointer ${settingsTab === 'general'
                                     ? 'border-teal-600 text-teal-700 bg-white rounded-t-lg -mb-px'
-                                    : 'border-transparent text-slate-500 hover:text-slate-800'
+                                    : 'border-transparent text-black hover:text-black'
                                     }`}
                             >
                                 <SlidersHorizontal size={14} />
@@ -2825,7 +2825,7 @@ const Registration = () => {
                                 onClick={() => setSettingsTab('rooms')}
                                 className={`pb-2.5 px-3 font-bold text-xs sm:text-sm flex items-center gap-1.5 border-b-2 transition-all cursor-pointer ${settingsTab === 'rooms'
                                     ? 'border-teal-600 text-teal-700 bg-white rounded-t-lg -mb-px'
-                                    : 'border-transparent text-slate-500 hover:text-slate-800'
+                                    : 'border-transparent text-black hover:text-black'
                                     }`}
                             >
                                 <Building2 size={14} />
@@ -2836,7 +2836,7 @@ const Registration = () => {
                                 onClick={() => setSettingsTab('slip')}
                                 className={`pb-2.5 px-3 font-bold text-xs sm:text-sm flex items-center gap-1.5 border-b-2 transition-all cursor-pointer ${settingsTab === 'slip'
                                     ? 'border-teal-600 text-teal-700 bg-white rounded-t-lg -mb-px'
-                                    : 'border-transparent text-slate-500 hover:text-slate-800'
+                                    : 'border-transparent text-black hover:text-black'
                                     }`}
                             >
                                 <Printer size={14} />
@@ -2851,22 +2851,22 @@ const Registration = () => {
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                         {/* Default Fee */}
                                         <div className="bg-slate-50 border border-slate-200/80 rounded-xl p-4 space-y-2">
-                                            <div className="flex items-center gap-2 text-slate-800 font-bold text-sm">
+                                            <div className="flex items-center gap-2 text-black font-bold text-sm">
                                                 <DollarSign size={16} className="text-teal-600" />
                                                 <span>Default Registration Fee</span>
                                             </div>
-                                            <p className="text-[12px] text-slate-500">
+                                            <p className="text-[12px] text-black">
                                                 Amount charged to new patients upon OPD registration.
                                             </p>
                                             <div className="flex items-center gap-2 pt-1">
-                                                <span className="font-bold text-slate-700 bg-slate-200 px-3 py-2 rounded-lg text-sm">{currency}</span>
+                                                <span className="font-bold text-black bg-slate-200 px-3 py-2 rounded-lg text-sm">{currency}</span>
                                                 <input
                                                     type="number"
                                                     required
                                                     min="0"
                                                     value={modalFee}
                                                     onChange={(e) => setModalFee(e.target.value)}
-                                                    className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm font-bold text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none bg-white"
+                                                    className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm font-bold text-black focus:ring-2 focus:ring-teal-500 outline-none bg-white"
                                                     placeholder="100"
                                                 />
                                             </div>
@@ -2874,22 +2874,22 @@ const Registration = () => {
 
                                         {/* PID Sequence Adjustment */}
                                         <div className="bg-slate-50 border border-slate-200/80 rounded-xl p-4 space-y-2">
-                                            <div className="flex items-center gap-2 text-slate-800 font-bold text-sm">
+                                            <div className="flex items-center gap-2 text-black font-bold text-sm">
                                                 <Hash size={16} className="text-teal-600" />
                                                 <span>Next PID Sequence Counter</span>
                                             </div>
-                                            <p className="text-[12px] text-slate-500">
+                                            <p className="text-[12px] text-black">
                                                 Next auto-generated PID will be: <span className="font-mono font-bold text-teal-700">PID-{String(parseInt(modalNextPid, 10) || 1).padStart(6, '0')}</span>
                                             </p>
                                             <div className="flex items-center gap-2 pt-1">
-                                                <span className="font-mono font-bold text-slate-700 bg-slate-200 px-3 py-2 rounded-lg text-sm">PID-</span>
+                                                <span className="font-mono font-bold text-black bg-slate-200 px-3 py-2 rounded-lg text-sm">PID-</span>
                                                 <input
                                                     type="number"
                                                     required
                                                     min="1"
                                                     value={modalNextPid}
                                                     onChange={(e) => setModalNextPid(e.target.value)}
-                                                    className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm font-bold text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none bg-white font-mono"
+                                                    className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm font-bold text-black focus:ring-2 focus:ring-teal-500 outline-none bg-white font-mono"
                                                     placeholder="1"
                                                 />
                                             </div>
@@ -2920,14 +2920,14 @@ const Registration = () => {
                                                     onClick={() => setSettingsRoomDept(dept)}
                                                     className={`px-3 py-1 text-xs font-bold rounded-lg transition-all cursor-pointer ${settingsRoomDept === dept
                                                         ? 'bg-teal-600 text-white shadow-xs'
-                                                        : 'text-slate-600 hover:text-slate-900'
+                                                        : 'text-black hover:text-black'
                                                         }`}
                                                 >
                                                     {dept.toUpperCase()}
                                                 </button>
                                             ))}
                                         </div>
-                                        <span className="text-xs text-slate-400 font-medium">
+                                        <span className="text-xs text-black font-medium">
                                             Showing {rooms.filter(r => r.type === settingsRoomDept).length} counter(s)
                                         </span>
                                     </div>
@@ -2942,14 +2942,14 @@ const Registration = () => {
                                                             type="text"
                                                             value={editingRoomNumber}
                                                             onChange={(e) => setEditingRoomNumber(e.target.value)}
-                                                            className="w-20 px-2 py-1 bg-white border border-slate-300 rounded-lg text-xs font-bold text-slate-900 focus:ring-1 focus:ring-teal-500 outline-none"
+                                                            className="w-20 px-2 py-1 bg-white border border-slate-300 rounded-lg text-xs font-bold text-black focus:ring-1 focus:ring-teal-500 outline-none"
                                                             placeholder="No."
                                                         />
                                                         <input
                                                             type="text"
                                                             value={editingRoomName}
                                                             onChange={(e) => setEditingRoomName(e.target.value)}
-                                                            className="flex-1 px-2.5 py-1 bg-white border border-slate-300 rounded-lg text-xs font-bold text-slate-900 focus:ring-1 focus:ring-teal-500 outline-none"
+                                                            className="flex-1 px-2.5 py-1 bg-white border border-slate-300 rounded-lg text-xs font-bold text-black focus:ring-1 focus:ring-teal-500 outline-none"
                                                             placeholder="Room Name"
                                                         />
                                                     </div>
@@ -2959,8 +2959,8 @@ const Registration = () => {
                                                             {room.roomNumber}
                                                         </span>
                                                         <div>
-                                                            <p className="text-xs font-bold text-slate-800">{room.name}</p>
-                                                            <p className="text-[11px] text-slate-400">Current load: {room.currentLoad || 0} patient(s)</p>
+                                                            <p className="text-xs font-bold text-black">{room.name}</p>
+                                                            <p className="text-[11px] text-black">Current load: {room.currentLoad || 0} patient(s)</p>
                                                         </div>
                                                     </div>
                                                 )}
@@ -2979,7 +2979,7 @@ const Registration = () => {
                                                             <button
                                                                 type="button"
                                                                 onClick={() => setEditingRoomId(null)}
-                                                                className="p-1.5 bg-slate-100 text-slate-500 rounded-lg hover:bg-slate-200 border border-slate-200 transition-all cursor-pointer"
+                                                                className="p-1.5 bg-slate-100 text-black rounded-lg hover:bg-slate-200 border border-slate-200 transition-all cursor-pointer"
                                                                 title="Cancel"
                                                             >
                                                                 <X size={14} />
@@ -3009,13 +3009,13 @@ const Registration = () => {
                                             </div>
                                         ))}
                                         {rooms.filter(r => r.type === settingsRoomDept).length === 0 && (
-                                            <p className="text-xs text-slate-400 italic text-center py-4">No rooms configured for {settingsRoomDept}.</p>
+                                            <p className="text-xs text-black italic text-center py-4">No rooms configured for {settingsRoomDept}.</p>
                                         )}
                                     </div>
 
                                     {/* Add New Room Form */}
                                     <form onSubmit={handleAddSettingsRoom} className="p-3.5 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
-                                        <p className="text-xs font-bold text-slate-600 uppercase tracking-wide">
+                                        <p className="text-xs font-bold text-black uppercase tracking-wide">
                                             Add New Counter Room to <span className="text-teal-700">{settingsRoomDept}</span>
                                         </p>
                                         <div className="flex gap-2">
@@ -3025,7 +3025,7 @@ const Registration = () => {
                                                 placeholder="Room No (e.g. 105)"
                                                 value={settingsNewRoomNum}
                                                 onChange={(e) => setSettingsNewRoomNum(e.target.value)}
-                                                className="w-24 px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs font-bold text-slate-900 focus:ring-1 focus:ring-teal-500 outline-none"
+                                                className="w-24 px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs font-bold text-black focus:ring-1 focus:ring-teal-500 outline-none"
                                             />
                                             <input
                                                 required
@@ -3033,7 +3033,7 @@ const Registration = () => {
                                                 placeholder="Counter Name (e.g. Consultation Booth 5)"
                                                 value={settingsNewRoomName}
                                                 onChange={(e) => setSettingsNewRoomName(e.target.value)}
-                                                className="flex-1 px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs font-bold text-slate-900 focus:ring-1 focus:ring-teal-500 outline-none"
+                                                className="flex-1 px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs font-bold text-black focus:ring-1 focus:ring-teal-500 outline-none"
                                             />
                                             <button
                                                 type="submit"
@@ -3049,61 +3049,61 @@ const Registration = () => {
                             {settingsTab === 'slip' && (
                                 <form onSubmit={handleSaveSlipSettings} className="space-y-4">
                                     <div className="space-y-1">
-                                        <label className="text-xs font-bold text-slate-700">Hospital Legal Name</label>
+                                        <label className="text-xs font-bold text-black">Hospital Legal Name</label>
                                         <input
                                             type="text"
                                             required
                                             value={modalHospital.name}
                                             onChange={(e) => setModalHospital(prev => ({ ...prev, name: e.target.value }))}
-                                            className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-bold text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none bg-white"
+                                            className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-bold text-black focus:ring-2 focus:ring-teal-500 outline-none bg-white"
                                             placeholder="Visionary Care Eye Hospital"
                                         />
                                     </div>
 
                                     <div className="space-y-1">
-                                        <label className="text-xs font-bold text-slate-700">Speciality / Tagline</label>
+                                        <label className="text-xs font-bold text-black">Speciality / Tagline</label>
                                         <input
                                             type="text"
                                             required
                                             value={modalHospital.tagline}
                                             onChange={(e) => setModalHospital(prev => ({ ...prev, tagline: e.target.value }))}
-                                            className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-medium text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none bg-white"
+                                            className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-medium text-black focus:ring-2 focus:ring-teal-500 outline-none bg-white"
                                             placeholder="Specialist Ophthalmology & Microsurgery Center"
                                         />
                                     </div>
 
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                                         <div className="space-y-1">
-                                            <label className="text-xs font-bold text-slate-700">Campus / Address</label>
+                                            <label className="text-xs font-bold text-black">Campus / Address</label>
                                             <input
                                                 type="text"
                                                 required
                                                 value={modalHospital.address}
                                                 onChange={(e) => setModalHospital(prev => ({ ...prev, address: e.target.value }))}
-                                                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-medium text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none bg-white"
+                                                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-medium text-black focus:ring-2 focus:ring-teal-500 outline-none bg-white"
                                                 placeholder="North Wing, Chittagong, Bangladesh"
                                             />
                                         </div>
                                         <div className="space-y-1">
-                                            <label className="text-xs font-bold text-slate-700">Hotline / Contact</label>
+                                            <label className="text-xs font-bold text-black">Hotline / Contact</label>
                                             <input
                                                 type="text"
                                                 required
                                                 value={modalHospital.hotline}
                                                 onChange={(e) => setModalHospital(prev => ({ ...prev, hotline: e.target.value }))}
-                                                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-medium text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none bg-white"
+                                                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-medium text-black focus:ring-2 focus:ring-teal-500 outline-none bg-white"
                                                 placeholder="+880 1800-000000"
                                             />
                                         </div>
                                     </div>
 
                                     <div className="space-y-1">
-                                        <label className="text-xs font-bold text-slate-700">Patient Instructions / Slip Notice</label>
+                                        <label className="text-xs font-bold text-black">Patient Instructions / Slip Notice</label>
                                         <textarea
                                             rows={3}
                                             value={modalHospital.notice}
                                             onChange={(e) => setModalHospital(prev => ({ ...prev, notice: e.target.value }))}
-                                            className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-medium text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none bg-white"
+                                            className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-medium text-black focus:ring-2 focus:ring-teal-500 outline-none bg-white"
                                             placeholder="Notice displayed at the bottom of the registration slip..."
                                         />
                                     </div>
@@ -3144,7 +3144,7 @@ const Registration = () => {
                                     <h3 className="text-lg font-black uppercase tracking-tight text-white flex items-center gap-2">
                                         Re-Print Registration Slip
                                     </h3>
-                                    <p className="text-xs text-slate-400 font-medium mt-0.5">
+                                    <p className="text-xs text-black font-medium mt-0.5">
                                         Search registered patient by UHID, Name, or Phone to preview & re-print token slip
                                     </p>
                                 </div>
@@ -3152,7 +3152,7 @@ const Registration = () => {
                             <button
                                 type="button"
                                 onClick={() => setIsReprintModalOpen(false)}
-                                className="p-2 hover:bg-white/10 rounded-full transition-colors text-slate-400 hover:text-white cursor-pointer flex items-center gap-1.5"
+                                className="p-2 hover:bg-white/10 rounded-full transition-colors text-black hover:text-white cursor-pointer flex items-center gap-1.5"
                                 title="Close (Esc)"
                             >
                                 <kbd className="text-[10px] font-mono bg-white/10 px-1.5 py-0.5 rounded text-white/70">Esc</kbd>
@@ -3174,9 +3174,9 @@ const Registration = () => {
                                                 {activeLoadedPatient.id}
                                             </span>
                                         </div>
-                                        <div className="font-bold text-slate-900 text-sm truncate mt-1">
+                                        <div className="font-bold text-black text-sm truncate mt-1">
                                             {activeLoadedPatient.name}
-                                            <span className="text-slate-500 text-xs font-normal ml-2">
+                                            <span className="text-black text-xs font-normal ml-2">
                                                 ({activeLoadedPatient.gender}, {activeLoadedPatient.age} yrs • {activeLoadedPatient.contact || 'No Phone'})
                                             </span>
                                         </div>
@@ -3199,20 +3199,20 @@ const Registration = () => {
 
                             {/* Search Input Box */}
                             <div className="relative">
-                                <Search size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                                <Search size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-black pointer-events-none" />
                                 <input
                                     type="text"
                                     autoFocus
                                     value={reprintSearchQuery}
                                     onChange={(e) => setReprintSearchQuery(e.target.value)}
                                     placeholder="Search by UHID (e.g. PID-000012), Name, Phone, District..."
-                                    className="w-full pl-10 pr-10 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-medium text-slate-900 placeholder-slate-400 focus:bg-white focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none transition-all shadow-inner"
+                                    className="w-full pl-10 pr-10 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-medium text-black placeholder-slate-400 focus:bg-white focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none transition-all shadow-inner"
                                 />
                                 {reprintSearchQuery && (
                                     <button
                                         type="button"
                                         onClick={() => setReprintSearchQuery('')}
-                                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1"
+                                        className="absolute right-3 top-1/2 -translate-y-1/2 text-black hover:text-black p-1"
                                     >
                                         <X size={16} />
                                     </button>
@@ -3222,19 +3222,19 @@ const Registration = () => {
                             {/* Results / Recent Patients List */}
                             <div>
                                 <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
-                                    <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                                    <span className="text-xs font-bold uppercase tracking-wider text-black">
                                         {reprintSearchQuery.trim() ? `Search Results (${reprintFilteredPatients.length})` : 'Recent Registrations'}
                                     </span>
-                                    <span className="text-[11px] text-slate-400 font-medium">
+                                    <span className="text-[11px] text-black font-medium">
                                         Click row or button to print
                                     </span>
                                 </div>
 
                                 {reprintFilteredPatients.length === 0 ? (
                                     <div className="text-center py-8 px-4 bg-slate-50 rounded-xl border border-dashed border-slate-200">
-                                        <Search size={28} className="mx-auto text-slate-300 mb-2" />
-                                        <p className="text-sm font-bold text-slate-700">No patients found</p>
-                                        <p className="text-xs text-slate-400 mt-0.5">
+                                        <Search size={28} className="mx-auto text-black mb-2" />
+                                        <p className="text-sm font-bold text-black">No patients found</p>
+                                        <p className="text-xs text-black mt-0.5">
                                             No registered patient matches "{reprintSearchQuery}". Check UHID or name spelling.
                                         </p>
                                     </div>
@@ -3247,7 +3247,7 @@ const Registration = () => {
                                                 className="p-3 rounded-xl border border-slate-200/90 hover:border-teal-400 bg-white hover:bg-teal-50/40 transition-all flex items-center justify-between gap-3 group cursor-pointer shadow-2xs hover:shadow-sm"
                                             >
                                                 <div className="min-w-0 flex items-start gap-3">
-                                                    <div className="w-9 h-9 rounded-lg bg-slate-100 group-hover:bg-teal-100 text-slate-600 group-hover:text-teal-700 flex items-center justify-center font-bold text-xs shrink-0 transition-colors">
+                                                    <div className="w-9 h-9 rounded-lg bg-slate-100 group-hover:bg-teal-100 text-black group-hover:text-teal-700 flex items-center justify-center font-bold text-xs shrink-0 transition-colors">
                                                         <User size={18} />
                                                     </div>
                                                     <div className="min-w-0">
@@ -3255,21 +3255,21 @@ const Registration = () => {
                                                             <span className="font-mono font-bold text-xs text-teal-700 bg-teal-50 px-2 py-0.5 rounded border border-teal-200/70">
                                                                 {p.id}
                                                             </span>
-                                                            <span className="font-bold text-slate-900 text-sm group-hover:text-teal-900 transition-colors truncate">
+                                                            <span className="font-bold text-black text-sm group-hover:text-teal-900 transition-colors truncate">
                                                                 {p.name}
                                                             </span>
-                                                            <span className="text-xs text-slate-500 font-medium">
+                                                            <span className="text-xs text-black font-medium">
                                                                 ({p.gender}, {p.age}y)
                                                             </span>
                                                         </div>
-                                                        <div className="text-xs text-slate-500 flex items-center gap-2 mt-0.5 flex-wrap">
+                                                        <div className="text-xs text-black flex items-center gap-2 mt-0.5 flex-wrap">
                                                             <span>📞 {p.contact || 'N/A'}</span>
                                                             {p.district && <span>• {p.district}</span>}
                                                             {p.assignedRoom && (
                                                                 <span className="text-teal-700 font-semibold">• Room: {p.assignedRoom}</span>
                                                             )}
                                                             {p.status && (
-                                                                <span className="bg-slate-100 text-slate-600 px-1.5 py-0.2 rounded text-[10px] font-bold uppercase">
+                                                                <span className="bg-slate-100 text-black px-1.5 py-0.2 rounded text-[10px] font-bold uppercase">
                                                                     {p.status}
                                                                 </span>
                                                             )}
@@ -3283,7 +3283,7 @@ const Registration = () => {
                                                         e.stopPropagation();
                                                         handlePrintPatientSlip(p);
                                                     }}
-                                                    className="shrink-0 px-3 py-1.5 bg-slate-100 group-hover:bg-teal-600 text-slate-700 group-hover:text-white rounded-lg font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs active:scale-95"
+                                                    className="shrink-0 px-3 py-1.5 bg-slate-100 group-hover:bg-teal-600 text-black group-hover:text-white rounded-lg font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs active:scale-95"
                                                 >
                                                     <Printer size={14} />
                                                     <span>Print</span>
@@ -3296,12 +3296,12 @@ const Registration = () => {
                         </div>
 
                         {/* Modal Footer */}
-                        <div className="p-3.5 bg-slate-50 border-t border-slate-200 flex justify-between items-center text-xs text-slate-500">
-                            <span className="hidden sm:inline">Press <kbd className="font-mono bg-white border border-slate-300 px-1.5 py-0.5 rounded text-slate-700 font-bold">Esc</kbd> to close at any time</span>
+                        <div className="p-3.5 bg-slate-50 border-t border-slate-200 flex justify-between items-center text-xs text-black">
+                            <span className="hidden sm:inline">Press <kbd className="font-mono bg-white border border-slate-300 px-1.5 py-0.5 rounded text-black font-bold">Esc</kbd> to close at any time</span>
                             <button
                                 type="button"
                                 onClick={() => setIsReprintModalOpen(false)}
-                                className="ml-auto px-4 py-1.5 bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 rounded-lg font-bold text-xs transition-colors cursor-pointer"
+                                className="ml-auto px-4 py-1.5 bg-white border border-slate-300 hover:bg-slate-100 text-black rounded-lg font-bold text-xs transition-colors cursor-pointer"
                             >
                                 Close
                             </button>

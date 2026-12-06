@@ -96,8 +96,8 @@ const SuperControl: React.FC = () => {
                 <div className="w-20 h-20 bg-rose-50 text-rose-500 rounded-[2rem] flex items-center justify-center shadow-xl shadow-rose-100">
                     <AlertTriangle size={40} />
                 </div>
-                <h2 className="text-2xl font-black text-slate-900 uppercase tracking-tight">Access Denied</h2>
-                <p className="text-slate-500 max-w-sm font-medium">This module contains advanced infrastructure controllers and is restricted to System SuperAdmins only.</p>
+                <h2 className="text-2xl font-black text-black uppercase tracking-tight">Access Denied</h2>
+                <p className="text-black max-w-sm font-medium">This module contains advanced infrastructure controllers and is restricted to System SuperAdmins only.</p>
             </div>
         );
     }
@@ -152,7 +152,7 @@ const SuperControl: React.FC = () => {
                                 </div>
                             </div>
                         </div>
-                        <p className="text-slate-300 max-w-xl text-sm font-medium leading-relaxed opacity-80">
+                        <p className="text-black max-w-xl text-sm font-medium leading-relaxed opacity-80">
                             Advanced enterprise orchestration engine. Configure mother databases, toggle modular capabilities, and manage global security protocols from a unified kernel command center.
                         </p>
                     </div>
@@ -161,7 +161,7 @@ const SuperControl: React.FC = () => {
                         <button
                             onClick={handleSave}
                             disabled={isSaving}
-                            className={`px-8 py-4 rounded-[1.5rem] flex items-center gap-3 text-xs font-black uppercase tracking-widest transition-all ${isSaving ? 'bg-slate-800 text-slate-400' : 'bg-teal-500 hover:bg-teal-400 text-white shadow-xl shadow-teal-500/20 active:scale-95'
+                            className={`px-8 py-4 rounded-[1.5rem] flex items-center gap-3 text-xs font-black uppercase tracking-widest transition-all ${isSaving ? 'bg-slate-800 text-black' : 'bg-teal-500 hover:bg-teal-400 text-white shadow-xl shadow-teal-500/20 active:scale-95'
                                 }`}
                         >
                             {isSaving ? <RefreshCw className="animate-spin" size={16} /> : <Save size={16} />}
@@ -198,7 +198,7 @@ const SuperControl: React.FC = () => {
                     <button
                         key={tab.id}
                         onClick={() => setActiveTab(tab.id as any)}
-                        className={`flex items-center gap-2 px-6 py-3 rounded-2xl text-xs font-black uppercase tracking-widest transition-all ${activeTab === tab.id ? 'bg-slate-900 text-white shadow-xl' : 'text-slate-400 hover:text-slate-600 hover:bg-slate-50'
+                        className={`flex items-center gap-2 px-6 py-3 rounded-2xl text-xs font-black uppercase tracking-widest transition-all ${activeTab === tab.id ? 'bg-slate-900 text-white shadow-xl' : 'text-black hover:text-black hover:bg-slate-50'
                             }`}
                     >
                         <tab.icon size={14} />
@@ -217,8 +217,8 @@ const SuperControl: React.FC = () => {
                     >
                         <div className="flex justify-between items-center">
                             <div>
-                                <h3 className="text-2xl font-black text-slate-900 tracking-tight uppercase">Branch Infrastructure</h3>
-                                <p className="text-xs text-slate-400 font-bold mt-1">Deploy and manage enterprise branch nodes across the mother company database.</p>
+                                <h3 className="text-2xl font-black text-black tracking-tight uppercase">Branch Infrastructure</h3>
+                                <p className="text-xs text-black font-bold mt-1">Deploy and manage enterprise branch nodes across the mother company database.</p>
                             </div>
                             <button
                                 onClick={() => setShowBranchModal(true)}
@@ -237,23 +237,23 @@ const SuperControl: React.FC = () => {
                                     <div className="relative z-10 flex flex-col h-full justify-between gap-6">
                                         <div>
                                             <div className="flex justify-between items-start mb-4">
-                                                <div className="w-12 h-12 bg-slate-50 rounded-2xl flex items-center justify-center text-slate-900">
+                                                <div className="w-12 h-12 bg-slate-50 rounded-2xl flex items-center justify-center text-black">
                                                     <Landmark size={20} />
                                                 </div>
                                                 <span className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest ${branch.status === 'Active' ? 'bg-emerald-50 text-emerald-600' : 'bg-rose-50 text-rose-600'}`}>
                                                     {branch.status}
                                                 </span>
                                             </div>
-                                            <h4 className="text-lg font-black text-slate-900 tracking-tight leading-tight">{branch.name}</h4>
-                                            <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mt-1">Code: {branch.code}</p>
+                                            <h4 className="text-lg font-black text-black tracking-tight leading-tight">{branch.name}</h4>
+                                            <p className="text-xs font-bold text-black uppercase tracking-widest mt-1">Code: {branch.code}</p>
                                         </div>
 
                                         <div className="space-y-3">
-                                            <div className="flex items-center gap-3 text-slate-500">
+                                            <div className="flex items-center gap-3 text-black">
                                                 <Globe size={14} className="opacity-50" />
                                                 <span className="text-xs font-bold">{branch.location}</span>
                                             </div>
-                                            <div className="flex items-center gap-3 text-slate-500">
+                                            <div className="flex items-center gap-3 text-black">
                                                 <Lock size={14} className="opacity-50" />
                                                 <span className="text-xs font-bold">{branch.settings?.currency || 'BDT'} Group Isolation</span>
                                             </div>
@@ -288,7 +288,7 @@ const SuperControl: React.FC = () => {
                                                 <Landmark size={32} />
                                             </div>
                                             <h2 className="text-3xl font-black tracking-tighter uppercase leading-none mb-4">Provision Node</h2>
-                                            <p className="text-slate-400 text-xs font-medium leading-relaxed">
+                                            <p className="text-black text-xs font-medium leading-relaxed">
                                                 Initialize a new branch environment within the multi-tenant cluster. All data will be isolated at the kernel level.
                                             </p>
                                         </div>
@@ -305,7 +305,7 @@ const SuperControl: React.FC = () => {
                                     <div className="w-full lg:w-2/3 p-10 lg:p-14 max-h-[80vh] overflow-y-auto custom-scrollbar">
                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                                             <div className="space-y-2">
-                                                <label className="text-xs font-black text-slate-400 uppercase tracking-widest ml-1">Branch Name</label>
+                                                <label className="text-xs font-black text-black uppercase tracking-widest ml-1">Branch Name</label>
                                                 <input
                                                     type="text"
                                                     value={newBranch.name}
@@ -315,7 +315,7 @@ const SuperControl: React.FC = () => {
                                                 />
                                             </div>
                                             <div className="space-y-2">
-                                                <label className="text-xs font-black text-slate-400 uppercase tracking-widest ml-1">Unique Code</label>
+                                                <label className="text-xs font-black text-black uppercase tracking-widest ml-1">Unique Code</label>
                                                 <input
                                                     type="text"
                                                     value={newBranch.code}
@@ -325,7 +325,7 @@ const SuperControl: React.FC = () => {
                                                 />
                                             </div>
                                             <div className="space-y-2">
-                                                <label className="text-xs font-black text-slate-400 uppercase tracking-widest ml-1">Geo Location</label>
+                                                <label className="text-xs font-black text-black uppercase tracking-widest ml-1">Geo Location</label>
                                                 <input
                                                     type="text"
                                                     value={newBranch.location}
@@ -335,7 +335,7 @@ const SuperControl: React.FC = () => {
                                                 />
                                             </div>
                                             <div className="space-y-2">
-                                                <label className="text-xs font-black text-slate-400 uppercase tracking-widest ml-1">Corporate Email</label>
+                                                <label className="text-xs font-black text-black uppercase tracking-widest ml-1">Corporate Email</label>
                                                 <input
                                                     type="email"
                                                     value={newBranch.email}
@@ -345,7 +345,7 @@ const SuperControl: React.FC = () => {
                                                 />
                                             </div>
                                             <div className="md:col-span-2 space-y-2">
-                                                <label className="text-xs font-black text-slate-400 uppercase tracking-widest ml-1">Full Physical Address</label>
+                                                <label className="text-xs font-black text-black uppercase tracking-widest ml-1">Full Physical Address</label>
                                                 <textarea
                                                     rows={3}
                                                     value={newBranch.address}
@@ -359,7 +359,7 @@ const SuperControl: React.FC = () => {
                                         <div className="flex gap-4 mt-12 pt-10 border-t border-slate-50">
                                             <button
                                                 onClick={() => setShowBranchModal(false)}
-                                                className="flex-1 py-4 bg-slate-100 text-slate-500 rounded-2xl text-xs font-black uppercase tracking-widest hover:bg-slate-200 transition-all"
+                                                className="flex-1 py-4 bg-slate-100 text-black rounded-2xl text-xs font-black uppercase tracking-widest hover:bg-slate-200 transition-all"
                                             >
                                                 Abort Deployment
                                             </button>
@@ -392,12 +392,12 @@ const SuperControl: React.FC = () => {
                             <div key={mod.id} className="bg-white rounded-[3rem] border border-slate-100 shadow-sm overflow-hidden group hover:shadow-2xl hover:shadow-slate-200/50 transition-all duration-500">
                                 <div className={`p-8 flex justify-between items-center border-b border-slate-50 ${!mod.isEnabled ? 'bg-slate-50/50 opacity-80' : ''}`}>
                                     <div className="flex items-center gap-5">
-                                        <div className={`w-14 h-14 rounded-2xl flex items-center justify-center transition-all duration-500 shadow-lg ${mod.isEnabled ? 'bg-slate-900 text-teal-400 shadow-slate-200' : 'bg-slate-200 text-slate-400'}`}>
+                                        <div className={`w-14 h-14 rounded-2xl flex items-center justify-center transition-all duration-500 shadow-lg ${mod.isEnabled ? 'bg-slate-900 text-teal-400 shadow-slate-200' : 'bg-slate-200 text-black'}`}>
                                             <Layout size={24} />
                                         </div>
                                         <div>
-                                            <h3 className="text-xl font-black text-slate-900 tracking-tight uppercase">{mod.name}</h3>
-                                            <p className="text-xs font-black text-slate-400 uppercase tracking-widest">Main Module Controller</p>
+                                            <h3 className="text-xl font-black text-black tracking-tight uppercase">{mod.name}</h3>
+                                            <p className="text-xs font-black text-black uppercase tracking-widest">Main Module Controller</p>
                                         </div>
                                     </div>
                                     <button
@@ -412,11 +412,11 @@ const SuperControl: React.FC = () => {
                                     {mod.subModules.map(sub => (
                                         <div key={sub.id} className={`space-y-4 ${!mod.isEnabled ? 'pointer-events-none opacity-40' : ''}`}>
                                             <div className="flex justify-between items-center">
-                                                <h4 className="text-xs font-black text-slate-700 uppercase tracking-tight flex items-center gap-2">
+                                                <h4 className="text-xs font-black text-black uppercase tracking-tight flex items-center gap-2">
                                                     <div className={`w-2 h-2 rounded-full ${sub.isEnabled ? 'bg-teal-500' : 'bg-slate-300'}`}></div>
                                                     {sub.name}
                                                 </h4>
-                                                <button onClick={() => toggleSubModule(mod.id, sub.id)} className={`text-xs font-black uppercase tracking-widest p-2 rounded-lg transition-all ${sub.isEnabled ? 'text-teal-600 bg-teal-50 hover:bg-teal-100' : 'text-slate-400 bg-slate-100'}`}>
+                                                <button onClick={() => toggleSubModule(mod.id, sub.id)} className={`text-xs font-black uppercase tracking-widest p-2 rounded-lg transition-all ${sub.isEnabled ? 'text-teal-600 bg-teal-50 hover:bg-teal-100' : 'text-black bg-slate-100'}`}>
                                                     {sub.isEnabled ? 'Full Access' : 'Restricted'}
                                                 </button>
                                             </div>
@@ -428,8 +428,8 @@ const SuperControl: React.FC = () => {
                                                         onClick={() => toggleFeature(mod.id, sub.id, feat.id)}
                                                         disabled={!sub.isEnabled}
                                                         className={`flex items-center justify-between p-4 rounded-2xl border transition-all ${feat.isEnabled
-                                                            ? 'bg-white border-slate-200 text-slate-900 shadow-sm hover:border-teal-200'
-                                                            : 'bg-slate-50 border-transparent text-slate-400'
+                                                            ? 'bg-white border-slate-200 text-black shadow-sm hover:border-teal-200'
+                                                            : 'bg-slate-50 border-transparent text-black'
                                                             }`}
                                                     >
                                                         <span className="text-xs font-black uppercase tracking-tighter">{feat.name}</span>
@@ -455,8 +455,8 @@ const SuperControl: React.FC = () => {
                         <div className="md:col-span-2 bg-white rounded-[3rem] border border-slate-100 shadow-sm p-10 space-y-10">
                             <div className="flex justify-between items-start">
                                 <div>
-                                    <h3 className="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-3"><Server className="text-indigo-600" /> Mother Cluster Deployment</h3>
-                                    <p className="text-xs text-slate-400 font-bold mt-1">Configure global PostgreSQL/MSSQL instances across cloud nodes.</p>
+                                    <h3 className="text-2xl font-black text-black tracking-tight flex items-center gap-3"><Server className="text-indigo-600" /> Mother Cluster Deployment</h3>
+                                    <p className="text-xs text-black font-bold mt-1">Configure global PostgreSQL/MSSQL instances across cloud nodes.</p>
                                 </div>
                                 <button className="p-4 bg-indigo-50 text-indigo-600 rounded-2xl font-black uppercase text-xs tracking-widest hover:bg-indigo-600 hover:text-white transition-all">Add Instance</button>
                             </div>
@@ -470,8 +470,8 @@ const SuperControl: React.FC = () => {
                                         <div className="flex items-center gap-5">
                                             <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-indigo-600 shadow-sm"><Database size={20} /></div>
                                             <div>
-                                                <p className="text-sm font-black text-slate-900">{db.name}</p>
-                                                <p className="text-xs font-bold text-slate-400 font-mono mt-0.5">{db.host}</p>
+                                                <p className="text-sm font-black text-black">{db.name}</p>
+                                                <p className="text-xs font-bold text-black font-mono mt-0.5">{db.host}</p>
                                             </div>
                                         </div>
                                         <div className="text-right">
@@ -522,8 +522,8 @@ const SuperControl: React.FC = () => {
                 {/* Security & Advanced would follow similar premium patterns */}
                 {(activeTab === 'security' || activeTab === 'advanced') && (
                     <div className="h-96 flex flex-col items-center justify-center bg-white rounded-[3rem] border border-slate-100 shadow-sm border-dashed">
-                        <Settings size={48} className="text-slate-200 animate-spin-slow mb-4" />
-                        <p className="text-xs font-black text-slate-400 uppercase tracking-[0.2em]">Kernel Controllers Loading</p>
+                        <Settings size={48} className="text-black animate-spin-slow mb-4" />
+                        <p className="text-xs font-black text-black uppercase tracking-[0.2em]">Kernel Controllers Loading</p>
                     </div>
                 )}
             </AnimatePresence>

@@ -129,7 +129,7 @@ const Sidebar: React.FC<SidebarProps> = ({
         transition={{ duration: 0.25, ease: 'easeInOut' }}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
-        className={`bg-white/95 backdrop-blur-2xl text-slate-900 h-screen flex flex-col fixed left-0 top-0 z-50 border-r border-slate-200/60 overflow-x-hidden print:hidden ${
+        className={`bg-white/95 backdrop-blur-2xl text-black h-screen flex flex-col fixed left-0 top-0 z-50 border-r border-slate-200/60 overflow-x-hidden print:hidden ${
           isMobile
             ? 'shadow-2xl'
             : (isExpanded && autoHide
@@ -163,7 +163,7 @@ const Sidebar: React.FC<SidebarProps> = ({
               </div>
               {isExpanded && (
                 <div className="flex flex-col min-w-0">
-                  <span className="font-black text-[13px] tracking-tight uppercase leading-none text-slate-900 truncate">Visionary Care</span>
+                  <span className="font-black text-[13px] tracking-tight uppercase leading-none text-black truncate">Visionary Care</span>
                   <span className="text-[9px] font-black tracking-[0.16em] text-teal-600 uppercase mt-0.5 truncate">HMS ERP</span>
                 </div>
               )}
@@ -173,7 +173,7 @@ const Sidebar: React.FC<SidebarProps> = ({
               <button
                 type="button"
                 onClick={() => setMobileOpen?.(false)}
-                className="p-1.5 text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-all cursor-pointer"
+                className="p-1.5 text-black hover:text-black hover:bg-slate-100 rounded-lg transition-all cursor-pointer"
                 title="Close Menu"
               >
                 <X size={18} />
@@ -190,7 +190,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                     className={`px-2 py-1 rounded-lg text-[10px] font-bold flex items-center gap-1.5 transition-all border cursor-pointer shrink-0 ${
                       autoHide
                         ? 'bg-teal-50 text-teal-700 border-teal-300 shadow-2xs ring-1 ring-teal-200'
-                        : 'bg-white text-slate-500 border-slate-200 hover:text-slate-800 hover:bg-slate-50'
+                        : 'bg-white text-black border-slate-200 hover:text-black hover:bg-slate-50'
                     }`}
                     title={autoHide ? "Auto-Hide is ON (Hides when mouse leaves, opens when hovering left). Click to turn OFF." : "Click to enable Auto-Hide (Automatically opens on hover)"}
                   >
@@ -201,7 +201,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsOpen(!isOpen)}
-                  className="text-slate-400 hover:text-slate-900 p-1 rounded-lg hover:bg-slate-100 transition-all cursor-pointer shrink-0"
+                  className="text-black hover:text-black p-1 rounded-lg hover:bg-slate-100 transition-all cursor-pointer shrink-0"
                   title={isOpen ? "Collapse Sidebar" : "Expand Sidebar"}
                 >
                   <ChevronLeft size={16} />
@@ -258,14 +258,14 @@ const Sidebar: React.FC<SidebarProps> = ({
                         else next.add(group.group);
                         return next;
                       })}
-                      className={`flex w-full items-center rounded-xl py-2 text-xs font-black uppercase tracking-[0.2em] text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800 ${isExpanded ? 'gap-2 px-3' : 'justify-center px-1'}`}
+                      className={`flex w-full items-center rounded-xl py-2 text-xs font-black uppercase tracking-[0.2em] text-black transition-colors hover:bg-slate-100 hover:text-black ${isExpanded ? 'gap-2 px-3' : 'justify-center px-1'}`}
                       title={!isExpanded ? group.group : undefined}
                     >
                       {'icon' in group && group.icon && <group.icon size={15} className="shrink-0 text-teal-700" />}
                       {isExpanded && <><span className="flex-1 text-left">{group.group}</span>{isGroupExpanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />}</>}
                     </button>
                   ) : isExpanded && (
-                    <h4 className="px-3 text-xs font-black text-slate-400 uppercase tracking-[0.2em] mb-3">
+                    <h4 className="px-3 text-xs font-black text-black uppercase tracking-[0.2em] mb-3">
                       {group.group}
                     </h4>
                   )}
@@ -283,7 +283,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                             ${'parent' in item && item.parent ? 'ml-5 px-3 py-2 text-[13px] before:absolute before:-left-3 before:top-0 before:h-1/2 before:w-px before:bg-slate-200 after:absolute after:-left-3 after:top-1/2 after:h-px after:w-3 after:bg-slate-200' : 'px-4 py-2.5'}
                             ${isActive
                               ? 'bg-gradient-to-r from-teal-600 to-teal-700 text-white shadow-[0_8px_16px_-4px_rgba(13,148,136,0.3)]'
-                              : 'text-slate-500 hover:bg-slate-100/80 hover:text-slate-900'
+                              : 'text-black hover:bg-slate-100/80 hover:text-black'
                             }
                             ${!isExpanded && 'justify-center mx-1'}
                           `}
@@ -309,7 +309,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                             else next.add(submenuKey);
                             return next;
                           })}
-                          className={`ml-5 flex w-[calc(100%-1.25rem)] items-center gap-2 rounded-xl px-3 py-2 text-xs font-bold text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 ${isExpanded ? '' : 'justify-center'}`}
+                          className={`ml-5 flex w-[calc(100%-1.25rem)] items-center gap-2 rounded-xl px-3 py-2 text-xs font-bold text-black transition-colors hover:bg-slate-100 hover:text-black ${isExpanded ? '' : 'justify-center'}`}
                           title={!isExpanded ? submenu.group : undefined}
                         >
                           <submenu.icon size={14} className="shrink-0 text-teal-700" />
@@ -321,7 +321,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                             to={item.path}
                             end
                             onClick={() => { if (isMobile) setMobileOpen?.(false); }}
-                            className={({ isActive }) => `ml-9 flex w-[calc(100%-2.25rem)] items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-bold transition-all duration-300 ${isActive ? 'bg-gradient-to-r from-teal-600 to-teal-700 text-white shadow-[0_8px_16px_-4px_rgba(13,148,136,0.3)]' : 'text-slate-500 hover:bg-slate-100/80 hover:text-slate-900'}`}
+                            className={({ isActive }) => `ml-9 flex w-[calc(100%-2.25rem)] items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-bold transition-all duration-300 ${isActive ? 'bg-gradient-to-r from-teal-600 to-teal-700 text-white shadow-[0_8px_16px_-4px_rgba(13,148,136,0.3)]' : 'text-black hover:bg-slate-100/80 hover:text-black'}`}
                             title={!isExpanded ? item.name : undefined}
                           >
                             {({ isActive }) => <><item.icon className={`h-3.5 w-3.5 flex-shrink-0 ${isActive ? 'scale-110' : ''}`} /><span className="truncate">{item.name}</span></>}
@@ -345,10 +345,10 @@ const Sidebar: React.FC<SidebarProps> = ({
                       {currentUser.charAt(0)}
                     </div>
                     <div className="flex flex-col overflow-hidden">
-                      <span className="text-xs font-bold text-slate-900 truncate">{currentUser}</span>
+                      <span className="text-xs font-bold text-black truncate">{currentUser}</span>
                       <div className="flex items-center gap-1">
                         <Shield size={10} className="text-teal-500" />
-                        <span className="text-xs font-black text-slate-400 uppercase tracking-widest truncate">{role}</span>
+                        <span className="text-xs font-black text-black uppercase tracking-widest truncate">{role}</span>
                       </div>
                     </div>
                   </div>
@@ -369,7 +369,7 @@ const Sidebar: React.FC<SidebarProps> = ({
 
                 {/* Developer Info */}
                 <div className="px-2 py-1 text-center">
-                  <p className="text-[10px] font-black text-slate-300 uppercase tracking-[0.2em] mb-0.5">Developed by</p>
+                  <p className="text-[10px] font-black text-black uppercase tracking-[0.2em] mb-0.5">Developed by</p>
                   <p className="text-xs font-black text-teal-600/50 uppercase tracking-tighter mb-0.5">BUSINESS ERP SYSTEM</p>
                 </div>
               </>

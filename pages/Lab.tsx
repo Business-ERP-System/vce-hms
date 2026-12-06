@@ -134,7 +134,7 @@ const Lab = () => {
                     ))}
                 </div>
                 {test.sampleCollectedAt && status !== 'Pending' && (
-                    <span className="text-[10px] font-black text-slate-400 uppercase">Coll: {test.sampleCollectedAt.split(',')[1]}</span>
+                    <span className="text-[10px] font-black text-black uppercase">Coll: {test.sampleCollectedAt.split(',')[1]}</span>
                 )}
             </div>
         );
@@ -145,13 +145,13 @@ const Lab = () => {
             {/* Header */}
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
                 <div>
-                    <h1 className="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-3">
+                    <h1 className="text-2xl font-black text-black tracking-tight flex items-center gap-3">
                         <FlaskConical className="text-indigo-600" /> LAB <span className="text-indigo-600">DIAGNOSTICS</span>
                     </h1>
-                    <p className="text-xs font-bold text-slate-500 uppercase tracking-widest mt-1">Samples, Results & Automated Reporting</p>
+                    <p className="text-xs font-bold text-black uppercase tracking-widest mt-1">Samples, Results & Automated Reporting</p>
                 </div>
                 <div className="flex gap-2 items-center">
-                    <button onClick={() => setActiveTab('master')} className="px-4 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-600 flex items-center gap-2 hover:border-indigo-600 transition-all">
+                    <button onClick={() => setActiveTab('master')} className="px-4 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-black flex items-center gap-2 hover:border-indigo-600 transition-all">
                         <Settings size={14} /> Catalog
                     </button>
                     <button onClick={() => setShowRequestModal(true)} className="px-4 py-2 bg-indigo-600 text-white rounded-xl text-xs font-bold flex items-center gap-2 shadow-lg shadow-indigo-100 hover:bg-indigo-700 transition-all">
@@ -161,15 +161,15 @@ const Lab = () => {
             </div>
 
             <div className="flex bg-white p-1 rounded-xl border border-slate-200 w-fit">
-                <button onClick={() => setActiveTab('tests')} className={`px-5 py-2 rounded-lg text-xs font-black uppercase tracking-widest transition-all ${activeTab === 'tests' ? 'bg-slate-900 text-white' : 'text-slate-400 hover:text-slate-600'}`}>Tests & Workflow</button>
-                <button onClick={() => setActiveTab('equipment')} className={`px-5 py-2 rounded-lg text-xs font-black uppercase tracking-widest transition-all ${activeTab === 'equipment' ? 'bg-slate-900 text-white' : 'text-slate-400 hover:text-slate-600'}`}>Lab Assets</button>
+                <button onClick={() => setActiveTab('tests')} className={`px-5 py-2 rounded-lg text-xs font-black uppercase tracking-widest transition-all ${activeTab === 'tests' ? 'bg-slate-900 text-white' : 'text-black hover:text-black'}`}>Tests & Workflow</button>
+                <button onClick={() => setActiveTab('equipment')} className={`px-5 py-2 rounded-lg text-xs font-black uppercase tracking-widest transition-all ${activeTab === 'equipment' ? 'bg-slate-900 text-white' : 'text-black hover:text-black'}`}>Lab Assets</button>
             </div>
 
             {activeTab === 'tests' && (
                 <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
                     <div className="p-4 border-b border-slate-100 flex flex-col sm:flex-row gap-4 justify-between items-center">
                         <div className="relative w-full sm:w-96">
-                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" />
+                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-black w-4 h-4" />
                             <input
                                 type="text"
                                 placeholder="Search by UHID, Patient or Test..."
@@ -182,7 +182,7 @@ const Lab = () => {
 
                     <div className="overflow-x-auto text-xs">
                         <table className="w-full text-left">
-                            <thead className="bg-slate-50 text-slate-400 font-black uppercase tracking-widest border-b border-slate-100">
+                            <thead className="bg-slate-50 text-black font-black uppercase tracking-widest border-b border-slate-100">
                                 <tr>
                                     <th className="px-6 py-4">UID</th>
                                     <th className="px-6 py-4">Subject</th>
@@ -197,11 +197,11 @@ const Lab = () => {
                                     <tr key={test.id} className="hover:bg-slate-50 transition-colors group">
                                         <td className="px-6 py-4 font-mono font-bold text-indigo-600">{test.id}</td>
                                         <td className="px-6 py-4">
-                                            <div className="font-black text-slate-900 uppercase">{test.patientName}</div>
-                                            <div className="text-xs font-bold text-slate-400">{test.patientId}</div>
+                                            <div className="font-black text-black uppercase">{test.patientName}</div>
+                                            <div className="text-xs font-bold text-black">{test.patientId}</div>
                                         </td>
                                         <td className="px-6 py-4">
-                                            <div className="font-bold text-slate-800">{test.testName}</div>
+                                            <div className="font-bold text-black">{test.testName}</div>
                                             <div className="text-xs font-bold text-indigo-400 uppercase">{test.date}</div>
                                         </td>
                                         <td className="px-6 py-4">
@@ -211,10 +211,10 @@ const Lab = () => {
                                                         {test.paymentStatus === 'Paid' ? <CheckCircle size={10} /> : <AlertCircle size={10} />}
                                                         {test.paymentStatus}
                                                     </span>
-                                                    {test.invoiceId && <span className="text-[10px] font-mono text-slate-400">#{test.invoiceId}</span>}
+                                                    {test.invoiceId && <span className="text-[10px] font-mono text-black">#{test.invoiceId}</span>}
                                                 </div>
                                             ) : (
-                                                <span className="text-xs font-bold text-slate-300 uppercase italic">Walk-in / Direct</span>
+                                                <span className="text-xs font-bold text-black uppercase italic">Walk-in / Direct</span>
                                             )}
                                         </td>
                                         <td className="px-6 py-4">
@@ -222,7 +222,7 @@ const Lab = () => {
                                                 <span className={`inline-flex w-fit items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-black uppercase tracking-tighter
                                                     ${test.status === 'Completed' || test.status === 'Delivered' ? 'bg-emerald-50 text-emerald-700 border border-emerald-100' :
                                                         test.status === 'Processing' ? 'bg-indigo-50 text-indigo-700 border border-indigo-100' :
-                                                            test.status === 'Sample Collected' ? 'bg-amber-50 text-amber-700 border border-amber-100' : 'bg-slate-100 text-slate-500'}`}>
+                                                            test.status === 'Sample Collected' ? 'bg-amber-50 text-amber-700 border border-amber-100' : 'bg-slate-100 text-black'}`}>
                                                     {test.status}
                                                 </span>
                                                 <StatusStepper status={test.status} test={test} />
@@ -256,14 +256,14 @@ const Lab = () => {
                                                     <div className="flex gap-2 justify-end" id={`lab-report-${test.id}`}>
                                                         <button
                                                             onClick={() => downloadPDF(`lab-report-${test.id}`, `LabReport_${test.patientName}_${test.id}.pdf`)}
-                                                            className="p-2 bg-slate-100 text-slate-600 rounded-lg hover:bg-indigo-600 hover:text-white transition-all"
+                                                            className="p-2 bg-slate-100 text-black rounded-lg hover:bg-indigo-600 hover:text-white transition-all"
                                                             title="Download PDF"
                                                         >
                                                             <Download size={14} />
                                                         </button>
                                                         <button
                                                             onClick={() => shareToWhatsApp(`lab-report-${test.id}`, `Lab report for ${test.patientName} is ready.`)}
-                                                            className="p-2 bg-slate-100 text-slate-600 rounded-lg hover:bg-green-600 hover:text-white transition-all"
+                                                            className="p-2 bg-slate-100 text-black rounded-lg hover:bg-green-600 hover:text-white transition-all"
                                                             title="Share Report"
                                                         >
                                                             <Mail size={14} />
@@ -290,11 +290,11 @@ const Lab = () => {
                 <div className="space-y-6">
                     <div className="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex flex-col md:flex-row justify-between items-center gap-4">
                         <div>
-                            <h3 className="font-black text-slate-900 text-sm flex items-center gap-3 uppercase tracking-tight"><Wrench className="text-indigo-600" /> Infrastructure Maintenance</h3>
-                            <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mt-1">Manage Diagnostic Equipment and Service Intervals</p>
+                            <h3 className="font-black text-black text-sm flex items-center gap-3 uppercase tracking-tight"><Wrench className="text-indigo-600" /> Infrastructure Maintenance</h3>
+                            <p className="text-xs font-bold text-black uppercase tracking-widest mt-1">Manage Diagnostic Equipment and Service Intervals</p>
                         </div>
                         <div className="relative w-full max-w-sm">
-                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-3.5 h-3.5" />
+                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-black w-3.5 h-3.5" />
                             <input
                                 type="text"
                                 placeholder="Search assets (Name, Model, ID)..."
@@ -313,26 +313,26 @@ const Lab = () => {
                                     <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity"><FlaskConical size={100} /></div>
                                     <div className="flex justify-between items-start mb-6">
                                         <div>
-                                            <h3 className="text-sm font-black text-slate-900 uppercase tracking-tight">{e.name}</h3>
-                                            <p className="text-xs font-bold text-slate-400 uppercase tracking-[0.2em] mt-1">{e.model}</p>
+                                            <h3 className="text-sm font-black text-black uppercase tracking-tight">{e.name}</h3>
+                                            <p className="text-xs font-bold text-black uppercase tracking-[0.2em] mt-1">{e.model}</p>
                                         </div>
                                         <span className={`px-3 py-1 rounded-full text-xs font-black uppercase tracking-widest ${e.status === 'Operational' ? 'bg-emerald-50 text-emerald-600 border border-emerald-100' : 'bg-rose-50 text-rose-600 border border-rose-100'}`}>{e.status}</span>
                                     </div>
                                     <div className="space-y-4 mb-8">
                                         <div className="flex justify-between items-center text-xs font-black uppercase tracking-widest">
-                                            <span className="text-slate-400">Inventory UID</span>
-                                            <span className="text-slate-900 font-mono">#{e.id}</span>
+                                            <span className="text-black">Inventory UID</span>
+                                            <span className="text-black font-mono">#{e.id}</span>
                                         </div>
                                         <div className="flex justify-between items-center text-xs font-black uppercase tracking-widest">
-                                            <span className="text-slate-400">Valuation</span>
-                                            <span className="text-slate-900">${e.value.toLocaleString()}</span>
+                                            <span className="text-black">Valuation</span>
+                                            <span className="text-black">${e.value.toLocaleString()}</span>
                                         </div>
                                         <div className="flex justify-between items-center text-xs font-black uppercase tracking-widest">
-                                            <span className="text-slate-400">Maintenance</span>
+                                            <span className="text-black">Maintenance</span>
                                             <span className="text-indigo-600">Next: {e.nextService}</span>
                                         </div>
                                     </div>
-                                    <button className="w-full py-3 bg-slate-50 text-slate-600 rounded-2xl text-xs font-black uppercase tracking-[0.2em] hover:bg-slate-900 hover:text-white transition-all">Schedule Diagnostic Service</button>
+                                    <button className="w-full py-3 bg-slate-50 text-black rounded-2xl text-xs font-black uppercase tracking-[0.2em] hover:bg-slate-900 hover:text-white transition-all">Schedule Diagnostic Service</button>
                                 </div>
                             ))}
                     </div>
@@ -344,11 +344,11 @@ const Lab = () => {
                 <div className="bg-white rounded-[2.5rem] shadow-sm border border-slate-100 overflow-hidden">
                     <div className="p-8 border-b border-slate-50 flex flex-col md:flex-row justify-between items-center bg-slate-50/20 gap-6">
                         <div className="flex-1">
-                            <h3 className="font-black text-slate-900 text-sm flex items-center gap-3 uppercase tracking-tight"><Settings className="text-indigo-600" /> Advanced Investigative Catalog</h3>
-                            <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mt-1">Manage Test Definitions and Reference Intervals</p>
+                            <h3 className="font-black text-black text-sm flex items-center gap-3 uppercase tracking-tight"><Settings className="text-indigo-600" /> Advanced Investigative Catalog</h3>
+                            <p className="text-xs font-bold text-black uppercase tracking-widest mt-1">Manage Test Definitions and Reference Intervals</p>
 
                             <div className="relative w-full max-w-sm mt-4">
-                                <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-3.5 h-3.5" />
+                                <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-black w-3.5 h-3.5" />
                                 <input
                                     type="text"
                                     placeholder="Search catalog (Test Name, Code)..."
@@ -364,7 +364,7 @@ const Lab = () => {
                     </div>
                     <div className="overflow-x-auto">
                         <table className="w-full text-left text-xs">
-                            <thead className="bg-[#fbfcff] text-slate-400 font-black uppercase tracking-[0.2em] border-b border-slate-100">
+                            <thead className="bg-[#fbfcff] text-black font-black uppercase tracking-[0.2em] border-b border-slate-100">
                                 <tr>
                                     <th className="px-8 py-5">Internal Code</th>
                                     <th className="px-8 py-5">Investigation</th>
@@ -380,14 +380,14 @@ const Lab = () => {
                                     .map(def => (
                                         <tr key={def.id} className="hover:bg-slate-50/50 transition-colors border-transparent border-l-4 hover:border-l-indigo-600 group">
                                             <td className="px-8 py-6 font-mono font-black text-indigo-400">{def.code}</td>
-                                            <td className="px-8 py-6 font-black text-slate-900 uppercase tracking-tight">{def.name}</td>
+                                            <td className="px-8 py-6 font-black text-black uppercase tracking-tight">{def.name}</td>
                                             <td className="px-8 py-6">
                                                 <span className="px-3 py-1 bg-indigo-50 text-indigo-600 rounded-full text-xs font-black uppercase tracking-widest border border-indigo-100">{def.department}</span>
                                             </td>
-                                            <td className="px-8 py-6 text-slate-500 font-bold uppercase tracking-widest italic">{def.referenceRange}</td>
-                                            <td className="px-8 py-6 text-right font-black text-slate-900 text-sm">${def.price.toFixed(2)}</td>
+                                            <td className="px-8 py-6 text-black font-bold uppercase tracking-widest italic">{def.referenceRange}</td>
+                                            <td className="px-8 py-6 text-right font-black text-black text-sm">${def.price.toFixed(2)}</td>
                                             <td className="px-8 py-6 text-right">
-                                                <button className="p-2.5 text-slate-300 hover:text-indigo-600 hover:bg-indigo-50 rounded-xl transition-all"><Settings size={16} /></button>
+                                                <button className="p-2.5 text-black hover:text-indigo-600 hover:bg-indigo-50 rounded-xl transition-all"><Settings size={16} /></button>
                                             </td>
                                         </tr>
                                     ))}
@@ -406,24 +406,24 @@ const Lab = () => {
                                 <h3 className="font-black uppercase tracking-widest text-xs flex items-center gap-2">
                                     <FileText size={16} className="text-teal-400" /> Clinical Result Matrix
                                 </h3>
-                                <p className="text-xs font-bold text-slate-400 uppercase tracking-[0.2em] mt-1">Verification Phase</p>
+                                <p className="text-xs font-bold text-black uppercase tracking-[0.2em] mt-1">Verification Phase</p>
                             </div>
                             <button onClick={() => setShowResultModal(false)} className="p-2 hover:bg-white/10 rounded-xl transition-all"><X size={20} /></button>
                         </div>
                         <form onSubmit={handleSaveResult} className="p-8 space-y-6">
                             <div className="grid grid-cols-2 gap-6 bg-slate-50 p-4 rounded-2xl border border-slate-100">
                                 <div>
-                                    <p className="text-xs font-black text-slate-400 uppercase tracking-widest">Subject</p>
-                                    <p className="text-xs font-black text-slate-900 uppercase">{selectedTest?.patientName}</p>
+                                    <p className="text-xs font-black text-black uppercase tracking-widest">Subject</p>
+                                    <p className="text-xs font-black text-black uppercase">{selectedTest?.patientName}</p>
                                 </div>
                                 <div>
-                                    <p className="text-xs font-black text-slate-400 uppercase tracking-widest">Investigation</p>
+                                    <p className="text-xs font-black text-black uppercase tracking-widest">Investigation</p>
                                     <p className="text-xs font-black text-indigo-600 uppercase">{selectedTest?.testName}</p>
                                 </div>
                             </div>
 
                             <div className="space-y-2">
-                                <label className="block text-xs font-black text-slate-500 uppercase tracking-widest">Diagnostic Findings (Result)</label>
+                                <label className="block text-xs font-black text-black uppercase tracking-widest">Diagnostic Findings (Result)</label>
                                 <textarea
                                     required
                                     className="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-bold focus:ring-2 focus:ring-teal-500 outline-none min-h-[120px]"
@@ -435,7 +435,7 @@ const Lab = () => {
 
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-xs font-black text-slate-500 uppercase tracking-widest mb-2">Physiological Range</label>
+                                    <label className="block text-xs font-black text-black uppercase tracking-widest mb-2">Physiological Range</label>
                                     <input
                                         type="text"
                                         className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold focus:ring-2 focus:ring-teal-500 outline-none"
@@ -444,11 +444,11 @@ const Lab = () => {
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-black text-slate-500 uppercase tracking-widest mb-2">Technician Sign-off</label>
+                                    <label className="block text-xs font-black text-black uppercase tracking-widest mb-2">Technician Sign-off</label>
                                     <input
                                         type="text"
                                         readOnly
-                                        className="w-full p-3 bg-slate-100 border border-slate-200 rounded-xl text-xs font-black text-slate-500 uppercase"
+                                        className="w-full p-3 bg-slate-100 border border-slate-200 rounded-xl text-xs font-black text-black uppercase"
                                         value={testResult.technician}
                                     />
                                 </div>
@@ -471,20 +471,20 @@ const Lab = () => {
                                 <h3 className="font-black uppercase tracking-widest text-xs flex items-center gap-2">
                                     <Sparkles size={16} className="text-amber-400" /> Investigative Deployment
                                 </h3>
-                                <p className="text-xs font-bold text-slate-400 uppercase tracking-[0.2em] mt-1">Acquisition Phase</p>
+                                <p className="text-xs font-bold text-black uppercase tracking-[0.2em] mt-1">Acquisition Phase</p>
                             </div>
                             <button onClick={() => setShowRequestModal(false)} className="p-2 hover:bg-white/10 rounded-xl transition-all"><X size={20} /></button>
                         </div>
                         <form onSubmit={handleCreateRequest} className="p-8 space-y-6">
                             <div className="space-y-2">
-                                <label className="block text-xs font-black text-slate-500 uppercase tracking-widest ml-1">Subject Identification (UHID)</label>
+                                <label className="block text-xs font-black text-black uppercase tracking-widest ml-1">Subject Identification (UHID)</label>
                                 <select required className="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-bold focus:ring-2 focus:ring-indigo-600 outline-none appearance-none" value={newRequest.patientId} onChange={e => setNewRequest({ ...newRequest, patientId: e.target.value })}>
                                     <option value="">-- RESOLVE SUBJECT --</option>
                                     {patients.map(p => <option key={p.id} value={p.id}>{p.name} ({p.id})</option>)}
                                 </select>
                             </div>
                             <div className="space-y-2">
-                                <label className="block text-xs font-black text-slate-500 uppercase tracking-widest ml-1">Investigation Modality</label>
+                                <label className="block text-xs font-black text-black uppercase tracking-widest ml-1">Investigation Modality</label>
                                 <select required className="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-bold focus:ring-2 focus:ring-indigo-600 outline-none appearance-none" value={newRequest.testDefId} onChange={e => setNewRequest({ ...newRequest, testDefId: e.target.value })}>
                                     <option value="">-- SELECT PROTOCOL --</option>
                                     {labTestDefinitions.map(t => <option key={t.id} value={t.id}>{t.name} (Code: {t.code})</option>)}
@@ -507,27 +507,27 @@ const Lab = () => {
                                 <h3 className="font-black uppercase tracking-widest text-xs flex items-center gap-2">
                                     <Database size={16} className="text-teal-400" /> Knowledge Injection
                                 </h3>
-                                <p className="text-xs font-bold text-slate-400 uppercase tracking-[0.2em] mt-1">Catalog Expansion</p>
+                                <p className="text-xs font-bold text-black uppercase tracking-[0.2em] mt-1">Catalog Expansion</p>
                             </div>
                             <button onClick={() => setShowTestDefModal(false)} className="p-2 hover:bg-white/10 rounded-xl transition-all"><X size={20} /></button>
                         </div>
                         <form onSubmit={handleAddTestDef} className="p-8 space-y-4">
                             <div className="space-y-2">
-                                <label className="block text-xs font-black text-slate-400 uppercase tracking-widest ml-1">Test Descriptor</label>
+                                <label className="block text-xs font-black text-black uppercase tracking-widest ml-1">Test Descriptor</label>
                                 <input placeholder="e.g. COMPLETE BLOOD COUNT" className="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-bold uppercase tracking-tight focus:ring-2 focus:ring-indigo-600 outline-none" value={newTestDef.name} onChange={e => setNewTestDef({ ...newTestDef, name: e.target.value })} required />
                             </div>
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="space-y-2">
-                                    <label className="block text-xs font-black text-slate-400 uppercase tracking-widest ml-1">Internal Code</label>
+                                    <label className="block text-xs font-black text-black uppercase tracking-widest ml-1">Internal Code</label>
                                     <input placeholder="e.g. CBC-101" className="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-bold uppercase tracking-tight focus:ring-2 focus:ring-indigo-600 outline-none" value={newTestDef.code} onChange={e => setNewTestDef({ ...newTestDef, code: e.target.value })} required />
                                 </div>
                                 <div className="space-y-2">
-                                    <label className="block text-xs font-black text-slate-400 uppercase tracking-widest ml-1">Standard Fee ($)</label>
+                                    <label className="block text-xs font-black text-black uppercase tracking-widest ml-1">Standard Fee ($)</label>
                                     <input placeholder="0.00" type="number" step="0.01" className="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-bold focus:ring-2 focus:ring-indigo-600 outline-none" value={newTestDef.price} onChange={e => setNewTestDef({ ...newTestDef, price: e.target.value })} required />
                                 </div>
                             </div>
                             <div className="space-y-2">
-                                <label className="block text-xs font-black text-slate-400 uppercase tracking-widest ml-1">Physiological Reference Range</label>
+                                <label className="block text-xs font-black text-black uppercase tracking-widest ml-1">Physiological Reference Range</label>
                                 <input placeholder="e.g. 13.5 - 17.5 g/dL" className="w-full p-4 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-bold focus:ring-2 focus:ring-indigo-600 outline-none" value={newTestDef.range} onChange={e => setNewTestDef({ ...newTestDef, range: e.target.value })} />
                             </div>
                             <button type="submit" className="w-full py-5 bg-slate-900 text-white rounded-2xl text-xs font-black uppercase tracking-[0.2em] shadow-xl shadow-slate-200 hover:bg-indigo-600 transition-all mt-4">Commit Definition to Catalog</button>

@@ -455,7 +455,7 @@ const Patients = () => {
         const hasClinicalSection = hasValue(patient.diagnosis) || hasValue(patient.speciality) || hasValue(patient.prescriptionNotes);
 
         return (
-            <div className="bg-white text-slate-900 p-3 sm:p-5">
+            <div className="bg-white text-black p-3 sm:p-5">
                 {/* 1. Header */}
                 <div className="border-b-2 border-slate-900 pb-2.5 mb-3">
                     <div className="flex justify-between items-start">
@@ -464,13 +464,13 @@ const Patients = () => {
                                 <Eye size={24} />
                             </div>
                             <div>
-                                <h1 className="text-lg font-black uppercase tracking-tight text-slate-900 leading-none">
+                                <h1 className="text-lg font-black uppercase tracking-tight text-black leading-none">
                                     {hospitalInfo.name}
                                 </h1>
                                 <p className="text-[11px] font-bold text-teal-800 tracking-wide mt-0.5 uppercase">
                                     {hospitalInfo.tagline}
                                 </p>
-                                <p className="text-[10px] text-slate-500 mt-0.5">
+                                <p className="text-[10px] text-black mt-0.5">
                                     {hospitalInfo.address} • Hotline: {hospitalInfo.hotline}
                                 </p>
                             </div>
@@ -479,7 +479,7 @@ const Patients = () => {
                             <div className="inline-block bg-slate-900 text-white text-[10px] font-black uppercase px-2.5 py-0.5 rounded tracking-wider">
                                 PATIENT RECORD
                             </div>
-                            <div className="text-[11px] font-bold text-slate-700 mt-1">
+                            <div className="text-[11px] font-bold text-black mt-1">
                                 {new Date().toLocaleString('en-US', {
                                     month: 'short',
                                     day: 'numeric',
@@ -489,7 +489,7 @@ const Patients = () => {
                                     hour12: true
                                 })}
                             </div>
-                            <div className="text-[10px] font-mono text-slate-500">
+                            <div className="text-[10px] font-mono text-black">
                                 Receipt: TXN-{patient.id ? (patient.id.replace(/\D/g, '').slice(-6) || '300846') : '300846'}{hasValue(patient.mrLocation) ? ` • File: ${patient.mrLocation}` : ''}
                             </div>
                         </div>
@@ -506,18 +506,18 @@ const Patients = () => {
                     </div>
                     <div className="border-r border-slate-200 pr-2">
                         <p className="text-[10px] font-bold uppercase tracking-wider text-teal-800">Assigned Room</p>
-                        <p className="text-[14px] font-extrabold text-slate-900 mt-0.5">
+                        <p className="text-[14px] font-extrabold text-black mt-0.5">
                             {patient.assignedRoom || patient.allocation || '101'}
                         </p>
                         {hasValue(patient.allocation) && (
-                            <p className="text-[10px] text-slate-600 truncate">{patient.allocation}</p>
+                            <p className="text-[10px] text-black truncate">{patient.allocation}</p>
                         )}
                     </div>
                     <div className="border-r border-slate-200 pr-2">
                         <p className="text-[10px] font-bold uppercase tracking-wider text-teal-800">Department</p>
-                        <p className="text-[13px] font-bold text-slate-900 mt-0.5">{patient.department || 'OPD'} Service</p>
+                        <p className="text-[13px] font-bold text-black mt-0.5">{patient.department || 'OPD'} Service</p>
                         {hasValue(patient.speciality) && (
-                            <p className="text-[10px] text-slate-600 truncate">{patient.speciality}</p>
+                            <p className="text-[10px] text-black truncate">{patient.speciality}</p>
                         )}
                     </div>
                     <div>
@@ -532,7 +532,7 @@ const Patients = () => {
                 {/* 3. Patient Demographics & Profile (Only Input Fields) */}
                 <div className="border border-slate-300 rounded-lg p-2.5 mb-2 bg-white text-xs">
                     <div className="flex justify-between items-center border-b border-slate-200 pb-1.5 mb-2">
-                        <h3 className="font-bold text-slate-900 text-[11px] flex items-center gap-1.5 uppercase tracking-wide">
+                        <h3 className="font-bold text-black text-[11px] flex items-center gap-1.5 uppercase tracking-wide">
                             <User size={13} className="text-teal-700" /> Patient Demographics & Identification
                         </h3>
                         <span className="font-mono text-[11px] font-bold text-teal-900 bg-teal-50 px-2 py-0.5 rounded border border-teal-200">
@@ -542,55 +542,55 @@ const Patients = () => {
 
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-y-2 gap-x-3 text-[11px]">
                         <div>
-                            <span className="text-[9px] font-bold uppercase text-slate-400 block">Full Legal Name</span>
-                            <span className="font-bold text-slate-900 text-[13px]">{patient.name}</span>
+                            <span className="text-[9px] font-bold uppercase text-black block">Full Legal Name</span>
+                            <span className="font-bold text-black text-[13px]">{patient.name}</span>
                         </div>
                         <div>
-                            <span className="text-[9px] font-bold uppercase text-slate-400 block">Age & Gender</span>
-                            <span className="font-semibold text-slate-800">
+                            <span className="text-[9px] font-bold uppercase text-black block">Age & Gender</span>
+                            <span className="font-semibold text-black">
                                 {patient.age} Yrs {patient.ageMonths ? `${patient.ageMonths} Mos ` : ''}{patient.ageDays ? `${patient.ageDays} Days ` : ''}/ {patient.gender}
                             </span>
                         </div>
                         {hasValue(patient.dob) && (
                             <div>
-                                <span className="text-[9px] font-bold uppercase text-slate-400 block">Date of Birth</span>
-                                <span className="font-medium text-slate-800">{patient.dob}</span>
+                                <span className="text-[9px] font-bold uppercase text-black block">Date of Birth</span>
+                                <span className="font-medium text-black">{patient.dob}</span>
                             </div>
                         )}
                         {hasValue(patient.bloodGroup) && (
                             <div>
-                                <span className="text-[9px] font-bold uppercase text-slate-400 block">Blood Group</span>
+                                <span className="text-[9px] font-bold uppercase text-black block">Blood Group</span>
                                 <span className="font-semibold text-rose-700">{patient.bloodGroup}</span>
                             </div>
                         )}
                         {hasValue(patient.patientType) && (
                             <div>
-                                <span className="text-[9px] font-bold uppercase text-slate-400 block">Patient Category</span>
-                                <span className="font-semibold text-slate-800">{patient.patientType}</span>
+                                <span className="text-[9px] font-bold uppercase text-black block">Patient Category</span>
+                                <span className="font-semibold text-black">{patient.patientType}</span>
                             </div>
                         )}
                         {hasValue(patient.maritalStatus) && (
                             <div>
-                                <span className="text-[9px] font-bold uppercase text-slate-400 block">Marital Status</span>
-                                <span className="font-medium text-slate-800">{patient.maritalStatus}</span>
+                                <span className="text-[9px] font-bold uppercase text-black block">Marital Status</span>
+                                <span className="font-medium text-black">{patient.maritalStatus}</span>
                             </div>
                         )}
                         {hasValue(patient.contact) && (
                             <div>
-                                <span className="text-[9px] font-bold uppercase text-slate-400 block">Primary Contact</span>
-                                <span className="font-bold text-slate-900">{patient.contact}</span>
+                                <span className="text-[9px] font-bold uppercase text-black block">Primary Contact</span>
+                                <span className="font-bold text-black">{patient.contact}</span>
                             </div>
                         )}
                         {hasValue(patient.altContact) && (
                             <div>
-                                <span className="text-[9px] font-bold uppercase text-slate-400 block">Alt Contact</span>
-                                <span className="font-medium text-slate-700">{patient.altContact}</span>
+                                <span className="text-[9px] font-bold uppercase text-black block">Alt Contact</span>
+                                <span className="font-medium text-black">{patient.altContact}</span>
                             </div>
                         )}
                         {hasValue(patient.email) && (
                             <div>
-                                <span className="text-[9px] font-bold uppercase text-slate-400 block">Email Address</span>
-                                <span className="font-medium text-slate-700 truncate block">{patient.email}</span>
+                                <span className="text-[9px] font-bold uppercase text-black block">Email Address</span>
+                                <span className="font-medium text-black truncate block">{patient.email}</span>
                             </div>
                         )}
                     </div>
@@ -600,7 +600,7 @@ const Patients = () => {
                 {hasAddressSection && (
                     <div className="border border-slate-300 rounded-lg p-2.5 mb-2 bg-white text-xs">
                         <div className="flex justify-between items-center border-b border-slate-200 pb-1.5 mb-2">
-                            <h3 className="font-bold text-slate-900 text-[11px] flex items-center gap-1.5 uppercase tracking-wide">
+                            <h3 className="font-bold text-black text-[11px] flex items-center gap-1.5 uppercase tracking-wide">
                                 <MapPin size={13} className="text-teal-700" /> Address & Emergency Contact
                             </h3>
                         </div>
@@ -608,42 +608,42 @@ const Patients = () => {
                         <div className="grid grid-cols-2 sm:grid-cols-4 gap-y-2 gap-x-3 text-[11px]">
                             {hasValue(addressParts) && (
                                 <div className="col-span-2">
-                                    <span className="text-[9px] font-bold uppercase text-slate-400 block">Full Residential Address</span>
-                                    <span className="font-medium text-slate-800">{addressParts}</span>
+                                    <span className="text-[9px] font-bold uppercase text-black block">Full Residential Address</span>
+                                    <span className="font-medium text-black">{addressParts}</span>
                                 </div>
                             )}
                             {hasValue(patient.upazilla) && (
                                 <div>
-                                    <span className="text-[9px] font-bold uppercase text-slate-400 block">Sub-District / Upazilla</span>
-                                    <span className="font-medium text-slate-800">{patient.upazilla}</span>
+                                    <span className="text-[9px] font-bold uppercase text-black block">Sub-District / Upazilla</span>
+                                    <span className="font-medium text-black">{patient.upazilla}</span>
                                 </div>
                             )}
                             {(hasValue(patient.district) || hasValue(patient.state)) && (
                                 <div>
-                                    <span className="text-[9px] font-bold uppercase text-slate-400 block">District / State</span>
-                                    <span className="font-medium text-slate-800">
+                                    <span className="text-[9px] font-bold uppercase text-black block">District / State</span>
+                                    <span className="font-medium text-black">
                                         {[patient.district, patient.state].filter(hasValue).join(', ')}
                                     </span>
                                 </div>
                             )}
                             {hasValue(emergencyContactText) && (
                                 <div className="col-span-2">
-                                    <span className="text-[9px] font-bold uppercase text-slate-400 block">Emergency Contact / Next of Kin</span>
-                                    <span className="font-semibold text-slate-800">{emergencyContactText}</span>
+                                    <span className="text-[9px] font-bold uppercase text-black block">Emergency Contact / Next of Kin</span>
+                                    <span className="font-semibold text-black">{emergencyContactText}</span>
                                 </div>
                             )}
                             {(hasValue(patient.postOffice) || hasValue(patient.postCode)) && (
                                 <div>
-                                    <span className="text-[9px] font-bold uppercase text-slate-400 block">Post Office / Postal Code</span>
-                                    <span className="font-medium text-slate-800">
+                                    <span className="text-[9px] font-bold uppercase text-black block">Post Office / Postal Code</span>
+                                    <span className="font-medium text-black">
                                         {[patient.postOffice, patient.postCode ? `(${patient.postCode})` : ''].filter(hasValue).join(' ')}
                                     </span>
                                 </div>
                             )}
                             {hasValue(patient.country) && (
                                 <div>
-                                    <span className="text-[9px] font-bold uppercase text-slate-400 block">Country</span>
-                                    <span className="font-medium text-slate-800">{patient.country}</span>
+                                    <span className="text-[9px] font-bold uppercase text-black block">Country</span>
+                                    <span className="font-medium text-black">{patient.country}</span>
                                 </div>
                             )}
                         </div>
@@ -654,7 +654,7 @@ const Patients = () => {
                 {hasAdminSection && (
                     <div className="border border-slate-300 rounded-lg p-2.5 mb-2 bg-white text-xs">
                         <div className="flex justify-between items-center border-b border-slate-200 pb-1.5 mb-2">
-                            <h3 className="font-bold text-slate-900 text-[11px] flex items-center gap-1.5 uppercase tracking-wide">
+                            <h3 className="font-bold text-black text-[11px] flex items-center gap-1.5 uppercase tracking-wide">
                                 <Archive size={13} className="text-teal-700" /> Hospital Administration & Records
                             </h3>
                         </div>
@@ -662,19 +662,19 @@ const Patients = () => {
                         <div className="grid grid-cols-2 sm:grid-cols-4 gap-y-2 gap-x-3 text-[11px]">
                             {hasValue(patient.mrLocation) && (
                                 <div>
-                                    <span className="text-[9px] font-bold uppercase text-slate-400 block">Physical File Location</span>
-                                    <span className="font-bold text-slate-900">{patient.mrLocation}</span>
+                                    <span className="text-[9px] font-bold uppercase text-black block">Physical File Location</span>
+                                    <span className="font-bold text-black">{patient.mrLocation}</span>
                                 </div>
                             )}
                             {hasValue(patient.paymentCategory) && (
                                 <div>
-                                    <span className="text-[9px] font-bold uppercase text-slate-400 block">Financial Category</span>
-                                    <span className="font-semibold text-slate-800">{patient.paymentCategory} Account</span>
+                                    <span className="text-[9px] font-bold uppercase text-black block">Financial Category</span>
+                                    <span className="font-semibold text-black">{patient.paymentCategory} Account</span>
                                 </div>
                             )}
                             {hasValue(patient.status) && (
                                 <div>
-                                    <span className="text-[9px] font-bold uppercase text-slate-400 block">Clinical Status</span>
+                                    <span className="text-[9px] font-bold uppercase text-black block">Clinical Status</span>
                                     <span className="font-bold text-teal-800">
                                         {patient.status === 'OPD' ? 'Active Out-Patient (OPD)' : patient.status === 'IPD' ? 'In-Patient Resident (IPD)' : patient.status}
                                     </span>
@@ -682,26 +682,26 @@ const Patients = () => {
                             )}
                             {hasValue(patient.assignedDoctor) && (
                                 <div>
-                                    <span className="text-[9px] font-bold uppercase text-slate-400 block">Assigned Doctor</span>
-                                    <span className="font-semibold text-slate-900">{patient.assignedDoctor}</span>
+                                    <span className="text-[9px] font-bold uppercase text-black block">Assigned Doctor</span>
+                                    <span className="font-semibold text-black">{patient.assignedDoctor}</span>
                                 </div>
                             )}
                             {(hasValue(patient.allocation) || hasValue(patient.assignedRoom)) && (
                                 <div>
-                                    <span className="text-[9px] font-bold uppercase text-slate-400 block">Assigned Counter / Room</span>
-                                    <span className="font-medium text-slate-800">{patient.allocation || patient.assignedRoom}</span>
+                                    <span className="text-[9px] font-bold uppercase text-black block">Assigned Counter / Room</span>
+                                    <span className="font-medium text-black">{patient.allocation || patient.assignedRoom}</span>
                                 </div>
                             )}
                             {patient.registrationFee !== undefined && (
                                 <div>
-                                    <span className="text-[9px] font-bold uppercase text-slate-400 block">Registration Fee</span>
+                                    <span className="text-[9px] font-bold uppercase text-black block">Registration Fee</span>
                                     <span className="font-bold text-emerald-700">{currency} {patient.registrationFee}</span>
                                 </div>
                             )}
                             {hasValue(patient.remarks) && (
                                 <div className="col-span-2">
-                                    <span className="text-[9px] font-bold uppercase text-slate-400 block">Internal Remarks</span>
-                                    <span className="font-medium text-slate-700">{patient.remarks}</span>
+                                    <span className="text-[9px] font-bold uppercase text-black block">Internal Remarks</span>
+                                    <span className="font-medium text-black">{patient.remarks}</span>
                                 </div>
                             )}
                         </div>
@@ -712,7 +712,7 @@ const Patients = () => {
                 {hasClinicalSection && (
                     <div className="border border-slate-300 rounded-lg p-2.5 mb-2 bg-white text-xs">
                         <div className="flex justify-between items-center border-b border-slate-200 pb-1.5 mb-2">
-                            <h3 className="font-bold text-slate-900 text-[11px] flex items-center gap-1.5 uppercase tracking-wide">
+                            <h3 className="font-bold text-black text-[11px] flex items-center gap-1.5 uppercase tracking-wide">
                                 <Stethoscope size={13} className="text-teal-700" /> Clinical Case & Routing
                             </h3>
                         </div>
@@ -720,20 +720,20 @@ const Patients = () => {
                         <div className="grid grid-cols-2 sm:grid-cols-3 gap-y-2 gap-x-3 text-[11px]">
                             {hasValue(patient.diagnosis) && (
                                 <div className={hasValue(patient.speciality) ? 'col-span-2' : 'col-span-3'}>
-                                    <span className="text-[9px] font-bold uppercase text-slate-400 block">Primary Clinical Diagnosis / Concern</span>
-                                    <span className="font-bold text-slate-900 text-[12px]">{patient.diagnosis}</span>
+                                    <span className="text-[9px] font-bold uppercase text-black block">Primary Clinical Diagnosis / Concern</span>
+                                    <span className="font-bold text-black text-[12px]">{patient.diagnosis}</span>
                                 </div>
                             )}
                             {hasValue(patient.speciality) && (
                                 <div>
-                                    <span className="text-[9px] font-bold uppercase text-slate-400 block">Medical Specialty</span>
-                                    <span className="font-semibold text-slate-800">{patient.speciality}</span>
+                                    <span className="text-[9px] font-bold uppercase text-black block">Medical Specialty</span>
+                                    <span className="font-semibold text-black">{patient.speciality}</span>
                                 </div>
                             )}
                             {hasValue(patient.prescriptionNotes) && (
                                 <div className="col-span-full bg-slate-50 p-2 rounded border border-slate-200 mt-1">
-                                    <span className="text-[9px] font-bold uppercase text-slate-500 block">Consultation Advice / Protocol Notes</span>
-                                    <p className="text-[11px] text-slate-700 italic">{patient.prescriptionNotes}</p>
+                                    <span className="text-[9px] font-bold uppercase text-black block">Consultation Advice / Protocol Notes</span>
+                                    <p className="text-[11px] text-black italic">{patient.prescriptionNotes}</p>
                                 </div>
                             )}
                         </div>
@@ -744,7 +744,7 @@ const Patients = () => {
                 {hasVisionData && (
                     <div className="border border-slate-300 rounded-lg p-2.5 mb-2 bg-white text-xs">
                         <div className="flex justify-between items-center border-b border-slate-200 pb-1.5 mb-2">
-                            <h3 className="font-bold text-slate-900 text-[11px] flex items-center gap-1.5 uppercase tracking-wide">
+                            <h3 className="font-bold text-black text-[11px] flex items-center gap-1.5 uppercase tracking-wide">
                                 <Eye size={13} className="text-teal-700" /> Ophthalmic Refractive Examination Record
                             </h3>
                         </div>
@@ -756,20 +756,20 @@ const Patients = () => {
                                     <span className="font-bold text-teal-900 text-[10px] block mb-1">RIGHT EYE (OD)</span>
                                     <div className="grid grid-cols-4 gap-1 text-center">
                                         <div className="bg-white p-1 rounded border border-slate-200">
-                                            <span className="text-[8px] text-slate-400 block font-bold">SPH</span>
-                                            <span className="font-bold text-slate-900 text-[10px]">{patient.previousVisionHistory.re.sph || '-'}</span>
+                                            <span className="text-[8px] text-black block font-bold">SPH</span>
+                                            <span className="font-bold text-black text-[10px]">{patient.previousVisionHistory.re.sph || '-'}</span>
                                         </div>
                                         <div className="bg-white p-1 rounded border border-slate-200">
-                                            <span className="text-[8px] text-slate-400 block font-bold">CYL</span>
-                                            <span className="font-bold text-slate-900 text-[10px]">{patient.previousVisionHistory.re.cyl || '-'}</span>
+                                            <span className="text-[8px] text-black block font-bold">CYL</span>
+                                            <span className="font-bold text-black text-[10px]">{patient.previousVisionHistory.re.cyl || '-'}</span>
                                         </div>
                                         <div className="bg-white p-1 rounded border border-slate-200">
-                                            <span className="text-[8px] text-slate-400 block font-bold">AXIS</span>
-                                            <span className="font-bold text-slate-900 text-[10px]">{patient.previousVisionHistory.re.axis || '-'}</span>
+                                            <span className="text-[8px] text-black block font-bold">AXIS</span>
+                                            <span className="font-bold text-black text-[10px]">{patient.previousVisionHistory.re.axis || '-'}</span>
                                         </div>
                                         <div className="bg-white p-1 rounded border border-slate-200">
-                                            <span className="text-[8px] text-slate-400 block font-bold">VA</span>
-                                            <span className="font-bold text-slate-900 text-[10px]">{patient.previousVisionHistory.re.va || '-'}</span>
+                                            <span className="text-[8px] text-black block font-bold">VA</span>
+                                            <span className="font-bold text-black text-[10px]">{patient.previousVisionHistory.re.va || '-'}</span>
                                         </div>
                                     </div>
                                 </div>
@@ -781,27 +781,27 @@ const Patients = () => {
                                     <span className="font-bold text-blue-900 text-[10px] block mb-1">LEFT EYE (OS)</span>
                                     <div className="grid grid-cols-4 gap-1 text-center">
                                         <div className="bg-white p-1 rounded border border-slate-200">
-                                            <span className="text-[8px] text-slate-400 block font-bold">SPH</span>
-                                            <span className="font-bold text-slate-900 text-[10px]">{patient.previousVisionHistory.le.sph || '-'}</span>
+                                            <span className="text-[8px] text-black block font-bold">SPH</span>
+                                            <span className="font-bold text-black text-[10px]">{patient.previousVisionHistory.le.sph || '-'}</span>
                                         </div>
                                         <div className="bg-white p-1 rounded border border-slate-200">
-                                            <span className="text-[8px] text-slate-400 block font-bold">CYL</span>
-                                            <span className="font-bold text-slate-900 text-[10px]">{patient.previousVisionHistory.le.cyl || '-'}</span>
+                                            <span className="text-[8px] text-black block font-bold">CYL</span>
+                                            <span className="font-bold text-black text-[10px]">{patient.previousVisionHistory.le.cyl || '-'}</span>
                                         </div>
                                         <div className="bg-white p-1 rounded border border-slate-200">
-                                            <span className="text-[8px] text-slate-400 block font-bold">AXIS</span>
-                                            <span className="font-bold text-slate-900 text-[10px]">{patient.previousVisionHistory.le.axis || '-'}</span>
+                                            <span className="text-[8px] text-black block font-bold">AXIS</span>
+                                            <span className="font-bold text-black text-[10px]">{patient.previousVisionHistory.le.axis || '-'}</span>
                                         </div>
                                         <div className="bg-white p-1 rounded border border-slate-200">
-                                            <span className="text-[8px] text-slate-400 block font-bold">VA</span>
-                                            <span className="font-bold text-slate-900 text-[10px]">{patient.previousVisionHistory.le.va || '-'}</span>
+                                            <span className="text-[8px] text-black block font-bold">VA</span>
+                                            <span className="font-bold text-black text-[10px]">{patient.previousVisionHistory.le.va || '-'}</span>
                                         </div>
                                     </div>
                                 </div>
                             )}
                         </div>
                         {hasValue(patient.previousVisionHistory?.notes) && (
-                            <p className="text-[10px] text-slate-500 italic mt-1.5">Note: {patient.previousVisionHistory.notes}</p>
+                            <p className="text-[10px] text-black italic mt-1.5">Note: {patient.previousVisionHistory.notes}</p>
                         )}
                     </div>
                 )}
@@ -810,13 +810,13 @@ const Patients = () => {
                 {validVisits.length > 0 && (
                     <div className="border border-slate-300 rounded-lg p-2.5 mb-2 bg-white text-xs">
                         <div className="flex justify-between items-center border-b border-slate-200 pb-1 mb-1.5">
-                            <h3 className="font-bold text-slate-900 text-[11px] flex items-center gap-1.5 uppercase tracking-wide">
+                            <h3 className="font-bold text-black text-[11px] flex items-center gap-1.5 uppercase tracking-wide">
                                 <Clock size={13} className="text-teal-700" /> Clinical Consultations & Visit History ({validVisits.length})
                             </h3>
                         </div>
                         <table className="w-full text-left text-[10px] border-collapse">
                             <thead>
-                                <tr className="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold">
+                                <tr className="bg-slate-50 border-b border-slate-200 text-black font-bold">
                                     <th className="py-1 px-1.5">Date</th>
                                     <th className="py-1 px-1.5">Doctor</th>
                                     <th className="py-1 px-1.5">Diagnosis</th>
@@ -826,10 +826,10 @@ const Patients = () => {
                             <tbody className="divide-y divide-slate-100">
                                 {validVisits.map((v, i) => (
                                     <tr key={i}>
-                                        <td className="py-1 px-1.5 font-mono text-slate-600">{v.date}</td>
-                                        <td className="py-1 px-1.5 font-semibold text-slate-800">{v.doctorName || (v as any).doctor || '-'}</td>
-                                        <td className="py-1 px-1.5 font-medium text-slate-800">{v.diagnosis || '-'}</td>
-                                        <td className="py-1 px-1.5 text-slate-600">{v.treatment || v.notes || (v as any).department || '-'}</td>
+                                        <td className="py-1 px-1.5 font-mono text-black">{v.date}</td>
+                                        <td className="py-1 px-1.5 font-semibold text-black">{v.doctorName || (v as any).doctor || '-'}</td>
+                                        <td className="py-1 px-1.5 font-medium text-black">{v.diagnosis || '-'}</td>
+                                        <td className="py-1 px-1.5 text-black">{v.treatment || v.notes || (v as any).department || '-'}</td>
                                     </tr>
                                 ))}
                             </tbody>
@@ -846,26 +846,26 @@ const Patients = () => {
                         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[10px]">
                             {hasValue(patient.passportNumber) && (
                                 <div>
-                                    <span className="text-[8px] font-bold uppercase text-slate-500 block">Passport Number</span>
-                                    <span className="font-mono font-bold text-slate-900">{patient.passportNumber}</span>
+                                    <span className="text-[8px] font-bold uppercase text-black block">Passport Number</span>
+                                    <span className="font-mono font-bold text-black">{patient.passportNumber}</span>
                                 </div>
                             )}
                             {(hasValue(patient.passportCountry) || hasValue(patient.country)) && (
                                 <div>
-                                    <span className="text-[8px] font-bold uppercase text-slate-500 block">Country</span>
-                                    <span className="font-bold text-slate-800">{patient.passportCountry || patient.country}</span>
+                                    <span className="text-[8px] font-bold uppercase text-black block">Country</span>
+                                    <span className="font-bold text-black">{patient.passportCountry || patient.country}</span>
                                 </div>
                             )}
                             {hasValue(patient.passportExpiryDate) && (
                                 <div>
-                                    <span className="text-[8px] font-bold uppercase text-slate-500 block">Passport Expiry</span>
-                                    <span className="font-medium text-slate-700">{patient.passportExpiryDate}</span>
+                                    <span className="text-[8px] font-bold uppercase text-black block">Passport Expiry</span>
+                                    <span className="font-medium text-black">{patient.passportExpiryDate}</span>
                                 </div>
                             )}
                             {hasValue(patient.visaType) && (
                                 <div>
-                                    <span className="text-[8px] font-bold uppercase text-slate-500 block">Visa Type / Expiry</span>
-                                    <span className="font-medium text-slate-700">
+                                    <span className="text-[8px] font-bold uppercase text-black block">Visa Type / Expiry</span>
+                                    <span className="font-medium text-black">
                                         {patient.visaType} {hasValue(patient.visaExpiryDate) ? `(${patient.visaExpiryDate})` : ''}
                                     </span>
                                 </div>
@@ -883,18 +883,18 @@ const Patients = () => {
                                     <div key={i} className="bg-slate-900 h-full" style={{ width: `${w}px` }} />
                                 ))}
                             </div>
-                            <span className="font-mono text-[10px] font-bold text-slate-700 tracking-wider">
+                            <span className="font-mono text-[10px] font-bold text-black tracking-wider">
                                 *{patient.id}*
                             </span>
                         </div>
 
-                        <div className="text-[9px] text-slate-500 max-w-sm space-y-0.5">
-                            <p className="font-bold text-slate-700">Notice for Patient & Medical Staff:</p>
+                        <div className="text-[9px] text-black max-w-sm space-y-0.5">
+                            <p className="font-bold text-black">Notice for Patient & Medical Staff:</p>
                             <p>• This official patient dossier contains verified clinical and demographic hospital records.</p>
                             <p>• Keep this document preserved for follow-up ophthalmology visits and billing verification.</p>
                         </div>
 
-                        <div className="flex gap-6 text-center text-[9px] text-slate-500">
+                        <div className="flex gap-6 text-center text-[9px] text-black">
                             <div>
                                 <div className="w-20 border-b border-slate-400 mb-1 mt-4"></div>
                                 <span>Receptionist</span>
@@ -906,7 +906,7 @@ const Patients = () => {
                         </div>
                     </div>
 
-                    <div className="mt-2 text-center border-t border-slate-200 pt-1 text-[9px] text-slate-400 font-medium">
+                    <div className="mt-2 text-center border-t border-slate-200 pt-1 text-[9px] text-black font-medium">
                         {hospitalInfo.name} • Official Comprehensive Clinical Record & Patient Dossier • Valid Across All Departments
                     </div>
                 </div>
@@ -1016,10 +1016,10 @@ const Patients = () => {
 
     const InfoBlock = ({ label, value, icon: Icon, isFull = false }: { label: string, value?: string | number, icon?: any, isFull?: boolean }) => (
         <div className={`${isFull ? 'col-span-full' : ''} bg-white p-4 rounded-xl border border-slate-100 flex items-start gap-4 hover:border-teal-200 transition-colors shadow-sm`}>
-            {Icon && <div className="mt-0.5 text-slate-400 group-hover:text-teal-600"><Icon size={16} /></div>}
+            {Icon && <div className="mt-0.5 text-black group-hover:text-teal-600"><Icon size={16} /></div>}
             <div className="flex-1 min-w-0">
-                <p className="text-xs font-semibold text-slate-500 mb-1 uppercase tracking-wider">{label}</p>
-                <p className="text-sm font-medium text-slate-900 leading-tight truncate" title={String(value)}>{value || 'Not Recorded'}</p>
+                <p className="text-xs font-semibold text-black mb-1 uppercase tracking-wider">{label}</p>
+                <p className="text-sm font-medium text-black leading-tight truncate" title={String(value)}>{value || 'Not Recorded'}</p>
             </div>
         </div>
     );
@@ -1029,28 +1029,28 @@ const Patients = () => {
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
                 <div>
                     <div className="flex items-center gap-2">
-                        <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight leading-tight">Patient Master Registry</h1>
+                        <h1 className="text-xl sm:text-2xl font-bold text-black tracking-tight leading-tight">Patient Master Registry</h1>
                         <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-teal-50 text-teal-700 border border-teal-200 shadow-2xs">
                             {filteredPatients.length} Patients
                         </span>
                     </div>
-                    <p className="text-xs text-slate-500 font-medium mt-0.5">Detailed access to all demographic and clinical hospital records.</p>
+                    <p className="text-xs text-black font-medium mt-0.5">Detailed access to all demographic and clinical hospital records.</p>
                 </div>
                 <div className="flex gap-2 items-center">
                     <button
                         type="button"
                         onClick={() => setIsSettingsOpen(true)}
-                        className="bg-white border border-slate-200 text-slate-700 px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-xs font-semibold hover:bg-slate-50 hover:text-teal-700 hover:border-teal-200 transition-colors shadow-2xs cursor-pointer"
+                        className="bg-white border border-slate-200 text-black px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-xs font-semibold hover:bg-slate-50 hover:text-teal-700 hover:border-teal-200 transition-colors shadow-2xs cursor-pointer"
                         title="System Settings (Hospital Info, Fees, PID Sequence, Rooms & Roles)"
                     >
-                        <Settings size={15} className="text-slate-500" />
+                        <Settings size={15} className="text-black" />
                         <span>Settings</span>
                     </button>
                     {canExport && (
                         <button
                             type="button"
                             onClick={handleExportPatientList}
-                            className="bg-white border border-slate-200 text-slate-600 px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-xs font-semibold hover:bg-slate-50 transition-colors cursor-pointer shadow-2xs"
+                            className="bg-white border border-slate-200 text-black px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-xs font-semibold hover:bg-slate-50 transition-colors cursor-pointer shadow-2xs"
                             title="Export Patient Master Registry to CSV"
                         >
                             <Download size={15} /> Export List
@@ -1078,7 +1078,7 @@ const Patients = () => {
                         <input
                             type="text"
                             placeholder="Search by PID, Name, Contact, Area, Doctor..."
-                            className="w-full pl-9.5 pr-8 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 focus:bg-white text-white focus:text-slate-900 placeholder-teal-200 focus:placeholder-slate-400 text-[14px] font-semibold border border-white/20 focus:border-cyan-300 focus:outline-none focus:ring-2 focus:ring-cyan-300/50 shadow-inner transition-all"
+                            className="w-full pl-9.5 pr-8 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 focus:bg-white text-white focus:text-black placeholder-teal-200 focus:placeholder-slate-400 text-[14px] font-semibold border border-white/20 focus:border-cyan-300 focus:outline-none focus:ring-2 focus:ring-cyan-300/50 shadow-inner transition-all"
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
                         />
@@ -1242,10 +1242,10 @@ const Patients = () => {
                                     {activeFilterPopover === 'pid' && (
                                         <div
                                             onClick={(e) => e.stopPropagation()}
-                                            className="absolute top-full left-4 mt-2 w-72 bg-white rounded-2xl shadow-2xl border border-slate-200 p-4 z-50 normal-case font-normal text-slate-800 animate-in fade-in zoom-in-95 duration-150"
+                                            className="absolute top-full left-4 mt-2 w-72 bg-white rounded-2xl shadow-2xl border border-slate-200 p-4 z-50 normal-case font-normal text-black animate-in fade-in zoom-in-95 duration-150"
                                         >
                                             <div className="flex items-center justify-between pb-2 mb-3 border-b border-slate-100">
-                                                <span className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
+                                                <span className="text-xs font-bold text-black uppercase tracking-wider flex items-center gap-1.5">
                                                     <User size={14} className="text-teal-600" />
                                                     Filter PID / Name
                                                 </span>
@@ -1260,19 +1260,19 @@ const Patients = () => {
                                                 )}
                                             </div>
                                             <div className="relative mb-3">
-                                                <Search size={13} className="text-slate-400 absolute left-2.5 top-2.5" />
+                                                <Search size={13} className="text-black absolute left-2.5 top-2.5" />
                                                 <input
                                                     type="text"
                                                     value={colFilterPid}
                                                     onChange={(e) => setColFilterPid(e.target.value)}
                                                     placeholder="Type PID (e.g. PID-1) or Name..."
                                                     autoFocus
-                                                    className="w-full pl-8 pr-7 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:bg-white"
+                                                    className="w-full pl-8 pr-7 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-black placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:bg-white"
                                                 />
                                                 {colFilterPid && (
                                                     <X
                                                         size={13}
-                                                        className="text-slate-400 hover:text-slate-700 absolute right-2.5 top-2.5 cursor-pointer"
+                                                        className="text-black hover:text-black absolute right-2.5 top-2.5 cursor-pointer"
                                                         onClick={() => setColFilterPid('')}
                                                     />
                                                 )}
@@ -1314,10 +1314,10 @@ const Patients = () => {
                                     {activeFilterPopover === 'demographics' && (
                                         <div
                                             onClick={(e) => e.stopPropagation()}
-                                            className="absolute top-full left-4 mt-2 w-72 bg-white rounded-2xl shadow-2xl border border-slate-200 p-4 z-50 normal-case font-normal text-slate-800 animate-in fade-in zoom-in-95 duration-150"
+                                            className="absolute top-full left-4 mt-2 w-72 bg-white rounded-2xl shadow-2xl border border-slate-200 p-4 z-50 normal-case font-normal text-black animate-in fade-in zoom-in-95 duration-150"
                                         >
                                             <div className="flex items-center justify-between pb-2 mb-3 border-b border-slate-100">
-                                                <span className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
+                                                <span className="text-xs font-bold text-black uppercase tracking-wider flex items-center gap-1.5">
                                                     <Users size={14} className="text-teal-600" />
                                                     Filter Demographics
                                                 </span>
@@ -1334,7 +1334,7 @@ const Patients = () => {
 
                                             {/* Gender Selector */}
                                             <div className="mb-3">
-                                                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Gender</label>
+                                                <label className="block text-[11px] font-bold uppercase tracking-wider text-black mb-1.5">Gender</label>
                                                 <div className="grid grid-cols-3 gap-1 p-1 bg-slate-100 rounded-xl text-xs font-semibold">
                                                     {(['All', 'Male', 'Female'] as const).map(g => (
                                                         <button
@@ -1343,7 +1343,7 @@ const Patients = () => {
                                                             onClick={() => setColFilterGender(g)}
                                                             className={`py-1.5 rounded-lg text-center transition-all cursor-pointer ${colFilterGender === g
                                                                 ? 'bg-white text-teal-800 shadow-xs font-bold'
-                                                                : 'text-slate-600 hover:text-slate-900'
+                                                                : 'text-black hover:text-black'
                                                                 }`}
                                                         >
                                                             {g}
@@ -1354,7 +1354,7 @@ const Patients = () => {
 
                                             {/* Age Bracket Selector */}
                                             <div className="mb-3">
-                                                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Age Group</label>
+                                                <label className="block text-[11px] font-bold uppercase tracking-wider text-black mb-1.5">Age Group</label>
                                                 <div className="grid grid-cols-3 gap-1.5">
                                                     {(['All', '<18', '18-35', '36-50', '51+'] as const).map(ag => (
                                                         <button
@@ -1363,7 +1363,7 @@ const Patients = () => {
                                                             onClick={() => setColFilterAgeGroup(ag)}
                                                             className={`px-2 py-1.5 rounded-xl border text-xs font-semibold text-center transition-all cursor-pointer ${colFilterAgeGroup === ag
                                                                 ? 'bg-teal-50 border-teal-500 text-teal-800 font-bold'
-                                                                : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
+                                                                : 'bg-white border-slate-200 text-black hover:bg-slate-50'
                                                                 }`}
                                                         >
                                                             {ag === 'All' ? 'All Ages' : ag + ' Yrs'}
@@ -1409,10 +1409,10 @@ const Patients = () => {
                                     {activeFilterPopover === 'location' && (
                                         <div
                                             onClick={(e) => e.stopPropagation()}
-                                            className="absolute top-full left-4 mt-2 w-72 bg-white rounded-2xl shadow-2xl border border-slate-200 p-4 z-50 normal-case font-normal text-slate-800 animate-in fade-in zoom-in-95 duration-150"
+                                            className="absolute top-full left-4 mt-2 w-72 bg-white rounded-2xl shadow-2xl border border-slate-200 p-4 z-50 normal-case font-normal text-black animate-in fade-in zoom-in-95 duration-150"
                                         >
                                             <div className="flex items-center justify-between pb-2 mb-3 border-b border-slate-100">
-                                                <span className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
+                                                <span className="text-xs font-bold text-black uppercase tracking-wider flex items-center gap-1.5">
                                                     <MapPin size={14} className="text-teal-600" />
                                                     Filter District / Area
                                                 </span>
@@ -1433,7 +1433,7 @@ const Patients = () => {
                                                     onClick={() => setColFilterDistrict('All')}
                                                     className={`w-full text-left px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${colFilterDistrict === 'All'
                                                         ? 'bg-teal-50 text-teal-800 font-bold border border-teal-200'
-                                                        : 'text-slate-600 hover:bg-slate-50'
+                                                        : 'text-black hover:bg-slate-50'
                                                         }`}
                                                 >
                                                     All Districts & Areas
@@ -1445,11 +1445,11 @@ const Patients = () => {
                                                         onClick={() => setColFilterDistrict(dist)}
                                                         className={`w-full text-left px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer flex items-center justify-between ${colFilterDistrict === dist
                                                             ? 'bg-teal-50 text-teal-800 font-bold border border-teal-200'
-                                                            : 'text-slate-600 hover:bg-slate-50'
+                                                            : 'text-black hover:bg-slate-50'
                                                             }`}
                                                     >
                                                         <span>{dist}</span>
-                                                        <span className="text-[10px] text-slate-400 font-mono">
+                                                        <span className="text-[10px] text-black font-mono">
                                                             ({patients.filter(p => p.district === dist).length})
                                                         </span>
                                                     </button>
@@ -1493,10 +1493,10 @@ const Patients = () => {
                                     {activeFilterPopover === 'classification' && (
                                         <div
                                             onClick={(e) => e.stopPropagation()}
-                                            className="absolute top-full left-4 mt-2 w-72 bg-white rounded-2xl shadow-2xl border border-slate-200 p-4 z-50 normal-case font-normal text-slate-800 animate-in fade-in zoom-in-95 duration-150"
+                                            className="absolute top-full left-4 mt-2 w-72 bg-white rounded-2xl shadow-2xl border border-slate-200 p-4 z-50 normal-case font-normal text-black animate-in fade-in zoom-in-95 duration-150"
                                         >
                                             <div className="flex items-center justify-between pb-2 mb-3 border-b border-slate-100">
-                                                <span className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
+                                                <span className="text-xs font-bold text-black uppercase tracking-wider flex items-center gap-1.5">
                                                     <Tag size={14} className="text-teal-600" />
                                                     Filter Classification
                                                 </span>
@@ -1525,7 +1525,7 @@ const Patients = () => {
                                                         onClick={() => setColFilterClass(item.val)}
                                                         className={`w-full text-left px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${colFilterClass === item.val
                                                             ? 'bg-teal-50 text-teal-800 font-bold border border-teal-200'
-                                                            : 'text-slate-600 hover:bg-slate-50'
+                                                            : 'text-black hover:bg-slate-50'
                                                             }`}
                                                     >
                                                         {item.label}
@@ -1570,10 +1570,10 @@ const Patients = () => {
                                     {activeFilterPopover === 'file' && (
                                         <div
                                             onClick={(e) => e.stopPropagation()}
-                                            className="absolute top-full right-0 mt-2 w-72 bg-white rounded-2xl shadow-2xl border border-slate-200 p-4 z-50 normal-case font-normal text-slate-800 animate-in fade-in zoom-in-95 duration-150"
+                                            className="absolute top-full right-0 mt-2 w-72 bg-white rounded-2xl shadow-2xl border border-slate-200 p-4 z-50 normal-case font-normal text-black animate-in fade-in zoom-in-95 duration-150"
                                         >
                                             <div className="flex items-center justify-between pb-2 mb-3 border-b border-slate-100">
-                                                <span className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
+                                                <span className="text-xs font-bold text-black uppercase tracking-wider flex items-center gap-1.5">
                                                     <Archive size={14} className="text-teal-600" />
                                                     Filter Specialty & Location
                                                 </span>
@@ -1594,7 +1594,7 @@ const Patients = () => {
                                                     onClick={() => setColFilterSpeciality('All')}
                                                     className={`w-full text-left px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${colFilterSpeciality === 'All'
                                                         ? 'bg-teal-50 text-teal-800 font-bold border border-teal-200'
-                                                        : 'text-slate-600 hover:bg-slate-50'
+                                                        : 'text-black hover:bg-slate-50'
                                                         }`}
                                                 >
                                                     All Specialties & Files
@@ -1606,11 +1606,11 @@ const Patients = () => {
                                                         onClick={() => setColFilterSpeciality(spec)}
                                                         className={`w-full text-left px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer flex items-center justify-between ${colFilterSpeciality === spec
                                                             ? 'bg-teal-50 text-teal-800 font-bold border border-teal-200'
-                                                            : 'text-slate-600 hover:bg-slate-50'
+                                                            : 'text-black hover:bg-slate-50'
                                                             }`}
                                                     >
                                                         <span>{spec}</span>
-                                                        <span className="text-[10px] text-slate-400 font-mono">
+                                                        <span className="text-[10px] text-black font-mono">
                                                             ({patients.filter(p => p.speciality === spec).length})
                                                         </span>
                                                     </button>
@@ -1654,10 +1654,10 @@ const Patients = () => {
                                     {activeFilterPopover === 'clinical' && (
                                         <div
                                             onClick={(e) => e.stopPropagation()}
-                                            className="absolute top-full right-0 mt-2 w-72 bg-white rounded-2xl shadow-2xl border border-slate-200 p-4 z-50 normal-case font-normal text-slate-800 animate-in fade-in zoom-in-95 duration-150"
+                                            className="absolute top-full right-0 mt-2 w-72 bg-white rounded-2xl shadow-2xl border border-slate-200 p-4 z-50 normal-case font-normal text-black animate-in fade-in zoom-in-95 duration-150"
                                         >
                                             <div className="flex items-center justify-between pb-2 mb-3 border-b border-slate-100">
-                                                <span className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
+                                                <span className="text-xs font-bold text-black uppercase tracking-wider flex items-center gap-1.5">
                                                     <Activity size={14} className="text-teal-600" />
                                                     Filter Clinical Status
                                                 </span>
@@ -1674,10 +1674,10 @@ const Patients = () => {
 
                                             <div className="space-y-1.5">
                                                 {[
-                                                    { label: 'All Case Statuses', val: 'All', badge: 'bg-slate-100 text-slate-700', count: statusCounts.all },
+                                                    { label: 'All Case Statuses', val: 'All', badge: 'bg-slate-100 text-black', count: statusCounts.all },
                                                     { label: 'Out-Patient (OPD)', val: 'OPD', badge: 'bg-emerald-100 text-emerald-800', count: statusCounts.opd },
                                                     { label: 'In-Patient (IPD)', val: 'IPD', badge: 'bg-purple-100 text-purple-800', count: statusCounts.ipd },
-                                                    { label: 'Discharged Record', val: 'Discharged', badge: 'bg-slate-100 text-slate-600', count: statusCounts.discharged },
+                                                    { label: 'Discharged Record', val: 'Discharged', badge: 'bg-slate-100 text-black', count: statusCounts.discharged },
                                                 ].map(item => (
                                                     <button
                                                         key={item.val}
@@ -1685,7 +1685,7 @@ const Patients = () => {
                                                         onClick={() => setColFilterStatus(item.val)}
                                                         className={`w-full text-left px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer flex items-center justify-between ${colFilterStatus === item.val
                                                             ? 'bg-teal-50 text-teal-800 font-bold border border-teal-200'
-                                                            : 'text-slate-600 hover:bg-slate-50'
+                                                            : 'text-black hover:bg-slate-50'
                                                             }`}
                                                     >
                                                         <span>{item.label}</span>
@@ -1724,34 +1724,34 @@ const Patients = () => {
                                                 {patient.name.charAt(0)}
                                             </div>
                                             <div className="min-w-0 flex-1">
-                                                <span className="font-normal text-slate-900 text-xs lg:text-sm leading-tight truncate block" title={patient.name}>{patient.name}</span>
-                                                <div className="text-[10px] lg:text-[11px] font-mono font-normal text-slate-400 mt-0.5 uppercase truncate">ID: {patient.id}</div>
+                                                <span className="font-normal text-black text-xs lg:text-sm leading-tight truncate block" title={patient.name}>{patient.name}</span>
+                                                <div className="text-[10px] lg:text-[11px] font-mono font-normal text-black mt-0.5 uppercase truncate">ID: {patient.id}</div>
                                             </div>
                                         </div>
                                     </td>
                                     <td className="px-2 lg:px-2.5 py-2">
-                                        <div className="text-xs lg:text-sm font-normal text-slate-700 truncate">{patient.age}Y / {patient.gender}</div>
-                                        <div className="text-[10px] lg:text-[11px] text-slate-400 font-normal uppercase truncate">{patient.dob || 'DOB Not Set'}</div>
+                                        <div className="text-xs lg:text-sm font-normal text-black truncate">{patient.age}Y / {patient.gender}</div>
+                                        <div className="text-[10px] lg:text-[11px] text-black font-normal uppercase truncate">{patient.dob || 'DOB Not Set'}</div>
                                     </td>
                                     <td className="px-2 lg:px-2.5 py-2">
-                                        <div className="text-xs lg:text-sm font-normal text-slate-700 truncate">{patient.contact}</div>
-                                        <div className="text-[10px] lg:text-[11px] text-slate-400 font-normal uppercase truncate" title={`${patient.village || 'Area N/A'}, ${patient.district || 'District N/A'}`}>{patient.village || 'Area N/A'}, {patient.district || 'District N/A'}</div>
+                                        <div className="text-xs lg:text-sm font-normal text-black truncate">{patient.contact}</div>
+                                        <div className="text-[10px] lg:text-[11px] text-black font-normal uppercase truncate" title={`${patient.village || 'Area N/A'}, ${patient.district || 'District N/A'}`}>{patient.village || 'Area N/A'}, {patient.district || 'District N/A'}</div>
                                     </td>
                                     <td className="px-2 lg:px-2.5 py-2">
                                         <span className="inline-block px-1.5 py-0.5 rounded text-[10px] lg:text-[11px] bg-indigo-50 text-indigo-700 font-normal uppercase border border-indigo-100 truncate max-w-full">{patient.patientType}</span>
-                                        <div className="text-[10px] lg:text-[11px] text-slate-400 font-normal mt-0.5 uppercase truncate">{patient.paymentCategory} ACCOUNT</div>
+                                        <div className="text-[10px] lg:text-[11px] text-black font-normal mt-0.5 uppercase truncate">{patient.paymentCategory} ACCOUNT</div>
                                     </td>
                                     <td className="px-2 lg:px-2.5 py-2">
                                         <div className="flex items-center gap-1 min-w-0">
-                                            <Archive size={12} className="text-slate-400 flex-shrink-0" />
-                                            <span className="text-xs lg:text-sm font-normal text-slate-700 truncate" title={patient.mrLocation}>{patient.mrLocation}</span>
+                                            <Archive size={12} className="text-black flex-shrink-0" />
+                                            <span className="text-xs lg:text-sm font-normal text-black truncate" title={patient.mrLocation}>{patient.mrLocation}</span>
                                         </div>
-                                        <div className="text-[10px] lg:text-[11px] text-slate-400 font-normal uppercase mt-0.5 truncate">{patient.speciality}</div>
+                                        <div className="text-[10px] lg:text-[11px] text-black font-normal uppercase mt-0.5 truncate">{patient.speciality}</div>
                                     </td>
                                     <td className="px-2 lg:px-2.5 py-2">
-                                        <div className="text-xs lg:text-sm font-normal text-slate-800 truncate" title={patient.diagnosis}>{patient.diagnosis}</div>
+                                        <div className="text-xs lg:text-sm font-normal text-black truncate" title={patient.diagnosis}>{patient.diagnosis}</div>
                                         <span className={`inline-block px-1.5 py-0.5 rounded-full text-[10px] lg:text-[11px] font-normal mt-0.5 ${patient.status === 'IPD' ? 'bg-purple-100 text-purple-700' :
-                                            patient.status === 'Discharged' ? 'bg-slate-100 text-slate-500' : 'bg-emerald-100 text-emerald-700'
+                                            patient.status === 'Discharged' ? 'bg-slate-100 text-black' : 'bg-emerald-100 text-emerald-700'
                                             }`}>{patient.status}</span>
                                     </td>
                                     <td className="px-2 lg:px-2.5 py-2 text-right">
@@ -1814,7 +1814,7 @@ const Patients = () => {
                     {/* Patient Comprehensive Master Record & Information Slip */}
                     <div
                         id="printable-slip"
-                        className="hidden print:block bg-white text-slate-900 print:shadow-none print:border-none print:p-0 print:m-0"
+                        className="hidden print:block bg-white text-black print:shadow-none print:border-none print:p-0 print:m-0"
                     >
                         {renderPatientSlipContent(selectedPatient)}
                     </div>
@@ -1828,15 +1828,15 @@ const Patients = () => {
                                     <div className="w-16 h-16 bg-slate-900 text-white rounded-2xl flex items-center justify-center font-bold text-3xl shadow-lg">{selectedPatient.name.charAt(0)}</div>
                                     <div>
                                         <div className="flex items-center gap-4">
-                                            <h2 className="text-2xl font-bold text-slate-900">{selectedPatient.name}</h2>
+                                            <h2 className="text-2xl font-bold text-black">{selectedPatient.name}</h2>
                                             <span className={`px-4 py-1 rounded-lg text-xs font-bold border uppercase tracking-wider ${selectedPatient.status === 'IPD' ? 'bg-purple-100 text-purple-700 border-purple-200' :
-                                                selectedPatient.status === 'Discharged' ? 'bg-slate-100 text-slate-600 border-slate-200' :
+                                                selectedPatient.status === 'Discharged' ? 'bg-slate-100 text-black border-slate-200' :
                                                     'bg-emerald-100 text-emerald-700 border-emerald-200'
                                                 }`}>
                                                 {selectedPatient.status === 'OPD' ? 'Active Out-Patient' : selectedPatient.status === 'IPD' ? 'In-Patient Resident' : 'Case Finalized'}
                                             </span>
                                         </div>
-                                        <div className="flex items-center gap-4 text-sm text-slate-500 mt-1 font-medium">
+                                        <div className="flex items-center gap-4 text-sm text-black mt-1 font-medium">
                                             <span className="flex items-center gap-1.5"><Tag size={14} className="text-teal-600" /> Patient ID: {selectedPatient.id}</span>
                                             <span className="flex items-center gap-1.5"><UserCheck size={14} className="text-teal-600" /> {selectedPatient.age} Years {selectedPatient.ageMonths || 0} Months {selectedPatient.ageDays ? `${selectedPatient.ageDays} Days ` : ''}/ {selectedPatient.gender}</span>
                                         </div>
@@ -1847,19 +1847,19 @@ const Patients = () => {
                                         <div className="relative">
                                             <button
                                                 onClick={() => setShowExportMenu(!showExportMenu)}
-                                                className="px-5 py-2.5 bg-white border border-slate-200 text-slate-700 rounded-xl text-sm font-bold flex items-center gap-2 hover:bg-slate-50 transition-all"
+                                                className="px-5 py-2.5 bg-white border border-slate-200 text-black rounded-xl text-sm font-bold flex items-center gap-2 hover:bg-slate-50 transition-all"
                                             >
                                                 <Download size={16} className="text-teal-600" /> Export Data <ChevronDown size={14} className={`transition-transform ${showExportMenu ? 'rotate-180' : ''}`} />
                                             </button>
                                             {showExportMenu && (
                                                 <div className="absolute right-0 mt-2 w-48 bg-white rounded-2xl shadow-2xl border border-slate-100 py-2 z-[60] animate-in fade-in slide-in-from-top-2">
-                                                    <button onClick={() => { exportToPDF(); setShowExportMenu(false); }} className="w-full px-4 py-2.5 text-left text-sm font-semibold text-slate-700 hover:bg-slate-50 flex items-center gap-3 transition-colors">
+                                                    <button onClick={() => { exportToPDF(); setShowExportMenu(false); }} className="w-full px-4 py-2.5 text-left text-sm font-semibold text-black hover:bg-slate-50 flex items-center gap-3 transition-colors">
                                                         <FileType size={16} className="text-rose-500" /> Export as PDF
                                                     </button>
-                                                    <button onClick={() => { exportToExcel(); setShowExportMenu(false); }} className="w-full px-4 py-2.5 text-left text-sm font-semibold text-slate-700 hover:bg-slate-50 flex items-center gap-3 transition-colors">
+                                                    <button onClick={() => { exportToExcel(); setShowExportMenu(false); }} className="w-full px-4 py-2.5 text-left text-sm font-semibold text-black hover:bg-slate-50 flex items-center gap-3 transition-colors">
                                                         <FileSpreadsheet size={16} className="text-emerald-500" /> Export as Excel (CSV)
                                                     </button>
-                                                    <button onClick={() => { exportToXML(); setShowExportMenu(false); }} className="w-full px-4 py-2.5 text-left text-sm font-semibold text-slate-700 hover:bg-slate-50 flex items-center gap-3 transition-colors">
+                                                    <button onClick={() => { exportToXML(); setShowExportMenu(false); }} className="w-full px-4 py-2.5 text-left text-sm font-semibold text-black hover:bg-slate-50 flex items-center gap-3 transition-colors">
                                                         <FileCode size={16} className="text-amber-500" /> Export as XML
                                                     </button>
                                                 </div>
@@ -1869,7 +1869,7 @@ const Patients = () => {
                                     {canPrint && (
                                         <button
                                             onClick={() => setIsPrintModalOpen(true)}
-                                            className="px-3.5 py-2.5 bg-white border border-slate-200 text-slate-700 hover:text-teal-600 hover:border-teal-300 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all shadow-xs cursor-pointer"
+                                            className="px-3.5 py-2.5 bg-white border border-slate-200 text-black hover:text-teal-600 hover:border-teal-300 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all shadow-xs cursor-pointer"
                                             title="Print Patient Record (Format & Settings)"
                                         >
                                             <Printer size={16} className="text-teal-600" />
@@ -1878,15 +1878,15 @@ const Patients = () => {
                                     )}
                                     <div className="w-px h-10 bg-slate-200 mx-2"></div>
                                     <button onClick={() => navigate('/e-prescription', { state: { patientId: selectedPatient.id } })} className="px-5 py-2.5 bg-slate-900 text-white rounded-xl text-sm font-bold flex items-center gap-2 hover:bg-slate-800 transition-all shadow-md"><FileText size={16} /> Clinical Records</button>
-                                    <button onClick={() => navigate('/billing', { state: { patient: selectedPatient } })} className="px-5 py-2.5 bg-white border border-slate-200 text-slate-700 rounded-xl text-sm font-bold flex items-center gap-2 hover:bg-slate-50 transition-all"><span className="font-bold">{currency === 'BDT' ? '৳' : '$'}</span> Billing Account</button>
+                                    <button onClick={() => navigate('/billing', { state: { patient: selectedPatient } })} className="px-5 py-2.5 bg-white border border-slate-200 text-black rounded-xl text-sm font-bold flex items-center gap-2 hover:bg-slate-50 transition-all"><span className="font-bold">{currency === 'BDT' ? '৳' : '$'}</span> Billing Account</button>
                                     <div className="w-px h-10 bg-slate-200 mx-2"></div>
-                                    <button onClick={() => setSelectedPatient(null)} className="p-2.5 bg-white border border-slate-200 text-slate-400 hover:text-rose-600 rounded-xl transition-all"><X size={24} /></button>
+                                    <button onClick={() => setSelectedPatient(null)} className="p-2.5 bg-white border border-slate-200 text-black hover:text-rose-600 rounded-xl transition-all"><X size={24} /></button>
                                 </div>
                             </div>
 
                             <div className="bg-white px-8 border-b border-slate-200 flex gap-10 shrink-0">
                                 {['Overview', 'Clinical', 'Vision', 'Financials'].map(tab => (
-                                    <button key={tab} onClick={() => setDetailsTab(tab as any)} className={`py-5 text-sm font-bold border-b-2 transition-all ${detailsTab === tab ? 'border-teal-600 text-teal-700' : 'border-transparent text-slate-400 hover:text-slate-600'}`}>{tab} Dossier</button>
+                                    <button key={tab} onClick={() => setDetailsTab(tab as any)} className={`py-5 text-sm font-bold border-b-2 transition-all ${detailsTab === tab ? 'border-teal-600 text-teal-700' : 'border-transparent text-black hover:text-black'}`}>{tab} Dossier</button>
                                 ))}
                             </div>
 
@@ -1896,7 +1896,7 @@ const Patients = () => {
                                         <div className="lg:col-span-2 space-y-8">
                                             {/* Core Demographics */}
                                             <section>
-                                                <h3 className="text-xs font-bold text-slate-400 uppercase tracking-[0.2em] mb-4 flex items-center gap-2 border-b border-slate-100 pb-2"><User size={16} className="text-teal-600" /> Patient Demographics</h3>
+                                                <h3 className="text-xs font-bold text-black uppercase tracking-[0.2em] mb-4 flex items-center gap-2 border-b border-slate-100 pb-2"><User size={16} className="text-teal-600" /> Patient Demographics</h3>
                                                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                                                     <InfoBlock label="Full Name" value={selectedPatient.name} icon={User} />
                                                     <InfoBlock label="Age" value={`${selectedPatient.age} Years ${selectedPatient.ageMonths || 0} Months${selectedPatient.ageDays ? ` ${selectedPatient.ageDays} Days` : ''}`} icon={Calendar} />
@@ -1910,7 +1910,7 @@ const Patients = () => {
 
                                             {/* Personal & Contact Details */}
                                             <section>
-                                                <h3 className="text-xs font-bold text-slate-400 uppercase tracking-[0.2em] mb-4 flex items-center gap-2 border-b border-slate-100 pb-2"><UserCheck size={16} className="text-teal-600" /> Personal & Contact Profile</h3>
+                                                <h3 className="text-xs font-bold text-black uppercase tracking-[0.2em] mb-4 flex items-center gap-2 border-b border-slate-100 pb-2"><UserCheck size={16} className="text-teal-600" /> Personal & Contact Profile</h3>
                                                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                                                     <InfoBlock label="Full Legal Name" value={selectedPatient.name} icon={User} />
                                                     <InfoBlock label="Internal Patient ID" value={selectedPatient.id} icon={Tag} />
@@ -1925,7 +1925,7 @@ const Patients = () => {
 
                                             {/* Geographic Address Data */}
                                             <section>
-                                                <h3 className="text-xs font-bold text-slate-400 uppercase tracking-[0.2em] mb-4 flex items-center gap-2 border-b border-slate-100 pb-2"><MapIcon size={16} className="text-indigo-600" /> Geographic Address Mapping</h3>
+                                                <h3 className="text-xs font-bold text-black uppercase tracking-[0.2em] mb-4 flex items-center gap-2 border-b border-slate-100 pb-2"><MapIcon size={16} className="text-indigo-600" /> Geographic Address Mapping</h3>
                                                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                                                     <InfoBlock label="Village / Street / Area" value={selectedPatient.village} icon={Home} />
                                                     <InfoBlock label="Mailing Office" value={selectedPatient.postOffice} icon={Mail} />
@@ -1938,7 +1938,7 @@ const Patients = () => {
 
                                             {/* Hospital Administrative Section */}
                                             <section>
-                                                <h3 className="text-xs font-bold text-slate-400 uppercase tracking-[0.2em] mb-4 flex items-center gap-2 border-b border-slate-100 pb-2"><Briefcase size={16} className="text-amber-600" /> Hospital Administrative Records</h3>
+                                                <h3 className="text-xs font-bold text-black uppercase tracking-[0.2em] mb-4 flex items-center gap-2 border-b border-slate-100 pb-2"><Briefcase size={16} className="text-amber-600" /> Hospital Administrative Records</h3>
                                                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                                                     <InfoBlock label="Physical File Location" value={selectedPatient.mrLocation} icon={Archive} />
                                                     <InfoBlock label="Patient Classification" value={selectedPatient.patientType} icon={UserPlus} />
@@ -1947,12 +1947,12 @@ const Patients = () => {
                                                     <InfoBlock label="Medical Specialty Track" value={selectedPatient.speciality} icon={Activity} />
                                                     <InfoBlock label="Financial Category" value={selectedPatient.paymentCategory} icon={CardIcon} />
                                                     <div className="bg-white p-4 rounded-xl border border-slate-100 flex items-center gap-4 group hover:border-teal-200 transition-all">
-                                                        <div className="p-2.5 bg-slate-50 text-slate-400 rounded-lg group-hover:bg-teal-50 group-hover:text-teal-600 transition-all font-bold">
+                                                        <div className="p-2.5 bg-slate-50 text-black rounded-lg group-hover:bg-teal-50 group-hover:text-teal-600 transition-all font-bold">
                                                             {currency === 'BDT' ? '৳' : '$'}
                                                         </div>
                                                         <div>
-                                                            <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">Registration Fee Paid</p>
-                                                            <p className="text-sm font-bold text-slate-700">{formatCurrency(selectedPatient.registrationFee)}</p>
+                                                            <p className="text-xs font-bold text-black uppercase tracking-widest">Registration Fee Paid</p>
+                                                            <p className="text-sm font-bold text-black">{formatCurrency(selectedPatient.registrationFee)}</p>
                                                         </div>
                                                     </div>
                                                     <InfoBlock label="Internal Admin Remarks" value={selectedPatient.remarks} icon={Info} isFull={true} />
@@ -1964,22 +1964,22 @@ const Patients = () => {
                                         <div className="space-y-6">
                                             <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm group">
                                                 <div className="flex items-center justify-between mb-4">
-                                                    <h3 className="text-sm font-bold text-slate-800 flex items-center gap-2"><Sparkles className="text-teal-600" size={18} /> Specialist Clinical Summary</h3>
+                                                    <h3 className="text-sm font-bold text-black flex items-center gap-2"><Sparkles className="text-teal-600" size={18} /> Specialist Clinical Summary</h3>
                                                     <button onClick={runAiAnalysis} disabled={isAnalyzing} className="text-xs font-bold text-teal-600 hover:text-teal-800 uppercase transition-all disabled:opacity-30">
                                                         {isAnalyzing ? 'Analyzing...' : 'Generate Summary'}
                                                     </button>
                                                 </div>
                                                 {aiAnalysis ? (
-                                                    <div className="prose prose-sm text-xs text-slate-700 leading-relaxed font-medium"><div dangerouslySetInnerHTML={{ __html: aiAnalysis.replace(/\n/g, '<br/>') }} /></div>
+                                                    <div className="prose prose-sm text-xs text-black leading-relaxed font-medium"><div dangerouslySetInnerHTML={{ __html: aiAnalysis.replace(/\n/g, '<br/>') }} /></div>
                                                 ) : (
-                                                    <p className="text-xs text-slate-400 italic font-medium leading-relaxed">Initiate the AI clinical assessment protocol to generate a professional summary of the patient's medical history.</p>
+                                                    <p className="text-xs text-black italic font-medium leading-relaxed">Initiate the AI clinical assessment protocol to generate a professional summary of the patient's medical history.</p>
                                                 )}
                                             </div>
 
                                             <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
                                                 <div className="flex items-center justify-between mb-6 border-b border-slate-50 pb-2">
-                                                    <h3 className="text-sm font-bold text-slate-800 flex items-center gap-2"><Clock size={16} className="text-blue-600" /> Clinical Visit History</h3>
-                                                    <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">{selectedPatient.visitHistory?.length || 0} Visits</span>
+                                                    <h3 className="text-sm font-bold text-black flex items-center gap-2"><Clock size={16} className="text-blue-600" /> Clinical Visit History</h3>
+                                                    <span className="text-xs font-bold text-black uppercase tracking-wider">{selectedPatient.visitHistory?.length || 0} Visits</span>
                                                 </div>
                                                 <div className="space-y-4">
                                                     {selectedPatient.visitHistory?.map((visit, i) => (
@@ -1993,11 +1993,11 @@ const Patients = () => {
                                                                         {i + 1}
                                                                     </div>
                                                                     <div>
-                                                                        <div className="text-xs font-bold text-slate-400 uppercase">{visit.date}</div>
-                                                                        <div className="text-xs font-bold text-slate-800 truncate max-w-[150px]">{visit.diagnosis}</div>
+                                                                        <div className="text-xs font-bold text-black uppercase">{visit.date}</div>
+                                                                        <div className="text-xs font-bold text-black truncate max-w-[150px]">{visit.diagnosis}</div>
                                                                     </div>
                                                                 </div>
-                                                                <ChevronDown size={16} className={`text-slate-400 transition-transform duration-300 ${expandedVisitIdx === i ? 'rotate-180' : ''}`} />
+                                                                <ChevronDown size={16} className={`text-black transition-transform duration-300 ${expandedVisitIdx === i ? 'rotate-180' : ''}`} />
                                                             </button>
 
                                                             {expandedVisitIdx === i && (
@@ -2005,26 +2005,26 @@ const Patients = () => {
                                                                     <div className="h-px bg-slate-100 mb-4 mx-2"></div>
                                                                     <div className="grid grid-cols-1 gap-4">
                                                                         <div className="space-y-1">
-                                                                            <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Consulting Doctor</p>
-                                                                            <p className="text-xs font-semibold text-slate-700 flex items-center gap-2">
+                                                                            <p className="text-xs font-bold text-black uppercase tracking-wider">Consulting Doctor</p>
+                                                                            <p className="text-xs font-semibold text-black flex items-center gap-2">
                                                                                 <Stethoscope size={12} className="text-teal-600" />
                                                                                 {visit.doctorName}
                                                                             </p>
                                                                         </div>
                                                                         <div className="space-y-1">
-                                                                            <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Clinical Diagnosis</p>
-                                                                            <p className="text-xs font-medium text-slate-600 leading-relaxed">{visit.diagnosis}</p>
+                                                                            <p className="text-xs font-bold text-black uppercase tracking-wider">Clinical Diagnosis</p>
+                                                                            <p className="text-xs font-medium text-black leading-relaxed">{visit.diagnosis}</p>
                                                                         </div>
                                                                         <div className="space-y-1">
-                                                                            <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Treatment Protocol</p>
-                                                                            <div className="p-3 bg-white rounded-lg border border-slate-100 text-xs font-medium text-slate-700 leading-relaxed shadow-sm">
+                                                                            <p className="text-xs font-bold text-black uppercase tracking-wider">Treatment Protocol</p>
+                                                                            <div className="p-3 bg-white rounded-lg border border-slate-100 text-xs font-medium text-black leading-relaxed shadow-sm">
                                                                                 {visit.treatment || 'No specific treatment protocol recorded for this visit.'}
                                                                             </div>
                                                                         </div>
                                                                         {visit.notes && (
                                                                             <div className="space-y-1">
-                                                                                <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Additional Clinical Notes</p>
-                                                                                <p className="text-xs text-slate-500 italic leading-relaxed">{visit.notes}</p>
+                                                                                <p className="text-xs font-bold text-black uppercase tracking-wider">Additional Clinical Notes</p>
+                                                                                <p className="text-xs text-black italic leading-relaxed">{visit.notes}</p>
                                                                             </div>
                                                                         )}
                                                                     </div>
@@ -2033,7 +2033,7 @@ const Patients = () => {
                                                         </div>
                                                     ))}
                                                     {(!selectedPatient.visitHistory || selectedPatient.visitHistory.length === 0) && (
-                                                        <div className="text-xs text-slate-400 font-medium italic py-8 text-center bg-slate-50 rounded-xl border border-dashed border-slate-200">
+                                                        <div className="text-xs text-black font-medium italic py-8 text-center bg-slate-50 rounded-xl border border-dashed border-slate-200">
                                                             No historical visits logged in system.
                                                         </div>
                                                     )}
@@ -2046,10 +2046,10 @@ const Patients = () => {
                                 {detailsTab === 'Financials' && (
                                     <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 animate-in fade-in duration-300">
                                         <div className="flex justify-between items-center mb-6">
-                                            <h3 className="font-bold text-slate-800 flex items-center gap-2 uppercase tracking-widest text-xs"><DollarSign size={16} className="text-green-600" /> Patient Billing Records</h3>
+                                            <h3 className="font-bold text-black flex items-center gap-2 uppercase tracking-widest text-xs"><DollarSign size={16} className="text-green-600" /> Patient Billing Records</h3>
                                             <button onClick={() => navigate('/billing', { state: { patient: selectedPatient } })} className="text-xs text-teal-600 hover:underline font-bold uppercase transition-all">Open Full Financial Ledger</button>
                                         </div>
-                                        <div className="overflow-x-auto"><table className="w-full text-sm text-left"><thead className="bg-slate-50 text-slate-500 font-bold uppercase text-xs"><tr><th className="px-6 py-4">Transaction Date</th><th className="px-6 py-4">Service Description</th><th className="px-6 py-4 text-right">Settled Amount</th></tr></thead><tbody className="divide-y divide-slate-100">{patientFinancials.map(txn => (<tr key={txn.id} className="hover:bg-slate-50 transition-colors"><td className="px-6 py-4 text-slate-500 font-mono text-xs">{txn.date}</td><td className="px-6 py-4 font-bold text-slate-700">{txn.description}</td><td className="px-6 py-4 text-right font-bold text-slate-900">{formatCurrency(txn.amount)}</td></tr>))}</tbody></table></div>
+                                        <div className="overflow-x-auto"><table className="w-full text-sm text-left"><thead className="bg-slate-50 text-black font-bold uppercase text-xs"><tr><th className="px-6 py-4">Transaction Date</th><th className="px-6 py-4">Service Description</th><th className="px-6 py-4 text-right">Settled Amount</th></tr></thead><tbody className="divide-y divide-slate-100">{patientFinancials.map(txn => (<tr key={txn.id} className="hover:bg-slate-50 transition-colors"><td className="px-6 py-4 text-black font-mono text-xs">{txn.date}</td><td className="px-6 py-4 font-bold text-black">{txn.description}</td><td className="px-6 py-4 text-right font-bold text-black">{formatCurrency(txn.amount)}</td></tr>))}</tbody></table></div>
                                     </div>
                                 )}
 
@@ -2059,15 +2059,15 @@ const Patients = () => {
                                             <div className="flex items-center gap-6">
                                                 <div className="p-4 bg-teal-50 text-teal-600 rounded-2xl shadow-inner"><Stethoscope size={32} /></div>
                                                 <div>
-                                                    <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Primary Clinical Impression</h3>
-                                                    <p className="text-2xl font-bold text-slate-900">{selectedPatient.diagnosis}</p>
+                                                    <h3 className="text-xs font-bold text-black uppercase tracking-widest mb-1">Primary Clinical Impression</h3>
+                                                    <p className="text-2xl font-bold text-black">{selectedPatient.diagnosis}</p>
                                                 </div>
                                             </div>
                                             <button onClick={() => navigate('/e-prescription', { state: { patientId: selectedPatient.id } })} className="px-6 py-3 bg-slate-900 text-white rounded-2xl text-xs font-bold flex items-center gap-2 hover:bg-slate-800 transition-all shadow-xl shadow-slate-200 uppercase tracking-widest"><FileText size={16} /> Electronic Rx Module</button>
                                         </div>
                                         <div className="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm">
-                                            <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4 border-b border-slate-50 pb-2">Active Clinical Advice</h3>
-                                            <div className="p-6 bg-slate-50 rounded-2xl border border-slate-100 italic font-medium text-slate-600 leading-relaxed min-h-[150px]">
+                                            <h3 className="text-xs font-bold text-black uppercase tracking-widest mb-4 border-b border-slate-50 pb-2">Active Clinical Advice</h3>
+                                            <div className="p-6 bg-slate-50 rounded-2xl border border-slate-100 italic font-medium text-black leading-relaxed min-h-[150px]">
                                                 {selectedPatient.prescriptionNotes || 'No active clinical advice or consultation notes have been recorded in this file.'}
                                             </div>
                                         </div>
@@ -2079,7 +2079,7 @@ const Patients = () => {
                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                                             <div className="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm relative overflow-hidden group">
                                                 <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity"><Eye size={120} className="text-teal-600" /></div>
-                                                <h3 className="font-bold text-slate-800 text-sm flex items-center gap-2 mb-8 border-b border-slate-50 pb-2">
+                                                <h3 className="font-bold text-black text-sm flex items-center gap-2 mb-8 border-b border-slate-50 pb-2">
                                                     <div className="w-8 h-8 bg-teal-600 text-white rounded-lg flex items-center justify-center font-bold text-xs">OD</div>
                                                     RIGHT EYE REFRACTION (OD)
                                                 </h3>
@@ -2092,7 +2092,7 @@ const Patients = () => {
                                             </div>
                                             <div className="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm relative overflow-hidden group">
                                                 <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity"><Eye size={120} className="text-blue-600" /></div>
-                                                <h3 className="font-bold text-slate-800 text-sm flex items-center gap-2 mb-8 border-b border-slate-50 pb-2">
+                                                <h3 className="font-bold text-black text-sm flex items-center gap-2 mb-8 border-b border-slate-50 pb-2">
                                                     <div className="w-8 h-8 bg-blue-600 text-white rounded-lg flex items-center justify-center font-bold text-xs">OS</div>
                                                     LEFT EYE REFRACTION (OS)
                                                 </h3>
@@ -2105,8 +2105,8 @@ const Patients = () => {
                                             </div>
                                         </div>
                                         <div className="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm">
-                                            <h3 className="font-bold text-slate-400 text-xs uppercase tracking-[0.2em] mb-4 border-b border-slate-50 pb-2">Vision History Notes</h3>
-                                            <p className="text-sm font-medium text-slate-700 leading-relaxed italic">{selectedPatient.previousVisionHistory?.notes || 'No historical vision data or refractive notes available.'}</p>
+                                            <h3 className="font-bold text-black text-xs uppercase tracking-[0.2em] mb-4 border-b border-slate-50 pb-2">Vision History Notes</h3>
+                                            <p className="text-sm font-medium text-black leading-relaxed italic">{selectedPatient.previousVisionHistory?.notes || 'No historical vision data or refractive notes available.'}</p>
                                         </div>
                                     </div>
                                 )}
@@ -2131,10 +2131,10 @@ const Patients = () => {
                     <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 animate-in fade-in">
                         <div className="bg-white rounded-3xl shadow-2xl w-full max-w-sm p-10 text-center">
                             <div className="w-16 h-16 bg-rose-50 text-rose-600 rounded-full flex items-center justify-center mx-auto mb-6"><AlertTriangle size={32} /></div>
-                            <h3 className="text-xl font-bold text-slate-900 mb-3">Permanent Deletion</h3>
-                            <p className="text-sm text-slate-500 font-medium mb-8 leading-relaxed">This action will completely and irreversibly wipe the patient's clinical and demographic record from the database.</p>
+                            <h3 className="text-xl font-bold text-black mb-3">Permanent Deletion</h3>
+                            <p className="text-sm text-black font-medium mb-8 leading-relaxed">This action will completely and irreversibly wipe the patient's clinical and demographic record from the database.</p>
                             <div className="flex gap-3">
-                                <button onClick={() => setIsDeleteModalOpen(false)} className="flex-1 py-3.5 text-slate-600 bg-slate-100 rounded-xl font-bold hover:bg-slate-200 transition-all">Cancel</button>
+                                <button onClick={() => setIsDeleteModalOpen(false)} className="flex-1 py-3.5 text-black bg-slate-100 rounded-xl font-bold hover:bg-slate-200 transition-all">Cancel</button>
                                 <button onClick={confirmDelete} className="flex-1 py-3.5 bg-rose-600 text-white rounded-xl font-bold hover:bg-rose-700 shadow-xl shadow-rose-200 transition-all">Confirm Wipe</button>
                             </div>
                         </div>

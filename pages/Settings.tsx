@@ -34,8 +34,8 @@ const Settings = () => {
         <div className="p-6 bg-rose-50 rounded-full text-rose-500">
           <ShieldAlert size={64} />
         </div>
-        <h2 className="text-2xl font-bold text-slate-900">Access Restricted</h2>
-        <p className="text-slate-500 text-center max-w-md">
+        <h2 className="text-2xl font-bold text-black">Access Restricted</h2>
+        <p className="text-black text-center max-w-md">
           You do not have the necessary permissions to access the System Control Panel. 
           Please contact your SuperAdmin for authorization.
         </p>
@@ -131,11 +131,11 @@ const Settings = () => {
     <div className="space-y-6 animate-in fade-in duration-500 pb-20">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-           <h1 className="text-2xl font-bold text-slate-900">System Control Panel</h1>
-           <p className="text-sm text-slate-500">Configure roles, granular module permissions, and staff access levels.</p>
+           <h1 className="text-2xl font-bold text-black">System Control Panel</h1>
+           <p className="text-sm text-black">Configure roles, granular module permissions, and staff access levels.</p>
         </div>
         <div className="flex gap-2">
-            <button className="bg-white border border-slate-200 text-slate-600 px-4 py-2.5 rounded-xl flex items-center gap-2 text-sm font-bold hover:bg-slate-50 transition-all">
+            <button className="bg-white border border-slate-200 text-black px-4 py-2.5 rounded-xl flex items-center gap-2 text-sm font-bold hover:bg-slate-50 transition-all">
                 <History size={18} /> Audit Log
             </button>
             <button className="bg-teal-600 hover:bg-teal-700 text-white px-6 py-2.5 rounded-xl flex items-center gap-2 text-sm font-bold shadow-md shadow-teal-100 transition-all active:scale-95">
@@ -153,14 +153,14 @@ const Settings = () => {
           <div>
             <div className="flex items-center gap-2">
               <span className="font-black text-sm text-white">System Settings Demo Available</span>
-              <span className="text-[10px] font-black uppercase tracking-wider bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full">New Redesign</span>
+              <span className="text-[10px] font-black uppercase tracking-wider bg-amber-400 text-black px-2 py-0.5 rounded-full">New Redesign</span>
             </div>
             <p className="text-xs text-teal-200/80 mt-0.5">Test the new enterprise hospital governance center with 18+ configuration modules, 3-way RBAC matrix, and live telemetry.</p>
           </div>
         </div>
         <button
           onClick={() => navigate('/system-settings-demo')}
-          className="px-5 py-2.5 bg-teal-500 hover:bg-teal-400 text-slate-950 font-black rounded-xl text-xs uppercase tracking-wider transition-all flex items-center gap-2 shrink-0 cursor-pointer shadow-md"
+          className="px-5 py-2.5 bg-teal-500 hover:bg-teal-400 text-black font-black rounded-xl text-xs uppercase tracking-wider transition-all flex items-center gap-2 shrink-0 cursor-pointer shadow-md"
         >
           <span>Launch System Settings Demo</span>
           <ArrowRight size={14} />
@@ -183,14 +183,14 @@ const Settings = () => {
                             className={`w-full text-left p-4 rounded-xl transition-all ${
                                 activeTab === tab.id 
                                 ? 'bg-slate-900 text-white shadow-xl shadow-slate-200' 
-                                : 'text-slate-600 hover:bg-slate-50'
+                                : 'text-black hover:bg-slate-50'
                             }`}
                         >
                             <div className="flex items-center gap-3">
                                 <tab.icon size={18} />
                                 <div>
                                     <div className="text-sm font-bold">{tab.label}</div>
-                                    <div className={`text-xs uppercase font-black tracking-widest ${activeTab === tab.id ? 'text-teal-400' : 'text-slate-400'}`}>{tab.sub}</div>
+                                    <div className={`text-xs uppercase font-black tracking-widest ${activeTab === tab.id ? 'text-teal-400' : 'text-black'}`}>{tab.sub}</div>
                                 </div>
                             </div>
                         </button>
@@ -222,8 +222,8 @@ const Settings = () => {
                     {/* Role Creator */}
                     <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 flex flex-col md:flex-row items-center gap-4">
                         <div className="flex-1 text-center md:text-left">
-                            <h3 className="font-bold text-slate-900">Role Engine</h3>
-                            <p className="text-xs text-slate-500 font-medium">Create custom profiles to match hospital hierarchy.</p>
+                            <h3 className="font-bold text-black">Role Engine</h3>
+                            <p className="text-xs text-black font-medium">Create custom profiles to match hospital hierarchy.</p>
                         </div>
                         <div className="flex gap-2 w-full md:w-auto">
                             <input 
@@ -241,11 +241,11 @@ const Settings = () => {
                     <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
                         <div className="p-6 border-b border-slate-100 bg-slate-50/50 flex flex-col sm:flex-row items-center justify-between gap-4">
                             <div>
-                                <h3 className="font-bold text-slate-900 flex items-center gap-2"><Shield size={20} className="text-teal-600"/> Granular Rights Matrix</h3>
-                                <p className="text-xs text-slate-400 font-black uppercase tracking-widest mt-1">Cross-Functional Permission Management</p>
+                                <h3 className="font-bold text-black flex items-center gap-2"><Shield size={20} className="text-teal-600"/> Granular Rights Matrix</h3>
+                                <p className="text-xs text-black font-black uppercase tracking-widest mt-1">Cross-Functional Permission Management</p>
                             </div>
                             <div className="relative flex-1 max-w-sm">
-                                <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" />
+                                <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-black w-4 h-4" />
                                 <input 
                                     type="text" 
                                     placeholder="Search modules or features..." 
@@ -269,7 +269,7 @@ const Settings = () => {
                                                         <button onClick={() => deleteRole(role)} className="text-rose-400 hover:text-rose-200 transition-colors"><Trash2 size={12} /></button>
                                                     )}
                                                 </div>
-                                                <div className="grid grid-cols-7 gap-0 text-[10px] font-black text-slate-400">
+                                                <div className="grid grid-cols-7 gap-0 text-[10px] font-black text-black">
                                                     <span>L</span><span>V</span><span>A</span><span>E</span><span>D</span><span>X</span><span>P</span>
                                                 </div>
                                             </th>
@@ -279,9 +279,9 @@ const Settings = () => {
                                 <tbody className="divide-y divide-slate-100">
                                     {ALL_PERMISSION_ENTITIES.filter(item => item.name.toLowerCase().includes(permissionSearch.toLowerCase())).map((item) => (
                                         <tr key={item.name} className="hover:bg-teal-50/30 group transition-colors">
-                                            <td className="px-6 py-4 font-bold text-slate-700 bg-white group-hover:bg-teal-50/50 sticky left-0 z-10 border-r border-slate-100 flex items-center justify-between">
+                                            <td className="px-6 py-4 font-bold text-black bg-white group-hover:bg-teal-50/50 sticky left-0 z-10 border-r border-slate-100 flex items-center justify-between">
                                                 <div className="flex items-center gap-3">
-                                                    <item.icon size={16} className="text-slate-400 group-hover:text-teal-600 transition-colors shrink-0" />
+                                                    <item.icon size={16} className="text-black group-hover:text-teal-600 transition-colors shrink-0" />
                                                     <span className="text-sm">{item.name}</span>
                                                 </div>
                                             </td>
@@ -304,7 +304,7 @@ const Settings = () => {
                                                                     className="p-1 hover:bg-slate-200 rounded opacity-0 group-hover:opacity-100 transition-opacity"
                                                                     title={allEnabled ? "Disable All Actions" : "Enable All Actions"}
                                                                 >
-                                                                    {allEnabled ? <CheckSquare size={10} className="text-teal-600" /> : <Square size={10} className="text-slate-300" />}
+                                                                    {allEnabled ? <CheckSquare size={10} className="text-teal-600" /> : <Square size={10} className="text-black" />}
                                                                 </button>
                                                             </div>
                                                         </td>
@@ -324,12 +324,12 @@ const Settings = () => {
                 <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
                     <div className="p-6 border-b border-slate-100 flex flex-col md:flex-row justify-between items-center gap-4 bg-slate-50/50">
                         <div>
-                            <h3 className="font-bold text-slate-900 flex items-center gap-2"><Users size={20} className="text-teal-600" /> System Staff Inventory</h3>
-                            <p className="text-xs text-slate-400 font-black uppercase tracking-widest mt-1">Manage Personnel Access</p>
+                            <h3 className="font-bold text-black flex items-center gap-2"><Users size={20} className="text-teal-600" /> System Staff Inventory</h3>
+                            <p className="text-xs text-black font-black uppercase tracking-widest mt-1">Manage Personnel Access</p>
                         </div>
                         <div className="flex gap-2 w-full md:w-auto">
                             <div className="relative flex-1 md:w-64">
-                                <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" />
+                                <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-black w-4 h-4" />
                                 <input type="text" placeholder="Filter by name or role..." className="w-full pl-10 pr-4 py-2 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-teal-500" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} />
                             </div>
                             <button onClick={() => { setEditingUser(null); setUserFormData({ name: '', role: 'Receptionist', status: 'Active' }); setShowUserModal(true); }} className="bg-slate-900 text-white px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 hover:bg-slate-800 transition-all shadow-lg shadow-slate-200"><Plus size={16}/> Register Staff</button>
@@ -337,7 +337,7 @@ const Settings = () => {
                     </div>
                     <div className="overflow-x-auto">
                         <table className="w-full text-sm text-left">
-                            <thead className="bg-slate-50 text-slate-500 font-bold uppercase tracking-[0.1em] text-xs">
+                            <thead className="bg-slate-50 text-black font-bold uppercase tracking-[0.1em] text-xs">
                                 <tr>
                                     <th className="px-6 py-4">Employee Identity</th>
                                     <th className="px-6 py-4">Current Role</th>
@@ -353,8 +353,8 @@ const Settings = () => {
                                             <div className="flex items-center gap-3">
                                                 <div className="w-9 h-9 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold shadow-sm">{user.name.charAt(0)}</div>
                                                 <div>
-                                                    <div className="font-bold text-slate-900 text-sm">{user.name}</div>
-                                                    <div className="text-xs text-slate-400 font-mono">UHID-EMP: {user.id}</div>
+                                                    <div className="font-bold text-black text-sm">{user.name}</div>
+                                                    <div className="text-xs text-black font-mono">UHID-EMP: {user.id}</div>
                                                 </div>
                                             </div>
                                         </td>
@@ -369,14 +369,14 @@ const Settings = () => {
                                             {user.customPermissions ? (
                                                 <span className="inline-flex items-center gap-1.5 text-amber-600 font-black text-xs uppercase bg-amber-50 px-2 py-1 rounded-lg border border-amber-200 shadow-sm"><ShieldAlert size={10}/> Custom Override</span>
                                             ) : (
-                                                <span className="text-slate-400 font-bold text-xs uppercase tracking-wider">Inherited (Default)</span>
+                                                <span className="text-black font-bold text-xs uppercase tracking-wider">Inherited (Default)</span>
                                             )}
                                         </td>
                                         <td className="px-6 py-4 text-right">
                                             <div className="flex justify-end gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
-                                                <button onClick={() => { setOverrideUser(user); setShowPermOverrideModal(true); }} className="p-2 text-slate-400 hover:text-teal-600 hover:bg-teal-50 rounded-lg border border-transparent hover:border-teal-100 shadow-sm transition-all" title="Manage Specific Rights"><ShieldCheck size={16}/></button>
-                                                <button onClick={() => { setEditingUser(user); setUserFormData(user); setShowUserModal(true); }} className="p-2 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg border border-transparent hover:border-blue-100 transition-all shadow-sm"><Edit size={16}/></button>
-                                                <button onClick={() => deleteEmployee(user.id)} className="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg border border-transparent hover:border-rose-100 transition-all shadow-sm"><Trash2 size={16}/></button>
+                                                <button onClick={() => { setOverrideUser(user); setShowPermOverrideModal(true); }} className="p-2 text-black hover:text-teal-600 hover:bg-teal-50 rounded-lg border border-transparent hover:border-teal-100 shadow-sm transition-all" title="Manage Specific Rights"><ShieldCheck size={16}/></button>
+                                                <button onClick={() => { setEditingUser(user); setUserFormData(user); setShowUserModal(true); }} className="p-2 text-black hover:text-blue-600 hover:bg-blue-50 rounded-lg border border-transparent hover:border-blue-100 transition-all shadow-sm"><Edit size={16}/></button>
+                                                <button onClick={() => deleteEmployee(user.id)} className="p-2 text-black hover:text-rose-600 hover:bg-rose-50 rounded-lg border border-transparent hover:border-rose-100 transition-all shadow-sm"><Trash2 size={16}/></button>
                                             </div>
                                         </td>
                                     </tr>
@@ -390,23 +390,23 @@ const Settings = () => {
             {activeTab === 'security' && (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
-                        <h3 className="font-bold text-slate-900 mb-4 flex items-center gap-2"><Key size={18} className="text-blue-600"/> Authentication Protocols</h3>
+                        <h3 className="font-bold text-black mb-4 flex items-center gap-2"><Key size={18} className="text-blue-600"/> Authentication Protocols</h3>
                         <div className="space-y-4">
                             <div className="flex items-center justify-between p-3 bg-slate-50 rounded-xl">
-                                <div><p className="text-sm font-bold text-slate-800">Two-Factor Auth (2FA)</p><p className="text-xs text-slate-500">Requires mobile OTP for login</p></div>
+                                <div><p className="text-sm font-bold text-black">Two-Factor Auth (2FA)</p><p className="text-xs text-black">Requires mobile OTP for login</p></div>
                                 <div className="w-12 h-6 bg-slate-200 rounded-full relative"><div className="w-5 h-5 bg-white rounded-full absolute left-0.5 top-0.5 shadow-sm"></div></div>
                             </div>
                             <div className="flex items-center justify-between p-3 bg-slate-50 rounded-xl">
-                                <div><p className="text-sm font-bold text-slate-800">Biometric Sign-on</p><p className="text-xs text-slate-500">Enable Windows Hello/TouchID</p></div>
+                                <div><p className="text-sm font-bold text-black">Biometric Sign-on</p><p className="text-xs text-black">Enable Windows Hello/TouchID</p></div>
                                 <div className="w-12 h-6 bg-teal-500 rounded-full relative shadow-inner"><div className="w-5 h-5 bg-white rounded-full absolute right-0.5 top-0.5 shadow-md"></div></div>
                             </div>
                         </div>
                     </div>
                     <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
-                        <h3 className="font-bold text-slate-900 mb-4 flex items-center gap-2"><Monitor size={18} className="text-purple-600"/> Session Management</h3>
+                        <h3 className="font-bold text-black mb-4 flex items-center gap-2"><Monitor size={18} className="text-purple-600"/> Session Management</h3>
                         <div className="space-y-4">
                             <div className="space-y-1">
-                                <label className="text-xs font-black text-slate-400 uppercase tracking-widest">Auto-Logout Timer</label>
+                                <label className="text-xs font-black text-black uppercase tracking-widest">Auto-Logout Timer</label>
                                 <select className="w-full p-2.5 border border-slate-200 rounded-xl text-sm bg-white outline-none">
                                     <option>After 15 Minutes</option>
                                     <option>After 30 Minutes</option>
@@ -426,26 +426,26 @@ const Settings = () => {
           <div className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4 animate-in fade-in">
               <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
                   <div className="p-6 border-b border-slate-100 bg-slate-50 flex justify-between items-center">
-                      <h3 className="font-bold text-lg text-slate-800">{editingUser ? 'Update Staff Identity' : 'Register New Employee'}</h3>
-                      <button onClick={() => setShowUserModal(false)} className="text-slate-400 hover:text-slate-600 p-2 hover:bg-white rounded-lg transition-all"><X size={20}/></button>
+                      <h3 className="font-bold text-lg text-black">{editingUser ? 'Update Staff Identity' : 'Register New Employee'}</h3>
+                      <button onClick={() => setShowUserModal(false)} className="text-black hover:text-black p-2 hover:bg-white rounded-lg transition-all"><X size={20}/></button>
                   </div>
                   <form onSubmit={handleUserSubmit} className="p-6 space-y-5">
                       <div className="space-y-1.5">
-                          <label className="text-xs font-black text-slate-400 uppercase tracking-widest">Full Legal Name</label>
+                          <label className="text-xs font-black text-black uppercase tracking-widest">Full Legal Name</label>
                           <div className="relative">
-                            <UserPlus className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={16}/>
+                            <UserPlus className="absolute left-3 top-1/2 -translate-y-1/2 text-black" size={16}/>
                             <input required className="w-full pl-10 pr-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-teal-500 outline-none transition-all font-medium text-sm" value={userFormData.name} onChange={e=>setUserFormData({...userFormData, name: e.target.value})} placeholder="Dr. Jane Smith" />
                           </div>
                       </div>
                       <div className="grid grid-cols-2 gap-4">
                         <div className="space-y-1.5">
-                            <label className="text-xs font-black text-slate-400 uppercase tracking-widest">Functional Role</label>
+                            <label className="text-xs font-black text-black uppercase tracking-widest">Functional Role</label>
                             <select className="w-full px-4 py-3 border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-teal-500 outline-none text-sm font-medium" value={userFormData.role} onChange={e=>setUserFormData({...userFormData, role: e.target.value})}>
                                 {availableRoles.map(r=><option key={r} value={r}>{r}</option>)}
                             </select>
                         </div>
                         <div className="space-y-1.5">
-                            <label className="text-xs font-black text-slate-400 uppercase tracking-widest">Primary Department</label>
+                            <label className="text-xs font-black text-black uppercase tracking-widest">Primary Department</label>
                             <select className="w-full px-4 py-3 border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-teal-500 outline-none text-sm font-medium" value={userFormData.department} onChange={e=>setUserFormData({...userFormData, department: e.target.value})}>
                                 <option>Clinical</option>
                                 <option>Pharmacy</option>
@@ -457,7 +457,7 @@ const Settings = () => {
                         </div>
                       </div>
                       <div className="space-y-1.5">
-                          <label className="text-xs font-black text-slate-400 uppercase tracking-widest">Shift Schedule</label>
+                          <label className="text-xs font-black text-black uppercase tracking-widest">Shift Schedule</label>
                           <select className="w-full px-4 py-3 border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-teal-500 outline-none text-sm font-medium" value={userFormData.shift} onChange={e=>setUserFormData({...userFormData, shift: e.target.value as any})}>
                               <option value="Morning">Morning (8am - 2pm)</option>
                               <option value="Evening">Evening (2pm - 8pm)</option>
@@ -494,14 +494,14 @@ const Settings = () => {
                         >
                             <RefreshCcw size={14}/> Reset to Default
                         </button>
-                        <button onClick={() => setShowPermOverrideModal(false)} className="p-2.5 hover:bg-white/10 rounded-xl transition-all text-slate-400 hover:text-white"><X size={20}/></button>
+                        <button onClick={() => setShowPermOverrideModal(false)} className="p-2.5 hover:bg-white/10 rounded-xl transition-all text-black hover:text-white"><X size={20}/></button>
                       </div>
                   </div>
                   
                   {/* Modal Content - Scrollable Matrix */}
                   <div className="flex-1 overflow-y-auto bg-slate-50/30 p-2">
                       <table className="w-full text-xs text-left border-collapse bg-white rounded-2xl overflow-hidden shadow-sm">
-                            <thead className="bg-slate-50 text-slate-500 font-black uppercase tracking-widest sticky top-0 z-10 shadow-sm">
+                            <thead className="bg-slate-50 text-black font-black uppercase tracking-widest sticky top-0 z-10 shadow-sm">
                                 <tr>
                                     <th className="px-6 py-5 border-r border-slate-100 bg-slate-50 min-w-[250px]">Module / Capability Name</th>
                                     {['list', 'view', 'add', 'edit', 'delete', 'export', 'print'].map(action => (
@@ -521,13 +521,13 @@ const Settings = () => {
                                     const allChecked = Object.values(p).every(v => v);
                                     return (
                                         <tr key={item.name} className="hover:bg-slate-50 group">
-                                            <td className="px-6 py-4 font-bold text-slate-700">
+                                            <td className="px-6 py-4 font-bold text-black">
                                                 <div className="flex items-center justify-between">
                                                     <div className="flex items-center gap-4">
-                                                        <item.icon size={18} className="text-slate-300 group-hover:text-teal-600 transition-colors" />
+                                                        <item.icon size={18} className="text-black group-hover:text-teal-600 transition-colors" />
                                                         <div className="flex flex-col">
                                                             <span className="text-sm font-bold">{item.name}</span>
-                                                            <span className="text-xs font-normal text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity">Entity ID: {item.name.replace(/\s+/g, '_').toLowerCase()}</span>
+                                                            <span className="text-xs font-normal text-black opacity-0 group-hover:opacity-100 transition-opacity">Entity ID: {item.name.replace(/\s+/g, '_').toLowerCase()}</span>
                                                         </div>
                                                     </div>
                                                     <button 
@@ -535,7 +535,7 @@ const Settings = () => {
                                                         className="p-1.5 hover:bg-white rounded-lg opacity-0 group-hover:opacity-100 transition-all shadow-sm border border-transparent hover:border-slate-200"
                                                         title={allChecked ? "Deactivate Entity" : "Activate Entity"}
                                                     >
-                                                        {allChecked ? <CheckSquare size={14} className="text-teal-600" /> : <Square size={14} className="text-slate-300" />}
+                                                        {allChecked ? <CheckSquare size={14} className="text-teal-600" /> : <Square size={14} className="text-black" />}
                                                     </button>
                                                 </div>
                                             </td>
@@ -560,7 +560,7 @@ const Settings = () => {
                   
                   {/* Modal Footer */}
                   <div className="p-6 bg-white border-t border-slate-100 flex items-center justify-between shrink-0">
-                      <p className="text-xs text-slate-400 font-bold uppercase flex items-center gap-2"><AlertTriangle size={14} className="text-amber-500"/> Overrides are immediate and log a system audit entry.</p>
+                      <p className="text-xs text-black font-bold uppercase flex items-center gap-2"><AlertTriangle size={14} className="text-amber-500"/> Overrides are immediate and log a system audit entry.</p>
                       <button onClick={() => setShowPermOverrideModal(false)} className="px-10 py-4 bg-slate-900 text-white font-black uppercase tracking-widest text-xs rounded-2xl shadow-2xl shadow-slate-300 hover:bg-slate-800 transition-all active:scale-95">Finalize Active Rights</button>
                   </div>
               </div>

@@ -63,8 +63,8 @@ const MigrationBridge = () => {
         <div className={`w-12 h-12 rounded-2xl ${color} flex items-center justify-center mb-4 shadow-lg group-hover:scale-110 transition-transform`}>
             <Icon size={24} />
         </div>
-        <h3 className="font-bold text-slate-900 mb-2">{title}</h3>
-        <p className="text-xs text-slate-500 leading-relaxed">{desc}</p>
+        <h3 className="font-bold text-black mb-2">{title}</h3>
+        <p className="text-xs text-black leading-relaxed">{desc}</p>
     </div>
   );
 
@@ -72,16 +72,16 @@ const MigrationBridge = () => {
     <div className="space-y-6 animate-in fade-in duration-500 pb-20">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-           <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-3">
+           <h1 className="text-2xl font-bold text-black flex items-center gap-3">
                <RefreshCw className="text-teal-600" /> Legacy Data Bridge
            </h1>
-           <p className="text-sm text-slate-500">Migrate 20+ years of VB6/MSSQL data into Visionary Care HMS</p>
+           <p className="text-sm text-black">Migrate 20+ years of VB6/MSSQL data into Visionary Care HMS</p>
         </div>
         <div className="flex gap-2">
-            <button onClick={() => setShowHelpModal(true)} className="bg-white border border-slate-200 text-slate-600 px-4 py-2.5 rounded-xl flex items-center gap-2 text-sm font-bold hover:bg-slate-50 shadow-sm transition-all">
+            <button onClick={() => setShowHelpModal(true)} className="bg-white border border-slate-200 text-black px-4 py-2.5 rounded-xl flex items-center gap-2 text-sm font-bold hover:bg-slate-50 shadow-sm transition-all">
                 <BookOpen size={18} className="text-teal-600" /> Help Guide
             </button>
-            <button onClick={() => setActiveTab('bridge')} className="bg-white border border-slate-200 text-slate-600 px-4 py-2.5 rounded-xl flex items-center gap-2 text-sm font-bold hover:bg-slate-50 shadow-sm transition-all">
+            <button onClick={() => setActiveTab('bridge')} className="bg-white border border-slate-200 text-black px-4 py-2.5 rounded-xl flex items-center gap-2 text-sm font-bold hover:bg-slate-50 shadow-sm transition-all">
                 <FileCode size={18} /> Get SQL Scripts
             </button>
             <button onClick={() => setActiveTab('import')} className="bg-teal-600 hover:bg-teal-700 text-white px-6 py-2.5 rounded-xl flex items-center gap-2 text-sm font-bold shadow-lg shadow-teal-100 transition-all active:scale-95">
@@ -91,10 +91,10 @@ const MigrationBridge = () => {
       </div>
 
       <div className="flex bg-white p-1 rounded-2xl border border-slate-200 w-fit shadow-sm overflow-x-auto max-w-full">
-             <button onClick={() => setActiveTab('overview')} className={`px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all whitespace-nowrap ${activeTab === 'overview' ? 'bg-teal-600 text-white shadow-md' : 'text-slate-500 hover:bg-slate-50'}`}>Migration Strategy</button>
-             <button onClick={() => setActiveTab('bridge')} className={`px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all whitespace-nowrap ${activeTab === 'bridge' ? 'bg-teal-600 text-white shadow-md' : 'text-slate-500 hover:bg-slate-50'}`}>Legacy SQL Bridge</button>
-             <button onClick={() => setActiveTab('import')} className={`px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all whitespace-nowrap ${activeTab === 'import' ? 'bg-teal-600 text-white shadow-md' : 'text-slate-500 hover:bg-slate-50'}`}>Data Importer</button>
-             <button onClick={() => setActiveTab('logs')} className={`px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all whitespace-nowrap ${activeTab === 'logs' ? 'bg-teal-600 text-white shadow-md' : 'text-slate-500 hover:bg-slate-50'}`}>Migration Logs</button>
+             <button onClick={() => setActiveTab('overview')} className={`px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all whitespace-nowrap ${activeTab === 'overview' ? 'bg-teal-600 text-white shadow-md' : 'text-black hover:bg-slate-50'}`}>Migration Strategy</button>
+             <button onClick={() => setActiveTab('bridge')} className={`px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all whitespace-nowrap ${activeTab === 'bridge' ? 'bg-teal-600 text-white shadow-md' : 'text-black hover:bg-slate-50'}`}>Legacy SQL Bridge</button>
+             <button onClick={() => setActiveTab('import')} className={`px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all whitespace-nowrap ${activeTab === 'import' ? 'bg-teal-600 text-white shadow-md' : 'text-black hover:bg-slate-50'}`}>Data Importer</button>
+             <button onClick={() => setActiveTab('logs')} className={`px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all whitespace-nowrap ${activeTab === 'logs' ? 'bg-teal-600 text-white shadow-md' : 'text-black hover:bg-slate-50'}`}>Migration Logs</button>
       </div>
 
       {activeTab === 'overview' && (
@@ -130,8 +130,8 @@ const MigrationBridge = () => {
                 <div className="flex items-center gap-4 mb-8">
                     <div className="p-3 bg-teal-50 text-teal-600 rounded-2xl"><Info size={24}/></div>
                     <div>
-                        <h2 className="text-xl font-bold text-slate-900">Enterprise Migration Strategy</h2>
-                        <p className="text-sm text-slate-500">A structured approach to migrating 20+ years of comprehensive hospital data with zero loss.</p>
+                        <h2 className="text-xl font-bold text-black">Enterprise Migration Strategy</h2>
+                        <p className="text-sm text-black">A structured approach to migrating 20+ years of comprehensive hospital data with zero loss.</p>
                     </div>
                 </div>
 
@@ -145,11 +145,11 @@ const MigrationBridge = () => {
                     ].map((item, idx) => (
                         <div key={idx} className="relative z-10 flex flex-col items-center text-center group">
                             <div className="w-16 h-16 rounded-full bg-white border-4 border-slate-50 flex items-center justify-center mb-6 shadow-md group-hover:border-teal-500 transition-all">
-                                <item.icon size={24} className="text-slate-400 group-hover:text-teal-600 transition-colors" />
+                                <item.icon size={24} className="text-black group-hover:text-teal-600 transition-colors" />
                             </div>
                             <div className="bg-teal-600 text-white text-xs font-black px-3 py-1 rounded-full mb-4 uppercase tracking-widest">Step {item.step}</div>
-                            <h4 className="font-bold text-slate-900 mb-2">{item.title}</h4>
-                            <p className="text-xs text-slate-500 leading-relaxed px-4">{item.desc}</p>
+                            <h4 className="font-bold text-black mb-2">{item.title}</h4>
+                            <p className="text-xs text-black leading-relaxed px-4">{item.desc}</p>
                         </div>
                     ))}
                 </div>
@@ -161,24 +161,24 @@ const MigrationBridge = () => {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 animate-in slide-in-from-right-4 duration-300">
               <div className="lg:col-span-1 space-y-6">
                   <div className="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm">
-                      <h3 className="font-bold text-slate-800 mb-4 flex items-center gap-2">
+                      <h3 className="font-bold text-black mb-4 flex items-center gap-2">
                           <TableIcon size={18} className="text-indigo-600" /> Select Legacy Table
                       </h3>
                       <div className="space-y-4 max-h-[500px] overflow-y-auto pr-2 custom-scrollbar">
                           {Array.from(new Set(migrationModules.map(m => m.category))).map((category) => (
                               <div key={category} className="space-y-2">
-                                  <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest px-2">{category}</h4>
+                                  <h4 className="text-xs font-black text-black uppercase tracking-widest px-2">{category}</h4>
                                   {migrationModules.filter(m => m.category === category).map(module => (
                                       <button 
                                         key={module.name}
                                         onClick={() => setSelectedTable(module.name)}
-                                        className={`w-full text-left px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-between ${selectedTable === module.name ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-100' : 'bg-slate-50 text-slate-600 hover:bg-slate-100'}`}
+                                        className={`w-full text-left px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-between ${selectedTable === module.name ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-100' : 'bg-slate-50 text-black hover:bg-slate-100'}`}
                                       >
                                           <div className="flex flex-col">
                                               <span>{module.name}</span>
-                                              <span className={`text-[10px] font-mono ${selectedTable === module.name ? 'text-indigo-200' : 'text-slate-400'}`}>{module.legacyTable}</span>
+                                              <span className={`text-[10px] font-mono ${selectedTable === module.name ? 'text-indigo-200' : 'text-black'}`}>{module.legacyTable}</span>
                                           </div>
-                                          <ChevronRight size={14} className={selectedTable === module.name ? 'text-white' : 'text-slate-300'} />
+                                          <ChevronRight size={14} className={selectedTable === module.name ? 'text-white' : 'text-black'} />
                                       </button>
                                   ))}
                               </div>
@@ -204,7 +204,7 @@ const MigrationBridge = () => {
                               <div className="p-2 bg-indigo-500/20 text-indigo-400 rounded-lg border border-indigo-500/30"><FileCode size={20}/></div>
                               <div>
                                   <h3 className="text-white font-bold">T-SQL Export Script: {selectedTable}</h3>
-                                  <p className="text-xs text-slate-400 font-black uppercase tracking-widest mt-0.5">Copy and run this in your MSSQL Query Window</p>
+                                  <p className="text-xs text-black font-black uppercase tracking-widest mt-0.5">Copy and run this in your MSSQL Query Window</p>
                               </div>
                           </div>
                           <button 
@@ -241,8 +241,8 @@ const MigrationBridge = () => {
                               </div>
                           </div>
                           <div>
-                              <h3 className="text-xl font-bold text-slate-900 mb-2">Migrating {selectedTable}...</h3>
-                              <p className="text-sm text-slate-500">Streaming data packets into system core. Do not close this window.</p>
+                              <h3 className="text-xl font-bold text-black mb-2">Migrating {selectedTable}...</h3>
+                              <p className="text-sm text-black">Streaming data packets into system core. Do not close this window.</p>
                           </div>
                           <div className="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
                               <div className="bg-teal-500 h-full transition-all duration-300" style={{ width: `${progress}%` }}></div>
@@ -253,8 +253,8 @@ const MigrationBridge = () => {
                           <div className="w-24 h-24 bg-teal-50 text-teal-600 rounded-full flex items-center justify-center mb-8 shadow-inner">
                               <FileUp size={48} />
                           </div>
-                          <h2 className="text-3xl font-black text-slate-900 mb-4">Upload Legacy Data</h2>
-                          <p className="text-slate-500 max-w-md mx-auto mb-10 leading-relaxed">
+                          <h2 className="text-3xl font-black text-black mb-4">Upload Legacy Data</h2>
+                          <p className="text-black max-w-md mx-auto mb-10 leading-relaxed">
                               Drag and drop your exported JSON or CSV files here. Our AI engine will automatically detect the schema and start the bridging process.
                           </p>
                           <input 
@@ -270,7 +270,7 @@ const MigrationBridge = () => {
                           >
                               <Search size={18} /> Browse Files
                           </button>
-                          <div className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4 text-xs font-black text-slate-400 uppercase tracking-widest">
+                          <div className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4 text-xs font-black text-black uppercase tracking-widest">
                               <div className="flex items-center gap-2 bg-slate-50 p-2 rounded-lg border border-slate-100"><Users size={12} className="text-blue-500"/> Patients & HR</div>
                               <div className="flex items-center gap-2 bg-slate-50 p-2 rounded-lg border border-slate-100"><Receipt size={12} className="text-emerald-500"/> Billing & POS</div>
                               <div className="flex items-center gap-2 bg-slate-50 p-2 rounded-lg border border-slate-100"><Stethoscope size={12} className="text-indigo-500"/> EMR & Clinical</div>
@@ -285,17 +285,17 @@ const MigrationBridge = () => {
                       <h3 className="font-bold flex items-center gap-2"><Terminal size={18} className="text-teal-400"/> Live Migration Console</h3>
                       <div className="flex gap-2">
                           <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
-                          <span className="text-xs font-black uppercase tracking-widest text-slate-400">System Ready</span>
+                          <span className="text-xs font-black uppercase tracking-widest text-black">System Ready</span>
                       </div>
                   </div>
                   <div className="h-48 overflow-y-auto font-mono text-xs space-y-2 custom-scrollbar pr-4">
                       {logs.map((log, i) => (
-                          <div key={i} className={`flex gap-4 ${log.includes('SUCCESS') ? 'text-emerald-400' : log.includes('ERROR') ? 'text-rose-400' : 'text-slate-400'}`}>
-                              <span className="text-slate-600 shrink-0">[{logs.length - i}]</span>
+                          <div key={i} className={`flex gap-4 ${log.includes('SUCCESS') ? 'text-emerald-400' : log.includes('ERROR') ? 'text-rose-400' : 'text-black'}`}>
+                              <span className="text-black shrink-0">[{logs.length - i}]</span>
                               <span>{log}</span>
                           </div>
                       ))}
-                      {logs.length === 0 && <div className="text-slate-700 italic">No activity recorded. Start an import to see live logs.</div>}
+                      {logs.length === 0 && <div className="text-black italic">No activity recorded. Start an import to see live logs.</div>}
                   </div>
               </div>
           </div>
@@ -305,14 +305,14 @@ const MigrationBridge = () => {
           <div className="bg-white rounded-[2.5rem] border border-slate-100 shadow-sm overflow-hidden animate-in slide-in-from-bottom-4 duration-300">
               <div className="p-8 border-b border-slate-50 bg-slate-50/50 flex justify-between items-center">
                   <div>
-                      <h3 className="text-xl font-bold text-slate-900">Migration History</h3>
-                      <p className="text-sm text-slate-500">Audit trail of all data bridging operations.</p>
+                      <h3 className="text-xl font-bold text-black">Migration History</h3>
+                      <p className="text-sm text-black">Audit trail of all data bridging operations.</p>
                   </div>
-                  <button className="p-3 bg-white border border-slate-200 rounded-2xl text-slate-400 hover:text-teal-600 transition-all shadow-sm"><Download size={20}/></button>
+                  <button className="p-3 bg-white border border-slate-200 rounded-2xl text-black hover:text-teal-600 transition-all shadow-sm"><Download size={20}/></button>
               </div>
               <div className="overflow-x-auto">
                   <table className="w-full text-sm text-left">
-                      <thead className="bg-slate-50 text-slate-500 font-black uppercase text-xs tracking-widest">
+                      <thead className="bg-slate-50 text-black font-black uppercase text-xs tracking-widest">
                           <tr>
                               <th className="px-8 py-5">Operation ID</th>
                               <th className="px-8 py-5">Table</th>
@@ -330,17 +330,17 @@ const MigrationBridge = () => {
                               { id: 'MIG-9918', table: 'Lab Results', count: '12,400', status: 'Partial', time: '2023-10-23 09:12' },
                           ].map((log) => (
                               <tr key={log.id} className="hover:bg-slate-50 transition-colors group">
-                                  <td className="px-8 py-5 font-mono font-bold text-slate-600">{log.id}</td>
-                                  <td className="px-8 py-5 font-bold text-slate-900">{log.table}</td>
-                                  <td className="px-8 py-5 font-bold text-slate-700">{log.count}</td>
+                                  <td className="px-8 py-5 font-mono font-bold text-black">{log.id}</td>
+                                  <td className="px-8 py-5 font-bold text-black">{log.table}</td>
+                                  <td className="px-8 py-5 font-bold text-black">{log.count}</td>
                                   <td className="px-8 py-5">
                                       <span className={`px-3 py-1 rounded-full text-xs font-black uppercase tracking-widest ${log.status === 'Success' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}`}>
                                           {log.status}
                                       </span>
                                   </td>
-                                  <td className="px-8 py-5 text-slate-500 font-medium">{log.time}</td>
+                                  <td className="px-8 py-5 text-black font-medium">{log.time}</td>
                                   <td className="px-8 py-5 text-right">
-                                      <button className="p-2 text-slate-300 hover:text-teal-600 transition-colors"><FileText size={18}/></button>
+                                      <button className="p-2 text-black hover:text-teal-600 transition-colors"><FileText size={18}/></button>
                                   </td>
                               </tr>
                           ))}
@@ -361,7 +361,7 @@ const MigrationBridge = () => {
                           </div>
                           <div>
                               <h3 className="text-xl font-black uppercase tracking-tighter">Schema Alignment Guide</h3>
-                              <p className="text-xs text-slate-400 font-black uppercase tracking-widest">Mapping Legacy VB6/MSSQL to Visionary Care HMS</p>
+                              <p className="text-xs text-black font-black uppercase tracking-widest">Mapping Legacy VB6/MSSQL to Visionary Care HMS</p>
                           </div>
                       </div>
                       <button onClick={() => setShowHelpModal(false)} className="p-2 hover:bg-white/10 rounded-full transition-colors">
@@ -376,24 +376,24 @@ const MigrationBridge = () => {
                               <Zap size={20} />
                               <h4 className="font-black uppercase tracking-widest text-sm">What is Schema Alignment?</h4>
                           </div>
-                          <p className="text-sm text-slate-600 leading-relaxed">
+                          <p className="text-sm text-black leading-relaxed">
                               Your old system (VB6) uses different names for data than our new system. 
                               <strong> Schema Alignment</strong> is the process of telling the new system which "Old Column" matches which "New Field".
                           </p>
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                               <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100">
-                                  <p className="text-xs font-black text-slate-400 uppercase mb-2">Old System (Legacy)</p>
-                                  <div className="flex items-center justify-between text-sm font-mono text-slate-700">
+                                  <p className="text-xs font-black text-black uppercase mb-2">Old System (Legacy)</p>
+                                  <div className="flex items-center justify-between text-sm font-mono text-black">
                                       <span>[Cust_Name]</span>
-                                      <ArrowRight size={14} className="text-slate-300" />
+                                      <ArrowRight size={14} className="text-black" />
                                       <span className="text-teal-600 font-bold">name</span>
                                   </div>
                               </div>
                               <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100">
-                                  <p className="text-xs font-black text-slate-400 uppercase mb-2">Old System (Legacy)</p>
-                                  <div className="flex items-center justify-between text-sm font-mono text-slate-700">
+                                  <p className="text-xs font-black text-black uppercase mb-2">Old System (Legacy)</p>
+                                  <div className="flex items-center justify-between text-sm font-mono text-black">
                                       <span>[DOB_Date]</span>
-                                      <ArrowRight size={14} className="text-slate-300" />
+                                      <ArrowRight size={14} className="text-black" />
                                       <span className="text-teal-600 font-bold">age</span>
                                   </div>
                               </div>
@@ -411,8 +411,8 @@ const MigrationBridge = () => {
                               <div className="flex gap-6">
                                   <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-black shrink-0 shadow-sm">1</div>
                                   <div className="space-y-2">
-                                      <h5 className="font-bold text-slate-900">Use the "AS" Keyword in SQL</h5>
-                                      <p className="text-xs text-slate-500 leading-relaxed">
+                                      <h5 className="font-bold text-black">Use the "AS" Keyword in SQL</h5>
+                                      <p className="text-xs text-black leading-relaxed">
                                           When you run the script in MSSQL, the <code className="bg-slate-100 px-1 rounded text-indigo-600">AS</code> keyword renames your old columns to match our new system requirements.
                                       </p>
                                       <div className="bg-slate-900 p-4 rounded-xl font-mono text-xs text-indigo-300">
@@ -424,13 +424,13 @@ const MigrationBridge = () => {
                               <div className="flex gap-6">
                                   <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-black shrink-0 shadow-sm">2</div>
                                   <div className="space-y-2">
-                                      <h5 className="font-bold text-slate-900">Handle Data Types</h5>
-                                      <p className="text-xs text-slate-500 leading-relaxed">
+                                      <h5 className="font-bold text-black">Handle Data Types</h5>
+                                      <p className="text-xs text-black leading-relaxed">
                                           Our system expects specific formats. For example, dates should be strings (YYYY-MM-DD) and amounts should be numbers.
                                       </p>
                                       <ul className="grid grid-cols-2 gap-2">
-                                          <li className="flex items-center gap-2 text-xs text-slate-600 bg-slate-50 p-2 rounded-lg"><CheckCircle size={12} className="text-emerald-500"/> Dates: CONVERT(VARCHAR, date, 23)</li>
-                                          <li className="flex items-center gap-2 text-xs text-slate-600 bg-slate-50 p-2 rounded-lg"><CheckCircle size={12} className="text-emerald-500"/> Names: FirstName + ' ' + LastName</li>
+                                          <li className="flex items-center gap-2 text-xs text-black bg-slate-50 p-2 rounded-lg"><CheckCircle size={12} className="text-emerald-500"/> Dates: CONVERT(VARCHAR, date, 23)</li>
+                                          <li className="flex items-center gap-2 text-xs text-black bg-slate-50 p-2 rounded-lg"><CheckCircle size={12} className="text-emerald-500"/> Names: FirstName + ' ' + LastName</li>
                                       </ul>
                                   </div>
                               </div>
@@ -438,8 +438,8 @@ const MigrationBridge = () => {
                               <div className="flex gap-6">
                                   <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-black shrink-0 shadow-sm">3</div>
                                   <div className="space-y-2">
-                                      <h5 className="font-bold text-slate-900">Export as JSON PATH</h5>
-                                      <p className="text-xs text-slate-500 leading-relaxed">
+                                      <h5 className="font-bold text-black">Export as JSON PATH</h5>
+                                      <p className="text-xs text-black leading-relaxed">
                                           Always include <code className="bg-slate-100 px-1 rounded text-indigo-600">FOR JSON PATH</code> at the end of your SQL query. This ensures the data is in a format our web system understands.
                                       </p>
                                   </div>

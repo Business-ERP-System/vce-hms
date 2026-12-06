@@ -241,10 +241,10 @@ export const PatientFlowAdminModal: React.FC<PatientFlowAdminModalProps> = ({ is
                 className={`px-3 py-2 rounded-t-xl transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer border-t border-x ${
                   isActive
                     ? 'bg-white text-teal-800 border-slate-200 border-b-transparent shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900 border-transparent hover:bg-slate-200/60'
+                    : 'text-black hover:text-black border-transparent hover:bg-slate-200/60'
                 }`}
               >
-                <Icon size={14} className={isActive ? 'text-teal-600' : 'text-slate-400'} />
+                <Icon size={14} className={isActive ? 'text-teal-600' : 'text-black'} />
                 <span>{tab.label}</span>
               </button>
             );
@@ -268,28 +268,28 @@ export const PatientFlowAdminModal: React.FC<PatientFlowAdminModalProps> = ({ is
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
-                  <span className="text-xs font-bold text-slate-500 uppercase">Male Patient VAT Room</span>
+                  <span className="text-xs font-bold text-black uppercase">Male Patient VAT Room</span>
                   <div className="flex items-center gap-2">
                     <input
                       type="text"
-                      className="px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm font-bold text-slate-900 w-32 focus:ring-2 focus:ring-teal-500 outline-none"
+                      className="px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm font-bold text-black w-32 focus:ring-2 focus:ring-teal-500 outline-none"
                       value={flowConfig.vatRooms.male}
                       onChange={(e) => handleUpdateVat('male', e.target.value)}
                     />
-                    <span className="text-xs text-slate-500 font-medium">(Default: Room No. 40)</span>
+                    <span className="text-xs text-black font-medium">(Default: Room No. 40)</span>
                   </div>
                 </div>
 
                 <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
-                  <span className="text-xs font-bold text-slate-500 uppercase">Female Patient VAT Room</span>
+                  <span className="text-xs font-bold text-black uppercase">Female Patient VAT Room</span>
                   <div className="flex items-center gap-2">
                     <input
                       type="text"
-                      className="px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm font-bold text-slate-900 w-32 focus:ring-2 focus:ring-teal-500 outline-none"
+                      className="px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm font-bold text-black w-32 focus:ring-2 focus:ring-teal-500 outline-none"
                       value={flowConfig.vatRooms.female}
                       onChange={(e) => handleUpdateVat('female', e.target.value)}
                     />
-                    <span className="text-xs text-slate-500 font-medium">(Default: Room No. 41)</span>
+                    <span className="text-xs text-black font-medium">(Default: Room No. 41)</span>
                   </div>
                 </div>
               </div>
@@ -299,9 +299,9 @@ export const PatientFlowAdminModal: React.FC<PatientFlowAdminModalProps> = ({ is
           {/* TAB 2: GENERAL CONSULTATION */}
           {activeTab === 'consultation' && (
             <div className="space-y-4">
-              <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-slate-700">
-                <p className="font-bold text-slate-900">General Doctor Consultation Rooms</p>
-                <p className="text-slate-500 mt-0.5">
+              <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-black">
+                <p className="font-bold text-black">General Doctor Consultation Rooms</p>
+                <p className="text-black mt-0.5">
                   After Visual Acuity Testing, patients are directed to one of these active rooms: 9-A, 9-B, 10, 12, 13, 20, 28, etc.
                 </p>
               </div>
@@ -310,12 +310,12 @@ export const PatientFlowAdminModal: React.FC<PatientFlowAdminModalProps> = ({ is
                 {flowConfig.generalConsultationRooms.map(room => (
                   <div
                     key={room}
-                    className="flex items-center gap-2 px-3 py-1.5 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-800 shadow-2xs hover:border-slate-300"
+                    className="flex items-center gap-2 px-3 py-1.5 bg-white border border-slate-200 rounded-xl text-xs font-bold text-black shadow-2xs hover:border-slate-300"
                   >
                     <span>Room No. {room}</span>
                     <button
                       onClick={() => handleRemoveConsultRoom(room)}
-                      className="p-1 hover:bg-rose-50 hover:text-rose-600 rounded text-slate-400 transition-colors"
+                      className="p-1 hover:bg-rose-50 hover:text-rose-600 rounded text-black transition-colors"
                       title="Remove Room"
                     >
                       <Trash2 size={13} />
@@ -345,9 +345,9 @@ export const PatientFlowAdminModal: React.FC<PatientFlowAdminModalProps> = ({ is
           {/* TAB 3: SPECIALIZED CLINICS */}
           {activeTab === 'specialized' && (
             <div className="space-y-4">
-              <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-slate-700">
-                <p className="font-bold text-slate-900">Specialized Clinic Room Allocation</p>
-                <p className="text-slate-500 mt-0.5">
+              <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-black">
+                <p className="font-bold text-black">Specialized Clinic Room Allocation</p>
+                <p className="text-black mt-0.5">
                   Doctors can refer patients directly during general consultation. System transfers patient to the respective clinic queue.
                 </p>
               </div>
@@ -356,16 +356,16 @@ export const PatientFlowAdminModal: React.FC<PatientFlowAdminModalProps> = ({ is
                 {flowConfig.specializedClinics.map((clinic, idx) => (
                   <div key={clinic.specialty} className="p-3.5 bg-white border border-slate-200 rounded-xl flex items-center justify-between">
                     <div>
-                      <p className="text-xs font-extrabold text-slate-900">{clinic.clinic}</p>
+                      <p className="text-xs font-extrabold text-black">{clinic.clinic}</p>
                       <p className="text-[11px] text-teal-600 font-semibold">{clinic.specialty} Sub-Specialty</p>
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <span className="text-xs font-bold text-slate-400">Room:</span>
+                      <span className="text-xs font-bold text-black">Room:</span>
                       <input
                         type="text"
                         value={clinic.roomNumber}
                         onChange={(e) => handleUpdateSpecializedRoom(idx, e.target.value)}
-                        className="px-2.5 py-1 bg-slate-50 border border-slate-300 rounded-lg text-xs font-bold text-slate-800 w-20 text-center focus:ring-2 focus:ring-teal-500 outline-none"
+                        className="px-2.5 py-1 bg-slate-50 border border-slate-300 rounded-lg text-xs font-bold text-black w-20 text-center focus:ring-2 focus:ring-teal-500 outline-none"
                       />
                     </div>
                   </div>
@@ -377,9 +377,9 @@ export const PatientFlowAdminModal: React.FC<PatientFlowAdminModalProps> = ({ is
           {/* TAB 4: POST-OP FOLLOW-UP */}
           {activeTab === 'postop' && (
             <div className="space-y-4">
-              <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-slate-700">
-                <p className="font-bold text-slate-900">Second Visit / Post-Operative Follow-up Room Allocation</p>
-                <p className="text-slate-500 mt-0.5">
+              <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-black">
+                <p className="font-bold text-black">Second Visit / Post-Operative Follow-up Room Allocation</p>
+                <p className="text-black mt-0.5">
                   Identifies patient's past surgery records and automatically routes them to the corresponding follow-up room.
                 </p>
               </div>
@@ -388,16 +388,16 @@ export const PatientFlowAdminModal: React.FC<PatientFlowAdminModalProps> = ({ is
                 {flowConfig.postOpFollowupRooms.map((p, idx) => (
                   <div key={p.surgeryType} className="p-3.5 bg-white border border-slate-200 rounded-xl flex items-center justify-between">
                     <div>
-                      <p className="text-xs font-extrabold text-slate-900">{p.surgeryType} Surgery Follow-up</p>
-                      <p className="text-[11px] text-slate-400 font-medium">Post-Op Clinical Examination</p>
+                      <p className="text-xs font-extrabold text-black">{p.surgeryType} Surgery Follow-up</p>
+                      <p className="text-[11px] text-black font-medium">Post-Op Clinical Examination</p>
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <span className="text-xs font-bold text-slate-400">Room:</span>
+                      <span className="text-xs font-bold text-black">Room:</span>
                       <input
                         type="text"
                         value={p.roomNumber}
                         onChange={(e) => handleUpdatePostOpRoom(idx, e.target.value)}
-                        className="px-2.5 py-1 bg-slate-50 border border-slate-300 rounded-lg text-xs font-bold text-slate-800 w-20 text-center focus:ring-2 focus:ring-teal-500 outline-none"
+                        className="px-2.5 py-1 bg-slate-50 border border-slate-300 rounded-lg text-xs font-bold text-black w-20 text-center focus:ring-2 focus:ring-teal-500 outline-none"
                       />
                     </div>
                   </div>
@@ -409,9 +409,9 @@ export const PatientFlowAdminModal: React.FC<PatientFlowAdminModalProps> = ({ is
           {/* TAB 5: BILLING COUNTERS */}
           {activeTab === 'billing' && (
             <div className="space-y-4">
-              <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-slate-700">
-                <p className="font-bold text-slate-900">Refraction & Investigation Billing Counters</p>
-                <p className="text-slate-500 mt-0.5">
+              <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-black">
+                <p className="font-bold text-black">Refraction & Investigation Billing Counters</p>
+                <p className="text-black mt-0.5">
                   When doctor prescribes refraction or additional investigations, patients are directed to these counters: Room 08, Room 26.
                 </p>
               </div>
@@ -420,12 +420,12 @@ export const PatientFlowAdminModal: React.FC<PatientFlowAdminModalProps> = ({ is
                 {flowConfig.billingCounters.map(counter => (
                   <div
                     key={counter}
-                    className="flex items-center gap-2 px-3 py-1.5 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-800 shadow-2xs hover:border-slate-300"
+                    className="flex items-center gap-2 px-3 py-1.5 bg-white border border-slate-200 rounded-xl text-xs font-bold text-black shadow-2xs hover:border-slate-300"
                   >
                     <span>Counter / Room No. {counter}</span>
                     <button
                       onClick={() => handleRemoveBillingCounter(counter)}
-                      className="p-1 hover:bg-rose-50 hover:text-rose-600 rounded text-slate-400 transition-colors"
+                      className="p-1 hover:bg-rose-50 hover:text-rose-600 rounded text-black transition-colors"
                       title="Remove Counter"
                     >
                       <Trash2 size={13} />
@@ -481,21 +481,21 @@ export const PatientFlowAdminModal: React.FC<PatientFlowAdminModalProps> = ({ is
                       }`}
                     >
                       <div className="flex items-center justify-between mb-1">
-                        <span className="text-[10px] font-bold uppercase text-slate-400">Sequence #{idx + 1}</span>
+                        <span className="text-[10px] font-bold uppercase text-black">Sequence #{idx + 1}</span>
                         {isCurrentPointer && (
                           <span className="text-[9px] font-black uppercase text-teal-700 bg-teal-100 px-1.5 py-0.5 rounded">
                             Last Allocated
                           </span>
                         )}
                       </div>
-                      <p className="text-base font-black text-slate-900">Room {room}</p>
+                      <p className="text-base font-black text-black">Room {room}</p>
                       <div className="mt-2 flex items-center justify-between">
-                        <span className={`text-[10px] font-bold ${isRoomActive ? 'text-emerald-600' : 'text-slate-400'}`}>
+                        <span className={`text-[10px] font-bold ${isRoomActive ? 'text-emerald-600' : 'text-black'}`}>
                           {isRoomActive ? 'Active in Rotation' : 'Deactivated / Skipped'}
                         </span>
                         <button
                           onClick={() => handleRemoveRefractionRoom(room)}
-                          className="p-1 hover:bg-rose-50 text-slate-400 hover:text-rose-600 rounded transition-colors"
+                          className="p-1 hover:bg-rose-50 text-black hover:text-rose-600 rounded transition-colors"
                           title="Remove from Rotation"
                         >
                           <Trash2 size={13} />
@@ -527,9 +527,9 @@ export const PatientFlowAdminModal: React.FC<PatientFlowAdminModalProps> = ({ is
           {/* TAB 7: INVESTIGATION ROOM MAPPINGS */}
           {activeTab === 'investigation' && (
             <div className="space-y-4">
-              <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-slate-700">
-                <p className="font-bold text-slate-900">Automatic Investigation Room Allocation</p>
-                <p className="text-slate-500 mt-0.5">
+              <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-black">
+                <p className="font-bold text-black">Automatic Investigation Room Allocation</p>
+                <p className="text-black mt-0.5">
                   Predefined test-to-room mappings. When tests are billed, patient is automatically routed to the mapped rooms: 16, 24, 39, 35.
                 </p>
               </div>
@@ -543,8 +543,8 @@ export const PatientFlowAdminModal: React.FC<PatientFlowAdminModalProps> = ({ is
                           {inv.roomNumber}
                         </span>
                         <div>
-                          <p className="text-xs font-extrabold text-slate-900">{inv.name}</p>
-                          <p className="text-[10px] text-slate-400 font-medium">Mapped Investigation Room No. {inv.roomNumber}</p>
+                          <p className="text-xs font-extrabold text-black">{inv.name}</p>
+                          <p className="text-[10px] text-black font-medium">Mapped Investigation Room No. {inv.roomNumber}</p>
                         </div>
                       </div>
                     </div>
@@ -553,7 +553,7 @@ export const PatientFlowAdminModal: React.FC<PatientFlowAdminModalProps> = ({ is
                       {inv.tests.map(test => (
                         <span
                           key={test}
-                          className="px-2 py-0.5 bg-slate-100 text-slate-700 text-xs font-semibold rounded-md border border-slate-200 flex items-center gap-1"
+                          className="px-2 py-0.5 bg-slate-100 text-black text-xs font-semibold rounded-md border border-slate-200 flex items-center gap-1"
                         >
                           {test}
                           <button
@@ -570,11 +570,11 @@ export const PatientFlowAdminModal: React.FC<PatientFlowAdminModalProps> = ({ is
               </div>
 
               <form onSubmit={handleAddTestToInvestigationRoom} className="flex flex-wrap items-center gap-2 pt-2 bg-slate-50 p-3 rounded-xl border border-slate-200">
-                <span className="text-xs font-bold text-slate-600">Assign Test to Room:</span>
+                <span className="text-xs font-bold text-black">Assign Test to Room:</span>
                 <select
                   value={selectedInvRoom}
                   onChange={(e) => setSelectedInvRoom(e.target.value)}
-                  className="px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-bold text-slate-800"
+                  className="px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-bold text-black"
                 >
                   {flowConfig.investigationRooms.map(r => (
                     <option key={r.roomNumber} value={r.roomNumber}>
@@ -602,10 +602,10 @@ export const PatientFlowAdminModal: React.FC<PatientFlowAdminModalProps> = ({ is
           {/* TAB 8: ALL ROOMS MASTER & STATUS */}
           {activeTab === 'allrooms' && (
             <div className="space-y-4">
-              <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-slate-700 flex items-center justify-between">
+              <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-black flex items-center justify-between">
                 <div>
-                  <p className="font-bold text-slate-900">Room Master Activation & Status</p>
-                  <p className="text-slate-500 mt-0.5">Toggle active/inactive status to dynamically include or exclude rooms from automated allocation queues.</p>
+                  <p className="font-bold text-black">Room Master Activation & Status</p>
+                  <p className="text-black mt-0.5">Toggle active/inactive status to dynamically include or exclude rooms from automated allocation queues.</p>
                 </div>
               </div>
 
@@ -621,21 +621,21 @@ export const PatientFlowAdminModal: React.FC<PatientFlowAdminModalProps> = ({ is
                     >
                       <div className="truncate pr-2">
                         <div className="flex items-center gap-1.5">
-                          <span className="font-mono font-black text-xs text-slate-900">Room {room.roomNumber}</span>
+                          <span className="font-mono font-black text-xs text-black">Room {room.roomNumber}</span>
                           {room.category && (
-                            <span className="text-[9px] font-bold uppercase bg-slate-100 text-slate-600 px-1 py-0.2 rounded border border-slate-200 truncate">
+                            <span className="text-[9px] font-bold uppercase bg-slate-100 text-black px-1 py-0.2 rounded border border-slate-200 truncate">
                               {room.category}
                             </span>
                           )}
                         </div>
-                        <p className="text-[11px] text-slate-500 truncate mt-0.5">{room.name}</p>
+                        <p className="text-[11px] text-black truncate mt-0.5">{room.name}</p>
                       </div>
                       <button
                         onClick={() => toggleRoomActive(room.id)}
                         className={`p-1.5 rounded-lg border transition-all cursor-pointer ${
                           isActive
                             ? 'bg-emerald-50 text-emerald-600 border-emerald-200 hover:bg-emerald-100'
-                            : 'bg-slate-200 text-slate-500 border-slate-300 hover:bg-slate-300'
+                            : 'bg-slate-200 text-black border-slate-300 hover:bg-slate-300'
                         }`}
                         title={isActive ? 'Deactivate Room' : 'Activate Room'}
                       >
@@ -681,7 +681,7 @@ export const PatientFlowAdminModal: React.FC<PatientFlowAdminModalProps> = ({ is
                 resetFlowConfig();
               }
             }}
-            className="px-3 py-1.5 text-xs font-bold text-slate-600 hover:text-slate-900 flex items-center gap-1.5 hover:bg-slate-200/60 rounded-lg transition-colors cursor-pointer"
+            className="px-3 py-1.5 text-xs font-bold text-black hover:text-black flex items-center gap-1.5 hover:bg-slate-200/60 rounded-lg transition-colors cursor-pointer"
           >
             <RotateCcw size={13} />
             <span>Reset to Standard Defaults</span>

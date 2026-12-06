@@ -111,21 +111,21 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                         <ShieldAlert size={30} />
                     </div>
                     <div>
-                        <h3 className="text-lg font-bold text-slate-900">Access Restricted</h3>
-                        <p className="text-xs text-slate-500 mt-1">
+                        <h3 className="text-lg font-bold text-black">Access Restricted</h3>
+                        <p className="text-xs text-black mt-1">
                             Administrator authorization required to configure system and hospital settings.
                         </p>
                     </div>
-                    <div className="bg-slate-50 rounded-xl p-3 text-xs text-slate-600 border border-slate-200/80 text-left space-y-1.5">
+                    <div className="bg-slate-50 rounded-xl p-3 text-xs text-black border border-slate-200/80 text-left space-y-1.5">
                         <div className="flex justify-between items-center">
-                            <span className="font-semibold text-slate-500">Your Current Role:</span>
-                            <span className="font-bold text-slate-800 bg-white px-2 py-0.5 rounded border border-slate-200">{role || 'User'}</span>
+                            <span className="font-semibold text-black">Your Current Role:</span>
+                            <span className="font-bold text-black bg-white px-2 py-0.5 rounded border border-slate-200">{role || 'User'}</span>
                         </div>
                         <div className="flex justify-between items-center">
-                            <span className="font-semibold text-slate-500">Required Role:</span>
+                            <span className="font-semibold text-black">Required Role:</span>
                             <span className="font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded border border-teal-200">Admin / SuperAdmin</span>
                         </div>
-                        <p className="text-[11px] text-slate-400 pt-1">
+                        <p className="text-[11px] text-black pt-1">
                             Please contact your system administrator or SuperAdmin to adjust hospital name, address, fees, or routing rooms.
                         </p>
                     </div>
@@ -233,18 +233,18 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                         </div>
                         <div>
                             <div className="flex items-center gap-2">
-                                <h3 className="font-bold text-slate-900 text-[16px] sm:text-[18px]">System & Hospital Settings</h3>
+                                <h3 className="font-bold text-black text-[16px] sm:text-[18px]">System & Hospital Settings</h3>
                                 <span className="bg-teal-100 text-teal-800 text-[11px] font-extrabold px-2 py-0.5 rounded-full border border-teal-200">
                                     {role}
                                 </span>
                             </div>
-                            <p className="text-xs text-slate-500 font-medium">Configure hospital name, address, fees, rooms & automatic portal headers</p>
+                            <p className="text-xs text-black font-medium">Configure hospital name, address, fees, rooms & automatic portal headers</p>
                         </div>
                     </div>
                     <button
                         type="button"
                         onClick={onClose}
-                        className="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition-all cursor-pointer"
+                        className="p-1.5 text-black hover:text-black rounded-lg hover:bg-slate-100 transition-all cursor-pointer"
                     >
                         <X size={20} />
                     </button>
@@ -265,7 +265,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                         onClick={() => setSettingsTab('hospital')}
                         className={`pb-2.5 px-3 font-bold text-xs sm:text-sm flex items-center gap-1.5 border-b-2 transition-all cursor-pointer whitespace-nowrap ${settingsTab === 'hospital'
                             ? 'border-teal-600 text-teal-700 bg-white rounded-t-lg -mb-px'
-                            : 'border-transparent text-slate-500 hover:text-slate-800'
+                            : 'border-transparent text-black hover:text-black'
                             }`}
                     >
                         <Building size={14} />
@@ -276,7 +276,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                         onClick={() => setSettingsTab('general')}
                         className={`pb-2.5 px-3 font-bold text-xs sm:text-sm flex items-center gap-1.5 border-b-2 transition-all cursor-pointer whitespace-nowrap ${settingsTab === 'general'
                             ? 'border-teal-600 text-teal-700 bg-white rounded-t-lg -mb-px'
-                            : 'border-transparent text-slate-500 hover:text-slate-800'
+                            : 'border-transparent text-black hover:text-black'
                             }`}
                     >
                         <SlidersHorizontal size={14} />
@@ -287,7 +287,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                         onClick={() => setSettingsTab('rooms')}
                         className={`pb-2.5 px-3 font-bold text-xs sm:text-sm flex items-center gap-1.5 border-b-2 transition-all cursor-pointer whitespace-nowrap ${settingsTab === 'rooms'
                             ? 'border-teal-600 text-teal-700 bg-white rounded-t-lg -mb-px'
-                            : 'border-transparent text-slate-500 hover:text-slate-800'
+                            : 'border-transparent text-black hover:text-black'
                             }`}
                     >
                         <Building2 size={14} />
@@ -298,7 +298,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                         onClick={() => setSettingsTab('admin')}
                         className={`pb-2.5 px-3 font-bold text-xs sm:text-sm flex items-center gap-1.5 border-b-2 transition-all cursor-pointer whitespace-nowrap ${settingsTab === 'admin'
                             ? 'border-teal-600 text-teal-700 bg-white rounded-t-lg -mb-px'
-                            : 'border-transparent text-slate-500 hover:text-slate-800'
+                            : 'border-transparent text-black hover:text-black'
                             }`}
                     >
                         <ExternalLink size={14} />
@@ -323,7 +323,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div className="space-y-1">
-                                    <label className="text-xs font-bold text-slate-700">
+                                    <label className="text-xs font-bold text-black">
                                         Hospital / Institution Name <span className="text-red-500">*</span>
                                     </label>
                                     <input
@@ -331,13 +331,13 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                                         required
                                         value={hospitalInfo.name}
                                         onChange={(e) => setHospitalInfo(prev => ({ ...prev, name: e.target.value }))}
-                                        className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-bold text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none bg-white"
+                                        className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-bold text-black focus:ring-2 focus:ring-teal-500 outline-none bg-white"
                                         placeholder="Visionary Care HMS"
                                     />
                                 </div>
 
                                 <div className="space-y-1">
-                                    <label className="text-xs font-bold text-slate-700">
+                                    <label className="text-xs font-bold text-black">
                                         Campus / Branch Address <span className="text-red-500">*</span>
                                     </label>
                                     <input
@@ -345,7 +345,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                                         required
                                         value={hospitalInfo.address}
                                         onChange={(e) => setHospitalInfo(prev => ({ ...prev, address: e.target.value }))}
-                                        className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-medium text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none bg-white"
+                                        className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-medium text-black focus:ring-2 focus:ring-teal-500 outline-none bg-white"
                                         placeholder="Main Campus - Dhaka"
                                     />
                                 </div>
@@ -353,35 +353,35 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div className="space-y-1">
-                                    <label className="text-xs font-bold text-slate-700">Speciality / Tagline</label>
+                                    <label className="text-xs font-bold text-black">Speciality / Tagline</label>
                                     <input
                                         type="text"
                                         value={hospitalInfo.tagline}
                                         onChange={(e) => setHospitalInfo(prev => ({ ...prev, tagline: e.target.value }))}
-                                        className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-medium text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none bg-white"
+                                        className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-medium text-black focus:ring-2 focus:ring-teal-500 outline-none bg-white"
                                         placeholder="Specialist Ophthalmology & Microsurgery Center"
                                     />
                                 </div>
 
                                 <div className="space-y-1">
-                                    <label className="text-xs font-bold text-slate-700">24/7 Hotline / Contact Phone</label>
+                                    <label className="text-xs font-bold text-black">24/7 Hotline / Contact Phone</label>
                                     <input
                                         type="text"
                                         value={hospitalInfo.hotline}
                                         onChange={(e) => setHospitalInfo(prev => ({ ...prev, hotline: e.target.value }))}
-                                        className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-medium text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none bg-white"
+                                        className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-medium text-black focus:ring-2 focus:ring-teal-500 outline-none bg-white"
                                         placeholder="+880 1800-000000"
                                     />
                                 </div>
                             </div>
 
                             <div className="space-y-1">
-                                <label className="text-xs font-bold text-slate-700">Token Slip Instructions / Notice</label>
+                                <label className="text-xs font-bold text-black">Token Slip Instructions / Notice</label>
                                 <textarea
                                     rows={2}
                                     value={hospitalInfo.notice}
                                     onChange={(e) => setHospitalInfo(prev => ({ ...prev, notice: e.target.value }))}
-                                    className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-medium text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none bg-white"
+                                    className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs font-medium text-black focus:ring-2 focus:ring-teal-500 outline-none bg-white"
                                     placeholder="Notice displayed at the bottom of the registration slip..."
                                 />
                             </div>
@@ -402,44 +402,44 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                         <form onSubmit={handleSaveGeneral} className="space-y-5">
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div className="bg-slate-50 border border-slate-200/80 rounded-xl p-4 space-y-2">
-                                    <div className="flex items-center gap-2 text-slate-800 font-bold text-sm">
+                                    <div className="flex items-center gap-2 text-black font-bold text-sm">
                                         <DollarSign size={16} className="text-teal-600" />
                                         <span>Default Registration Fee</span>
                                     </div>
-                                    <p className="text-[12px] text-slate-500">
+                                    <p className="text-[12px] text-black">
                                         Amount automatically prefilled for new patient registrations.
                                     </p>
                                     <div className="flex items-center gap-2 pt-1">
-                                        <span className="font-bold text-slate-700 bg-slate-200 px-3 py-2 rounded-lg text-sm">{currency}</span>
+                                        <span className="font-bold text-black bg-slate-200 px-3 py-2 rounded-lg text-sm">{currency}</span>
                                         <input
                                             type="number"
                                             required
                                             min="0"
                                             value={defaultFee}
                                             onChange={(e) => setDefaultFee(e.target.value)}
-                                            className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm font-bold text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none bg-white"
+                                            className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm font-bold text-black focus:ring-2 focus:ring-teal-500 outline-none bg-white"
                                             placeholder="100"
                                         />
                                     </div>
                                 </div>
 
                                 <div className="bg-slate-50 border border-slate-200/80 rounded-xl p-4 space-y-2">
-                                    <div className="flex items-center gap-2 text-slate-800 font-bold text-sm">
+                                    <div className="flex items-center gap-2 text-black font-bold text-sm">
                                         <Hash size={16} className="text-teal-600" />
                                         <span>Next PID Sequence Counter</span>
                                     </div>
-                                    <p className="text-[12px] text-slate-500">
+                                    <p className="text-[12px] text-black">
                                         Next auto-generated PID: <span className="font-mono font-bold text-teal-700">PID-{String(parseInt(modalNextPid, 10) || 1).padStart(6, '0')}</span>
                                     </p>
                                     <div className="flex items-center gap-2 pt-1">
-                                        <span className="font-mono font-bold text-slate-700 bg-slate-200 px-3 py-2 rounded-lg text-sm">PID-</span>
+                                        <span className="font-mono font-bold text-black bg-slate-200 px-3 py-2 rounded-lg text-sm">PID-</span>
                                         <input
                                             type="number"
                                             required
                                             min="1"
                                             value={modalNextPid}
                                             onChange={(e) => setModalNextPid(e.target.value)}
-                                            className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm font-bold text-slate-900 focus:ring-2 focus:ring-teal-500 outline-none bg-white font-mono"
+                                            className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm font-bold text-black focus:ring-2 focus:ring-teal-500 outline-none bg-white font-mono"
                                             placeholder="1"
                                         />
                                     </div>
@@ -449,11 +449,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                             {/* Patient Registry Master Sync */}
                             <div className="bg-slate-50 border border-slate-200/80 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
                                 <div>
-                                    <div className="flex items-center gap-2 text-slate-800 font-bold text-sm">
+                                    <div className="flex items-center gap-2 text-black font-bold text-sm">
                                         <Users size={16} className="text-teal-600" />
                                         <span>Hospital Patient Master Registry</span>
                                     </div>
-                                    <p className="text-[12px] text-slate-500 mt-0.5">
+                                    <p className="text-[12px] text-black mt-0.5">
                                         Sync or restore clean, unique Bangladeshi hospital patient records.
                                     </p>
                                 </div>
@@ -466,7 +466,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                                             setTimeout(() => setSettingsSuccess(null), 3000);
                                         }
                                     }}
-                                    className="px-3.5 py-2 bg-white border border-slate-300 text-slate-700 hover:text-teal-700 hover:border-teal-300 rounded-lg text-xs font-bold transition-all shadow-xs cursor-pointer flex items-center gap-1.5"
+                                    className="px-3.5 py-2 bg-white border border-slate-300 text-black hover:text-teal-700 hover:border-teal-300 rounded-lg text-xs font-bold transition-all shadow-xs cursor-pointer flex items-center gap-1.5"
                                 >
                                     <RefreshCw size={13} />
                                     <span>Sync Hospital Patients</span>
@@ -496,14 +496,14 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                                             onClick={() => setRoomDept(dept)}
                                             className={`px-3 py-1 text-xs font-bold rounded-lg transition-all cursor-pointer ${roomDept === dept
                                                 ? 'bg-teal-600 text-white shadow-xs'
-                                                : 'text-slate-600 hover:text-slate-900'
+                                                : 'text-black hover:text-black'
                                                 }`}
                                         >
                                             {dept.toUpperCase()}
                                         </button>
                                     ))}
                                 </div>
-                                <span className="text-xs text-slate-400 font-medium">
+                                <span className="text-xs text-black font-medium">
                                     Showing {rooms.filter(r => r.type === roomDept).length} counter(s)
                                 </span>
                             </div>
@@ -517,14 +517,14 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                                                     type="text"
                                                     value={editingRoomNumber}
                                                     onChange={(e) => setEditingRoomNumber(e.target.value)}
-                                                    className="w-20 px-2 py-1 bg-white border border-slate-300 rounded-lg text-xs font-bold text-slate-900 focus:ring-1 focus:ring-teal-500 outline-none"
+                                                    className="w-20 px-2 py-1 bg-white border border-slate-300 rounded-lg text-xs font-bold text-black focus:ring-1 focus:ring-teal-500 outline-none"
                                                     placeholder="No."
                                                 />
                                                 <input
                                                     type="text"
                                                     value={editingRoomName}
                                                     onChange={(e) => setEditingRoomName(e.target.value)}
-                                                    className="flex-1 px-2.5 py-1 bg-white border border-slate-300 rounded-lg text-xs font-bold text-slate-900 focus:ring-1 focus:ring-teal-500 outline-none"
+                                                    className="flex-1 px-2.5 py-1 bg-white border border-slate-300 rounded-lg text-xs font-bold text-black focus:ring-1 focus:ring-teal-500 outline-none"
                                                     placeholder="Room Name"
                                                 />
                                             </div>
@@ -534,8 +534,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                                                     {room.roomNumber}
                                                 </span>
                                                 <div>
-                                                    <p className="text-xs font-bold text-slate-800">{room.name}</p>
-                                                    <p className="text-[11px] text-slate-400">Current load: {room.currentLoad || 0} patient(s)</p>
+                                                    <p className="text-xs font-bold text-black">{room.name}</p>
+                                                    <p className="text-[11px] text-black">Current load: {room.currentLoad || 0} patient(s)</p>
                                                 </div>
                                             </div>
                                         )}
@@ -554,7 +554,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                                                     <button
                                                         type="button"
                                                         onClick={() => setEditingRoomId(null)}
-                                                        className="p-1.5 bg-slate-100 text-slate-500 rounded-lg hover:bg-slate-200 border border-slate-200 transition-all cursor-pointer"
+                                                        className="p-1.5 bg-slate-100 text-black rounded-lg hover:bg-slate-200 border border-slate-200 transition-all cursor-pointer"
                                                         title="Cancel"
                                                     >
                                                         <X size={14} />
@@ -584,12 +584,12 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                                     </div>
                                 ))}
                                 {rooms.filter(r => r.type === roomDept).length === 0 && (
-                                    <p className="text-xs text-slate-400 italic text-center py-4">No rooms configured for {roomDept}.</p>
+                                    <p className="text-xs text-black italic text-center py-4">No rooms configured for {roomDept}.</p>
                                 )}
                             </div>
 
                             <form onSubmit={handleAddRoomSubmit} className="p-3.5 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
-                                <p className="text-xs font-bold text-slate-600 uppercase tracking-wide">
+                                <p className="text-xs font-bold text-black uppercase tracking-wide">
                                     Add New Counter Room to <span className="text-teal-700">{roomDept}</span>
                                 </p>
                                 <div className="flex gap-2">
@@ -599,7 +599,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                                         placeholder="Room No (e.g. 105)"
                                         value={newRoomNum}
                                         onChange={(e) => setNewRoomNum(e.target.value)}
-                                        className="w-24 px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs font-bold text-slate-900 focus:ring-1 focus:ring-teal-500 outline-none"
+                                        className="w-24 px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs font-bold text-black focus:ring-1 focus:ring-teal-500 outline-none"
                                     />
                                     <input
                                         required
@@ -607,7 +607,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                                         placeholder="Counter Name (e.g. Consultation Booth 5)"
                                         value={newRoomName}
                                         onChange={(e) => setNewRoomName(e.target.value)}
-                                        className="flex-1 px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs font-bold text-slate-900 focus:ring-1 focus:ring-teal-500 outline-none"
+                                        className="flex-1 px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs font-bold text-black focus:ring-1 focus:ring-teal-500 outline-none"
                                     />
                                     <button
                                         type="submit"
@@ -625,8 +625,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                         <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-4">
                             <div className="flex items-start justify-between">
                                 <div>
-                                    <h4 className="font-bold text-slate-900 text-sm">Full System Roles & Permissions Control Panel</h4>
-                                    <p className="text-xs text-slate-500 mt-1">
+                                    <h4 className="font-bold text-black text-sm">Full System Roles & Permissions Control Panel</h4>
+                                    <p className="text-xs text-black mt-1">
                                         Configure employee role permissions, user creation, module access overrides, and security policies.
                                     </p>
                                 </div>
