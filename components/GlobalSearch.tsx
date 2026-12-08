@@ -568,10 +568,7 @@ export const GlobalSearch: React.FC = () => {
   // Intelligent, multi-keyword search algorithm with scoring
   const filteredResults = useMemo(() => {
     if (!searchQuery.trim()) {
-      // Default / empty search: show suggested quick shortcuts and modules
-      return rawIndex
-        .filter(item => item.categoryKey === 'modules' || item.categoryKey === 'reports')
-        .slice(0, 10);
+      return rawIndex.filter(item => selectedCategory === 'all' || item.categoryKey === selectedCategory);
     }
 
     const query = searchQuery.toLowerCase().trim();
@@ -613,7 +610,7 @@ export const GlobalSearch: React.FC = () => {
   }, [rawIndex, searchQuery, selectedCategory]);
 
   // Grouped results by category
-  const groupedResults = useMemo(() => {
+  const groupedResults = useMemo<Record<string, SearchResultItem[]>>(() => {
     const groups: Record<string, SearchResultItem[]> = {};
     filteredResults.forEach(item => {
       if (!groups[item.category]) {
@@ -683,14 +680,23 @@ export const GlobalSearch: React.FC = () => {
     );
   };
 
-  // Total match count for category pills
+  // Total authorized matches for each category, independent of selected tab
   const categoryCounts = useMemo(() => {
-    const counts: Record<string, number> = { all: rawIndex.length };
+    const counts: Record<string, number> = { all: 0 };
+    const queryTerms = searchQuery.toLowerCase().trim().split(/\s+/).filter(Boolean);
     rawIndex.forEach(item => {
+      const searchableText = `${item.title} ${item.subtitle} ${item.metadata || ''} ${item.category} ${item.id}`.toLowerCase();
+      if (queryTerms.length > 0 && !queryTerms.every(term => searchableText.includes(term))) return;
+      counts.all += 1;
       counts[item.categoryKey] = (counts[item.categoryKey] || 0) + 1;
     });
     return counts;
-  }, [rawIndex]);
+  }, [rawIndex, searchQuery]);
+
+  const availableCategories = useMemo(
+    () => new Set(rawIndex.map(item => item.categoryKey)),
+    [rawIndex]
+  );
 
   return (
     <div className="relative" ref={containerRef}>
@@ -748,7 +754,7 @@ export const GlobalSearch: React.FC = () => {
           <div className="flex items-center gap-1.5 overflow-x-auto px-3 py-2 bg-slate-50 border-b border-slate-100 select-none no-scrollbar">
             {CATEGORY_DEFINITIONS.map(cat => {
               const count = categoryCounts[cat.key] || 0;
-              if (cat.key !== 'all' && count === 0) return null;
+              if (cat.key !== 'all' && !availableCategories.has(cat.key)) return null;
               const isSelected = selectedCategory === cat.key;
               return (
                 <button
@@ -780,7 +786,9 @@ export const GlobalSearch: React.FC = () => {
           {/* Results List */}
           <div ref={listRef} className="overflow-y-auto max-h-[460px] custom-scrollbar p-2 space-y-4">
             {Object.keys(groupedResults).length > 0 ? (
-              Object.entries(groupedResults).map(([categoryName, items]) => (
+              Object.keys(groupedResults).map(categoryName => {
+                const items = groupedResults[categoryName] as SearchResultItem[];
+                return (
                 <div key={categoryName} className="space-y-1">
                   {/* Category Header */}
                   <div className="flex items-center justify-between px-2 pt-1 pb-1">
@@ -859,14 +867,15 @@ export const GlobalSearch: React.FC = () => {
                     );
                   })}
                 </div>
-              ))
+                );
+              })
             ) : (
               /* No Results State */
               <div className="py-12 px-4 text-center">
                 <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center mx-auto text-black mb-3">
                   <Search size={22} />
                 </div>
-                <h4 className="text-sm font-bold text-black">No results found for "{searchQuery}"</h4>
+                <h4 className="text-sm font-bold text-black">{searchQuery.trim() ? `No results found for "${searchQuery}"` : 'No results found'}</h4>
                 <p className="text-xs text-black max-w-sm mx-auto mt-1">
                   Try searching for a patient name, UHID, appointment, doctor, medicine, invoice number, or application module.
                 </p>

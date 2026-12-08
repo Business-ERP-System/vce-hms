@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="1800" viewBox="0 0 520 1800" fill="none">
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="520" y2="1800" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8FCFB"/><stop offset=".5" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EAF8F6"/>
+    </linearGradient>
+    <linearGradient id="edgeGlow" x1="520" y1="280" x2="300" y2="1120" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5DD5CA" stop-opacity=".13"/><stop offset="1" stop-color="#BDEEE8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="30" y1="1510" x2="490" y2="1750" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#BCEFE9" stop-opacity=".4"/><stop offset="1" stop-color="#42C9BD" stop-opacity=".24"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#base)" d="M0 0h520v1800H0z"/>
+  <path fill="url(#edgeGlow)" d="M520 240c-130 16-162 98-270 155-90 47-151 35-250 10v810c100-28 166-36 258-5 91 31 147 10 262-28V240Z"/>
+  <g stroke="#35BFB4" stroke-opacity=".09" stroke-width="3">
+    <circle cx="458" cy="145" r="82"/><circle cx="458" cy="145" r="58"/>
+    <path d="M376 145h20m124 0h20M458 63v20m0 124v20"/>
+  </g>
+  <circle cx="458" cy="145" r="8" fill="#35BFB4" fill-opacity=".08"/>
+  <path d="M235 450h70l17-19 20 42 27-81 25 122 22-67 15 20h89" stroke="#27BEB3" stroke-opacity=".18" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <g stroke="#38BFB4" stroke-opacity=".11" stroke-width="3">
+    <path d="m392 622 28-16 28 16v32l-28 16-28-16v-32Z"/><path d="m450 702 28-16 28 16v32l-28 16-28-16v-32Z"/>
+    <path d="m365 785 28-16 28 16v32l-28 16-28-16v-32Z"/><path d="m425 1010 28-16 28 16v32l-28 16-28-16v-32Z"/>
+  </g>
+  <g fill="#48C9BE" fill-opacity=".09">
+    <path d="M469 846h16v15h15v16h-15v15h-16v-15h-15v-16h15v-15Z"/><path d="M385 1124h14v14h14v14h-14v14h-14v-14h-14v-14h14v-14Z"/>
+  </g>
+  <g fill="#2FAFA5" fill-opacity=".12">
+    <circle cx="450" cy="573" r="3"/><circle cx="470" cy="573" r="3"/><circle cx="490" cy="573" r="3"/>
+    <circle cx="388" cy="930" r="3"/><circle cx="408" cy="930" r="3"/><circle cx="428" cy="930" r="3"/>
+  </g>
+  <path fill="url(#wave)" d="M0 1518c99-42 173-8 255 34 89 46 155 44 265-13v261H0v-282Z"/>
+  <path d="M0 1540c103-44 178-12 260 30 87 44 152 41 260-15M0 1580c103-44 178-12 260 30 87 44 152 41 260-15M0 1632c105-28 164 4 251 40 90 37 166 26 269-19" stroke="#39BFB4" stroke-opacity=".2" stroke-width="3"/>
+</svg>

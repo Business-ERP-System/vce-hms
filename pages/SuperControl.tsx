@@ -132,55 +132,54 @@ const SuperControl: React.FC = () => {
     };
 
     return (
-        <div className="space-y-8 animate-in fade-in slide-in-from-bottom-6 duration-700 pb-24 px-4 lg:px-0">
-            {/* Header with Glass Card */}
-            <div className="relative overflow-hidden bg-slate-900 rounded-[3rem] p-10 lg:p-14 text-white shadow-2xl shadow-slate-200">
-                <div className="absolute top-0 right-0 w-96 h-96 bg-teal-500/20 rounded-full blur-[120px] -mr-32 -mt-32"></div>
-                <div className="absolute bottom-0 left-0 w-64 h-64 bg-indigo-500/20 rounded-full blur-[100px] -ml-24 -mb-24"></div>
-
-                <div className="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
-                    <div className="space-y-4">
+        <div className="space-y-6 animate-in fade-in slide-in-from-bottom-6 duration-700 pb-16 px-4 lg:px-0">
+            {/* Control Center overview */}
+            <div
+                className="relative overflow-hidden rounded-[2rem] border border-[#D5E8E8] bg-gradient-to-br from-white via-[#F5FAF9] to-[#E8F5F3] p-5 shadow-lg shadow-teal-900/5 sm:p-7 lg:p-8"
+                style={{ backgroundImage: "linear-gradient(105deg, rgba(255,255,255,0.96), rgba(245,250,249,0.93) 58%, rgba(232,245,243,0.88)), url('/ipd-ward-background.png')", backgroundPosition: 'center 42%', backgroundSize: 'cover' }}
+            >
+                <div className="relative z-10 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+                    <div className="min-w-0 space-y-3">
                         <div className="flex items-center gap-3">
-                            <div className="p-3 bg-teal-500 rounded-2xl shadow-xl shadow-teal-500/30">
-                                <ShieldCheck size={32} />
+                            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#009688] to-[#007E80] text-white shadow-lg shadow-teal-700/20">
+                                <ShieldCheck size={25} />
                             </div>
-                            <div>
-                                <h1 className="text-4xl font-black tracking-tighter uppercase leading-none">Super Control Center</h1>
-                                <div className="flex items-center gap-2 mt-2">
-                                    <span className="px-2 py-0.5 bg-white/10 rounded-full text-xs font-black uppercase tracking-[0.2em] text-teal-400 border border-white/5">System Kernel Level</span>
-                                    <span className="flex items-center gap-1.5 text-xs font-bold text-white/50"><Activity size={12} /> Nodes Status: Stable</span>
+                            <div className="min-w-0">
+                                <h1 className="text-2xl font-black leading-tight tracking-tight text-black sm:text-3xl">Super Control Center</h1>
+                                <div className="mt-1.5 flex flex-wrap items-center gap-2">
+                                    <span className="rounded-full border border-teal-200 bg-[#E8F5F3] px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.18em] text-[#007E80]">System Kernel Level</span>
+                                    <span className="flex items-center gap-1.5 text-xs font-semibold text-slate-600"><Activity size={13} className="text-[#009688]" /> Nodes Status: Stable</span>
                                 </div>
                             </div>
                         </div>
-                        <p className="text-black max-w-xl text-sm font-medium leading-relaxed opacity-80">
+                        <p className="max-w-2xl text-sm font-medium leading-relaxed text-slate-700">
                             Advanced enterprise orchestration engine. Configure mother databases, toggle modular capabilities, and manage global security protocols from a unified kernel command center.
                         </p>
                     </div>
 
-                    <div className="flex gap-4">
-                        <button
-                            onClick={handleSave}
-                            disabled={isSaving}
-                            className={`px-8 py-4 rounded-[1.5rem] flex items-center gap-3 text-xs font-black uppercase tracking-widest transition-all ${isSaving ? 'bg-slate-800 text-black' : 'bg-teal-500 hover:bg-teal-400 text-white shadow-xl shadow-teal-500/20 active:scale-95'
-                                }`}
-                        >
-                            {isSaving ? <RefreshCw className="animate-spin" size={16} /> : <Save size={16} />}
-                            {isSaving ? 'Propagating Changes...' : 'Commit Configuration'}
-                        </button>
-                    </div>
+                    <button
+                        onClick={handleSave}
+                        disabled={isSaving}
+                        className={`inline-flex shrink-0 items-center justify-center gap-2.5 self-start rounded-xl px-5 py-3 text-xs font-black uppercase tracking-widest text-white shadow-lg transition-all focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2 disabled:cursor-not-allowed sm:px-6 lg:self-center ${isSaving ? 'bg-[#007E80]/70 shadow-teal-900/10' : 'bg-gradient-to-r from-[#007E80] to-[#009688] shadow-teal-800/20 hover:from-[#006d70] hover:to-[#008577] active:scale-[0.98]'}`}
+                    >
+                        {isSaving ? <RefreshCw className="animate-spin" size={16} /> : <Save size={16} />}
+                        {isSaving ? 'Propagating Changes...' : 'Commit Configuration'}
+                    </button>
                 </div>
 
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-14">
+                <div className="relative z-10 mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
                     {[
-                        { label: 'Kernel Version', value: 'VC-H2-2026', icon: Zap },
-                        { label: 'Active Clusters', value: '4 Global', icon: Globe },
-                        { label: 'Security Mode', value: 'E2E RSA', icon: Lock },
-                        { label: 'System Uptime', value: '99.99%', icon: Activity }
+                        { label: 'Kernel Version', value: 'VC-H2-2026', icon: Zap, tone: 'bg-amber-50 text-amber-600 border-amber-100' },
+                        { label: 'Active Clusters', value: '4 Global', icon: Globe, tone: 'bg-teal-50 text-[#007E80] border-teal-100' },
+                        { label: 'Security Mode', value: 'E2E RSA', icon: Lock, tone: 'bg-sky-50 text-sky-700 border-sky-100' },
+                        { label: 'System Uptime', value: '99.99%', icon: Activity, tone: 'bg-emerald-50 text-emerald-700 border-emerald-100' }
                     ].map((stat, i) => (
-                        <div key={i} className="bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl p-5 flex flex-col gap-1">
-                            <stat.icon className="text-teal-400 mb-2" size={18} />
-                            <p className="text-xs font-black text-white/40 uppercase tracking-widest">{stat.label}</p>
-                            <p className="text-lg font-black tracking-tight">{stat.value}</p>
+                        <div key={i} className="flex min-h-[96px] flex-col items-start justify-center rounded-2xl border border-[#D5E8E8] bg-white/90 px-4 py-3 shadow-sm shadow-teal-900/[0.04] backdrop-blur-sm transition-shadow hover:shadow-md">
+                            <div className={`mb-2 flex h-8 w-8 items-center justify-center rounded-lg border ${stat.tone}`}>
+                                <stat.icon size={16} />
+                            </div>
+                            <p className="text-[10px] font-black uppercase tracking-[0.15em] text-slate-500">{stat.label}</p>
+                            <p className="mt-0.5 text-base font-black tracking-tight text-black">{stat.value}</p>
                         </div>
                     ))}
                 </div>
