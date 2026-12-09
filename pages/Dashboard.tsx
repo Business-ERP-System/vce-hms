@@ -1171,61 +1171,61 @@ const Dashboard: React.FC = () => {
 
             {/* AI Executive Directives (5 cols) */}
             {prefs.visibleWidgets.aiDigest && (
-              <div className="col-span-12 lg:col-span-5 bg-gradient-to-br from-teal-800 via-teal-900 to-cyan-950 text-white rounded-2xl p-5 shadow-lg border border-teal-900/40 relative flex flex-col justify-between overflow-hidden">
-
-                {/* Background ambient lighting */}
-                <div className="absolute top-0 right-0 w-52 h-52 bg-teal-500/10 blur-[80px] rounded-full pointer-events-none"></div>
-
-                <div className="relative z-10 space-y-3">
-                  <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
-                    <div className="flex items-center gap-2">
-                      <div className="w-7 h-7 rounded-lg bg-teal-500/20 text-teal-300 flex items-center justify-center border border-teal-500/30">
-                        <Sparkles size={14} />
-                      </div>
-                      <div>
-                        <h4 className="font-extrabold text-sm tracking-tight text-white flex items-center gap-1.5">
-                          EXECUTIVE INTELLIGENCE
-                        </h4>
-                        <p className="text-[11px] text-teal-200/70 font-semibold uppercase tracking-wider">
-                          AI Clinical & Operational Digest
-                        </p>
-                      </div>
+              <div className="col-span-12 lg:col-span-5 flex h-full flex-col rounded-2xl border border-teal-900/15 bg-[#F4F8F7] shadow-lg overflow-hidden">
+                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 bg-[#075E59] px-4 py-3 text-white sm:px-5">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-teal-100">
+                      <Sparkles size={17} />
                     </div>
-
-                    <span className="px-2 py-0.5 rounded-full text-[11px] font-black bg-teal-400/20 text-teal-300 border border-teal-400/30">
-                      DGHS & ISO
-                    </span>
+                    <div className="min-w-0">
+                      <h4 className="text-[18px] font-bold leading-tight tracking-tight text-white">Executive Intelligence</h4>
+                      <p className="text-[14px] font-medium leading-tight text-[#C7F2E7]">AI Clinical & Operational Digest</p>
+                    </div>
                   </div>
-
-                  {/* Insight Body */}
-                  <div className="space-y-2 text-sm text-black max-h-[220px] overflow-y-auto">
-                    {loadingInsight ? (
-                      <div className="py-8 flex flex-col items-center justify-center gap-2 text-black">
-                        <RefreshCw size={18} className="animate-spin text-teal-400" />
-                        <span className="text-[13px] font-medium">Synthesizing clinical & supply metrics...</span>
-                      </div>
-                    ) : (
-                      insight.split('\n\n').map((para, i) => (
-                        <div key={i} className="p-2.5 rounded-xl bg-white/5 border border-white/10 hover:border-teal-400/30 transition-all">
-                          <p className="text-[13px] font-medium text-black leading-relaxed">
-                            {para}
-                          </p>
-                        </div>
-                      ))
-                    )}
-                  </div>
+                  <span className="shrink-0 rounded-full border border-[#9AE6D2]/50 bg-[#D8F7EC]/15 px-2.5 py-1 text-xs font-bold text-[#D8F7EC]">
+                    DGHS &amp; ISO
+                  </span>
                 </div>
 
-                <div className="relative z-10 pt-3 border-t border-white/10 mt-2">
-                  <button
-                    onClick={() => navigate('/reports')}
-                    className="w-full py-2 bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-400 hover:to-cyan-400 text-black font-black text-sm uppercase tracking-wider rounded-xl transition-all shadow-md flex items-center justify-center gap-1.5 cursor-pointer"
-                  >
-                    <span>Audit Reports & Intelligence</span>
-                    <ArrowRight size={13} />
-                  </button>
-                </div>
+                <div className="flex flex-1 flex-col p-4">
+                  {loadingInsight ? (
+                    <div className="flex min-h-32 flex-col items-center justify-center gap-2 text-[#24343A]">
+                      <RefreshCw size={18} className="animate-spin text-teal-700" />
+                      <span className="text-sm font-medium">Synthesizing clinical &amp; supply metrics...</span>
+                    </div>
+                  ) : (
+                    <div className="space-y-2.5">
+                      {insight.split(/\n+/).filter(Boolean).slice(0, 3).map((paragraph, i) => {
+                        const insightTitles = ['Operational Load', 'Supply Chain Alert', 'Clinical Quality'];
+                        const message = paragraph
+                          .replace(/^\s*(?:[-*•]\s*)?\d+[.)]?\s*/, '')
+                          .replace(/^(?:Operational Load|Supply Chain Alert|Clinical Quality)\s*:\s*/i, '');
+                        const emphasizedMessage = message.split(/(\b\d[\d,]*(?:\.\d+)?%?|\bOT Suite\s+\d+\b)/g).map((part, partIndex) =>
+                          /^(?:\d[\d,]*(?:\.\d+)?%?|OT Suite\s+\d+)$/.test(part)
+                            ? <strong key={partIndex} className="font-bold text-[#172A30]">{part}</strong>
+                            : part
+                        );
 
+                        return (
+                          <article key={i} className="rounded-xl border border-[#D9E7E3] bg-white px-3.5 py-3 shadow-sm">
+                            <h5 className="mb-1 text-[15px] font-bold leading-snug text-[#105B55]">{insightTitles[i]}</h5>
+                            <p className="text-[15px] font-normal leading-[1.5] text-[#24343A]">{emphasizedMessage}</p>
+                          </article>
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  <div className="mt-auto pt-4">
+                    <button
+                      onClick={() => navigate('/reports')}
+                      className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#006B63] px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#075E59] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#075E59] cursor-pointer"
+                    >
+                      <span>Audit Reports &amp; Intelligence</span>
+                      <ArrowRight size={15} />
+                    </button>
+                  </div>
+                </div>
               </div>
             )}
 

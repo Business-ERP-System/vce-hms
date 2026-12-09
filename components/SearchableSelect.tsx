@@ -15,6 +15,7 @@ interface SearchableSelectProps {
   required?: boolean;
   disabled?: boolean;
   name?: string;
+  id?: string;
   allowCustom?: boolean;
   className?: string;
 }
@@ -27,6 +28,7 @@ export const SearchableSelect: React.FC<SearchableSelectProps> = ({
   required = false,
   disabled = false,
   name,
+  id,
   allowCustom = true,
   className = ''
 }) => {
@@ -203,6 +205,7 @@ export const SearchableSelect: React.FC<SearchableSelectProps> = ({
       <div className="relative flex items-center">
         <input
           ref={inputRef}
+          id={id || name}
           type="text"
           name={name}
           required={required}

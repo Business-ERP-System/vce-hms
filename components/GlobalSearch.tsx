@@ -641,8 +641,10 @@ export const GlobalSearch: React.FC = () => {
       setSelectedIndex(prev => (flatResultList.length > 0 ? (prev - 1 + flatResultList.length) % flatResultList.length : 0));
     } else if (e.key === 'Enter') {
       e.preventDefault();
-      if (flatResultList[selectedIndex]) {
-        handleSelect(flatResultList[selectedIndex]);
+      e.stopPropagation();
+      const selectedResult = flatResultList[selectedIndex] || (flatResultList.length === 1 ? flatResultList[0] : undefined);
+      if (selectedResult) {
+        handleSelect(selectedResult);
       }
     } else if (e.key === 'Escape') {
       e.preventDefault();
