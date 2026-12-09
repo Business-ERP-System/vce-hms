@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { useData } from '../contexts/DataContext';
 import { Patient, PreviousVisionHistory } from '../types';
 import { MOCK_EMPLOYEES } from '../constants';
@@ -15,7 +15,7 @@ import {
     Settings, RotateCcw, Globe
 } from 'lucide-react';
 import { GoogleGenAI } from "@google/genai";
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
 import { SettingsModal } from '../components/SettingsModal';
@@ -36,6 +36,7 @@ const fuzzyMatch = (text?: string, query?: string): boolean => {
 const Patients = () => {
     const { patients, updatePatient, deletePatient: removePatient, finance, beds, updateBed, hasPermission, formatCurrency, currency } = useData();
     const navigate = useNavigate();
+    const location = useLocation();
 
     const hospitalInfo = useMemo(() => {
         try {
@@ -374,7 +375,7 @@ const Patients = () => {
         }
     };
 
-    const openPatientDetails = (patient: Patient) => {
+    const openPatientDetails = useCallback((patient: Patient) => {
         if (!canView) {
             alert("Access Denied: You do not have permission to view patient details.");
             return;
@@ -382,7 +383,19 @@ const Patients = () => {
         setSelectedPatient(patient);
         setDetailsTab('Overview');
         setAiAnalysis('');
-    };
+    }, [canView]);
+
+    useEffect(() => {
+        const requestedPatientId = location.state?.selectedPatientId;
+        if (!requestedPatientId) return;
+
+        const patient = patients.find(item => item.id === String(requestedPatientId));
+        if (!patient) return;
+
+        // Reuse the same dossier-opening action used by selecting a patient row.
+        openPatientDetails(patient);
+        navigate(location.pathname, { replace: true, state: null });
+    }, [location.key, location.pathname, location.state, navigate, openPatientDetails, patients]);
 
     const runAiAnalysis = async () => {
         if (!selectedPatient) return;
@@ -1724,33 +1737,33 @@ const Patients = () => {
                                                 {patient.name.charAt(0)}
                                             </div>
                                             <div className="min-w-0 flex-1">
-                                                <span className="font-normal text-black text-xs lg:text-sm leading-tight truncate block" title={patient.name}>{patient.name}</span>
-                                                <div className="text-[10px] lg:text-[11px] font-mono font-normal text-black mt-0.5 uppercase truncate">ID: {patient.id}</div>
+                                                <span className="font-normal text-black text-sm lg:text-base leading-tight truncate block" title={patient.name}>{patient.name}</span>
+                                                <div className="text-[11px] lg:text-xs font-mono font-normal text-black mt-0.5 uppercase truncate">ID: {patient.id}</div>
                                             </div>
                                         </div>
                                     </td>
                                     <td className="px-2 lg:px-2.5 py-2">
-                                        <div className="text-xs lg:text-sm font-normal text-black truncate">{patient.age}Y / {patient.gender}</div>
-                                        <div className="text-[10px] lg:text-[11px] text-black font-normal uppercase truncate">{patient.dob || 'DOB Not Set'}</div>
+                                        <div className="text-sm lg:text-base font-normal text-black truncate">{patient.age}Y / {patient.gender}</div>
+                                        <div className="text-[11px] lg:text-xs text-black font-normal uppercase truncate">{patient.dob || 'DOB Not Set'}</div>
                                     </td>
                                     <td className="px-2 lg:px-2.5 py-2">
-                                        <div className="text-xs lg:text-sm font-normal text-black truncate">{patient.contact}</div>
-                                        <div className="text-[10px] lg:text-[11px] text-black font-normal uppercase truncate" title={`${patient.village || 'Area N/A'}, ${patient.district || 'District N/A'}`}>{patient.village || 'Area N/A'}, {patient.district || 'District N/A'}</div>
+                                        <div className="text-sm lg:text-base font-normal text-black truncate">{patient.contact}</div>
+                                        <div className="text-[11px] lg:text-xs text-black font-normal uppercase truncate" title={`${patient.village || 'Area N/A'}, ${patient.district || 'District N/A'}`}>{patient.village || 'Area N/A'}, {patient.district || 'District N/A'}</div>
                                     </td>
                                     <td className="px-2 lg:px-2.5 py-2">
-                                        <span className="inline-block px-1.5 py-0.5 rounded text-[10px] lg:text-[11px] bg-indigo-50 text-indigo-700 font-normal uppercase border border-indigo-100 truncate max-w-full">{patient.patientType}</span>
-                                        <div className="text-[10px] lg:text-[11px] text-black font-normal mt-0.5 uppercase truncate">{patient.paymentCategory} ACCOUNT</div>
+                                        <span className="inline-block px-1.5 py-0.5 rounded text-[11px] lg:text-xs bg-indigo-50 text-indigo-700 font-normal uppercase border border-indigo-100 truncate max-w-full">{patient.patientType}</span>
+                                        <div className="text-[11px] lg:text-xs text-black font-normal mt-0.5 uppercase truncate">{patient.paymentCategory} ACCOUNT</div>
                                     </td>
                                     <td className="px-2 lg:px-2.5 py-2">
                                         <div className="flex items-center gap-1 min-w-0">
                                             <Archive size={12} className="text-black flex-shrink-0" />
-                                            <span className="text-xs lg:text-sm font-normal text-black truncate" title={patient.mrLocation}>{patient.mrLocation}</span>
+                                            <span className="text-sm lg:text-base font-normal text-black truncate" title={patient.mrLocation}>{patient.mrLocation}</span>
                                         </div>
-                                        <div className="text-[10px] lg:text-[11px] text-black font-normal uppercase mt-0.5 truncate">{patient.speciality}</div>
+                                        <div className="text-[11px] lg:text-xs text-black font-normal uppercase mt-0.5 truncate">{patient.speciality}</div>
                                     </td>
                                     <td className="px-2 lg:px-2.5 py-2">
-                                        <div className="text-xs lg:text-sm font-normal text-black truncate" title={patient.diagnosis}>{patient.diagnosis}</div>
-                                        <span className={`inline-block px-1.5 py-0.5 rounded-full text-[10px] lg:text-[11px] font-normal mt-0.5 ${patient.status === 'IPD' ? 'bg-purple-100 text-purple-700' :
+                                        <div className="text-sm lg:text-base font-normal text-black truncate" title={patient.diagnosis}>{patient.diagnosis}</div>
+                                        <span className={`inline-block px-1.5 py-0.5 rounded-full text-[11px] lg:text-xs font-normal mt-0.5 ${patient.status === 'IPD' ? 'bg-purple-100 text-purple-700' :
                                             patient.status === 'Discharged' ? 'bg-slate-100 text-black' : 'bg-emerald-100 text-emerald-700'
                                             }`}>{patient.status}</span>
                                     </td>

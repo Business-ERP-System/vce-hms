@@ -454,7 +454,7 @@ export const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
             <div className="relative flex items-center">
                 <input
                     ref={inputRef}
-                    id={id}
+                    id={id || name}
                     type="text"
                     name={name}
                     required={required}
