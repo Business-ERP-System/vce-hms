@@ -34,7 +34,7 @@ const fuzzyMatch = (text?: string, query?: string): boolean => {
 };
 
 const Patients = () => {
-    const { patients, updatePatient, deletePatient: removePatient, finance, beds, updateBed, hasPermission, formatCurrency, currency } = useData();
+    const { patients, updatePatient, deletePatient: removePatient, finance, beds, admissions, updateBed, hasPermission, formatCurrency, currency } = useData();
     const navigate = useNavigate();
     const location = useLocation();
 
@@ -79,6 +79,7 @@ const Patients = () => {
     const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
     const [patientToDelete, setPatientToDelete] = useState<string | null>(null);
     const [selectedPatient, setSelectedPatient] = useState<Patient | null>(null);
+    const profileReturnRef = React.useRef<any>(null);
     const [detailsTab, setDetailsTab] = useState<'Overview' | 'Clinical' | 'Vision' | 'Financials'>('Overview');
     const [expandedVisitIdx, setExpandedVisitIdx] = useState<number | null>(null);
     const [showExportMenu, setShowExportMenu] = useState(false);
@@ -86,6 +87,15 @@ const Patients = () => {
     const [isAnalyzing, setIsAnalyzing] = useState(false);
     const [isSettingsOpen, setIsSettingsOpen] = useState(false);
     const [isPrintModalOpen, setIsPrintModalOpen] = useState(false);
+
+    const closePatientProfile = useCallback(() => {
+        setSelectedPatient(null);
+        const returnInfo = profileReturnRef.current;
+        profileReturnRef.current = null;
+        if (returnInfo?.path) {
+            navigate(returnInfo.path, { replace: true, state: { ipdRestore: returnInfo } });
+        }
+    }, [navigate]);
 
     // Close popovers, modals or go back on escape key
     useEffect(() => {
@@ -143,7 +153,7 @@ const Patients = () => {
             if (selectedPatient) {
                 e.preventDefault();
                 e.stopPropagation();
-                setSelectedPatient(null);
+                closePatientProfile();
                 return;
             }
 
@@ -176,6 +186,7 @@ const Patients = () => {
         showExportMenu,
         activeFilterPopover,
         selectedPatient,
+        closePatientProfile,
         navigate
     ]);
 
@@ -389,8 +400,17 @@ const Patients = () => {
         const requestedPatientId = location.state?.selectedPatientId;
         if (!requestedPatientId) return;
 
+        profileReturnRef.current = location.state?.profileReturn || null;
+
         const patient = patients.find(item => item.id === String(requestedPatientId));
-        if (!patient) return;
+        if (!patient) {
+            window.alert(`Patient profile for ID ${requestedPatientId} was not found.`);
+            const returnInfo = profileReturnRef.current;
+            profileReturnRef.current = null;
+            if (returnInfo?.path) navigate(returnInfo.path, { replace: true, state: { ipdRestore: returnInfo } });
+            else navigate(location.pathname, { replace: true, state: null });
+            return;
+        }
 
         // Reuse the same dossier-opening action used by selecting a patient row.
         openPatientDetails(patient);
@@ -410,6 +430,8 @@ const Patients = () => {
     };
 
     const patientFinancials = selectedPatient ? finance.filter(f => f.description.includes(selectedPatient.id) || f.description.includes(selectedPatient.name)) : [];
+    const activeAdmission = selectedPatient ? admissions.find(admission => admission.patientId === selectedPatient.id && admission.status === 'Active') : undefined;
+    const activeAdmissionBed = activeAdmission ? beds.find(bed => bed.id === activeAdmission.bedId) : beds.find(bed => bed.status === 'Occupied' && bed.patientId === selectedPatient?.id);
 
     const hasValue = (val: any): boolean => {
         if (val === undefined || val === null) return false;
@@ -1893,7 +1915,7 @@ const Patients = () => {
                                     <button onClick={() => navigate('/e-prescription', { state: { patientId: selectedPatient.id } })} className="px-5 py-2.5 bg-slate-900 text-white rounded-xl text-sm font-bold flex items-center gap-2 hover:bg-slate-800 transition-all shadow-md"><FileText size={16} /> Clinical Records</button>
                                     <button onClick={() => navigate('/billing', { state: { patient: selectedPatient } })} className="px-5 py-2.5 bg-white border border-slate-200 text-black rounded-xl text-sm font-bold flex items-center gap-2 hover:bg-slate-50 transition-all"><span className="font-bold">{currency === 'BDT' ? '৳' : '$'}</span> Billing Account</button>
                                     <div className="w-px h-10 bg-slate-200 mx-2"></div>
-                                    <button onClick={() => setSelectedPatient(null)} className="p-2.5 bg-white border border-slate-200 text-black hover:text-rose-600 rounded-xl transition-all"><X size={24} /></button>
+                                    <button onClick={closePatientProfile} className="p-2.5 bg-white border border-slate-200 text-black hover:text-rose-600 rounded-xl transition-all" aria-label="Close patient profile"><X size={24} /></button>
                                 </div>
                             </div>
 
@@ -1970,6 +1992,31 @@ const Patients = () => {
                                                     </div>
                                                     <InfoBlock label="Internal Admin Remarks" value={selectedPatient.remarks} icon={Info} isFull={true} />
                                                 </div>
+                                            </section>
+
+                                            <section className="rounded-2xl border border-teal-100 bg-teal-50/50 p-5">
+                                                <h3 className="text-xs font-bold text-black uppercase tracking-[0.2em] mb-4 flex items-center gap-2 border-b border-teal-100 pb-2"><BedIcon size={16} className="text-teal-700" /> Current Admission and Bed Details</h3>
+                                                {activeAdmission ? (
+                                                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                                                        <InfoBlock label="Admission ID" value={activeAdmission.id} icon={FileText} />
+                                                        <InfoBlock label="Admission Status" value={activeAdmission.status} icon={Activity} />
+                                                        <InfoBlock label="Admission Date" value={activeAdmission.admissionDate} icon={Calendar} />
+                                                        <InfoBlock label="Bed Number" value={activeAdmission.bedNumber || activeAdmissionBed?.number} icon={BedIcon} />
+                                                        <InfoBlock label="Ward / Unit" value={activeAdmissionBed?.ward || 'Not recorded'} icon={Building2} />
+                                                        <InfoBlock label="Floor" value={activeAdmissionBed?.floor || 'Not recorded'} icon={MapIcon} />
+                                                        <InfoBlock label="Admitting Doctor" value={activeAdmission.doctorName} icon={Stethoscope} />
+                                                        <InfoBlock label="Planned Procedure" value={activeAdmission.surgeryName || 'Not recorded'} icon={Scissors} />
+                                                    </div>
+                                                ) : activeAdmissionBed ? (
+                                                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                                                        <InfoBlock label="Admission Status" value="Occupied bed assignment" icon={Activity} />
+                                                        <InfoBlock label="Bed Number" value={activeAdmissionBed.number} icon={BedIcon} />
+                                                        <InfoBlock label="Ward / Unit" value={activeAdmissionBed.ward || 'Not recorded'} icon={Building2} />
+                                                        <InfoBlock label="Admission Date" value={activeAdmissionBed.admissionDate || 'Not recorded'} icon={Calendar} />
+                                                    </div>
+                                                ) : (
+                                                    <p className="text-sm font-medium text-slate-700">No active admission or occupied bed assignment is linked to this patient.</p>
+                                                )}
                                             </section>
                                         </div>
 

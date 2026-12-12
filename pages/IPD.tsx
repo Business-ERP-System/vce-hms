@@ -38,12 +38,12 @@ const IPD = () => {
             setView('admission');
         }
     }, [location.state?.openAdmission]);
-    const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
-    const [groupBy, setGroupBy] = useState<'none' | 'category' | 'floor' | 'ward'>('ward');
-    const [wardFilter, setWardFilter] = useState('All');
-    const [bedTypeFilter, setBedTypeFilter] = useState('All');
-    const [bedSearch, setBedSearch] = useState('');
-    const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
+    const [viewMode, setViewMode] = useState<'grid' | 'list'>(() => location.state?.ipdRestore?.viewMode || 'grid');
+    const [groupBy, setGroupBy] = useState<'none' | 'category' | 'floor' | 'ward'>(() => location.state?.ipdRestore?.groupBy || 'ward');
+    const [wardFilter, setWardFilter] = useState(() => location.state?.ipdRestore?.wardFilter || 'All');
+    const [bedTypeFilter, setBedTypeFilter] = useState(() => location.state?.ipdRestore?.bedTypeFilter || 'All');
+    const [bedSearch, setBedSearch] = useState(() => location.state?.ipdRestore?.bedSearch || '');
+    const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>(() => location.state?.ipdRestore?.collapsedGroups || {});
     const [openBedMenu, setOpenBedMenu] = useState<string | null>(null);
     const [infraTab, setInfraTab] = useState<'beds' | 'wards' | 'floors' | 'categories' | 'charges'>('beds');
     const [showInfraModal, setShowInfraModal] = useState(false);
@@ -54,6 +54,40 @@ const IPD = () => {
     const [reportFilters, setReportFilters] = useState({
         startDate: '', endDate: '', category: 'All', floor: 'All', ward: 'All'
     });
+
+    useEffect(() => {
+        const restore = location.state?.ipdRestore;
+        if (!restore) return;
+        requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo({ top: Number(restore.scrollY) || 0, behavior: 'instant' })));
+        navigate(location.pathname, { replace: true, state: null });
+    }, [location.key, location.pathname, location.state, navigate]);
+
+    const openAssignedPatient = (bed: Bed) => {
+        const activeAdmission = admissions.find(admission => admission.status === 'Active' && admission.id === bed.admissionId)
+            || admissions.find(admission => admission.status === 'Active' && admission.bedId === bed.id);
+        const patientId = activeAdmission?.patientId || bed.patientId;
+        const patient = patientId ? patients.find(item => item.id === String(patientId)) : undefined;
+        if (!patient) {
+            window.alert(`The active patient record for occupied bed ${bed.number} could not be matched. Verify this bed's admission assignment before opening a profile.`);
+            return;
+        }
+
+        navigate('/patients', {
+            state: {
+                selectedPatientId: patient.id,
+                profileReturn: {
+                    path: location.pathname,
+                    scrollY: window.scrollY,
+                    viewMode,
+                    groupBy,
+                    wardFilter,
+                    bedTypeFilter,
+                    bedSearch,
+                    collapsedGroups
+                }
+            }
+        });
+    };
 
     // Form States
     const [bedForm, setBedForm] = useState<Partial<Bed>>({ number: '', wardId: '', status: 'Available' });
@@ -875,7 +909,7 @@ const IPD = () => {
                                                         </div>
                                                     )}
                                                     <div className="mt-auto flex items-center gap-2 pt-2.5">
-                                                        {isOccupied ? <button onClick={() => navigate('/patients', { state: { patientId: bed.patientId } })} className="flex-1 rounded-lg border border-slate-300 bg-white px-2 py-2 text-xs font-bold text-black transition hover:border-teal-400 hover:bg-teal-50"><span className="inline-flex items-center justify-center gap-1.5"><User size={15} />View Patient</span></button> : bed.status === 'Available' ? <button onClick={() => setView('admission')} className="flex-1 rounded-lg bg-teal-700 px-3 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-teal-800"><span className="inline-flex items-center justify-center gap-2"><Plus size={15} /> Assign Patient</span></button> : <span className="flex-1 rounded-lg bg-white/70 px-2 py-2 text-center text-[11px] font-semibold text-black">Assignment paused</span>}
+                                                        {isOccupied ? <button onClick={() => openAssignedPatient(bed)} className="flex-1 rounded-lg border border-slate-300 bg-white px-2 py-2 text-xs font-bold text-black transition hover:border-teal-400 hover:bg-teal-50"><span className="inline-flex items-center justify-center gap-1.5"><User size={15} />View Patient</span></button> : bed.status === 'Available' ? <button onClick={() => setView('admission')} className="flex-1 rounded-lg bg-teal-700 px-3 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-teal-800"><span className="inline-flex items-center justify-center gap-2"><Plus size={15} /> Assign Patient</span></button> : <span className="flex-1 rounded-lg bg-white/70 px-2 py-2 text-center text-[11px] font-semibold text-black">Assignment paused</span>}
                                                         <div className="relative">
                                                             <button type="button" onClick={() => setOpenBedMenu(openBedMenu === bed.id ? null : bed.id)} className="rounded-lg border border-slate-300 bg-white p-2 text-black transition hover:bg-slate-50" aria-label={`Actions for bed ${bed.number}`}><MoreVertical size={17} /></button>
                                                             {openBedMenu === bed.id && <div className="absolute bottom-full right-0 z-20 mb-1 w-40 rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl">
