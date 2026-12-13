@@ -1,13 +1,14 @@
 
 import React, { useState, useRef, useEffect } from 'react';
-import { Search, Bell, Settings, User, ChevronDown, Command, Coins, LogOut, Shield, Menu } from 'lucide-react';
+import { Search, Bell, Settings, User, ChevronDown, Command, Coins, LogOut, Shield, Menu, BookOpen } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useData } from '../contexts/DataContext';
 import { UserRole } from '../types';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import GlobalQuickAccess from './GlobalQuickAccess';
 import GlobalSearch from './GlobalSearch';
+import { MENU_GROUPS } from '../constants';
 
 interface TopBarProps {
   sidebarOpen: boolean;
@@ -27,6 +28,7 @@ const TopBar: React.FC<TopBarProps> = ({
   const { currentUser, role, switchRole, logout } = useAuth();
   const { currency } = useData();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -48,6 +50,34 @@ const TopBar: React.FC<TopBarProps> = ({
   };
 
   const isSidebarExpanded = autoHide ? sidebarHovered : sidebarOpen;
+  const fallbackManualTopic = location.pathname === '/patients/register' ? 'Patient Registration'
+    : location.pathname === '/patients' ? 'Patient List'
+      : location.pathname === '/emr' ? 'Medical Records & Clinical Hub'
+        : location.pathname === '/vat-room' ? 'VAT Room Management'
+          : location.pathname === '/general-doctors' ? 'General Doctors'
+            : location.pathname === '/refraction-room' ? 'Refraction Room Management'
+              : location.pathname.startsWith('/opd/clinic/cataract') ? 'Cataract Clinic — Room 22'
+                : location.pathname.startsWith('/opd/clinic/retina') ? 'Retina Clinic — Room 27'
+                  : location.pathname.startsWith('/opd/clinic/glaucoma') ? 'Glaucoma Clinic — Room 21'
+                    : location.pathname.startsWith('/opd/clinic/cornea') ? 'Cornea Clinic — Room 15'
+                      : location.pathname === '/opd' ? 'OPD Queue'
+                        : location.pathname === '/post-op-follow-up' ? 'Post-Op Follow-up'
+                          : location.pathname === '/e-prescription' ? 'E-Prescription'
+                            : location.pathname === '/ipd' ? 'IPD & Bed Mgmt'
+                              : location.pathname === '/ot' ? 'OT & Surgeries'
+                                : location.pathname === '/lab' ? 'Lab & Diagnostics'
+                                  : location.pathname === '/billing' ? 'Billing & POS'
+                                    : location.pathname === '/pharmacy' ? 'Pharmacy & Optical'
+                                      : location.pathname === '/finance' ? 'Financial Ledger'
+                                        : location.pathname === '/appointments' ? 'Appointments'
+                                          : location.pathname === '/reports' ? 'Reports & Analytics'
+                                            : location.pathname === '/settings' ? 'System Settings'
+                                              : location.pathname === '/dashboard' || location.pathname === '/' ? 'Dashboard' : 'Introduction';
+  const currentManualEntry = MENU_GROUPS.flatMap(group => [
+    ...group.items,
+    ...(('submenus' in group && Array.isArray(group.submenus)) ? group.submenus.flatMap(submenu => submenu.items) : [])
+  ]).find(item => item.path === location.pathname);
+  const manualTopic = currentManualEntry?.label || currentManualEntry?.name || fallbackManualTopic;
 
   return (
     <div
@@ -77,6 +107,17 @@ const TopBar: React.FC<TopBarProps> = ({
       <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
         {/* Global Search Engine – Application-Wide Search */}
         <GlobalSearch />
+
+        <button
+          type="button"
+          onClick={() => navigate(`/manual?topic=${encodeURIComponent(manualTopic)}`)}
+          className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2 py-2 text-xs font-bold text-slate-700 shadow-sm hover:border-teal-200 hover:bg-teal-50 hover:text-teal-800 transition-colors"
+          title={`Help for ${manualTopic}`}
+          aria-label={`Open user manual: ${manualTopic}`}
+        >
+          <BookOpen size={15} className="text-teal-700" />
+          <span className="hidden xl:inline">Help</span>
+        </button>
 
         {/* Global Quick Access '+' Button & Dropdown */}
         <GlobalQuickAccess />
