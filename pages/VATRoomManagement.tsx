@@ -90,7 +90,7 @@ const VATRoomManagement: React.FC = () => {
     event.preventDefault();
     if (!canEdit || !selected || !od.trim() || !os.trim()) return;
     setRoomSearch('');
-    setDestination(null);
+    setDestination(transferRooms.find(item => item.roomNumber === selected.assignedRoom) || null);
     setShowTransferPicker(true);
   };
   const transferStageForRoom = (category?: string): 'General Consultation' | 'Specialized Clinic' | 'Post-Op Follow-up' | 'Billing' | 'Refraction' | 'Investigation' => {
@@ -111,7 +111,7 @@ const VATRoomManagement: React.FC = () => {
     const previous = selected.previousVisionHistory || { re: { sph: '', cyl: '', axis: '', va: '' }, le: { sph: '', cyl: '', axis: '', va: '' }, notes: '' };
     const previousVisionHistory: PreviousVisionHistory = { ...previous, re: { ...previous.re, va: od.trim() }, le: { ...previous.le, va: os.trim() } };
     const log: VisitLog = { id: visitId, date: time.split('T')[0], doctorName: currentUser || 'VAT Technician', diagnosis: selected.diagnosis || 'Visual acuity assessment', treatment: `VAT recorded — OD ${od.trim()}, OS ${os.trim()}`, notes: `Visit ${visitId}. Completed in Room ${sourceRoom}; routed to ${destination.name} (Room ${targetRoom}).` };
-    progressPatientFlow(selected.id, transferStageForRoom(destination.category), targetRoom, { vatQueueStatus: 'Completed', vatResult: { od: od.trim(), os: os.trim(), recordedAt: time, recordedBy: currentUser || 'VAT Technician' }, previousVisionHistory, visitHistory: [log, ...(selected.visitHistory || [])] });
+    progressPatientFlow(selected.id, transferStageForRoom(destination.category), targetRoom, { vatQueueStatus: 'Completed', consultationRoomStatus: 'Assigned', consultationRoomAssignedAt: selected.consultationRoomAssignedAt || time, consultationRoomRequestedAt: undefined, vatResult: { od: od.trim(), os: os.trim(), recordedAt: time, recordedBy: currentUser || 'VAT Technician' }, previousVisionHistory, visitHistory: [log, ...(selected.visitHistory || [])] });
     setLastSlip({ patient: selected, od: od.trim(), os: os.trim(), sourceRoom, destinationRoom: targetRoom, destinationName: destination.name, processedBy: currentUser || 'VAT Technician', at: time, visitId });
     setNotice(`${selected.name} completed VAT and transferred to Room ${targetRoom}.`);
     setSelected(null);

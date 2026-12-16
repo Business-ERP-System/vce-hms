@@ -19,6 +19,7 @@ import {
   MOCK_ATTENDANCE, MOCK_LEAVES, MOCK_BIOMETRIC, MOCK_PAYROLL,
   MOCK_COMPANIES, MOCK_BRANCHES
 } from '../constants';
+import { getNextAvailableConsultationRoom } from '../utils/opdRoomAllocation';
 import { useAuth } from './AuthContext';
 
 interface DataContextType {
@@ -66,6 +67,8 @@ interface DataContextType {
 
   // Actions
   addPatient: (patient: Patient) => void;
+  /** Persist an OPD visit and reserve its consultation room in the shared browser storage lock. */
+  saveOPDRegistration: (patient: Patient) => Promise<Patient>;
   updatePatient: (id: string, updates: Partial<Patient>) => void;
   deletePatient: (id: string) => void;
   resetToDefaultPatients?: () => void;
@@ -353,6 +356,164 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
   });
   const patientsRef = useRef(patients);
 
+  const withOPDAllocationLock = async <T,>(work: () => T | Promise<T>): Promise<T> => {
+    const lockManager = typeof navigator !== 'undefined'
+      ? (navigator as Navigator & { locks?: { request: <R>(name: string, callback: () => R | Promise<R>) => Promise<R> } }).locks
+      : undefined;
+    if (lockManager) return lockManager.request('vce-opd-consultation-room-allocation', work);
+    // Same-tab fallback. Cross-tab serialization is provided by Web Locks in supported browsers.
+    return work();
+  };
+
+  const saveOPDRegistration = async (patient: Patient): Promise<Patient> => withOPDAllocationLock(() => {
+    const storedPatients = (() => {
+      try {
+        const value = JSON.parse(localStorage.getItem('vce_patients') || 'null');
+        return Array.isArray(value) ? value as Patient[] : patientsRef.current;
+      } catch { return patientsRef.current; }
+    })();
+    const visitId = patient.opdVisitId || `OPD-${patient.tokenNumber || patient.id}`;
+    const alreadySaved = patient.registrationRequestId
+      ? storedPatients.find(item => item.registrationRequestId === patient.registrationRequestId)
+      : storedPatients.find(item => item.id === patient.id && item.opdVisitId === visitId);
+    if (alreadySaved) {
+      patientsRef.current = storedPatients;
+      setPatients(storedPatients);
+      return alreadySaved;
+    }
+
+    const roomSequence = (() => {
+      try {
+        const config = JSON.parse(localStorage.getItem('vce_patient_flow_config_v2') || 'null') as PatientFlowConfig | null;
+        return config?.generalConsultationRooms?.length ? config.generalConsultationRooms : flowConfig.generalConsultationRooms;
+      } catch { return flowConfig.generalConsultationRooms; }
+    })();
+    const configuredRooms = (() => {
+      try {
+        const value = JSON.parse(localStorage.getItem('vce_hospital_rooms_v8') || 'null');
+        return Array.isArray(value) ? value as RoomMaster[] : rooms;
+      } catch { return rooms; }
+    })();
+    const cursorKey = 'vce_opd_consultation_room_last_index_v1';
+    const storedCursor = Number.parseInt(localStorage.getItem(cursorKey) || '-1', 10);
+    let cursor = Number.isInteger(storedCursor) ? storedCursor : -1;
+    if (cursor < 0 && roomSequence.length) {
+      const latestAssigned = [...storedPatients]
+        .filter(item => item.consultationRoomStatus === 'Assigned' && item.assignedRoom)
+        .sort((a, b) => new Date(b.consultationRoomAssignedAt || b.registrationTime || b.createdAt || 0).getTime() - new Date(a.consultationRoomAssignedAt || a.registrationTime || a.createdAt || 0).getTime())[0];
+      const recoveredIndex = latestAssigned ? roomSequence.indexOf(latestAssigned.assignedRoom || '') : -1;
+      if (recoveredIndex >= 0) cursor = recoveredIndex;
+    }
+    const localDay = patient.registrationTime?.slice(0, 10) || new Date().toISOString().slice(0, 10);
+    const todayOpdTokens = storedPatients
+      .filter(item => item.status === 'OPD' && (item.registrationTime || item.createdAt || '').slice(0, 10) === localDay)
+      .map(item => Number.parseInt((item.tokenNumber || '').match(/^OPD-(\d+)/i)?.[1] || '0', 10));
+    let nextTokenNumber = Math.max(0, ...todayOpdTokens) + 1;
+    let assignedTokenNumber = `OPD-${String(nextTokenNumber).padStart(3, '0')}`;
+    let uniqueVisitId = `OPD-${assignedTokenNumber}`;
+    while (storedPatients.some(item => item.opdVisitId === uniqueVisitId)) {
+      nextTokenNumber += 1;
+      assignedTokenNumber = `OPD-${String(nextTokenNumber).padStart(3, '0')}`;
+      uniqueVisitId = `OPD-${assignedTokenNumber}`;
+    }
+
+    const nextRoom = getNextAvailableConsultationRoom(roomSequence, configuredRooms, cursor);
+    const assignedRoom = nextRoom?.roomNumber;
+    if (nextRoom) cursor = nextRoom.index;
+
+    const assignedPatient: Patient = {
+      ...patient,
+      tokenNumber: assignedTokenNumber,
+      opdVisitId: uniqueVisitId,
+      assignedRoom,
+      consultationRoomStatus: assignedRoom ? 'Assigned' : 'Awaiting room assignment',
+      consultationRoomAssignedAt: assignedRoom ? new Date().toISOString() : undefined,
+      consultationRoomRequestedAt: assignedRoom ? undefined : patient.registrationTime || new Date().toISOString()
+    };
+    const queueOrderKey = 'vce_opd_registration_order_v1';
+    const latestQueueOrder = Math.max(0, ...storedPatients.map(item => item.consultationRoomQueueOrder || 0), Number.parseInt(localStorage.getItem(queueOrderKey) || '0', 10) || 0);
+    assignedPatient.consultationRoomQueueOrder = latestQueueOrder + 1;
+    const nextPatients = [assignedPatient, ...storedPatients.filter(item => item.id !== patient.id)];
+    localStorage.setItem('vce_patients_version', PATIENTS_STORAGE_VERSION);
+    localStorage.setItem('vce_patients', JSON.stringify(nextPatients));
+    localStorage.setItem(queueOrderKey, String(latestQueueOrder + 1));
+    if (assignedRoom) localStorage.setItem(cursorKey, String(cursor));
+    patientsRef.current = nextPatients;
+    setPatients(nextPatients);
+    return assignedPatient;
+  });
+
+  const assignWaitingOPDVisits = async () => withOPDAllocationLock(() => {
+    let saved: Patient[];
+    try {
+      const value = JSON.parse(localStorage.getItem('vce_patients') || 'null');
+      saved = Array.isArray(value) ? value as Patient[] : patientsRef.current;
+    } catch { return; }
+    const waiting = saved
+      .filter(item => item.status === 'OPD' && item.consultationRoomStatus === 'Awaiting room assignment')
+      .sort((a, b) => (a.consultationRoomQueueOrder ?? Number.MAX_SAFE_INTEGER) - (b.consultationRoomQueueOrder ?? Number.MAX_SAFE_INTEGER)
+        || new Date(a.consultationRoomRequestedAt || a.registrationTime || a.createdAt || 0).getTime() - new Date(b.consultationRoomRequestedAt || b.registrationTime || b.createdAt || 0).getTime());
+    if (!waiting.length) return;
+    let configuredRooms = rooms;
+    let roomSequence = flowConfig.generalConsultationRooms;
+    try {
+      const stored = JSON.parse(localStorage.getItem('vce_hospital_rooms_v8') || 'null');
+      if (Array.isArray(stored)) configuredRooms = stored as RoomMaster[];
+      const config = JSON.parse(localStorage.getItem('vce_patient_flow_config_v2') || 'null') as PatientFlowConfig | null;
+      if (config?.generalConsultationRooms?.length) roomSequence = config.generalConsultationRooms;
+    } catch { /* Use current in-memory room configuration. */ }
+    const cursorKey = 'vce_opd_consultation_room_last_index_v1';
+    let cursor = Number.parseInt(localStorage.getItem(cursorKey) || '-1', 10);
+    if (!Number.isInteger(cursor)) cursor = -1;
+    if (cursor < 0 && roomSequence.length) {
+      const latestAssigned = [...saved]
+        .filter(item => item.consultationRoomStatus === 'Assigned' && item.assignedRoom)
+        .sort((a, b) => new Date(b.consultationRoomAssignedAt || b.registrationTime || b.createdAt || 0).getTime() - new Date(a.consultationRoomAssignedAt || a.registrationTime || a.createdAt || 0).getTime())[0];
+      const recoveredIndex = latestAssigned ? roomSequence.indexOf(latestAssigned.assignedRoom || '') : -1;
+      if (recoveredIndex >= 0) cursor = recoveredIndex;
+    }
+    let changed = false;
+    const assignedByVisit = new Map<string, Patient>();
+    waiting.forEach(patient => {
+      const assignment = getNextAvailableConsultationRoom(roomSequence, configuredRooms, cursor);
+      if (!assignment) return;
+      cursor = assignment.index;
+      changed = true;
+      assignedByVisit.set(`${patient.id}::${patient.opdVisitId || ''}`, { ...patient, assignedRoom: assignment.roomNumber, consultationRoomStatus: 'Assigned', consultationRoomAssignedAt: new Date().toISOString(), consultationRoomRequestedAt: undefined });
+    });
+    if (!changed) return;
+    const updated = saved.map(patient => assignedByVisit.get(`${patient.id}::${patient.opdVisitId || ''}`) || patient);
+    localStorage.setItem('vce_patients', JSON.stringify(updated));
+    localStorage.setItem(cursorKey, String(cursor));
+    patientsRef.current = updated;
+    setPatients(updated);
+  });
+
+  React.useEffect(() => {
+    const syncSharedRegistrationData = (event: StorageEvent) => {
+      if (event.key === 'vce_patients' && event.newValue) {
+        try {
+          const next = JSON.parse(event.newValue) as Patient[];
+          if (Array.isArray(next)) {
+            patientsRef.current = next;
+            setPatients(next);
+          }
+        } catch { /* Ignore incomplete cross-tab writes. */ }
+      }
+      if (event.key === 'vce_hospital_rooms_v8' && event.newValue) {
+        try {
+          const next = JSON.parse(event.newValue) as RoomMaster[];
+          if (Array.isArray(next)) setRooms(next.map(room => ({ ...room, category: normalizeRoomCategory(room.category) })));
+        } catch { /* Ignore incomplete cross-tab writes. */ }
+      }
+      if (event.key === 'vce_patient_flow_config_v2' && event.newValue) {
+        try { setFlowConfig(JSON.parse(event.newValue) as PatientFlowConfig); } catch { /* Keep current config. */ }
+      }
+    };
+    window.addEventListener('storage', syncSharedRegistrationData);
+    return () => window.removeEventListener('storage', syncSharedRegistrationData);
+  }, []);
+
   const resetToDefaultPatients = () => {
     try {
       localStorage.setItem('vce_patients_version', PATIENTS_STORAGE_VERSION);
@@ -515,6 +676,10 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
   });
   const [wards, setWards] = useState<WardMaster[]>(INITIAL_WARDS);
   const [floors, setFloors] = useState<FloorMaster[]>(INITIAL_FLOORS);
+
+  React.useEffect(() => {
+    void assignWaitingOPDVisits();
+  }, [rooms, flowConfig.generalConsultationRooms]);
 
   const formatCurrency = (amount: number) => `৳${amount.toLocaleString('en-BD')}`;
 
@@ -1010,7 +1175,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
       rolesPermissions, bedCategories, availableRoles,
       shops, itemGroups, itemCategories, itemUnits, attendance, leaves, payroll, biometricMachines, companies, branches,
       currency, dateFormat, setDateFormat, formatCurrency,
-      addPatient, updatePatient, deletePatient, resetToDefaultPatients, addBed, updateBed, deleteBed, addWard, updateWard, deleteWard, addFloor, updateFloor, deleteFloor, addRoom, updateRoom, deleteRoom,
+      addPatient, saveOPDRegistration, updatePatient, deletePatient, resetToDefaultPatients, addBed, updateBed, deleteBed, addWard, updateWard, deleteWard, addFloor, updateFloor, deleteFloor, addRoom, updateRoom, deleteRoom,
       addLabTest, updateLabTest, addLabTestDefinition, updateLabTestDefinition, addTransaction, addInvoice, updateInvoice, deleteInvoice, addPrescription, addBillingItem, updateBillingItem, deleteBillingItem,
       addEmployee, updateEmployee, deleteEmployee, addRole, deleteRole, updateRolePermissions, updateEmployeeCustomPermissions,
       addSurgery, updateSurgery, deleteSurgery, addAmbulance, updateAmbulance, deleteAmbulance, addCampaign, updateCampaign, deleteCampaign, updateInventory, addInventoryItem, addSupplier, addPurchaseOrder, addAppointment, updateAppointment,

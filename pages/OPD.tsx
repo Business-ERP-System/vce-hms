@@ -134,7 +134,11 @@ const OPD: React.FC = () => {
     }, [opdPatients, selectedFlowStage, searchQuery, clinicSlug, activeClinic, activeClinicRoom]);
 
     const handleQuickVatComplete = (p: Patient) => {
-        const nextRoom = getGeneralConsultationRoom();
+        const nextRoom = p.assignedRoom || (p.consultationRoomStatus === 'Awaiting room assignment' ? '' : getGeneralConsultationRoom());
+        if (!rooms.some(room => room.roomNumber === nextRoom && room.isActive !== false)) {
+            alert(`${p.name} is awaiting a consultation room assignment. Enable a configured consultation room and retry.`);
+            return;
+        }
         progressPatientFlow(p.id, 'General Consultation', nextRoom);
         alert(`VAT completed for ${p.name}. Patient directed to General Doctor Consultation in Room ${nextRoom}.`);
     };
@@ -516,6 +520,11 @@ const OPD: React.FC = () => {
                                                     <span className="text-xs font-black uppercase tracking-wider text-teal-800 bg-teal-50 border border-teal-200/80 px-2 py-0.5 rounded-full">
                                                         {patient.referredClinic || currentStage}
                                                     </span>
+                                                    {isVatStage && (
+                                                        <span className="text-[11px] font-semibold text-slate-700">
+                                                            Consultation: {patient.consultationRoomStatus === 'Awaiting room assignment' ? 'Awaiting room assignment' : patient.assignedRoom ? `Room ${patient.assignedRoom}` : 'Pending assignment'}
+                                                        </span>
+                                                    )}
                                                 </div>
                                             </td>
 
@@ -753,6 +762,14 @@ const OPD: React.FC = () => {
                                                 {patient.referredClinic || currentStage}
                                             </span>
                                         </div>
+                                        {isVatStage && (
+                                            <div className="flex justify-between items-center gap-2">
+                                                <span className="text-black font-medium">Consultation Room</span>
+                                                <span className="font-mono font-bold text-teal-800 text-right">
+                                                    {patient.consultationRoomStatus === 'Awaiting room assignment' ? 'Awaiting assignment' : patient.assignedRoom ? `Room ${patient.assignedRoom}` : 'Pending'}
+                                                </span>
+                                            </div>
+                                        )}
                                         <div className="flex justify-between items-center">
                                             <span className="text-black font-medium">Doctor</span>
                                             <span className="font-semibold text-black truncate max-w-[150px]">

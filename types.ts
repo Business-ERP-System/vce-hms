@@ -95,7 +95,14 @@ export interface Patient {
   tokenNumber?: string;
   /** Stable identifier for the active OPD visit (distinct from the patient ID). */
   opdVisitId?: string;
+  /** Idempotency key used when a receptionist retries the same registration submission. */
+  registrationRequestId?: string;
   registrationTime?: string;
+  /** Consultation destination reserved for this OPD visit during registration. */
+  consultationRoomStatus?: 'Assigned' | 'Awaiting room assignment';
+  consultationRoomAssignedAt?: string;
+  consultationRoomRequestedAt?: string;
+  consultationRoomQueueOrder?: number;
   vatQueueEnteredAt?: string;
   vatQueueStatus?: 'Waiting' | 'Called' | 'Completed';
   vatCalledAt?: string;
