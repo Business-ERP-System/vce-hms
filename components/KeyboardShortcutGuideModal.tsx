@@ -68,19 +68,19 @@ export const KeyboardShortcutGuideModal: React.FC<KeyboardShortcutGuideModalProp
       <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl overflow-hidden animate-in zoom-in-95 duration-150 flex flex-col max-h-[90vh]">
         
         {/* Header */}
-        <div className="px-6 py-4 bg-slate-900 text-white flex items-center justify-between shrink-0">
+        <div className="px-6 py-4 bg-gradient-to-r from-teal-700 via-teal-800 to-cyan-800 text-white flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-teal-500/20 text-teal-400 border border-teal-500/30 flex items-center justify-center">
+            <div className="w-9 h-9 rounded-xl bg-white/10 text-teal-100 border border-white/20 flex items-center justify-center">
               <Command size={18} />
             </div>
             <div>
               <h2 className="text-base font-bold text-white tracking-tight flex items-center gap-2">
                 Keyboard Navigation & Shortcuts
-                <span className="text-[10px] font-mono bg-teal-600/40 text-teal-300 px-2 py-0.5 rounded border border-teal-500/40">
+                <span className="text-[10px] font-mono bg-white/10 text-teal-100 px-2 py-0.5 rounded border border-white/25">
                   Full Keyboard Mode
                 </span>
               </h2>
-              <p className="text-xs text-black mt-0.5">
+              <p className="text-xs text-white/85 mt-0.5">
                 Operate the entire hospital system without reaching for a mouse
               </p>
             </div>
@@ -88,7 +88,7 @@ export const KeyboardShortcutGuideModal: React.FC<KeyboardShortcutGuideModalProp
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 text-black hover:text-white hover:bg-white/10 rounded-lg transition-colors cursor-pointer"
+            className="p-1.5 text-white hover:text-white hover:bg-white/10 rounded-lg transition-colors cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-200"
             title="Close [Esc]"
           >
             <X size={20} />

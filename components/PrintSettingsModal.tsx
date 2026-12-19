@@ -30,6 +30,7 @@ interface PrintSettingsModalProps {
     isOpen: boolean;
     onClose: () => void;
     onPrintConfirm?: (settings: PrintSettings) => void;
+    onAfterPrint?: () => void;
     previewContent: React.ReactNode;
     defaultPaperSize?: PaperSizeType;
     defaultOrientation?: 'Portrait' | 'Landscape';
@@ -73,6 +74,7 @@ export const PrintSettingsModal: React.FC<PrintSettingsModalProps> = ({
     isOpen,
     onClose,
     onPrintConfirm,
+    onAfterPrint,
     previewContent,
     defaultPaperSize = 'A4',
     defaultOrientation = 'Portrait',
@@ -253,10 +255,23 @@ export const PrintSettingsModal: React.FC<PrintSettingsModalProps> = ({
             onPrintConfirm(settings);
         }
 
+        let printFinished = false;
+        const handleAfterPrint = () => {
+            if (printFinished) return;
+            printFinished = true;
+            window.removeEventListener('afterprint', handleAfterPrint);
+            onAfterPrint?.();
+        };
+        window.addEventListener('afterprint', handleAfterPrint, { once: true });
+
         onClose();
 
         setTimeout(() => {
-            window.print();
+            try {
+                window.print();
+            } catch {
+                handleAfterPrint();
+            }
         }, 120);
     };
 
@@ -269,39 +284,39 @@ export const PrintSettingsModal: React.FC<PrintSettingsModalProps> = ({
 
     return (
         <div className="fixed inset-0 z-[150] flex items-center justify-center bg-slate-950/75 backdrop-blur-sm p-1.5 sm:p-3 animate-in fade-in duration-200">
-            <div className="bg-[#323639] rounded-2xl shadow-2xl w-[98vw] max-w-[1560px] h-[96vh] flex flex-col md:flex-row overflow-hidden border border-slate-700">
+            <div className="bg-white rounded-2xl shadow-2xl w-[98vw] max-w-[1560px] h-[96vh] flex flex-col md:flex-row overflow-hidden border border-[#DCE5EA]">
 
                 {/* Left Side: Chrome-Style Live Document Preview (Enlarged) */}
-                <div className="flex-1 flex flex-col min-w-0 h-full overflow-hidden bg-[#525659]">
+                <div className="flex-1 flex flex-col min-w-0 h-full overflow-hidden bg-[#E8EEF2]">
                     {/* Dark Preview Toolbar */}
-                    <div className="flex justify-between items-center px-3.5 py-1.5 bg-[#323639] text-white border-b border-black/30 shrink-0">
+                    <div className="flex justify-between items-center px-3.5 py-1.5 bg-[#102A3A] text-white border-b border-black/20 shrink-0">
                         <div className="flex items-center gap-2 min-w-0">
-                            <span className="text-[11px] font-bold uppercase tracking-wider text-black shrink-0">Print Preview</span>
-                            <span className="text-[10px] font-mono font-bold bg-teal-500/20 text-teal-300 border border-teal-500/30 px-2 py-0.5 rounded truncate">
+                            <span className="text-[11px] font-bold uppercase tracking-wider text-white shrink-0">Print Preview</span>
+                            <span className="text-[10px] font-mono font-bold bg-[#006B63] text-white border border-teal-300/40 px-2 py-0.5 rounded truncate">
                                 {paperSize} • {orientation}
                             </span>
-                            <span className="text-xs text-black truncate hidden lg:inline max-w-[320px]">
+                            <span className="text-xs text-white truncate hidden lg:inline max-w-[320px]">
                                 {documentTitle}
                             </span>
                         </div>
 
                         {/* Interactive Zoom Toolbar */}
-                        <div className="flex items-center gap-1 bg-black/40 px-2 py-1 rounded-lg border border-white/10 shrink-0">
+                        <div className="flex items-center gap-1 bg-white/10 px-2 py-1 rounded-lg border border-white/20 shrink-0">
                             <button
                                 type="button"
                                 onClick={handleZoomOut}
-                                className="p-1 text-black hover:text-white hover:bg-white/10 rounded transition-colors cursor-pointer"
+                                className="p-1 text-white hover:text-white hover:bg-white/15 rounded transition-colors cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-teal-300"
                                 title="Zoom Out"
                             >
                                 <ZoomOut size={13} />
                             </button>
-                            <span className="text-[11px] font-mono font-bold text-black min-w-[38px] text-center select-none">
+                            <span className="text-[11px] font-mono font-bold text-white min-w-[38px] text-center select-none">
                                 {Math.round(effectiveScale * 100)}%
                             </span>
                             <button
                                 type="button"
                                 onClick={handleZoomIn}
-                                className="p-1 text-black hover:text-white hover:bg-white/10 rounded transition-colors cursor-pointer"
+                                className="p-1 text-white hover:text-white hover:bg-white/15 rounded transition-colors cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-teal-300"
                                 title="Zoom In"
                             >
                                 <ZoomIn size={13} />
@@ -310,7 +325,7 @@ export const PrintSettingsModal: React.FC<PrintSettingsModalProps> = ({
                             <button
                                 type="button"
                                 onClick={handleFitReset}
-                                className={`px-2 py-0.5 rounded text-[10px] font-bold transition-all cursor-pointer ${zoomMode === 'fit' ? 'bg-teal-600 text-white shadow-xs' : 'text-black hover:text-white hover:bg-white/10'}`}
+                                className={`px-2 py-0.5 rounded text-[10px] font-bold transition-all cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-teal-300 ${zoomMode === 'fit' ? 'bg-[#006B63] text-white shadow-xs' : 'text-white hover:bg-white/15'}`}
                                 title="Fit whole sheet in window"
                             >
                                 Fit Page
@@ -318,7 +333,7 @@ export const PrintSettingsModal: React.FC<PrintSettingsModalProps> = ({
                             <button
                                 type="button"
                                 onClick={handleActualSize}
-                                className={`px-2 py-0.5 rounded text-[10px] font-bold transition-all cursor-pointer ${zoomMode === 'custom' && customZoom === 1 ? 'bg-teal-600 text-white shadow-xs' : 'text-black hover:text-white hover:bg-white/10'}`}
+                                className={`px-2 py-0.5 rounded text-[10px] font-bold transition-all cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-teal-300 ${zoomMode === 'custom' && customZoom === 1 ? 'bg-[#006B63] text-white shadow-xs' : 'text-white hover:bg-white/15'}`}
                                 title="100% Actual size"
                             >
                                 100%
@@ -342,7 +357,7 @@ export const PrintSettingsModal: React.FC<PrintSettingsModalProps> = ({
                         >
                             {/* Inner Scaled Sheet Container */}
                             <div
-                                className="shadow-2xl ring-1 ring-black/40 rounded bg-white overflow-hidden origin-top-left"
+                                className="shadow-xl ring-1 ring-[#B9C8D0] rounded bg-white overflow-hidden origin-top-left"
                                 style={{
                                     width: sheetW,
                                     height: sheetH,
@@ -358,25 +373,25 @@ export const PrintSettingsModal: React.FC<PrintSettingsModalProps> = ({
                     </div>
 
                     {/* Bottom Status Bar */}
-                    <div className="px-4 py-1 bg-[#323639] border-t border-black/30 flex justify-between items-center text-[10px] text-black shrink-0">
-                        <span>Sheet: <strong className="text-black">{paperSize}</strong> ({paperDimensionsText[paperSize]})</span>
-                        <span>1 of 1 Page</span>
-                        <span className="hidden sm:inline">Margins: <strong className="text-black">{pageMargins}</strong></span>
+                    <div className="px-4 py-1 bg-[#102A3A] border-t border-black/20 flex justify-between items-center text-[10px] text-[#DCE5EA] shrink-0">
+                        <span>Sheet: <strong className="text-white">{paperSize}</strong> ({paperDimensionsText[paperSize]})</span>
+                        <span className="text-[#DCE5EA]">1 of 1 Page</span>
+                        <span className="hidden sm:inline">Margins: <strong className="text-[#DCE5EA]">{pageMargins}</strong></span>
                     </div>
                 </div>
 
                 {/* Right Side: Standard Compact Print Settings Panel (Slim & Structured) */}
                 <div className="w-full md:w-[280px] lg:w-[290px] bg-white border-l border-slate-200 flex flex-col h-full shrink-0">
                     {/* Settings Panel Content (Scrollable) */}
-                    <div className="flex-1 overflow-y-auto px-4 py-3.5 space-y-3 custom-scrollbar">
+                    <div className="flex-1 overflow-y-auto px-4 py-3.5 space-y-3 custom-scrollbar text-[#172B36]">
                         {/* Title Bar */}
                         <div className="flex justify-between items-center pb-2 border-b border-slate-100">
-                            <h2 className="text-sm font-bold text-black flex items-center gap-1.5">
-                                <Printer size={16} className="text-teal-600" /> Print Settings
+                            <h2 className="text-sm font-bold text-[#172B36] flex items-center gap-1.5">
+                                <Printer size={16} className="text-[#006B63]" /> Print Settings
                             </h2>
                             <button
                                 onClick={onClose}
-                                className="p-1 rounded-md text-black hover:text-black hover:bg-slate-100 transition-colors cursor-pointer"
+                                className="p-1 rounded-md text-[#172B36] hover:text-[#172B36] hover:bg-slate-100 transition-colors cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#006B63]"
                                 title="Close dialog (Esc)"
                             >
                                 <X size={16} />
@@ -385,24 +400,24 @@ export const PrintSettingsModal: React.FC<PrintSettingsModalProps> = ({
 
                         {/* 1. Printer Destination */}
                         <div className="space-y-0.5">
-                            <label className="text-[11px] font-semibold text-black block">Printer</label>
+                            <label className="text-[11px] font-semibold text-[#172B36] block">Printer</label>
                             <div className="relative">
                                 <select
                                     value={printer}
                                     onChange={(e) => setPrinter(e.target.value)}
-                                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-black font-medium outline-none focus:border-teal-500 focus:bg-white transition-all appearance-none cursor-pointer"
+                                    className="w-full bg-white border border-[#AEBCC5] rounded-lg px-2.5 py-1.5 text-xs text-[#172B36] font-medium outline-none focus:border-[#006B63] focus:ring-2 focus:ring-[#006B63]/20 transition-all appearance-none cursor-pointer"
                                 >
                                     <option value="Microsoft Print to PDF">Microsoft Print to PDF</option>
                                     <option value="Default System Printer">Default System Printer</option>
                                     <option value="Save as PDF">Save as PDF</option>
                                     <option value="POS Thermal Printer (80mm)">POS Thermal Receipt Printer</option>
                                 </select>
-                                <ChevronDown size={14} className="absolute right-2.5 top-2 text-black pointer-events-none" />
+                                <ChevronDown size={14} className="absolute right-2.5 top-2 text-[#172B36] pointer-events-none" />
                             </div>
                             <button
                                 type="button"
                                 onClick={() => alert("To add a physical printer, configure it in Windows Settings > Bluetooth & Devices > Printers & Scanners.")}
-                                className="text-[10px] text-teal-600 hover:text-teal-800 font-semibold flex items-center gap-0.5 mt-0.5 cursor-pointer"
+                                className="text-[10px] text-[#006B63] hover:text-[#00564F] font-semibold flex items-center gap-0.5 mt-0.5 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#006B63]"
                             >
                                 <Plus size={12} /> Add a printer
                             </button>
@@ -410,28 +425,28 @@ export const PrintSettingsModal: React.FC<PrintSettingsModalProps> = ({
 
                         {/* 2. Orientation */}
                         <div className="space-y-0.5">
-                            <label className="text-[11px] font-semibold text-black block">Orientation</label>
+                            <label className="text-[11px] font-semibold text-[#172B36] block">Orientation</label>
                             <div className="relative">
                                 <select
                                     value={orientation}
                                     onChange={(e) => setOrientation(e.target.value as any)}
-                                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-black font-medium outline-none focus:border-teal-500 focus:bg-white transition-all appearance-none cursor-pointer"
+                                    className="w-full bg-white border border-[#AEBCC5] rounded-lg px-2.5 py-1.5 text-xs text-[#172B36] font-medium outline-none focus:border-[#006B63] focus:ring-2 focus:ring-[#006B63]/20 transition-all appearance-none cursor-pointer"
                                 >
                                     <option value="Portrait">Portrait (Vertical)</option>
                                     <option value="Landscape">Landscape (Horizontal)</option>
                                 </select>
-                                <ChevronDown size={14} className="absolute right-2.5 top-2 text-black pointer-events-none" />
+                                <ChevronDown size={14} className="absolute right-2.5 top-2 text-[#172B36] pointer-events-none" />
                             </div>
                         </div>
 
                         {/* 3. Paper Size */}
                         <div className="space-y-0.5">
-                            <label className="text-[11px] font-semibold text-black block">Paper size</label>
+                            <label className="text-[11px] font-semibold text-[#172B36] block">Paper size</label>
                             <div className="relative">
                                 <select
                                     value={paperSize}
                                     onChange={(e) => setPaperSize(e.target.value as PaperSizeType)}
-                                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-black font-medium outline-none focus:border-teal-500 focus:bg-white transition-all appearance-none cursor-pointer"
+                                    className="w-full bg-white border border-[#AEBCC5] rounded-lg px-2.5 py-1.5 text-xs text-[#172B36] font-medium outline-none focus:border-[#006B63] focus:ring-2 focus:ring-[#006B63]/20 transition-all appearance-none cursor-pointer"
                                 >
                                     <option value="Letter">Letter (8.50" × 11.00")</option>
                                     <option value="Tabloid">Tabloid (11.00" × 17.00")</option>
@@ -445,51 +460,51 @@ export const PrintSettingsModal: React.FC<PrintSettingsModalProps> = ({
                                     <option value="JIS B5">JIS B5 (7.17" × 10.12")</option>
                                     <option value="80mm">80mm POS Roll (Thermal Slip)</option>
                                 </select>
-                                <ChevronDown size={14} className="absolute right-2.5 top-2 text-black pointer-events-none" />
+                                <ChevronDown size={14} className="absolute right-2.5 top-2 text-[#172B36] pointer-events-none" />
                             </div>
-                            <span className="text-[10px] text-black block font-medium">
+                            <span className="text-[10px] text-[#64748B] block font-medium">
                                 {paperDimensionsText[paperSize]}
                             </span>
                         </div>
 
                         {/* 4. Photo size / Output Layout */}
                         <div className="space-y-0.5">
-                            <label className="text-[11px] font-semibold text-black block">Photo size</label>
+                            <label className="text-[11px] font-semibold text-[#172B36] block">Photo size</label>
                             <div className="relative">
                                 <select
                                     value={photoSize}
                                     onChange={(e) => setPhotoSize(e.target.value as any)}
-                                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-black font-medium outline-none focus:border-teal-500 focus:bg-white transition-all appearance-none cursor-pointer"
+                                    className="w-full bg-white border border-[#AEBCC5] rounded-lg px-2.5 py-1.5 text-xs text-[#172B36] font-medium outline-none focus:border-[#006B63] focus:ring-2 focus:ring-[#006B63]/20 transition-all appearance-none cursor-pointer"
                                 >
                                     <option value="Full page">Full page</option>
                                     <option value="Half page">Half page (Compact)</option>
                                     <option value="Card slip">Card slip</option>
                                 </select>
-                                <ChevronDown size={14} className="absolute right-2.5 top-2 text-black pointer-events-none" />
+                                <ChevronDown size={14} className="absolute right-2.5 top-2 text-[#172B36] pointer-events-none" />
                             </div>
                         </div>
 
                         {/* 5. Page Margins */}
                         <div className="space-y-0.5">
-                            <label className="text-[11px] font-semibold text-black block">Page Margins</label>
+                            <label className="text-[11px] font-semibold text-[#172B36] block">Page Margins</label>
                             <div className="relative">
                                 <select
                                     value={pageMargins}
                                     onChange={(e) => setPageMargins(e.target.value as any)}
-                                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-black font-medium outline-none focus:border-teal-500 focus:bg-white transition-all appearance-none cursor-pointer"
+                                    className="w-full bg-white border border-[#AEBCC5] rounded-lg px-2.5 py-1.5 text-xs text-[#172B36] font-medium outline-none focus:border-[#006B63] focus:ring-2 focus:ring-[#006B63]/20 transition-all appearance-none cursor-pointer"
                                 >
                                     <option value="Normal">Normal (8mm)</option>
                                     <option value="Narrow">Narrow (4mm)</option>
                                     <option value="Minimum">Minimum (2mm)</option>
                                     <option value="None">None (0mm)</option>
                                 </select>
-                                <ChevronDown size={14} className="absolute right-2.5 top-2 text-black pointer-events-none" />
+                                <ChevronDown size={14} className="absolute right-2.5 top-2 text-[#172B36] pointer-events-none" />
                             </div>
                         </div>
 
                         {/* 6. Fit */}
                         <div className="space-y-0.5">
-                            <label className="text-[11px] font-semibold text-black block">Fit</label>
+                            <label className="text-[11px] font-semibold text-[#172B36] block">Fit</label>
                             <div className="relative">
                                 <select
                                     value={fit}
@@ -503,13 +518,13 @@ export const PrintSettingsModal: React.FC<PrintSettingsModalProps> = ({
                                             setCustomZoom(1.0);
                                         }
                                     }}
-                                    className="w-full bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-black font-medium outline-none focus:border-teal-500 focus:bg-white transition-all appearance-none cursor-pointer"
+                                    className="w-full bg-white border border-[#AEBCC5] rounded-lg px-2.5 py-1.5 text-xs text-[#172B36] font-medium outline-none focus:border-[#006B63] focus:ring-2 focus:ring-[#006B63]/20 transition-all appearance-none cursor-pointer"
                                 >
                                     <option value="Fit to page">Fit to page (Full view)</option>
                                     <option value="Fill page">Fill page (Expanded)</option>
                                     <option value="Actual size">Actual size (100%)</option>
                                 </select>
-                                <ChevronDown size={14} className="absolute right-2.5 top-2 text-black pointer-events-none" />
+                                <ChevronDown size={14} className="absolute right-2.5 top-2 text-[#172B36] pointer-events-none" />
                             </div>
                         </div>
 
@@ -518,16 +533,16 @@ export const PrintSettingsModal: React.FC<PrintSettingsModalProps> = ({
                             <button
                                 type="button"
                                 onClick={() => setShowMoreSettings(!showMoreSettings)}
-                                className="text-[11px] text-teal-700 hover:text-teal-900 font-bold flex items-center gap-1 cursor-pointer"
+                                className="text-[11px] text-[#006B63] hover:text-[#00564F] font-bold flex items-center gap-1 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#006B63]"
                             >
                                 <ChevronDown size={13} className={`transition-transform duration-200 ${showMoreSettings ? 'rotate-180' : ''}`} />
                                 More settings
                             </button>
 
                             {showMoreSettings && (
-                                <div className="mt-2 p-2.5 bg-slate-50 rounded-lg border border-slate-200 space-y-2 text-xs animate-in fade-in duration-150">
+                                    <div className="mt-2 p-2.5 bg-slate-50 rounded-lg border border-slate-200 space-y-2 text-xs text-[#172B36] animate-in fade-in duration-150">
                                     <div className="flex items-center justify-between">
-                                        <span className="text-[11px] text-black font-semibold">Number of Copies:</span>
+                                        <span className="text-[11px] text-[#172B36] font-semibold">Number of Copies:</span>
                                         <input
                                             type="number"
                                             min="1"
@@ -537,12 +552,12 @@ export const PrintSettingsModal: React.FC<PrintSettingsModalProps> = ({
                                             className="w-14 px-2 py-0.5 text-center bg-white border border-slate-300 rounded font-bold text-xs"
                                         />
                                     </div>
-                                    <label className="flex items-center gap-1.5 text-[11px] text-black font-medium cursor-pointer">
+                            <label className="flex items-center gap-1.5 text-[11px] text-[#172B36] font-medium cursor-pointer">
                                         <input
                                             type="checkbox"
                                             checked={includeBackground}
                                             onChange={(e) => setIncludeBackground(e.target.checked)}
-                                            className="rounded text-teal-600 focus:ring-teal-500"
+                                            className="rounded text-[#006B63] focus:ring-[#006B63]"
                                         />
                                         <span>Print Background Graphics</span>
                                     </label>
@@ -552,18 +567,18 @@ export const PrintSettingsModal: React.FC<PrintSettingsModalProps> = ({
                     </div>
 
                     {/* Bottom Action Buttons (Pinned at bottom, compact) */}
-                    <div className="p-3 border-t border-slate-200 bg-slate-50 flex gap-2 shrink-0">
+                    <div className="p-3 border-t border-slate-200 bg-white flex gap-2 shrink-0">
                         <button
                             type="button"
                             onClick={handleExecutePrint}
-                            className="flex-1 py-2 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-xs rounded-lg shadow-sm active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                            className="flex-1 py-2 bg-[#006B63] hover:bg-[#00564F] active:bg-[#00564F] text-white font-bold text-xs rounded-lg shadow-sm active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006B63]"
                         >
                             <Printer size={14} /> Print
                         </button>
                         <button
                             type="button"
                             onClick={onClose}
-                            className="px-4 py-2 bg-white border border-slate-300 hover:bg-slate-100 text-black font-bold text-xs rounded-lg transition-all cursor-pointer"
+                            className="px-4 py-2 bg-white border border-slate-300 hover:bg-slate-100 text-[#172B36] font-bold text-xs rounded-lg transition-all cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006B63]"
                         >
                             Cancel
                         </button>
