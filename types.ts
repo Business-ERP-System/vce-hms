@@ -611,6 +611,8 @@ export interface Prescription {
   id: string;
   branchId: string;
   patientId: string;
+  /** OPD visit that owns this prescription; optional for legacy prescriptions. */
+  visitId?: string;
   patientName: string;
   patientAge: number;
   patientGender: string;
