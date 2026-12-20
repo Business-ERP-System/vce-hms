@@ -1,5 +1,5 @@
 
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { normalizeRoomCategory, useData } from '../contexts/DataContext';
 import { Patient, PrescribedMedicine, Prescription, GlassPrescription } from '../types';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -15,9 +15,72 @@ import { GoogleGenAI } from "@google/genai";
 import { useAuth } from '../contexts/AuthContext';
 import { extractVitalsFromImage } from '../services/geminiService';
 
+type ClinicalSuggestion = { value: string; detail?: string };
+type ClinicianSuggestionHistory = { diagnoses: string[]; medicines: string[]; dosages: string[]; instructions: string[]; advice: string[] };
+
+const emptySuggestionHistory = (): ClinicianSuggestionHistory => ({ diagnoses: [], medicines: [], dosages: [], instructions: [], advice: [] });
+const readSuggestionHistory = (key: string): ClinicianSuggestionHistory => {
+    try {
+        const saved = JSON.parse(localStorage.getItem(key) || 'null') as Partial<ClinicianSuggestionHistory> | null;
+        if (!saved) return emptySuggestionHistory();
+        return Object.fromEntries(['diagnoses', 'medicines', 'dosages', 'instructions', 'advice'].map(field => [field, Array.isArray(saved[field as keyof ClinicianSuggestionHistory]) ? saved[field as keyof ClinicianSuggestionHistory] : []])) as ClinicianSuggestionHistory;
+    } catch { return emptySuggestionHistory(); }
+};
+
+const matchClinicalSuggestions = (options: ClinicalSuggestion[], query: string) => {
+    const normalized = query.trim().toLocaleLowerCase();
+    if (!normalized) return [];
+    return options.filter(option => `${option.value} ${option.detail || ''}`.toLocaleLowerCase().includes(normalized)).slice(0, 8);
+};
+
+const isReusableAdvicePhrase = (value: string, patientName = '', patientId = '') => {
+    const phrase = value.trim();
+    const identifiers = [patientName, patientId].filter(Boolean);
+    return phrase.length >= 4 && phrase.length <= 160 &&
+        !identifiers.some(identifier => phrase.toLocaleLowerCase().includes(identifier.toLocaleLowerCase())) &&
+        !/\b(?:PID|OPD)[-\s]?[A-Z0-9-]+\b|\b\d{2,4}[-/]\d{1,2}[-/]\d{1,4}\b|\b\+?\d[\d\s()-]{7,}\b/i.test(phrase) &&
+        !/^(?:the patient|this patient|patient reports|patient states|he reports|she reports|history:|presented with|exam shows)\b/i.test(phrase);
+};
+
+const SuggestionInput: React.FC<{
+    id: string;
+    value: string;
+    options: ClinicalSuggestion[];
+    placeholder: string;
+    ariaLabel: string;
+    className: string;
+    onChange: (value: string) => void;
+    onSelect: (option: ClinicalSuggestion) => void;
+    onEnterEmpty?: () => void;
+    showAllWhenEmpty?: boolean;
+}> = ({ id, value, options, placeholder, ariaLabel, className, onChange, onSelect, onEnterEmpty, showAllWhenEmpty = false }) => {
+    const [open, setOpen] = useState(false);
+    const [activeIndex, setActiveIndex] = useState(0);
+    const matches = value.trim() ? matchClinicalSuggestions(options, value) : (showAllWhenEmpty ? options.slice(0, 8) : []);
+    const listId = `${id}-suggestions`;
+    const choose = (option: ClinicalSuggestion) => {
+        onSelect(option);
+        setOpen(false);
+        setActiveIndex(0);
+    };
+
+    return <div className="relative min-w-0 flex-1">
+        <input id={id} role="combobox" aria-label={ariaLabel} aria-autocomplete="list" aria-expanded={open && Boolean(matches.length || value.trim())} aria-controls={listId} aria-activedescendant={open && matches[activeIndex] ? `${listId}-${activeIndex}` : undefined} className={className} placeholder={placeholder} value={value} onFocus={() => { if (value.trim() || showAllWhenEmpty) setOpen(true); }} onChange={event => { onChange(event.target.value); setActiveIndex(0); setOpen(true); }} onKeyDown={event => {
+            if (event.key === 'ArrowDown' && (value.trim() || showAllWhenEmpty)) { event.preventDefault(); setOpen(true); setActiveIndex(index => matches.length ? (index + 1) % matches.length : 0); }
+            else if (event.key === 'ArrowUp' && (value.trim() || showAllWhenEmpty)) { event.preventDefault(); setOpen(true); setActiveIndex(index => matches.length ? (index - 1 + matches.length) % matches.length : 0); }
+            else if (event.key === 'Enter' && open) { event.preventDefault(); event.stopPropagation(); if (matches[activeIndex]) choose(matches[activeIndex]); else onEnterEmpty?.(); }
+            else if (event.key === 'Escape') { event.preventDefault(); setOpen(false); }
+        }} />
+        {open && (value.trim() || showAllWhenEmpty) && <div id={listId} role="listbox" className="absolute inset-x-0 top-full z-40 mt-1 max-h-64 overflow-y-auto rounded-lg border border-slate-200 bg-white p-1 shadow-xl">
+            {matches.length ? matches.map((option, index) => <button id={`${listId}-${index}`} key={`${option.value}-${index}`} type="button" role="option" aria-selected={activeIndex === index} onMouseDown={event => event.preventDefault()} onMouseEnter={() => setActiveIndex(index)} onClick={() => choose(option)} className={`block w-full rounded-md px-3 py-2 text-left text-sm ${activeIndex === index ? 'bg-teal-50 text-teal-900' : 'text-slate-800 hover:bg-slate-50'}`}><span className="block font-semibold">{option.value}</span>{option.detail && <span className="mt-0.5 block text-xs text-slate-600">{option.detail}</span>}</button>) : <div className="px-3 py-2 text-sm text-slate-600" role="status">No matches found</div>}
+        </div>}
+    </div>;
+};
+
 const EMR = () => {
-    const { patients, updatePatient, addPrescription, appointments, updateAppointment, admissions, addAdmissionItem, billingItems, formatCurrency, progressPatientFlow, transferPatientToSpecializedClinic, getSpecializedClinicRoom, getBillingCounter, flowConfig, rooms } = useData();
-    const { role } = useAuth();
+    const { patients, updatePatient, addPrescription, appointments, updateAppointment, admissions, addAdmissionItem, billingItems, formatCurrency, progressPatientFlow, transferPatientToSpecializedClinic, getSpecializedClinicRoom, getBillingCounter, flowConfig, rooms, inventory, itemGroups, itemUnits, prescriptions, activeBranchId } = useData();
+    const { role, currentUser } = useAuth();
+    const suggestionHistoryKey = `vce_clinician_suggestions_v1:${encodeURIComponent(currentUser || role)}`;
     const location = useLocation();
     const navigate = useNavigate();
 
@@ -26,6 +89,7 @@ const EMR = () => {
     const [isAiAnalyzing, setIsAiAnalyzing] = useState(false);
     const [aiSuggestion, setAiSuggestion] = useState<string>("");
     const [activeTab, setActiveTab] = useState<'clinical' | 'visual' | 'refraction' | 'vitals' | 'diagnosis'>('clinical');
+    const [refractionReturnTab, setRefractionReturnTab] = useState<'clinical' | 'visual' | 'vitals' | 'diagnosis'>('clinical');
     const [searchTerm, setSearchTerm] = useState('');
 
     const [isScanningVitals, setIsScanningVitals] = useState(false);
@@ -86,6 +150,131 @@ const EMR = () => {
     const [advice, setAdvice] = useState('');
     const [medicines, setMedicines] = useState<PrescribedMedicine[]>([]);
     const [newMed, setNewMed] = useState<PrescribedMedicine>({ name: '', dosage: '', duration: '', instruction: '' });
+    const [editingDiagnosisIndex, setEditingDiagnosisIndex] = useState<number | null>(null);
+    const [editingDiagnosisText, setEditingDiagnosisText] = useState('');
+    const [editingMedicineIndex, setEditingMedicineIndex] = useState<number | null>(null);
+    const [suggestionHistory, setSuggestionHistory] = useState<ClinicianSuggestionHistory>(() => readSuggestionHistory(suggestionHistoryKey));
+    const [adviceSuggestionsOpen, setAdviceSuggestionsOpen] = useState(false);
+    const [adviceSuggestionIndex, setAdviceSuggestionIndex] = useState(0);
+    const [adviceCursor, setAdviceCursor] = useState(0);
+    const adviceRef = useRef<HTMLTextAreaElement>(null);
+
+    useEffect(() => {
+        setSuggestionHistory(readSuggestionHistory(suggestionHistoryKey));
+    }, [suggestionHistoryKey]);
+
+    const rememberSuggestions = (entries: Partial<ClinicianSuggestionHistory>) => {
+        const next = readSuggestionHistory(suggestionHistoryKey);
+        (Object.keys(entries) as (keyof ClinicianSuggestionHistory)[]).forEach(field => {
+            const values = entries[field] || [];
+            const seen = new Set(next[field].map(value => value.trim().toLocaleLowerCase()));
+            values.forEach(value => {
+                const clean = value.trim();
+                const normalized = clean.toLocaleLowerCase();
+                if (clean && !seen.has(normalized)) { next[field] = [...next[field], clean]; seen.add(normalized); }
+            });
+        });
+        try { localStorage.setItem(suggestionHistoryKey, JSON.stringify(next)); } catch { /* Keep the clinical workflow available if browser storage is full. */ }
+        setSuggestionHistory(next);
+    };
+
+    const diagnosisOptions = useMemo<ClinicalSuggestion[]>(() => {
+        const catalog: ClinicalSuggestion[] = [
+            { value: 'Senile Cataract, Unspecified', detail: 'ICD-10 H25.9' },
+            { value: 'Primary Open-Angle Glaucoma', detail: 'ICD-10 H40.1' },
+            { value: 'Age-Related Macular Degeneration', detail: 'ICD-10 H35.3' },
+            { value: 'Myopia (Compound Astigmatism)', detail: 'ICD-10 H52.1' },
+            { value: 'Corneal Ulcer (Keratitis)', detail: 'ICD-10 H16.0' }
+        ];
+        const recorded = patients.flatMap(item => [item.diagnosis || '', ...(item.visitHistory || []).map(visit => visit.diagnosis || '')])
+            .flatMap(value => value.split(',').map(name => name.trim()).filter(Boolean))
+            .map(value => ({ value }));
+        const unique = new Map<string, ClinicalSuggestion>();
+        [...catalog, ...recorded].forEach(option => {
+            const key = option.value.trim().toLocaleLowerCase();
+            if (key && !unique.has(key)) unique.set(key, option);
+        });
+        suggestionHistory.diagnoses.forEach(value => {
+            const key = value.trim().toLocaleLowerCase();
+            if (key && !unique.has(key)) unique.set(key, { value, detail: 'Your saved diagnosis' });
+        });
+        return [...unique.values()];
+    }, [patients, suggestionHistory.diagnoses]);
+
+    const medicationOptions = useMemo<ClinicalSuggestion[]>(() => {
+        const excludedGroups = /spectacle|contact lens|sunglass|reading glass|lens cleaner|surgical suppl|sterile gauze|syringe/i;
+        const unique = new Map<string, ClinicalSuggestion>();
+        inventory.forEach(item => {
+            const groupName = itemGroups.find(group => group.id === item.groupId)?.name || '';
+            if (excludedGroups.test(groupName)) return;
+            const unitName = itemUnits.find(unit => unit.id === item.baseUnitId)?.name;
+            const detail = [unitName, groupName, item.description].filter(Boolean).join(' · ');
+            unique.set(item.name.trim().toLocaleLowerCase(), { value: item.name, detail });
+        });
+        prescriptions.flatMap(rx => rx.medicines || []).forEach(medicine => {
+            const key = medicine.name.trim().toLocaleLowerCase();
+            if (key && !unique.has(key)) unique.set(key, { value: medicine.name, detail: 'Previously prescribed' });
+        });
+        suggestionHistory.medicines.forEach(value => {
+            const key = value.trim().toLocaleLowerCase();
+            if (key && !unique.has(key)) unique.set(key, { value, detail: 'Your saved medicine' });
+        });
+        return [...unique.values()];
+    }, [inventory, itemGroups, itemUnits, prescriptions, suggestionHistory.medicines]);
+
+    const instructionOptions = useMemo<ClinicalSuggestion[]>(() => {
+        const unique = new Set(prescriptions.flatMap(rx => rx.medicines || []).map(medicine => medicine.instruction.trim()).filter(Boolean));
+        suggestionHistory.instructions.forEach(value => unique.add(value));
+        return [...unique].map(value => ({ value, detail: 'Saved medication instruction' }));
+    }, [prescriptions, suggestionHistory.instructions]);
+
+    const dosageOptions = useMemo<ClinicalSuggestion[]>(() => {
+        const presets = ['0+0+1', '1+1+1', '1+0+1', '1+0+0', '0+1+1', '1+1+0', '0+1+0'];
+        const unique = new Map<string, string>();
+        [...presets, ...suggestionHistory.dosages].forEach(value => {
+            const key = value.trim().toLocaleLowerCase();
+            if (key && !unique.has(key)) unique.set(key, value.trim());
+        });
+        return [...unique.values()].map(value => ({ value, detail: value.match(/^\d+\+\d+\+\d+$/) ? 'Dose schedule' : 'Your saved schedule' }));
+    }, [suggestionHistory.dosages]);
+
+    const adviceOptions = useMemo<ClinicalSuggestion[]>(() => {
+        const unique = new Set(prescriptions.flatMap(rx => rx.notes.split(/\r?\n/).map(line => line.trim())).filter(value => value && value.length <= 180));
+        suggestionHistory.advice.forEach(value => unique.add(value));
+        return [...unique].map(value => ({ value, detail: 'Saved clinical advice' }));
+    }, [prescriptions, suggestionHistory.advice]);
+
+    const addDiagnosis = (value: string) => {
+        const diagnosis = value.trim();
+        if (!diagnosis) return;
+        const baseName = (item: string) => item.replace(/\s*\([A-Z]\d[\w.]*\)\s*$/i, '').trim().toLocaleLowerCase();
+        if (!diagnosisList.some(item => baseName(item) === baseName(diagnosis))) {
+            setDiagnosisList(previous => [...previous, diagnosis]);
+            rememberSuggestions({ diagnoses: [diagnosis] });
+        }
+        setNewDiagnosis('');
+    };
+    const adviceCaret = Math.min(adviceCursor, advice.length);
+    const adviceLineStart = advice.lastIndexOf('\n', Math.max(0, adviceCaret - 1)) + 1;
+    const adviceQuery = advice.slice(adviceLineStart, adviceCaret).trim();
+    const adviceMatches = matchClinicalSuggestions(adviceOptions, adviceQuery);
+    const insertAdvice = (phrase: string) => {
+        const field = adviceRef.current;
+        const start = field?.selectionStart ?? advice.length;
+        const lineStart = advice.lastIndexOf('\n', Math.max(0, start - 1)) + 1;
+        const before = advice.slice(0, lineStart);
+        const after = advice.slice(start);
+        const next = `${before}${phrase}${after}`;
+        const caret = before.length + phrase.length;
+        setAdvice(next);
+        setAdviceCursor(caret);
+        if (isReusableAdvicePhrase(phrase, patient?.name, patient?.id)) rememberSuggestions({ advice: [phrase] });
+        setAdviceSuggestionsOpen(false);
+        window.requestAnimationFrame(() => {
+            adviceRef.current?.focus();
+            adviceRef.current?.setSelectionRange(caret, caret);
+        });
+    };
 
     // Patient Flow & Referral Modals
     const [showClinicReferModal, setShowClinicReferModal] = useState(false);
@@ -160,6 +349,17 @@ const EMR = () => {
 
     const initPatientWorkup = (p: Patient) => {
         setPatient(p);
+        const activeVisitId = p.opdVisitId || (p.tokenNumber ? `OPD-${p.tokenNumber}` : undefined);
+        const savedPrescription = (activeVisitId && prescriptions.find(rx => rx.patientId === p.id && rx.visitId === activeVisitId)) ||
+            (!activeVisitId && prescriptions.find(rx => rx.patientId === p.id));
+        setDiagnosisList((savedPrescription?.diagnosis || p.diagnosis || '').split(',').map(item => item.trim()).filter(Boolean));
+        setMedicines(savedPrescription?.medicines ? savedPrescription.medicines.map(medicine => ({ ...medicine })) : []);
+        setAdvice(savedPrescription?.notes || '');
+        setAdviceCursor(savedPrescription?.notes.length || 0);
+        setNewDiagnosis('');
+        setNewMed({ name: '', dosage: '', duration: '', instruction: '' });
+        setEditingDiagnosisIndex(null);
+        setEditingMedicineIndex(null);
         setClinicalData(prev => ({
             ...prev,
             pastHistory: p.previousHistory || '',
@@ -178,7 +378,6 @@ const EMR = () => {
             });
         }
 
-        if (p.diagnosis) setDiagnosisList([p.diagnosis]);
         if (p.previousVisionHistory) {
             setRefraction(prev => ({
                 ...prev,
@@ -344,8 +543,17 @@ const EMR = () => {
 
     const handleFinalize = () => {
         if (!patient) return;
+        rememberSuggestions({
+            diagnoses: diagnosisList,
+            medicines: medicines.map(medicine => medicine.name),
+            dosages: medicines.map(medicine => medicine.dosage),
+            instructions: medicines.map(medicine => medicine.instruction),
+            advice: advice.split(/\r?\n/).map(line => line.trim()).filter(value => isReusableAdvicePhrase(value, patient.name, patient.id))
+        });
         const newRx: Prescription = {
             id: `RX-${Date.now().toString().slice(-6)}`,
+            branchId: patient.branchId || activeBranchId,
+            visitId: patient.opdVisitId || (patient.tokenNumber ? `OPD-${patient.tokenNumber}` : `OPD-${patient.id}`),
             patientId: patient.id, patientName: patient.name, patientAge: patient.age, patientGender: patient.gender,
             doctorName: patient.assignedDoctor || 'Unknown', date: new Date().toISOString().split('T')[0],
             diagnosis: diagnosisList.join(', '), medicines, notes: advice,
@@ -425,9 +633,36 @@ const EMR = () => {
     };
 
     const addMedicine = () => {
-        if (!newMed.name) return;
-        setMedicines([...medicines, newMed]);
+        if (!newMed.name.trim()) return;
+        if (editingMedicineIndex !== null) {
+            setMedicines(previous => previous.map((medicine, index) => index === editingMedicineIndex ? { ...newMed, name: newMed.name.trim(), dosage: newMed.dosage.trim() } : medicine));
+            setEditingMedicineIndex(null);
+        } else {
+            setMedicines(previous => [...previous, { ...newMed, name: newMed.name.trim(), dosage: newMed.dosage.trim() }]);
+        }
+        rememberSuggestions({ medicines: [newMed.name], dosages: [newMed.dosage], instructions: [newMed.instruction] });
         setNewMed({ name: '', dosage: '', duration: '', instruction: '' });
+    };
+
+    const startMedicineEdit = (index: number) => {
+        setNewMed({ ...medicines[index] });
+        setEditingMedicineIndex(index);
+        document.getElementById('prescription-drug-name')?.focus();
+    };
+
+    const cancelMedicineEdit = () => {
+        setNewMed({ name: '', dosage: '', duration: '', instruction: '' });
+        setEditingMedicineIndex(null);
+    };
+
+    const saveDiagnosisEdit = (index: number) => {
+        const updated = editingDiagnosisText.trim();
+        const baseName = (item: string) => item.replace(/\s*\([A-Z]\d[\w.]*\)\s*$/i, '').trim().toLocaleLowerCase();
+        if (!updated || diagnosisList.some((item, itemIndex) => itemIndex !== index && baseName(item) === baseName(updated))) return;
+        setDiagnosisList(previous => previous.map((item, itemIndex) => itemIndex === index ? updated : item));
+        rememberSuggestions({ diagnoses: [updated] });
+        setEditingDiagnosisIndex(null);
+        setEditingDiagnosisText('');
     };
 
     if (!patient) {
@@ -691,7 +926,15 @@ const EMR = () => {
                                 { id: 'visual', label: 'Drawings', roles: ['Doctor', 'Admin'] },
                                 { id: 'diagnosis', label: 'Prescription', roles: ['Doctor', 'Admin'] }
                             ].filter(tab => tab.roles.includes(role)).map(tab => (
-                                <button key={tab.id} onClick={() => setActiveTab(tab.id as any)} className={`px-6 py-4 text-sm font-bold border-b-2 transition-colors ${activeTab === tab.id ? 'border-teal-600 text-teal-700 bg-white' : 'border-transparent text-black hover:text-black'}`}>
+                                <button key={tab.id} onClick={() => {
+                                    const nextTab = tab.id as 'clinical' | 'visual' | 'refraction' | 'vitals' | 'diagnosis';
+                                    if (nextTab === 'refraction') {
+                                        if (activeTab !== 'refraction') setRefractionReturnTab(activeTab);
+                                        setActiveTab('refraction');
+                                    } else {
+                                        setActiveTab(nextTab);
+                                    }
+                                }} className={`px-6 py-4 text-sm font-bold border-b-2 transition-colors ${activeTab === tab.id ? 'border-teal-600 text-teal-700 bg-white' : 'border-transparent text-black hover:text-black'}`}>
                                     {tab.label}
                                 </button>
                             ))}
@@ -802,27 +1045,35 @@ const EMR = () => {
                             )}
 
                             {activeTab === 'refraction' && (
-                                <div className="space-y-6 animate-in fade-in duration-500">
-                                    <div className="bg-slate-900 rounded-2xl overflow-hidden shadow-xl border border-slate-800">
-                                        <div className="bg-slate-800 px-6 py-3 border-b border-slate-700 flex justify-between items-center text-white">
-                                            <h3 className="text-xs font-black uppercase tracking-[0.2em] flex items-center gap-2">
-                                                <Glasses size={16} className="text-teal-400" /> Glasses Prescription (Advanced Refraction)
-                                            </h3>
-                                            <span className="text-xs font-bold text-black uppercase">Refraction Details Entry</span>
-                                        </div>
-
-                                        <div className="p-8 space-y-8">
+                                <div className="fixed inset-0 z-[130] flex items-center justify-center bg-slate-950/60 p-4 sm:p-6">
+                                    <div role="dialog" aria-modal="true" aria-labelledby="glasses-prescription-title" className="flex max-h-[90dvh] w-full max-w-[1200px] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
+                                    <div className="flex flex-none items-center gap-3 bg-[#102A3A] px-5 py-3 text-white sm:px-6">
+                                        <Glasses size={24} className="shrink-0 text-teal-300" />
+                                        <h2 id="glasses-prescription-title" className="min-w-0 flex-1 text-lg font-bold sm:text-xl">Glasses Prescription (Advanced Refraction)</h2>
+                                        <span className="hidden text-xs font-bold uppercase text-white/75 sm:inline">Refraction Details Entry</span>
+                                        <button type="button" onClick={() => setActiveTab(refractionReturnTab)} aria-label="Close refraction prescription" title="Close and return to the patient record" className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/30 text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-300"><X size={20} /></button>
+                                    </div>
+                                    <div className="flex flex-none flex-wrap gap-x-5 gap-y-1 border-b border-slate-200 bg-white px-5 py-3 text-sm text-slate-800 sm:px-6">
+                                        <span><strong>Patient:</strong> {patient?.name}</span>
+                                        <span><strong>Patient ID:</strong> {patient?.id}</span>
+                                        <span><strong>OPD Visit ID:</strong> {patient?.opdVisitId || patient?.tokenNumber || '—'}</span>
+                                        <span><strong>Room:</strong> {patient?.currentRoom || patient?.assignedRoom || '—'}</span>
+                                    </div>
+                                    <div className="min-h-0 flex-1 overflow-y-auto">
+                                    <div className="space-y-6 animate-in fade-in duration-500">
+                                    <div className="bg-white rounded-2xl overflow-hidden shadow-xl border border-slate-200">
+                                        <div className="p-8 space-y-8 bg-white">
                                             {/* AR Section */}
                                             <div className="relative">
-                                                <div className="absolute -left-4 top-1/2 -translate-y-1/2 -rotate-90 text-xs font-black text-black uppercase tracking-widest hidden lg:block">AR Record</div>
-                                                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 bg-slate-800/50 p-6 rounded-2xl border border-slate-700">
+                                                <div className="absolute -left-4 top-1/2 -translate-y-1/2 -rotate-90 text-xs font-black text-slate-600 uppercase tracking-widest hidden lg:block">AR Record</div>
+                                                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 bg-white p-6 rounded-2xl border border-slate-300">
                                                     <div className="space-y-4">
                                                         <h4 className="text-xs font-black text-teal-400 uppercase tracking-widest flex items-center gap-2">Right Eye <span className="text-black">(OD)</span></h4>
                                                         <div className="grid grid-cols-3 gap-3">
                                                             {['sph', 'cyl', 'axis'].map(f => (
                                                                 <div key={f} className="space-y-1">
-                                                                    <label className="text-xs font-black text-black uppercase">{f}</label>
-                                                                    <input className="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-white font-bold text-center text-xs focus:border-teal-500 outline-none" value={(glRx.ar?.re as any)[f]} onChange={e => setGlRx({ ...glRx, ar: { ...glRx.ar!, re: { ...glRx.ar!.re, [f]: e.target.value } } })} />
+                                                                <label className="text-xs font-black text-slate-700 uppercase">{f}</label>
+                                                                    <input className="w-full bg-white border border-slate-300 rounded-lg p-2 text-slate-900 font-bold text-center text-xs focus:border-teal-600 focus:ring-2 focus:ring-teal-100 outline-none" value={(glRx.ar?.re as any)[f]} onChange={e => setGlRx({ ...glRx, ar: { ...glRx.ar!, re: { ...glRx.ar!.re, [f]: e.target.value } } })} />
                                                                 </div>
                                                             ))}
                                                         </div>
@@ -832,8 +1083,8 @@ const EMR = () => {
                                                         <div className="grid grid-cols-3 gap-3">
                                                             {['sph', 'cyl', 'axis'].map(f => (
                                                                 <div key={f} className="space-y-1">
-                                                                    <label className="text-xs font-black text-black uppercase">{f}</label>
-                                                                    <input className="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-white font-bold text-center text-xs focus:border-blue-500 outline-none" value={(glRx.ar?.le as any)[f]} onChange={e => setGlRx({ ...glRx, ar: { ...glRx.ar!, le: { ...glRx.ar!.le, [f]: e.target.value } } })} />
+                                                                <label className="text-xs font-black text-slate-700 uppercase">{f}</label>
+                                                                    <input className="w-full bg-white border border-slate-300 rounded-lg p-2 text-slate-900 font-bold text-center text-xs focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none" value={(glRx.ar?.le as any)[f]} onChange={e => setGlRx({ ...glRx, ar: { ...glRx.ar!, le: { ...glRx.ar!.le, [f]: e.target.value } } })} />
                                                                 </div>
                                                             ))}
                                                         </div>
@@ -843,24 +1094,24 @@ const EMR = () => {
 
                                             {/* ACC Section */}
                                             <div className="relative">
-                                                <div className="absolute -left-4 top-1/2 -translate-y-1/2 -rotate-90 text-xs font-black text-black uppercase tracking-widest hidden lg:block">Subjective</div>
-                                                <div className="space-y-4 bg-slate-900 p-6 rounded-2xl border border-slate-700 shadow-inner">
+                                                <div className="absolute -left-4 top-1/2 -translate-y-1/2 -rotate-90 text-xs font-black text-slate-600 uppercase tracking-widest hidden lg:block">Subjective</div>
+                                                <div className="space-y-4 bg-white p-6 rounded-2xl border border-slate-300 shadow-sm">
                                                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
                                                         {/* RE ACC */}
                                                         <div className="space-y-6">
                                                             <div className="space-y-3">
-                                                                <div className="flex justify-between items-center text-xs font-black uppercase"><span className="text-teal-400">Right DV</span><span className="text-black">Distance Vision</span></div>
+                                                                <div className="flex justify-between items-center text-xs font-black uppercase"><span className="text-teal-700">Right DV</span><span className="text-slate-600">Distance Vision</span></div>
                                                                 <div className="grid grid-cols-4 gap-2">
                                                                     {['sph', 'cyl', 'axis', 'va'].map(f => (
-                                                                        <input key={f} className="bg-slate-800 border border-slate-700 rounded-lg p-2 text-white font-bold text-center text-xs focus:ring-1 focus:ring-teal-500 outline-none" placeholder={f.toUpperCase()} value={(glRx.acc.re.dv as any)[f]} onChange={e => setGlRx({ ...glRx, acc: { ...glRx.acc, re: { ...glRx.acc.re, dv: { ...glRx.acc.re.dv, [f]: e.target.value } } } })} />
+                                                                    <input key={f} className="bg-white border border-slate-300 rounded-lg p-2 text-slate-900 font-bold text-center text-xs focus:ring-2 focus:ring-teal-100 focus:border-teal-600 outline-none" placeholder={f.toUpperCase()} value={(glRx.acc.re.dv as any)[f]} onChange={e => setGlRx({ ...glRx, acc: { ...glRx.acc, re: { ...glRx.acc.re, dv: { ...glRx.acc.re.dv, [f]: e.target.value } } } })} />
                                                                     ))}
                                                                 </div>
                                                             </div>
                                                             <div className="space-y-3">
                                                                 <div className="flex justify-between items-center text-xs font-black uppercase text-amber-400"><span>Right ADD</span><span>Near Vision</span></div>
                                                                 <div className="grid grid-cols-2 gap-2">
-                                                                    <input className="bg-slate-800 border border-slate-700 rounded-lg p-2 text-white font-bold text-center text-xs focus:ring-1 focus:ring-amber-500 outline-none" placeholder="SPH" value={glRx.acc.re.add.sph} onChange={e => setGlRx({ ...glRx, acc: { ...glRx.acc, re: { ...glRx.acc.re, add: { ...glRx.acc.re.add, sph: e.target.value } } } })} />
-                                                                    <input className="bg-slate-800 border border-slate-700 rounded-lg p-2 text-white font-bold text-center text-xs focus:ring-1 focus:ring-amber-500 outline-none" placeholder="V/A" value={glRx.acc.re.add.va} onChange={e => setGlRx({ ...glRx, acc: { ...glRx.acc, re: { ...glRx.acc.re, add: { ...glRx.acc.re.add, va: e.target.value } } } })} />
+                                                                    <input className="bg-white border border-slate-300 rounded-lg p-2 text-slate-900 font-bold text-center text-xs focus:ring-2 focus:ring-amber-100 focus:border-amber-500 outline-none" placeholder="SPH" value={glRx.acc.re.add.sph} onChange={e => setGlRx({ ...glRx, acc: { ...glRx.acc, re: { ...glRx.acc.re, add: { ...glRx.acc.re.add, sph: e.target.value } } } })} />
+                                                                    <input className="bg-white border border-slate-300 rounded-lg p-2 text-slate-900 font-bold text-center text-xs focus:ring-2 focus:ring-amber-100 focus:border-amber-500 outline-none" placeholder="V/A" value={glRx.acc.re.add.va} onChange={e => setGlRx({ ...glRx, acc: { ...glRx.acc, re: { ...glRx.acc.re, add: { ...glRx.acc.re.add, va: e.target.value } } } })} />
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -868,18 +1119,18 @@ const EMR = () => {
                                                         {/* LE ACC */}
                                                         <div className="space-y-6">
                                                             <div className="space-y-3">
-                                                                <div className="flex justify-between items-center text-xs font-black uppercase"><span className="text-blue-400">Left DV</span><span className="text-black">Distance Vision</span></div>
+                                                                <div className="flex justify-between items-center text-xs font-black uppercase"><span className="text-blue-700">Left DV</span><span className="text-slate-600">Distance Vision</span></div>
                                                                 <div className="grid grid-cols-4 gap-2">
                                                                     {['sph', 'cyl', 'axis', 'va'].map(f => (
-                                                                        <input key={f} className="bg-slate-800 border border-slate-700 rounded-lg p-2 text-white font-bold text-center text-xs focus:ring-1 focus:ring-blue-500 outline-none" placeholder={f.toUpperCase()} value={(glRx.acc.le.dv as any)[f]} onChange={e => setGlRx({ ...glRx, acc: { ...glRx.acc, le: { ...glRx.acc.le, dv: { ...glRx.acc.le.dv, [f]: e.target.value } } } })} />
+                                                                    <input key={f} className="bg-white border border-slate-300 rounded-lg p-2 text-slate-900 font-bold text-center text-xs focus:ring-2 focus:ring-blue-100 focus:border-blue-500 outline-none" placeholder={f.toUpperCase()} value={(glRx.acc.le.dv as any)[f]} onChange={e => setGlRx({ ...glRx, acc: { ...glRx.acc, le: { ...glRx.acc.le, dv: { ...glRx.acc.le.dv, [f]: e.target.value } } } })} />
                                                                     ))}
                                                                 </div>
                                                             </div>
                                                             <div className="space-y-3">
                                                                 <div className="flex justify-between items-center text-xs font-black uppercase text-amber-400"><span>Left ADD</span><span>Near Vision</span></div>
                                                                 <div className="grid grid-cols-2 gap-2">
-                                                                    <input className="bg-slate-800 border border-slate-700 rounded-lg p-2 text-white font-bold text-center text-xs focus:ring-1 focus:ring-amber-500 outline-none" placeholder="SPH" value={glRx.acc.le.add.sph} onChange={e => setGlRx({ ...glRx, acc: { ...glRx.acc, le: { ...glRx.acc.le, add: { ...glRx.acc.le.add, sph: e.target.value } } } })} />
-                                                                    <input className="bg-slate-800 border border-slate-700 rounded-lg p-2 text-white font-bold text-center text-xs focus:ring-1 focus:ring-amber-500 outline-none" placeholder="V/A" value={glRx.acc.le.add.va} onChange={e => setGlRx({ ...glRx, acc: { ...glRx.acc, le: { ...glRx.acc.le, add: { ...glRx.acc.le.add, va: e.target.value } } } })} />
+                                                                    <input className="bg-white border border-slate-300 rounded-lg p-2 text-slate-900 font-bold text-center text-xs focus:ring-2 focus:ring-amber-100 focus:border-amber-500 outline-none" placeholder="SPH" value={glRx.acc.le.add.sph} onChange={e => setGlRx({ ...glRx, acc: { ...glRx.acc, le: { ...glRx.acc.le, add: { ...glRx.acc.le.add, sph: e.target.value } } } })} />
+                                                                    <input className="bg-white border border-slate-300 rounded-lg p-2 text-slate-900 font-bold text-center text-xs focus:ring-2 focus:ring-amber-100 focus:border-amber-500 outline-none" placeholder="V/A" value={glRx.acc.le.add.va} onChange={e => setGlRx({ ...glRx, acc: { ...glRx.acc, le: { ...glRx.acc.le, add: { ...glRx.acc.le.add, va: e.target.value } } } })} />
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -890,21 +1141,21 @@ const EMR = () => {
                                             {/* PD & Lens Section */}
                                             <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
                                                 <div className="lg:col-span-1 space-y-4">
-                                                    <h4 className="text-xs font-black text-rose-400 uppercase tracking-widest">Pupillary Distance</h4>
+                                                    <h4 className="text-xs font-black text-rose-700 uppercase tracking-widest">Pupillary Distance</h4>
                                                     <div className="space-y-3">
                                                         <div className="flex items-center gap-3">
-                                                            <label className="text-xs font-black text-black uppercase w-12">Dist</label>
-                                                            <input className="flex-1 bg-slate-800 border border-slate-700 rounded-lg p-2 text-white font-bold text-center text-xs" value={glRx.pd?.dist} onChange={e => setGlRx({ ...glRx, pd: { ...glRx.pd!, dist: e.target.value } })} />
+                                                            <label className="text-xs font-black text-slate-700 uppercase w-12">Dist</label>
+                                                            <input className="flex-1 bg-white border border-slate-300 rounded-lg p-2 text-slate-900 font-bold text-center text-xs focus:border-teal-600 focus:ring-2 focus:ring-teal-100 outline-none" value={glRx.pd?.dist} onChange={e => setGlRx({ ...glRx, pd: { ...glRx.pd!, dist: e.target.value } })} />
                                                         </div>
                                                         <div className="flex items-center gap-3">
-                                                            <label className="text-xs font-black text-black uppercase w-12">Near</label>
-                                                            <input className="flex-1 bg-slate-800 border border-slate-700 rounded-lg p-2 text-white font-bold text-center text-xs" value={glRx.pd?.near} onChange={e => setGlRx({ ...glRx, pd: { ...glRx.pd!, near: e.target.value } })} />
+                                                            <label className="text-xs font-black text-slate-700 uppercase w-12">Near</label>
+                                                            <input className="flex-1 bg-white border border-slate-300 rounded-lg p-2 text-slate-900 font-bold text-center text-xs focus:border-teal-600 focus:ring-2 focus:ring-teal-100 outline-none" value={glRx.pd?.near} onChange={e => setGlRx({ ...glRx, pd: { ...glRx.pd!, near: e.target.value } })} />
                                                         </div>
                                                     </div>
                                                 </div>
 
                                                 <div className="lg:col-span-3 space-y-4">
-                                                    <h4 className="text-xs font-black text-emerald-400 uppercase tracking-widest">Lens Characteristics & Features</h4>
+                                                    <h4 className="text-xs font-black text-emerald-700 uppercase tracking-widest">Lens Characteristics & Features</h4>
                                                     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
                                                         {[
                                                             'GLASS', 'CR-39', 'POLYCARBONATE', 'SP2', 'PHOTOCHROMATIC', 'PROGRESSIVE',
@@ -918,7 +1169,7 @@ const EMR = () => {
                                                                     const next = current.includes(lens) ? current.filter(l => l !== lens) : [...current, lens];
                                                                     setGlRx({ ...glRx, lensTypes: next });
                                                                 }}
-                                                                className={`p-2 rounded-lg text-[10px] font-black uppercase tracking-tighter border transition-all ${glRx.lensTypes?.includes(lens) ? 'bg-emerald-600 text-white border-emerald-500 shadow-lg shadow-emerald-900/20' : 'bg-slate-800 text-black border-slate-700'}`}
+                                                                className={`p-2 rounded-lg text-[10px] font-black uppercase tracking-tighter border transition-all ${glRx.lensTypes?.includes(lens) ? 'bg-emerald-700 text-white border-emerald-600 shadow-sm' : 'bg-white text-slate-700 border-slate-300 hover:border-emerald-500'}`}
                                                             >
                                                                 {lens}
                                                             </button>
@@ -928,16 +1179,16 @@ const EMR = () => {
                                             </div>
 
                                             {/* Instructions & Refractionist */}
-                                            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 pt-6 border-t border-slate-700">
+                                            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 pt-6 border-t border-slate-200">
                                                 <div className="lg:col-span-2 space-y-2">
-                                                    <label className="text-xs font-black text-black uppercase tracking-widest">Special Instructions</label>
-                                                    <textarea className="w-full bg-slate-800 border border-slate-700 rounded-xl p-4 text-white text-xs font-medium focus:ring-1 focus:ring-teal-500 outline-none h-24 resize-none" placeholder="Lens dispensing notes, frame preference, or clinical precautions..." value={glRx.instructions} onChange={e => setGlRx({ ...glRx, instructions: e.target.value })} />
+                                                    <label className="text-xs font-black text-slate-700 uppercase tracking-widest">Special Instructions</label>
+                                                    <textarea className="w-full bg-white border border-slate-300 rounded-xl p-4 text-slate-900 text-xs font-medium focus:ring-2 focus:ring-teal-100 focus:border-teal-600 outline-none h-24 resize-none" placeholder="Lens dispensing notes, frame preference, or clinical precautions..." value={glRx.instructions} onChange={e => setGlRx({ ...glRx, instructions: e.target.value })} />
                                                 </div>
                                                 <div className="space-y-2">
-                                                    <label className="text-xs font-black text-black uppercase tracking-widest">Refractionist Name</label>
-                                                    <input className="w-full bg-slate-800 border border-slate-700 rounded-xl p-4 text-white font-bold text-sm focus:ring-1 focus:ring-teal-500 outline-none" value={glRx.refractionist} onChange={e => setGlRx({ ...glRx, refractionist: e.target.value })} placeholder="Technician Name" />
-                                                    <div className="mt-4 p-4 bg-teal-900/20 rounded-xl border border-teal-800/50">
-                                                        <p className="text-xs font-bold text-teal-400 leading-relaxed uppercase">Validated clinical data will be automatically embedded in the digital prescription ledger once finalized.</p>
+                                                    <label className="text-xs font-black text-slate-700 uppercase tracking-widest">Refractionist Name</label>
+                                                    <input className="w-full bg-white border border-slate-300 rounded-xl p-4 text-slate-900 font-bold text-sm focus:ring-2 focus:ring-teal-100 focus:border-teal-600 outline-none" value={glRx.refractionist} onChange={e => setGlRx({ ...glRx, refractionist: e.target.value })} placeholder="Technician Name" />
+                                                    <div className="mt-4 p-4 bg-teal-50 rounded-xl border border-teal-200">
+                                                        <p className="text-xs font-bold text-teal-800 leading-relaxed uppercase">Validated clinical data will be automatically embedded in the digital prescription ledger once finalized.</p>
                                                     </div>
                                                 </div>
                                             </div>
@@ -958,6 +1209,9 @@ const EMR = () => {
                                         </div>
                                     </div>
                                 </div>
+                                    </div>
+                                    </div>
+                                    </div>
                             )}
 
                             {activeTab === 'visual' && (
@@ -985,15 +1239,21 @@ const EMR = () => {
                                     <div>
                                         <h3 className="text-sm font-bold text-black mb-3 uppercase tracking-wider">Clinical Impression</h3>
                                         <div className="flex gap-2 mb-3">
-                                            <input className="flex-1 p-2 border border-slate-200 rounded-lg text-sm" placeholder="Add diagnosis..." value={newDiagnosis} onChange={e => setNewDiagnosis(e.target.value)} onKeyDown={e => e.key === 'Enter' && (setDiagnosisList([...diagnosisList, newDiagnosis]), setNewDiagnosis(''))} />
-                                            <button onClick={() => (setDiagnosisList([...diagnosisList, newDiagnosis]), setNewDiagnosis(''))} className="px-4 py-2 bg-slate-800 text-white rounded-lg"><Plus size={14} /></button>
+                                            <SuggestionInput id="clinical-diagnosis-input" value={newDiagnosis} options={diagnosisOptions} placeholder="Add diagnosis..." ariaLabel="Add diagnosis" className="w-full p-2 pr-3 border border-slate-200 rounded-lg text-sm focus:border-teal-600 focus:ring-2 focus:ring-teal-100 outline-none" onChange={setNewDiagnosis} onSelect={option => addDiagnosis(`${option.value}${option.detail?.startsWith('ICD-10 ') ? ` (${option.detail.slice(7)})` : ''}`)} onEnterEmpty={() => addDiagnosis(newDiagnosis)} />
+                                            <button type="button" aria-label="Add diagnosis" onClick={() => addDiagnosis(newDiagnosis)} className="px-4 py-2 bg-slate-800 text-white rounded-lg"><Plus size={14} /></button>
                                         </div>
                                         <div className="flex flex-wrap gap-2">
-                                            {diagnosisList.map((d, i) => (
-                                                <div key={i} className="flex items-center gap-2 px-3 py-1.5 bg-blue-50 text-blue-700 border border-blue-200 rounded-full text-xs font-bold">
-                                                    {d} <button onClick={() => setDiagnosisList(diagnosisList.filter((_, idx) => idx !== i))}><X size={12} /></button>
+                                            {diagnosisList.map((d, i) => editingDiagnosisIndex === i ? (
+                                                <div key={`${d}-${i}`} className="flex items-center gap-2 rounded-xl border border-teal-200 bg-teal-50 p-2">
+                                                    <input aria-label={`Edit diagnosis ${d}`} autoFocus value={editingDiagnosisText} onChange={event => setEditingDiagnosisText(event.target.value)} onKeyDown={event => { if (event.key === 'Enter') { event.preventDefault(); saveDiagnosisEdit(i); } if (event.key === 'Escape') { setEditingDiagnosisIndex(null); setEditingDiagnosisText(''); } }} className="min-w-40 rounded-lg border border-slate-300 bg-white px-2 py-1 text-sm focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-100" />
+                                                    <button type="button" onClick={() => saveDiagnosisEdit(i)} className="rounded-lg bg-teal-700 px-2.5 py-1 text-xs font-semibold text-white">Save</button>
+                                                    <button type="button" onClick={() => { setEditingDiagnosisIndex(null); setEditingDiagnosisText(''); }} className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs">Cancel</button>
                                                 </div>
-                                            ))}
+                                            ) : <div key={`${d}-${i}`} className="flex items-center gap-2 px-3 py-1.5 bg-blue-50 text-blue-700 border border-blue-200 rounded-full text-xs font-bold">
+                                                {d}
+                                                <button type="button" aria-label={`Edit diagnosis ${d}`} title="Edit diagnosis" onClick={() => { setEditingDiagnosisIndex(i); setEditingDiagnosisText(d); }} className="inline-flex items-center gap-1 rounded px-1 py-0.5 hover:bg-blue-100"><PenTool size={12} />Edit</button>
+                                                <button type="button" aria-label={`Remove diagnosis ${d}`} title="Remove diagnosis" onClick={() => setDiagnosisList(previous => previous.filter((_, idx) => idx !== i))} className="inline-flex items-center gap-1 rounded px-1 py-0.5 hover:bg-blue-100"><X size={12} />Remove</button>
+                                            </div>)}
                                         </div>
                                     </div>
 
@@ -1002,12 +1262,13 @@ const EMR = () => {
                                             <Pill size={16} className="text-teal-600" /> Prescribe Medications
                                         </h3>
                                         <div className="grid grid-cols-1 md:grid-cols-4 gap-2 mb-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
-                                            <input placeholder="Drug Name" className="p-2 text-xs border rounded-lg" value={newMed.name} onChange={e => setNewMed({ ...newMed, name: e.target.value })} />
-                                            <input placeholder="Dosage (e.g. 1-0-1)" className="p-2 text-xs border rounded-lg" value={newMed.dosage} onChange={e => setNewMed({ ...newMed, dosage: e.target.value })} />
-                                            <input placeholder="Duration (e.g. 7 days)" className="p-2 text-xs border rounded-lg" value={newMed.duration} onChange={e => setNewMed({ ...newMed, duration: e.target.value })} />
+                                            <SuggestionInput id="prescription-drug-name" value={newMed.name} options={medicationOptions} placeholder="Drug Name" ariaLabel="Drug Name" className="w-full p-2 text-xs border rounded-lg focus:border-teal-600 focus:ring-2 focus:ring-teal-100 outline-none" onChange={value => setNewMed(previous => ({ ...previous, name: value }))} onSelect={option => setNewMed(previous => ({ ...previous, name: option.value }))} />
+                                            <SuggestionInput id="prescription-dosage" value={newMed.dosage} options={dosageOptions} placeholder="Dosage (e.g. 1+0+1)" ariaLabel="Medication dosage schedule" className="w-full p-2 text-xs border rounded-lg focus:border-teal-600 focus:ring-2 focus:ring-teal-100 outline-none" onChange={value => setNewMed(previous => ({ ...previous, dosage: value }))} onSelect={option => setNewMed(previous => ({ ...previous, dosage: option.value }))} showAllWhenEmpty />
+                                            <input aria-label="Medication duration" placeholder="Duration (e.g. 7 days)" className="p-2 text-xs border rounded-lg" value={newMed.duration} onChange={e => setNewMed({ ...newMed, duration: e.target.value })} />
                                             <div className="flex gap-2">
-                                                <input placeholder="Instruction" className="flex-1 p-2 text-xs border rounded-lg" value={newMed.instruction} onChange={e => setNewMed({ ...newMed, instruction: e.target.value })} />
-                                                <button onClick={addMedicine} className="px-3 py-2 bg-teal-600 text-white rounded-lg hover:bg-teal-700"><Plus size={14} /></button>
+                                                <SuggestionInput id="prescription-instruction" value={newMed.instruction} options={instructionOptions} placeholder="Instruction" ariaLabel="Medication instruction" className="w-full p-2 text-xs border rounded-lg focus:border-teal-600 focus:ring-2 focus:ring-teal-100 outline-none" onChange={value => setNewMed(previous => ({ ...previous, instruction: value }))} onSelect={option => setNewMed(previous => ({ ...previous, instruction: option.value }))} />
+                                                <button type="button" onClick={addMedicine} aria-label={editingMedicineIndex === null ? 'Add medication' : 'Save medication changes'} className="shrink-0 px-3 py-2 bg-teal-600 text-white rounded-lg hover:bg-teal-700">{editingMedicineIndex === null ? <Plus size={14} /> : 'Save Changes'}</button>
+                                                {editingMedicineIndex !== null && <button type="button" onClick={cancelMedicineEdit} className="shrink-0 rounded-lg border border-slate-300 bg-white px-2 py-2 text-xs font-semibold text-slate-700">Cancel</button>}
                                             </div>
                                         </div>
                                         <div className="space-y-2">
@@ -1018,7 +1279,10 @@ const EMR = () => {
                                                         <span className="text-xs text-black ml-2 uppercase font-black">{m.dosage} • {m.duration}</span>
                                                         <p className="text-xs text-black italic">{m.instruction}</p>
                                                     </div>
-                                                    <button onClick={() => setMedicines(medicines.filter((_, i) => i !== idx))} className="text-rose-500 p-1 hover:bg-rose-50 rounded"><Trash2 size={14} /></button>
+                                                    <div className="flex shrink-0 items-center gap-1">
+                                                        <button type="button" aria-label={`Edit medication ${m.name}`} onClick={() => startMedicineEdit(idx)} className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold text-teal-700 hover:bg-teal-50"><PenTool size={13} />Edit</button>
+                                                        <button type="button" aria-label={`Remove medication ${m.name}`} onClick={() => { setMedicines(previous => previous.filter((_, i) => i !== idx)); if (editingMedicineIndex === idx) cancelMedicineEdit(); }} className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold text-rose-600 hover:bg-rose-50"><Trash2 size={13} />Remove</button>
+                                                    </div>
                                                 </div>
                                             ))}
                                         </div>
@@ -1026,7 +1290,17 @@ const EMR = () => {
 
                                     <div className="pt-6 border-t border-slate-100">
                                         <h3 className="text-sm font-bold text-black mb-2 uppercase tracking-wider">Clinical Advice</h3>
-                                        <textarea className="w-full p-3 border border-slate-200 rounded-lg text-sm resize-none" rows={4} value={advice} onChange={e => setAdvice(e.target.value)} placeholder="Taper dose of steroids, cold compresses..." />
+                                        <div className="relative">
+                                            <textarea ref={adviceRef} role="combobox" aria-label="Clinical Advice" aria-autocomplete="list" aria-expanded={adviceSuggestionsOpen && Boolean(adviceQuery)} aria-controls="clinical-advice-suggestions" aria-activedescendant={adviceSuggestionsOpen && adviceMatches[adviceSuggestionIndex] ? `clinical-advice-suggestions-${adviceSuggestionIndex}` : undefined} className="w-full p-3 border border-slate-200 rounded-lg text-sm resize-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100 outline-none" rows={4} value={advice} onFocus={event => { setAdviceCursor(event.currentTarget.selectionStart); if (adviceQuery) setAdviceSuggestionsOpen(true); }} onClick={event => setAdviceCursor(event.currentTarget.selectionStart)} onKeyUp={event => setAdviceCursor(event.currentTarget.selectionStart)} onChange={event => { setAdvice(event.target.value); setAdviceCursor(event.target.selectionStart); setAdviceSuggestionIndex(0); setAdviceSuggestionsOpen(true); }} onKeyDown={event => {
+                                                if (event.key === 'ArrowDown' && adviceQuery) { event.preventDefault(); setAdviceSuggestionsOpen(true); setAdviceSuggestionIndex(index => adviceMatches.length ? (index + 1) % adviceMatches.length : 0); }
+                                                else if (event.key === 'ArrowUp' && adviceQuery) { event.preventDefault(); setAdviceSuggestionsOpen(true); setAdviceSuggestionIndex(index => adviceMatches.length ? (index - 1 + adviceMatches.length) % adviceMatches.length : 0); }
+                                                else if (event.key === 'Enter' && adviceSuggestionsOpen && adviceMatches.length && adviceMatches[adviceSuggestionIndex]) { event.preventDefault(); event.stopPropagation(); insertAdvice(adviceMatches[adviceSuggestionIndex].value); }
+                                                else if (event.key === 'Escape' && adviceSuggestionsOpen) { event.preventDefault(); setAdviceSuggestionsOpen(false); }
+                                            }} placeholder="Taper dose of steroids, cold compresses..." />
+                                            {adviceSuggestionsOpen && adviceQuery && <div id="clinical-advice-suggestions" role="listbox" className="absolute inset-x-0 top-full z-40 mt-1 max-h-56 overflow-y-auto rounded-lg border border-slate-200 bg-white p-1 shadow-xl">
+                                                {adviceMatches.length ? adviceMatches.map((option, index) => <button id={`clinical-advice-suggestions-${index}`} key={`${option.value}-${index}`} type="button" role="option" aria-selected={adviceSuggestionIndex === index} onMouseDown={event => event.preventDefault()} onMouseEnter={() => setAdviceSuggestionIndex(index)} onClick={() => insertAdvice(option.value)} className={`block w-full rounded-md px-3 py-2 text-left text-sm ${adviceSuggestionIndex === index ? 'bg-teal-50 text-teal-900' : 'text-slate-800 hover:bg-slate-50'}`}><span className="block">{option.value}</span><span className="mt-0.5 block text-xs text-slate-600">{option.detail}</span></button>) : <div role="status" className="px-3 py-2 text-sm text-slate-600">No matches found</div>}
+                                            </div>}
+                                        </div>
                                     </div>
                                 </div>
                             )}
