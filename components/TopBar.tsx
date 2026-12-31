@@ -77,7 +77,10 @@ const TopBar: React.FC<TopBarProps> = ({
     ...group.items,
     ...(('submenus' in group && Array.isArray(group.submenus)) ? group.submenus.flatMap(submenu => submenu.items) : [])
   ]).find(item => item.path === location.pathname);
-  const manualTopic = currentManualEntry?.label || currentManualEntry?.name || fallbackManualTopic;
+  const manualLabel = currentManualEntry && 'label' in currentManualEntry && typeof currentManualEntry.label === 'string'
+    ? currentManualEntry.label
+    : undefined;
+  const manualTopic: string = manualLabel || currentManualEntry?.name || fallbackManualTopic;
 
   return (
     <div

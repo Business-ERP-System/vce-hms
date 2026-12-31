@@ -1,41 +1,43 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { Suspense, lazy, useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { useAuth } from './contexts/AuthContext';
 import Sidebar from './components/Sidebar';
 import TopBar from './components/TopBar';
 import CommandPalette from './components/CommandPalette';
 import ProtectedRoute from './components/ProtectedRoute';
-import Dashboard from './pages/Dashboard';
-import Patients from './pages/Patients';
-import Registration from './pages/Registration';
-import Pharmacy from './pages/Pharmacy';
-import OPD from './pages/OPD';
-import VATRoomManagement from './pages/VATRoomManagement';
-import RefractionRoomManagement from './pages/RefractionRoomManagement';
-import PostOpFollowupManagement from './pages/PostOpFollowupManagement';
-import GeneralDoctors from './pages/GeneralDoctors';
-import IPD from './pages/IPD';
-import Lab from './pages/Lab';
-import Appointments from './pages/Appointments';
-import Campaigns from './pages/Campaigns';
-import Reports from './pages/Reports';
-import OT from './pages/OT';
-import HR from './pages/HR';
-import Ambulance from './pages/Ambulance';
-import Finance from './pages/Finance';
-import Billing from './pages/Billing';
-import EPrescription from './pages/EPrescription';
-import EMR from './pages/EMR';
-import Settings from './pages/Settings';
-import SystemSettingsDemo from './pages/SystemSettingsDemo';
-import DatabasePanel from './pages/DatabasePanel';
-import MigrationBridge from './pages/MigrationBridge';
-import UserManual from './pages/UserManual';
-import Login from './pages/Login';
-import PatientPortal from './pages/PatientPortal';
-import BranchManagement from './pages/BranchManagement';
-import SuperControl from './pages/SuperControl';
+const Dashboard = lazy(() => import('./pages/Dashboard'));
+const Patients = lazy(() => import('./pages/Patients'));
+const Registration = lazy(() => import('./pages/Registration'));
+const Pharmacy = lazy(() => import('./pages/Pharmacy'));
+const OPD = lazy(() => import('./pages/OPD'));
+const VATRoomManagement = lazy(() => import('./pages/VATRoomManagement'));
+const RefractionRoomManagement = lazy(() => import('./pages/RefractionRoomManagement'));
+const PostOpFollowupManagement = lazy(() => import('./pages/PostOpFollowupManagement'));
+const GeneralDoctors = lazy(() => import('./pages/GeneralDoctors'));
+const IPD = lazy(() => import('./pages/IPD'));
+const Lab = lazy(() => import('./pages/Lab'));
+const Appointments = lazy(() => import('./pages/Appointments'));
+const Campaigns = lazy(() => import('./pages/Campaigns'));
+const CampFHFEntry = lazy(() => import('./pages/CampFHFEntry'));
+const CampMISReport = lazy(() => import('./pages/CampMISReport'));
+const Reports = lazy(() => import('./pages/Reports'));
+const OT = lazy(() => import('./pages/OT'));
+const HR = lazy(() => import('./pages/HR'));
+const Ambulance = lazy(() => import('./pages/Ambulance'));
+const Finance = lazy(() => import('./pages/Finance'));
+const Billing = lazy(() => import('./pages/Billing'));
+const EPrescription = lazy(() => import('./pages/EPrescription'));
+const EMR = lazy(() => import('./pages/EMR'));
+const Settings = lazy(() => import('./pages/Settings'));
+const SystemSettingsDemo = lazy(() => import('./pages/SystemSettingsDemo'));
+const DatabasePanel = lazy(() => import('./pages/DatabasePanel'));
+const MigrationBridge = lazy(() => import('./pages/MigrationBridge'));
+const UserManual = lazy(() => import('./pages/UserManual'));
+const Login = lazy(() => import('./pages/Login'));
+const PatientPortal = lazy(() => import('./pages/PatientPortal'));
+const BranchManagement = lazy(() => import('./pages/BranchManagement'));
+const SuperControl = lazy(() => import('./pages/SuperControl'));
 import KeyboardNavigationHandler from './components/KeyboardNavigationHandler';
 
 const App: React.FC = () => {
@@ -76,11 +78,13 @@ const App: React.FC = () => {
   if (!isAuthenticated) {
     return (
       <Router>
-        <Routes>
-          <Route path="/login" element={<Login />} />
-          <Route path="/portal" element={<PatientPortal />} />
-          <Route path="*" element={<Navigate to="/login" replace />} />
-        </Routes>
+        <Suspense fallback={<div className="min-h-screen bg-slate-50" aria-live="polite" aria-busy="true" /> }>
+          <Routes>
+            <Route path="/login" element={<Login />} />
+            <Route path="/portal" element={<PatientPortal />} />
+            <Route path="*" element={<Navigate to="/login" replace />} />
+          </Routes>
+        </Suspense>
       </Router>
     );
   }
@@ -117,6 +121,7 @@ const App: React.FC = () => {
             : (autoHide ? 'ml-0 md:ml-4' : 'ml-0 md:ml-[80px]')
             }`}
         >
+          <Suspense fallback={<div className="min-h-[50vh] rounded-2xl border border-slate-200 bg-white/70 p-6 text-sm font-semibold text-slate-600" role="status" aria-live="polite">Loading page…</div>}>
           <Routes>
             <Route path="/" element={<Navigate to="/dashboard" replace />} />
             <Route path="/dashboard" element={<Dashboard />} />
@@ -221,6 +226,16 @@ const App: React.FC = () => {
                 <Campaigns />
               </ProtectedRoute>
             } />
+            <Route path="/campaigns/fhf-entry" element={
+              <ProtectedRoute permissionRequired="Outreach Camps">
+                <CampFHFEntry />
+              </ProtectedRoute>
+            } />
+            <Route path="/campaigns/mis-report" element={
+              <ProtectedRoute permissionRequired="Outreach Camps">
+                <CampMISReport />
+              </ProtectedRoute>
+            } />
             <Route path="/ambulance" element={
               <ProtectedRoute permissionRequired="Ambulance Fleet">
                 <Ambulance />
@@ -268,6 +283,7 @@ const App: React.FC = () => {
             <Route path="/portal" element={<PatientPortal />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
+          </Suspense>
         </div>
       </div>
     </Router>

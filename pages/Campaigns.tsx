@@ -1,12 +1,12 @@
 
 import React, { useState, useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useData } from '../contexts/DataContext';
 import {
     Users, MapPin, Calendar, TrendingUp, Plus, ArrowUpRight,
     UserCheck, Stethoscope, Table, Clock, Edit, Trash2,
     Filter, Download, CheckCircle, AlertCircle, X, ChevronRight,
-    Search, Award, HeartPulse, Building2, Activity
+    Search, Award, HeartPulse, Building2, Activity, FileSpreadsheet
 } from 'lucide-react';
 import { Campaign, Employee } from '../types';
 import { CustomDatePicker } from '../components/CustomDatePicker';
@@ -14,6 +14,7 @@ import { CustomDatePicker } from '../components/CustomDatePicker';
 const Campaigns = () => {
     const { campaigns, addCampaign, updateCampaign, deleteCampaign, employees, surgeries, patients } = useData();
     const location = useLocation();
+    const navigate = useNavigate();
     const [selectedCampForView, setSelectedCampForView] = useState<Campaign | null>(null);
     const [showDetailsModal, setShowDetailsModal] = useState(false);
     const [activeTab, setActiveTab] = useState<'overview' | 'champion' | 'camp_ot'>('overview');
@@ -26,6 +27,11 @@ const Campaigns = () => {
             setShowAddModal(true);
         }
     }, [location.state?.openNewCamp]);
+    useEffect(() => {
+        if (new URLSearchParams(location.search).get('tab') === 'mis') {
+            navigate('/campaigns/fhf-entry', { replace: true, state: location.state });
+        }
+    }, [location.search, location.state, navigate]);
     const [isEditing, setIsEditing] = useState(false);
     const [selectedCamp, setSelectedCamp] = useState<Campaign | null>(null);
     const [searchTerm, setSearchTerm] = useState('');
@@ -129,6 +135,8 @@ const Campaigns = () => {
                                 {tab.label}
                             </button>
                         ))}
+                        <Link to="/campaigns/fhf-entry" className="flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-black uppercase tracking-wider text-teal-800 hover:bg-white hover:shadow-sm transition-all"><Activity size={14} /> FHF Entry</Link>
+                        <Link to="/campaigns/mis-report" className="flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-black uppercase tracking-wider text-teal-800 hover:bg-white hover:shadow-sm transition-all"><FileSpreadsheet size={14} /> MIS Report</Link>
                     </div>
                 </div>
             </div>

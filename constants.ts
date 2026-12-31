@@ -910,7 +910,7 @@ export const MENU_GROUPS = [
     items: [
       { name: 'HR & Staff', icon: Briefcase, path: '/hr' },
       { name: 'Organization & Branches', icon: Landmark, path: '/branches' },
-      { name: 'Outreach Camps', icon: Users, path: '/campaigns' },
+      { name: 'Outreach Camps & MIS', icon: Users, path: '/campaigns', permission: 'Outreach Camps' },
       { name: 'Ambulance Fleet', icon: AmbulanceIcon, path: '/ambulance' },
       { name: 'Database Management', icon: Database, path: '/database' },
       { name: 'Super Control Center', icon: ShieldCheck, path: '/super-control' },

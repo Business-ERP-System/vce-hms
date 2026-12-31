@@ -3,6 +3,7 @@ import React from 'react';
 import { Navigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { useData } from '../contexts/DataContext';
+import { UserRole } from '../types';
 
 interface ProtectedRouteProps {
   children: React.ReactNode;
@@ -22,7 +23,7 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children, permissionReq
   
   // Check if the current user has the 'view' action enabled for this module
   const modulePerms = permissions[permissionRequired];
-  const isAuthorized = modulePerms?.view || modulePerms?.list;
+  const isAuthorized = role === UserRole.SUPER_ADMIN || modulePerms?.view || modulePerms?.list;
 
   if (!isAuthorized) {
     console.warn(`Access Denied: User lacks view permission for '${permissionRequired}'`);

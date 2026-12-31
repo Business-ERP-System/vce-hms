@@ -128,8 +128,8 @@ guides['Medical Records & Clinical Hub'] = guides['EMR (Medical Records)'];
 
 const routeToTopic: Record<string, string> = Object.fromEntries(
   MENU_GROUPS.flatMap(group => [
-    ...group.items.map(item => [item.path, item.label || item.name] as const),
-    ...(('submenus' in group && Array.isArray(group.submenus)) ? group.submenus.flatMap(sub => sub.items.map(item => [item.path, item.label || item.name] as const)) : [])
+    ...group.items.map(item => [item.path, ('label' in item && item.label) || item.name] as const),
+    ...(('submenus' in group && Array.isArray(group.submenus)) ? group.submenus.flatMap(sub => sub.items.map(item => [item.path, ('label' in item && item.label) || item.name] as const)) : [])
   ])
 );
 const topicForPath = (path: string) => {

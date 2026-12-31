@@ -88,7 +88,7 @@ export interface Patient {
   email?: string;
   lastVisit: string;
   diagnosis: string;
-  status: 'OPD' | 'IPD' | 'Discharged';
+  status: 'OPD' | 'IPD' | 'Discharged' | 'Camp';
   assignedDoctor?: string;
   assignedRoom?: string;
   vatRoom?: string;
