@@ -258,19 +258,19 @@ const Settings = () => {
                         
                         <div className="overflow-x-auto">
                             <table className="w-full text-xs text-left border-collapse">
-                                <thead className="bg-slate-900 text-white font-bold uppercase tracking-wider sticky top-0 z-20">
+                                <thead style={{ backgroundColor: '#102A3A', color: '#FFFFFF' }} className="font-bold uppercase tracking-wider sticky top-0 z-20">
                                     <tr>
-                                        <th className="px-6 py-5 border-r border-white/10 bg-slate-900 sticky left-0 z-30 min-w-[220px]">Menu / Modules / Features</th>
+                                        <th style={{ backgroundColor: '#102A3A', color: '#FFFFFF' }} className="px-6 py-5 border-r border-white/15 sticky left-0 z-30 min-w-[220px]">Menu / Modules / Features</th>
                                         {availableRoles.map(role => (
-                                                <th key={role} colSpan={7} className="px-2 py-4 text-center border-r border-white/10 bg-slate-800">
+                                                <th key={role} colSpan={7} style={{ backgroundColor: '#006B63', color: '#FFFFFF' }} className="px-2 py-4 text-center border-r border-white/15">
                                                 <div className="flex items-center justify-center gap-2 mb-2">
                                                     <span className="text-xs truncate max-w-[90px]" title={role}>{role}</span>
                                                     {!Object.values(UserRole).includes(role as any) && (
-                                                        <button onClick={() => deleteRole(role)} className="text-rose-400 hover:text-rose-200 transition-colors"><Trash2 size={12} /></button>
+                                                        <button onClick={() => deleteRole(role)} style={{ color: '#FFFFFF' }} className="hover:opacity-80 transition-colors"><Trash2 size={12} /></button>
                                                     )}
                                                 </div>
-                                                <div className="grid grid-cols-7 gap-0 text-[10px] font-black text-black">
-                                                    <span>L</span><span>V</span><span>A</span><span>E</span><span>D</span><span>X</span><span>P</span>
+                                                <div style={{ color: '#FFFFFF' }} className="grid grid-cols-7 gap-0 text-sm font-bold leading-none">
+                                                    <span style={{ color: '#FFFFFF' }}>L</span><span style={{ color: '#FFFFFF' }}>V</span><span style={{ color: '#FFFFFF' }}>A</span><span style={{ color: '#FFFFFF' }}>E</span><span style={{ color: '#FFFFFF' }}>D</span><span style={{ color: '#FFFFFF' }}>X</span><span style={{ color: '#FFFFFF' }}>P</span>
                                                 </div>
                                             </th>
                                         ))}

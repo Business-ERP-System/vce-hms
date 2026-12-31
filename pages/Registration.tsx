@@ -243,6 +243,15 @@ const Registration = () => {
         setIsSuccess(false);
         setIsPrintModalOpen(false);
         setSelectedVatRoom('');
+        const returnTo = location.state?.returnTo;
+        if (typeof returnTo === 'string' && returnTo.startsWith('/campaigns')) {
+            navigate(returnTo, {
+                state: registeredPatient?.campaignId
+                    ? { campaignId: registeredPatient.campaignId, campaignPatientId: registeredPatient.id }
+                    : undefined
+            });
+            return;
+        }
         setTimeout(() => {
             patientCategoryRef.current?.focus();
         }, 60);
@@ -258,7 +267,14 @@ const Registration = () => {
         if (location.state?.serviceType) {
             setServiceType(location.state.serviceType);
         }
-    }, [location.state?.serviceType]);
+        if (location.state?.serviceType === 'Camp' && location.state?.campaignId) {
+            setFormData(previous => ({
+                ...previous,
+                patientType: 'Camp Referral',
+                campaignId: String(location.state.campaignId)
+            }));
+        }
+    }, [location.state?.serviceType, location.state?.campaignId]);
     const doctors = MOCK_EMPLOYEES.filter(e => e.role.includes('Doctor'));
 
     const [isForeignPatient, setIsForeignPatient] = useState(false);
@@ -1375,7 +1391,7 @@ const Registration = () => {
                 e.preventDefault();
                 const form = e.currentTarget;
                 const selector = 'input:not([disabled]):not([type="hidden"]):not([type="button"]):not([type="submit"]), select:not([disabled]), textarea:not([disabled]), button[type="submit"]';
-                const focusableElements = Array.from(form.querySelectorAll<HTMLElement>(selector)).filter(el => {
+                const focusableElements = (Array.from(form.querySelectorAll(selector)) as HTMLElement[]).filter(el => {
                     return el.offsetParent !== null && !el.hasAttribute('disabled');
                 });
 
@@ -1410,7 +1426,7 @@ const Registration = () => {
 
         const form = e.currentTarget;
         const selector = 'input:not([disabled]):not([type="hidden"]):not([type="button"]):not([type="submit"]), select:not([disabled]), textarea:not([disabled]), button[type="submit"]';
-        const focusableElements = Array.from(form.querySelectorAll<HTMLElement>(selector)).filter(el => {
+        const focusableElements = (Array.from(form.querySelectorAll(selector)) as HTMLElement[]).filter(el => {
             return el.offsetParent !== null && !el.hasAttribute('disabled');
         });
 

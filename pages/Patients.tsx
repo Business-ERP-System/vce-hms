@@ -197,6 +197,7 @@ const Patients = () => {
             opd: patients.filter(p => p.status === 'OPD').length,
             ipd: patients.filter(p => p.status === 'IPD').length,
             discharged: patients.filter(p => p.status === 'Discharged').length,
+            camp: patients.filter(p => p.status === 'Camp').length,
         };
     }, [patients]);
 
@@ -1172,6 +1173,16 @@ const Patients = () => {
                             >
                                 Discharged ({statusCounts.discharged})
                             </button>
+                            <button
+                                type="button"
+                                onClick={() => { setSearchFilter('Camp'); setColFilterStatus('Camp'); }}
+                                className={`px-3 py-1 rounded-md transition-all cursor-pointer flex items-center gap-1.5 ${statusFilter === 'Camp' || colFilterStatus === 'Camp'
+                                    ? 'bg-teal-500 text-white shadow-xs font-bold'
+                                    : 'text-white/80 hover:text-white hover:bg-white/10'
+                                    }`}
+                            >
+                                Camp ({statusCounts.camp})
+                            </button>
                         </div>
 
                         {activeFilterCount > 0 && (
@@ -1713,6 +1724,7 @@ const Patients = () => {
                                                     { label: 'Out-Patient (OPD)', val: 'OPD', badge: 'bg-emerald-100 text-emerald-800', count: statusCounts.opd },
                                                     { label: 'In-Patient (IPD)', val: 'IPD', badge: 'bg-purple-100 text-purple-800', count: statusCounts.ipd },
                                                     { label: 'Discharged Record', val: 'Discharged', badge: 'bg-slate-100 text-black', count: statusCounts.discharged },
+                                                    { label: 'Camp Patient', val: 'Camp', badge: 'bg-teal-100 text-teal-800', count: statusCounts.camp },
                                                 ].map(item => (
                                                     <button
                                                         key={item.val}
@@ -1785,7 +1797,7 @@ const Patients = () => {
                                     </td>
                                     <td className="px-2 lg:px-2.5 py-2">
                                         <div className="text-sm lg:text-base font-normal text-black truncate" title={patient.diagnosis}>{patient.diagnosis}</div>
-                                        <span className={`inline-block px-1.5 py-0.5 rounded-full text-[11px] lg:text-xs font-normal mt-0.5 ${patient.status === 'IPD' ? 'bg-purple-100 text-purple-700' :
+                                        <span className={`inline-block px-1.5 py-0.5 rounded-full text-[11px] lg:text-xs font-normal mt-0.5 ${patient.status === 'IPD' ? 'bg-purple-100 text-purple-700' : patient.status === 'Camp' ? 'bg-teal-100 text-teal-800' :
                                             patient.status === 'Discharged' ? 'bg-slate-100 text-black' : 'bg-emerald-100 text-emerald-700'
                                             }`}>{patient.status}</span>
                                     </td>
@@ -1868,7 +1880,7 @@ const Patients = () => {
                                                 selectedPatient.status === 'Discharged' ? 'bg-slate-100 text-black border-slate-200' :
                                                     'bg-emerald-100 text-emerald-700 border-emerald-200'
                                                 }`}>
-                                                {selectedPatient.status === 'OPD' ? 'Active Out-Patient' : selectedPatient.status === 'IPD' ? 'In-Patient Resident' : 'Case Finalized'}
+                                                {selectedPatient.status === 'OPD' ? 'Active Out-Patient' : selectedPatient.status === 'IPD' ? 'In-Patient Resident' : selectedPatient.status === 'Camp' ? 'Camp Patient' : 'Case Finalized'}
                                             </span>
                                         </div>
                                         <div className="flex items-center gap-4 text-sm text-black mt-1 font-medium">
